@@ -78,6 +78,7 @@
                 <li><a href="index.html#process" data-i18n="navProcess">${t("navProcess")}</a></li>
                 <li><a href="about.html" data-i18n="navAbout">${t("navAbout")}</a></li>
                 <li><a href="contact.html" data-i18n="navContact">${t("navContact")}</a></li>
+                <li><a href="https://github.com/mmcoders1-cloud" target="_blank" rel="noopener noreferrer">GitHub</a></li>
               </ul>
             </div>
             <div class="footer-col">
