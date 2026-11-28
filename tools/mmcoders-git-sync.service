@@ -1,0 +1,12 @@
+[Unit]
+Description=MM Coders auto-sync workspace to GitHub Pages
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/mammad/Desktop/بیوگرافی/tools/git-autosync.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
