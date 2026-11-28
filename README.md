@@ -43,6 +43,12 @@
 - WebP images, lazy loading, responsive down to 360px
 - Runs on any static host (GitHub Pages, nginx, …)
 
+## Beyond the demos / فراتر از دموها
+
+**FA** — این دموها نمونه‌های نمایشی سبک و استاتیک هستن تا سرعت و سلیقهٔ طراحی سریع دیده بشه. توان اصلی، توسعهٔ کامل **full-stack** است: فرانت‌اند (HTML5، CSS3، JavaScript، Next.js/React) و بک‌اند (Node.js/Express، Python، REST API) با دیتابیس (MySQL، PostgreSQL، MongoDB)، احراز هویت و درگاه پرداخت، استقرار روی VPS/هاست و وردپرس.
+
+**EN** — These demos are lightweight static showcases that make design speed and taste visible fast. My core work is **full-stack development**: frontend (HTML5, CSS3, JavaScript, Next.js/React) and backend (Node.js/Express, Python, REST APIs) with databases (MySQL, PostgreSQL, MongoDB), auth & payment gateways, deployment on VPS/shared hosts and WordPress.
+
 ## Contact / ارتباط
 
 Only channel: [Ponisha profile →](https://ponisha.ir/profile/mohammad00088) — send a collaboration invite.
