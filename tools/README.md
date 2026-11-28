@@ -153,4 +153,4 @@ cat ~/.local/state/mmcoders-git-sync.log     # لاگ push ها
 
 - مخزن: `mmcoders1-cloud/mmcoders1-cloud.github.io` → سایت: `https://mmcoders1-cloud.github.io/`
 - برنچ `main` محافظت‌شده است (force-push و حذف بسته است).
-- محدودیت‌ها: فایل تکی حداکثر ۱۰۰MB، حجم مخزن تا ~۱GB (سقف Pages)، پهنای‌باند سالانه ~۱۰۰GB نرم.
+- محدودیت‌ها: فایل تکی حداکثر ۱۰۰MB، حجم مخزن تا ~۱GB (سقف Pages)، پهنای‌باند ~۱۰۰GB در ماه (نرم).
