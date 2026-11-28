@@ -136,3 +136,21 @@ bash tools/merge-outside-demos.sh --archive-duplicates   # انتقال کپی�
 | `sarati/` | `sites/sarati/` |
 | `bazargani/` | `sites/bazargani/` |
 | `azmon/` | `sites/azmon/` |
+
+---
+
+# ۲) همگام‌سازی خودکار با گیت‌هاب (GitHub Pages)
+
+سرویس `mmcoders-git-sync` هر ~۲۰ ثانیه پوشه را چک می‌کند؛ اگر تغییری باشد خودش commit و push می‌کند و GitHub Pages خودکار rebuild می‌شود (~۱ دقیقه بعد لایو).
+
+```bash
+systemctl --user status mmcoders-git-sync    # وضعیت سرویس
+systemctl --user stop mmcoders-git-sync      # توقف موقت
+systemctl --user start mmcoders-git-sync     # اجرا مجدد
+journalctl --user -u mmcoders-git-sync -f    # لاگ سرویس
+cat ~/.local/state/mmcoders-git-sync.log     # لاگ push ها
+```
+
+- مخزن: `mmcoders1-cloud/mmcoders1-cloud.github.io` → سایت: `https://mmcoders1-cloud.github.io/`
+- برنچ `main` محافظت‌شده است (force-push و حذف بسته است).
+- محدودیت‌ها: فایل تکی حداکثر ۱۰۰MB، حجم مخزن تا ~۱GB (سقف Pages)، پهنای‌باند سالانه ~۱۰۰GB نرم.
