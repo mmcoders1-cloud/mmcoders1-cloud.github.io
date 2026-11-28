@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فروشگاه قطعات | رویال اتولند</title>
+  <meta name="description" content="فروشگاه تخصصی قطعات و محصولات خودروهای لوکس؛ قطعات اورجینال و پرفورمنس با گارانتی اصالت، ارسال سراسری و فاکتور رسمی.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="assets/img/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="mask-icon" href="assets/img/favicon.svg" color="#d9b877">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="shop">
+  <a class="visually-hidden" href="#main">پرش به محتوای اصلی</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container inner">
+        <nav class="breadcrumb" aria-label="مسیر">
+          <a href="index.html">خانه</a><span class="sep">/</span><span>فروشگاه</span>
+        </nav>
+        <span class="eyebrow mt-16">فروشگاه رویال</span>
+        <h1>قطعهٔ درست،<br><span class="grad-text">برای خودروی درست.</span></h1>
+        <p>از قطعات اورجینال کارخانه‌ای تا آپشن‌های پرفورمنس؛ همه با گارانتی اصالت، فاکتور رسمی و ارسال بیمه‌شده به سراسر کشور.</p>
+        <div class="row wrap mt-24">
+          <span class="badge badge-green"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg> گارانتی اصالت</span>
+          <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-truck"></use></svg> ارسال سراسری</span>
+          <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg> ۷ روز بازگشت</span>
+          <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-credit-card"></use></svg> پرداخت امن</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" style="padding-top:0">
+      <div class="container">
+        <div class="filter-bar" data-reveal>
+          <div class="filter-search">
+            <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input class="input" id="shopSearch" type="search" placeholder="جستجوی قطعه، برند یا دسته…" aria-label="جستجوی محصولات">
+          </div>
+          <select class="select" id="shopSort" aria-label="مرتب‌سازی" style="width:auto;min-width:180px">
+            <option value="featured">پیشنهاد رویال</option>
+            <option value="price-asc">ارزان‌ترین</option>
+            <option value="price-desc">گران‌ترین</option>
+            <option value="rating">بیشترین امتیاز</option>
+          </select>
+          <button class="chip" type="button" data-cart-open>
+            <svg class="ico" aria-hidden="true"><use href="#i-cart"></use></svg>
+            سبد خرید (<span data-cart-count>۰</span>)
+          </button>
+        </div>
+
+        <div class="row wrap mt-16" id="shopCats"></div>
+
+        <div class="result-bar mt-24">
+          <span class="count" id="shopCount"></span>
+          <span class="small muted-2">قیمت‌ها به تومان و شامل مالیات بر ارزش افزوده است.</span>
+        </div>
+
+        <div class="grid grid-4" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="grid grid-3">
+          <div class="feature" data-reveal>
+            <div class="ficon"><svg class="ico" aria-hidden="true"><use href="#i-cog"></use></svg></div>
+            <h3>تطبیق با شمارهٔ فنی</h3>
+            <p>قطعه را بر اساس VIN خودرو انتخاب کنید؛ تیم فنی پیش از ارسال، سازگاری را تأیید می‌کند.</p>
+          </div>
+          <div class="feature" data-reveal style="--d:.08s">
+            <div class="ficon"><svg class="ico" aria-hidden="true"><use href="#i-file"></use></svg></div>
+            <h3>فاکتور و گارانتی رسمی</h3>
+            <p>برای هر سفارش فاکتور رسمی صادر می‌شود و کارت گارانتی همراه بسته ارسال می‌گردد.</p>
+          </div>
+          <div class="feature" data-reveal style="--d:.16s">
+            <div class="ficon"><svg class="ico" aria-hidden="true"><use href="#i-headset"></use></svg></div>
+            <h3>مشاورهٔ تخصصی</h3>
+            <p>در انتخاب قطعه تردید دارید؟ دستیار هوشمند یا کارشناسان ما در کنار شما هستند.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/photos.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/pages/shop.js" defer></script>
+</body>
+</html>

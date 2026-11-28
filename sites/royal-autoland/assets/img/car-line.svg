@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" fill="none">
+  <defs>
+    <linearGradient id="stroke" x1="60" y1="0" x2="1140" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7d6129"/>
+      <stop offset=".3" stop-color="#f6e8c4"/>
+      <stop offset=".58" stop-color="#d9b877"/>
+      <stop offset="1" stop-color="#8a6c2f"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="150" x2="0" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d2128"/>
+      <stop offset=".5" stop-color="#101216"/>
+      <stop offset="1" stop-color="#060708"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000000" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="-74" x2="0" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6e8c4"/>
+      <stop offset="1" stop-color="#8a6c2f"/>
+    </linearGradient>
+    <g id="wheel">
+      <circle r="74" stroke="url(#rim)" stroke-width="2.6"/>
+      <circle r="52" stroke="url(#rim)" stroke-width="1.5" opacity=".85"/>
+      <circle r="9" stroke="url(#rim)" stroke-width="1.6"/>
+      <path d="M9 0h43M2.8 8.6l40.9 26.6M-11.2 13.9l-25.3 39M-11.2-13.9l-25.3-39M2.8-8.6l40.9-26.6"
+            stroke="url(#rim)" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <ellipse cx="600" cy="430" rx="480" ry="20" fill="url(#shadow)"/>
+
+  <use href="#wheel" transform="translate(922 352)"/>
+  <use href="#wheel" transform="translate(256 352) scale(.95)"/>
+
+  <path d="M96 388
+           C88 352 100 320 128 302
+           C170 274 220 260 272 252
+           C308 204 368 170 448 162
+           C528 154 648 154 728 164
+           C808 174 868 202 908 244
+           C968 250 1028 258 1068 274
+           C1104 288 1114 330 1106 388
+           L1006 388
+           A95 95 0 0 0 838 388
+           L340 388
+           A95 95 0 0 0 172 388
+           Z"
+        fill="url(#body)" stroke="url(#stroke)" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <path d="M300 256 C420 240 560 234 700 234 C780 236 840 240 884 246"
+        stroke="url(#stroke)" stroke-width="1.6" opacity=".75"/>
+  <path d="M604 236 C600 285 600 340 606 388"
+        stroke="url(#stroke)" stroke-width="1.4" opacity=".55"/>
+  <path d="M642 252 h30" stroke="url(#stroke)" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+
+  <path d="M118 338 C140 326 168 320 196 320" stroke="url(#stroke)" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
+  <path d="M1046 330 C1068 320 1090 322 1100 332" stroke="url(#stroke)" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
+
+  <path d="M330 258 C420 236 520 226 610 228" stroke="#ffffff" stroke-width="1" opacity=".08"/>
+</svg>

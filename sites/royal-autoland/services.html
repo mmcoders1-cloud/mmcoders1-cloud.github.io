@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مارکت‌پلیس خدمات | رویال اتولند</title>
+  <meta name="description" content="ثبت درخواست تعمیر و دریافت سه پیشنهاد کم‌هزینه از سرویس‌دهندگان تأییدشده خودروهای لوکس؛ مناقصه معکوس، پنل سرویس‌دهنده و پنل سرویس‌گیرنده.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="assets/img/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="mask-icon" href="assets/img/favicon.svg" color="#d9b877">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="services">
+  <a class="visually-hidden" href="#main">پرش به محتوای اصلی</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container inner">
+        <nav class="breadcrumb" aria-label="مسیر">
+          <a href="index.html">خانه</a><span class="sep">/</span><span>مارکت‌پلیس خدمات</span>
+        </nav>
+        <span class="eyebrow mt-16">مناقصهٔ معکوس خدمات</span>
+        <h1>درخواست بدهید،<br><span class="grad-text">بهترین قیمت را دریافت کنید.</span></h1>
+        <p>درخواست تعمیر، دیتیلینگ، صافکاری یا عیب‌یابی خودروی خود را ثبت کنید. سرویس‌دهندگان تأییدشده در همان تخصص قیمت پیشنهاد می‌دهند و سه پیشنهاد کم‌هزینه به‌صورت خودکار برای شما مرتب و پیامک می‌شود.</p>
+
+        <div class="row wrap mt-24" id="categoryChips">
+          <a class="chip" href="#cat-repair" id="cat-repair">تعمیر و نگهداری</a>
+          <a class="chip" href="#cat-paint" id="cat-paint">صافکاری و رنگ</a>
+          <a class="chip" href="#cat-detail" id="cat-detail">دیتیلینگ و سرامیک</a>
+          <a class="chip" href="#cat-electric" id="cat-electric">برق و الکترونیک</a>
+          <a class="chip" href="#cat-tuning" id="cat-tuning">تیونینگ</a>
+          <a class="chip" href="#cat-inspect" id="cat-inspect">کارشناسی</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="steps">
+          <div class="step" data-reveal>
+            <span class="step-num">۰۱</span>
+            <h3>ثبت درخواست</h3>
+            <p>مشخصات خودرو، نوع خدمت، عکس و موقعیت مکانی را وارد کنید.</p>
+          </div>
+          <div class="step" data-reveal style="--d:.06s">
+            <span class="step-num">۰۲</span>
+            <h3>توزیع هوشمند</h3>
+            <p>درخواست فقط برای سرویس‌دهندگان همان تخصص و شهر ارسال می‌شود.</p>
+          </div>
+          <div class="step" data-reveal style="--d:.12s">
+            <span class="step-num">۰۳</span>
+            <h3>سه پیشنهاد برتر</h3>
+            <p>پیشنهادها بر اساس هزینه مرتب و با پیامک به شما اطلاع داده می‌شوند.</p>
+          </div>
+          <div class="step" data-reveal style="--d:.18s">
+            <span class="step-num">۰۴</span>
+            <h3>تأیید و فاکتور</h3>
+            <p>پیشنهاد را می‌پذیرید، فاکتور رسمی صادر و وضعیت پیگیری می‌شود.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="request">
+      <div class="container">
+        <div class="grid grid-2" style="gap:24px;align-items:start">
+          <form class="panel" id="requestForm" novalidate data-reveal>
+            <div class="panel-head">
+              <div>
+                <h3>ثبت درخواست تعمیر</h3>
+                <p>رایگان است و تعهدی ایجاد نمی‌کند.</p>
+              </div>
+              <span class="badge badge-gold">۳ پیشنهاد</span>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="r-service">نوع خدمت <span class="req">*</span></label>
+                  <select class="select" id="r-service" required>
+                    <option value="repair">تعمیر و نگهداری</option>
+                    <option value="paint">صافکاری و رنگ</option>
+                    <option value="detail">دیتیلینگ و سرامیک</option>
+                    <option value="electric">برق و الکترونیک</option>
+                    <option value="tuning">تیونینگ و پرفورمنس</option>
+                    <option value="inspect">بازرسی و کارشناسی</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="r-car">خودرو <span class="req">*</span></label>
+                  <input class="input" id="r-car" type="text" placeholder="مثلاً پورشه ۹۱۱ کاررا ۴S" required>
+                </div>
+                <div class="field">
+                  <label for="r-year">سال ساخت</label>
+                  <select class="select" id="r-year">
+                    <option>۲۰۲۴</option><option>۲۰۲۳</option><option>۲۰۲۲</option>
+                    <option>۲۰۲۱</option><option>۲۰۲۰</option><option>۲۰۱۹</option><option>قدیمی‌تر</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="r-city">شهر</label>
+                  <select class="select" id="r-city">
+                    <option>تهران</option><option>کرج</option><option>اصفهان</option>
+                    <option>مشهد</option><option>شیراز</option><option>تبریز</option><option>سایر شهرها</option>
+                  </select>
+                </div>
+                <div class="field field--full">
+                  <label>اولویت انجام</label>
+                  <div class="radio-row">
+                    <label class="radio-chip"><input type="radio" name="priority" value="فوری" checked>فوری</label>
+                    <label class="radio-chip"><input type="radio" name="priority" value="این هفته">این هفته</label>
+                    <label class="radio-chip"><input type="radio" name="priority" value="بدون عجله">بدون عجله</label>
+                  </div>
+                </div>
+                <div class="field field--full">
+                  <label for="r-desc">توضیحات</label>
+                  <textarea class="textarea" id="r-desc" placeholder="مشکل یا خدمت مورد نظر را کوتاه توضیح دهید…"></textarea>
+                </div>
+                <div class="field field--full">
+                  <label for="r-photo">عکس خودرو</label>
+                  <input class="input" id="r-photo" type="file" accept="image/*">
+                  <span class="hint">حداکثر ۵ مگابایت · JPG یا PNG</span>
+                </div>
+              </div>
+
+              <div class="row-between wrap mt-24">
+                <p class="form-note"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg> اطلاعات شما فقط برای سرویس‌دهندگان منتخب ارسال می‌شود.</p>
+                <button class="btn btn-gold" type="submit">
+                  دریافت سه پیشنهاد
+                  <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="panel" id="offersPanel" data-reveal style="--d:.08s">
+            <div class="panel-head">
+              <div>
+                <h3>پیشنهادهای دریافتی</h3>
+                <p>مرتب‌شده بر اساس کمترین هزینه</p>
+              </div>
+              <span class="pill-live"><i></i> مناقصهٔ فعال</span>
+            </div>
+            <div class="panel-body">
+              <div class="empty-state" id="offersEmpty">
+                <svg class="ico" aria-hidden="true"><use href="#i-bolt"></use></svg>
+                <div>
+                  <b>هنوز درخواستی ثبت نشده</b>
+                  <p class="small muted-2">فرم را تکمیل کنید تا سه پیشنهاد کم‌هزینه در همین بخش نمایش داده شود.</p>
+                </div>
+              </div>
+              <div class="auction-board" id="offersList" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="row-between" style="align-items:flex-end;margin-bottom:28px" data-reveal>
+          <div class="sec-head" style="margin-bottom:0">
+            <span class="eyebrow">شبکهٔ متخصصان</span>
+            <h2 style="margin-bottom:8px">سرویس‌دهندگان تأییدشده</h2>
+            <p>پروفایل، امتیاز و زمان پاسخ هر متخصص را ببینید.</p>
+          </div>
+          <div class="row wrap" id="providerFilters">
+            <button class="chip is-active" type="button" data-filter="all">همه</button>
+            <button class="chip" type="button" data-filter="repair">تعمیر</button>
+            <button class="chip" type="button" data-filter="detail">دیتیلینگ</button>
+            <button class="chip" type="button" data-filter="electric">برق</button>
+            <button class="chip" type="button" data-filter="paint">رنگ</button>
+            <button class="chip" type="button" data-filter="tuning">تیونینگ</button>
+            <button class="chip" type="button" data-filter="inspect">کارشناسی</button>
+          </div>
+        </div>
+        <div class="grid grid-3" id="providersGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="grid grid-2" style="gap:24px">
+          <div class="card portal-card" data-reveal>
+            <span class="num">برای متخصصان</span>
+            <h3>پنل سرویس‌دهنده</h3>
+            <p>ثبت‌نام و احراز هویت، ثبت خدمات در قالب آگهی، مشاهدهٔ درخواست‌های مرتبط و اعلام هزینه در چند ثانیه.</p>
+            <ul class="feature-list">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg> احراز هویت و نشان تأیید</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg> دریافت درخواست‌های تخصصی شهر شما</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg> اعلام قیمت و زمان تحویل</li>
+            </ul>
+            <div class="portal-foot">
+              <a class="btn btn-ghost btn-sm" href="contact.html">درخواست همکاری</a>
+              <span class="badge">پورسانت شفاف</span>
+            </div>
+          </div>
+          <div class="card portal-card" data-reveal style="--d:.08s">
+            <span class="num">برای مالکان</span>
+            <h3>پنل سرویس‌گیرنده</h3>
+            <p>ثبت درخواست تعمیر با مشخصات خودرو، عکس و لوکیشن؛ مشاهدهٔ وضعیت و دریافت پیشنهادها در یک نگاه.</p>
+            <ul class="feature-list">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg> پیامک سه پیشنهاد کم‌هزینه</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg> تاریخچهٔ سرویس‌های خودرو</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg> فاکتور رسمی و پیگیری وضعیت</li>
+            </ul>
+            <div class="portal-foot">
+              <a class="btn btn-soft btn-sm" href="#request">ثبت درخواست</a>
+              <span class="badge badge-green">رایگان</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="sec-head sec-head--center" data-reveal>
+          <span class="eyebrow">سوالات متداول</span>
+          <h2>پیش از ثبت درخواست</h2>
+        </div>
+        <div class="faq" id="faqList" style="max-width:820px;margin-inline:auto" data-reveal></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/photos.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/pages/services.js" defer></script>
+</body>
+</html>

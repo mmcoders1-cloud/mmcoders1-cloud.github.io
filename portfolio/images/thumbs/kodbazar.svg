@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" aria-label="کدبازار">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1a5e"/>
+      <stop offset="1" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#g)"/>
+  <circle cx="660" cy="86" r="190" fill="#6366f1" opacity=".22"/>
+  <circle cx="118" cy="500" r="150" fill="#22d3ee" opacity=".12"/>
+  <text x="400" y="318" text-anchor="middle" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="236" font-weight="bold" fill="#ffffff" opacity=".09">ک</text>
+  <text x="400" y="382" text-anchor="middle" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="40" font-weight="bold" fill="#ffffff">کدبازار</text>
+  <text x="400" y="418" text-anchor="middle" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="16" fill="#c7d2fe">فروشگاه محصولات دیجیتال توسعه‌دهندگان</text>
+  <rect x="330" y="444" width="140" height="34" rx="17" fill="#ffffff" opacity=".12"/>
+  <text x="400" y="466" text-anchor="middle" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="13" fill="#e0e7ff">HTML · CSS · JS</text>
+</svg>

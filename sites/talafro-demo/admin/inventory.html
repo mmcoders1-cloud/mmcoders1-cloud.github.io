@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>انبار طلا | سامانه مدیریت طلافرو</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="adm">
+  <div id="adm-side-root"></div>
+  <main class="adm-main">
+    <div class="adm-top">
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="icon-btn adm-burger" id="adm-burger" style="display:none" title="منو"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <h1 id="adm-title">—</h1>
+      </div>
+      <div class="who"><span>مدیر سیستم — آخرین ورود: امروز ۱۶:۱۰</span><div class="avatar">م</div></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><small>موجودی طلای خالص</small><b class="num">۱,۸۴۰ گرم</b><span class="d mut">در ۳ انبار (مرکزی + ۲ شعبه)</span></div>
+      <div class="kpi"><small>ارزش جاری انبار</small><b class="num">۲۳٫۴ میلیارد <span class="small mut">تومان</span></b><span class="d" style="color:var(--ok)">به نرخ امروز</span></div>
+      <div class="kpi"><small>گردش ورود ماه</small><b class="num">۳۱۲ گرم</b><span class="d mut">از ساخت کارگاه + خرید</span></div>
+      <div class="kpi"><small>گردش خروج ماه</small><b class="num">۲۸۹ گرم</b><span class="d" style="color:#d9b961">فروش + بازخرید معکوس</span></div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="box">
+        <h3>موجودی به تفکیک دسته</h3>
+        <span class="sub">وزن خالص به گرم — شامل تمام شعب</span>
+        <div style="padding-top:8px">
+          <div class="bar-stat"><span class="lbl">گردنبند و پلاک</span><div class="track"><div class="fill" style="width:78%"></div></div><b class="num">۴۲۸ گرم</b></div>
+          <div class="bar-stat"><span class="lbl">دستبند و النگو</span><div class="track"><div class="fill" style="width:64%"></div></div><b class="num">۳۵۲ گرم</b></div>
+          <div class="bar-stat"><span class="lbl">انگشتر</span><div class="track"><div class="fill" style="width:41%"></div></div><b class="num">۲۲۶ گرم</b></div>
+          <div class="bar-stat"><span class="lbl">ست طلا</span><div class="track"><div class="fill" style="width:33%"></div></div><b class="num">۱۸۰ گرم</b></div>
+          <div class="bar-stat"><span class="lbl">سکه و شمش</span><div class="track"><div class="fill" style="width:86%"></div></div><b class="num">۴۷۰ گرم</b></div>
+          <div class="bar-stat"><span class="lbl">گوشواره</span><div class="track"><div class="fill" style="width:22%"></div></div><b class="num">۱۸۴ گرم</b></div>
+        </div>
+      </div>
+      <div class="box">
+        <h3>ثبت ورود / خروج سریع</h3>
+        <span class="sub">فرم نمایشی — ثبت در لاگ فعالیت‌ها هم انجام می‌شود</span>
+        <div class="f-grid" style="grid-template-columns:1fr">
+          <div><label class="f-label">کالا</label><select class="inp" id="m-p"></select></div>
+          <div><label class="f-label">نوع</label><select class="inp" id="m-t"><option>ورود — تولید کارگاه</option><option>ورود — خرید از مشتری</option><option>خروج — فروش شعبه</option><option>خروج — انتقال به شعبه ۲</option></select></div>
+          <div><label class="f-label">وزن (گرم)</label><input class="inp num" id="m-w" type="number" value="10" min="0.1" step="0.1"></div>
+          <button class="btn" id="m-ok" style="width:100%">ثبت در دفتر انبار</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>دفتر گردش انبار</h3>
+      <span class="sub">آخرین ثبت‌ها به‌صورت زنده در بالای جدول اضافه می‌شوند</span>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>کد</th><th>کالا</th><th>نوع</th><th>وزن</th><th>کاربر</th><th>زمان</th></tr></thead><tbody id="m-body">
+        <tr><td class="num">MV-9012</td><td>النگوی هفت‌خط</td><td><span class="st-pill s-bad">خروج — فروش</span></td><td class="num">۲۲٫۴ گرم</td><td>ق. شعبه مرکزی</td><td class="num">امروز ۱۵:۴۲</td></tr>
+        <tr><td class="num">MV-9011</td><td>سکه تمام امامی ×۵</td><td><span class="st-pill s-ok">ورود — خرید</span></td><td class="num">۴۰٫۶ گرم</td><td>مدیر انبار</td><td class="num">امروز ۱۴:۰۵</td></tr>
+        <tr><td class="num">MV-9010</td><td>گردنبند فیلیگران پیرار</td><td><span class="st-pill s-ok">ورود — کارگاه</span></td><td class="num">۱۲٫۳ گرم</td><td>کارگاه ساخت</td><td class="num">امروز ۱۱:۳۰</td></tr>
+        <tr><td class="num">MV-9009</td><td>دستبند حصیری ×۲</td><td><span class="st-pill s-run">خروج — انتقال</span></td><td class="num">۳۶٫۴ گرم</td><td>مدیر انبار</td><td class="num">دیروز ۱۸:۲۰</td></tr>
+      </tbody></table></div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+initAdmin('inv', 'مدیریت انبار طلا');
+var mvCount = 9013;
+var sel = document.getElementById('m-p');
+sel.innerHTML = window.TALAFRO.products.map(function (p) { return '<option value="' + p.id + '">' + p.name + '</option>'; }).join('');
+document.getElementById('m-ok').addEventListener('click', function () {
+  var w = parseFloat(document.getElementById('m-w').value || '0');
+  if (!w) { toast('وزن را وارد کنید.', 'bad'); return; }
+  var t = document.getElementById('m-t');
+  var p = window.TALAFRO.products.find(function (x) { return x.id === sel.value; });
+  var isIn = t.selectedIndex <= 1;
+  var tr = document.createElement('tr');
+  tr.innerHTML = '<td class="num">MV-' + fa(mvCount++) + '</td><td>' + p.name + '</td>' +
+    '<td><span class="st-pill ' + (isIn ? 's-ok' : 's-bad') + '">' + t.value + '</span></td>' +
+    '<td class="num">' + fa(w) + ' گرم</td><td>مدیر سیستم</td><td class="num">همین حالا</td>';
+  document.getElementById('m-body').prepend(tr);
+  toast('گردش «' + p.name + '» در دفتر انبار ثبت شد.', 'ok');
+  tfLog(isIn ? 'ورود انبار' : 'خروج انبار', p.name + ' — ' + fa(w) + ' گرم');
+});
+</script>
+</body>
+</html>

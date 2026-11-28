@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آرشیو ویدیوها | گنجینه نور — پایگاه فرهنگی مذهبی</title>
+  <meta name="description" content="آرشیو ویدیو و کلیپ‌های مذهبی؛ تلاوت قرآن، ادعیه و مناجات، مستندهای معماری اسلامی و مراسم مذهبی">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/vendor/glightbox/glightbox.min.css">
+  <link rel="stylesheet" href="assets/vendor/aos/aos.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+  <!-- ===== Preloader ===== -->
+  <div id="preloader">
+    <div class="ring"></div>
+    <div class="pl-name">گنجینه <span>نور</span></div>
+    <div class="pl-sub">پایگاه فرهنگی مذهبی</div>
+  </div>
+
+  <!-- ===== Topbar ===== -->
+  <div class="topbar">
+    <div class="container">
+      <div class="tb-right">
+        <span class="tb-date"><i class="fa-regular fa-calendar"></i> پنجشنبه، ۱۸ مهر ۱۴۰۵</span>
+        <span><i class="fa-solid fa-phone"></i> <a href="tel:+982188776655">۰۲۱-۸۸۷۷۶۶۵۵</a></span>
+        <span><i class="fa-solid fa-envelope"></i> <a href="mailto:info@ganjine-noor.ir">info@ganjine-noor.ir</a></span>
+      </div>
+      <div class="tb-social">
+        <a href="#" aria-label="اینستاگرام"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="تلگرام"><i class="fa-brands fa-telegram"></i></a>
+        <a href="#" aria-label="ایتا"><i class="fa-solid fa-at"></i></a>
+        <a href="#" aria-label="آپارات"><i class="fa-solid fa-video"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/images/logo.jpg" alt="لوگوی گنجینه نور">
+        <span>
+          <span class="b-name">گنجینه نور</span><br>
+          <span class="b-tag">پایگاه فرهنگی مذهبی</span>
+        </span>
+      </a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">خانه</a></li>
+          <li><a href="gallery.html">آرشیو تصاویر</a></li>
+          <li><a href="videos.html" class="active">آرشیو ویدیوها</a></li>
+          <li><a href="news.html">اخبار</a></li>
+          <li><a href="hadith.html">احادیث</a></li>
+          <li><a href="about.html">درباره ما</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="openSearch" aria-label="جستجو"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="icon-btn theme-toggle" aria-label="تغییر تم"><i class="fa-solid fa-moon"></i></button>
+        <a href="contact.html" class="btn btn-gold btn-sm btn-cta"><i class="fa-solid fa-hand-holding-heart"></i> همکاری با ما</a>
+        <button class="hamburger" id="hamburger" aria-label="منو"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Mobile drawer ===== -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div class="md-head">
+      <span class="md-brand"><img src="assets/images/logo.jpg" alt=""> گنجینه نور</span>
+      <button class="icon-btn" id="closeDrawer" aria-label="بستن"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul>
+      <li><a href="index.html">خانه <i class="fa-solid fa-angle-left"></i></a></li>
+      <li><a href="gallery.html">آرشیو تصاویر <i class="fa-solid fa-angle-left"></i></a></li>
+      <li><a href="videos.html" class="active">آرشیو ویدیوها <i class="fa-solid fa-angle-left"></i></a></li>
+      <li><a href="news.html">اخبار <i class="fa-solid fa-angle-left"></i></a></li>
+      <li><a href="hadith.html">احادیث <i class="fa-solid fa-angle-left"></i></a></li>
+      <li><a href="about.html">درباره ما <i class="fa-solid fa-angle-left"></i></a></li>
+      <li><a href="contact.html">تماس با ما <i class="fa-solid fa-angle-left"></i></a></li>
+    </ul>
+    <div class="md-foot">نسخه نمایشی — طراحی اختصاصی برای پروژه سایت مذهبی</div>
+  </aside>
+
+  <!-- ===== Search overlay ===== -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <form id="globalSearchForm">
+        <input type="text" id="globalSearchInput" placeholder="جستجو در تصاویر، ویدیوها، اخبار و احادیث...">
+        <button type="submit" class="btn btn-gold"><i class="fa-solid fa-magnifying-glass"></i> جستجو</button>
+      </form>
+      <div class="search-hints">
+        <span>جستجوهای پرطرفدار:</span>
+        <a href="gallery.html">مساجد و حرمین</a>
+        <a href="videos.html">تلاوت قرآن</a>
+        <a href="hadith.html">حدیث اخلاقی</a>
+        <a href="news.html">اخبار قرآنی</a>
+      </div>
+      <button class="search-close" id="closeSearch"><i class="fa-solid fa-xmark"></i> بستن (Esc)</button>
+    </div>
+  </div>
+
+  <!-- ===== Page banner ===== -->
+  <section class="page-banner">
+    <img src="assets/images/banner-videos.jpg" alt="نماز در مسجد">
+    <div class="pb-inner">
+      <h1>آرشیو <span>ویدیوها</span></h1>
+      <div class="breadcrumb">
+        <a href="index.html">خانه</a>
+        <i class="fa-solid fa-chevron-left"></i>
+        <span class="current">آرشیو ویدیوها</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Videos ===== -->
+  <section>
+    <div class="container">
+      <div class="filter-bar" id="videosFilters" data-aos="fade-up">
+        <button class="active" data-filter="all"><i class="fa-solid fa-border-all"></i> همه</button>
+        <button data-filter="quran"><i class="fa-solid fa-book-quran"></i> قرآنی</button>
+        <button data-filter="dua"><i class="fa-solid fa-hands-praying"></i> ادعیه و مناجات</button>
+        <button data-filter="doc"><i class="fa-solid fa-photo-film"></i> مستند</button>
+        <button data-filter="event"><i class="fa-solid fa-people-group"></i> مراسم</button>
+      </div>
+
+      <div class="videos-page-grid" id="videosGrid">
+        <a href="assets/videos/clip-arch.mp4" class="video-card wide glightbox" data-glightbox="type: video;" data-cat="doc" data-gallery="vids" data-aos="zoom-in">
+          <img src="assets/images/video-1.jpg" alt="سفری در معماری اسلامی">
+          <span class="vc-duration"><i class="fa-regular fa-clock"></i> ۰۰:۰۷</span>
+          <span class="vc-play"><i class="fa-solid fa-play"></i></span>
+          <span class="vc-overlay">
+            <span class="vc-title">سفری در معماری اسلامی</span>
+            <span class="vc-meta">
+              <span><i class="fa-solid fa-tag"></i> مستند</span>
+              <span><i class="fa-regular fa-calendar"></i> ۱۴۰۵/۰۷/۱۲</span>
+              <span><i class="fa-regular fa-eye"></i> ۵٬۲۰۰ بازدید</span>
+            </span>
+          </span>
+        </a>
+        <a href="assets/videos/clip-quran.mp4" class="video-card glightbox" data-glightbox="type: video;" data-cat="quran" data-gallery="vids" data-aos="zoom-in">
+          <img src="assets/images/video-2.jpg" alt="تدبر در آیات قرآن">
+          <span class="vc-duration"><i class="fa-regular fa-clock"></i> ۰۰:۰۷</span>
+          <span class="vc-play"><i class="fa-solid fa-play"></i></span>
+          <span class="vc-overlay">
+            <span class="vc-title">تدبر در آیات قرآن کریم</span>
+            <span class="vc-meta"><span><i class="fa-solid fa-tag"></i> قرآنی</span></span>
+          </span>
+        </a>
+        <a href="assets/videos/clip-lantern.mp4" class="video-card glightbox" data-glightbox="type: video;" data-cat="dua" data-gallery="vids" data-aos="zoom-in">
+          <img src="assets/images/video-3.jpg" alt="شب‌های قدر">
+          <span class="vc-duration"><i class="fa-regular fa-clock"></i> ۰۰:۰۷</span>
+          <span class="vc-play"><i class="fa-solid fa-play"></i></span>
+          <span class="vc-overlay">
+            <span class="vc-title">شب‌های قدر؛ سکوت و مناجات</span>
+            <span class="vc-meta"><span><i class="fa-solid fa-tag"></i> ادعیه و مناجات</span></span>
+          </span>
+        </a>
+        <a href="assets/videos/clip-prayer.mp4" class="video-card glightbox" data-glightbox="type: video;" data-cat="event" data-gallery="vids" data-aos="zoom-in">
+          <img src="assets/images/video-4.jpg" alt="نماز و نیایش">
+          <span class="vc-duration"><i class="fa-regular fa-clock"></i> ۰۰:۰۷</span>
+          <span class="vc-play"><i class="fa-solid fa-play"></i></span>
+          <span class="vc-overlay">
+            <span class="vc-title">نماز و نیایش در مسجد</span>
+            <span class="vc-meta"><span><i class="fa-solid fa-tag"></i> مراسم</span></span>
+          </span>
+        </a>
+        <a href="assets/videos/clip-tilework.mp4" class="video-card glightbox" data-glightbox="type: video;" data-cat="doc" data-gallery="vids" data-aos="zoom-in">
+          <img src="assets/images/video-5.jpg" alt="هنر کاشی‌کاری">
+          <span class="vc-duration"><i class="fa-regular fa-clock"></i> ۰۰:۰۷</span>
+          <span class="vc-play"><i class="fa-solid fa-play"></i></span>
+          <span class="vc-overlay">
+            <span class="vc-title">هنر کاشی‌کاری در مساجد ایرانی</span>
+            <span class="vc-meta"><span><i class="fa-solid fa-tag"></i> مستند</span></span>
+          </span>
+        </a>
+        <a href="assets/videos/clip-candle.mp4" class="video-card glightbox" data-glightbox="type: video;" data-cat="dua" data-gallery="vids" data-aos="zoom-in">
+          <img src="assets/images/video-6.jpg" alt="نور و شعله">
+          <span class="vc-duration"><i class="fa-regular fa-clock"></i> ۰۰:۰۷</span>
+          <span class="vc-play"><i class="fa-solid fa-play"></i></span>
+          <span class="vc-overlay">
+            <span class="vc-title">نور و شعله؛ فضای شب‌های مذهبی</span>
+            <span class="vc-meta"><span><i class="fa-solid fa-tag"></i> ادعیه و مناجات</span></span>
+          </span>
+        </a>
+        <a href="assets/videos/clip-quran.mp4" class="video-card glightbox" data-glightbox="type: video;" data-cat="quran" data-gallery="vids" data-aos="zoom-in">
+          <img src="assets/images/news-2.jpg" alt="قرائت گروهی قرآن">
+          <span class="vc-duration"><i class="fa-regular fa-clock"></i> ۰۰:۰۷</span>
+          <span class="vc-play"><i class="fa-solid fa-play"></i></span>
+          <span class="vc-overlay">
+            <span class="vc-title">نشست انس با قرآن</span>
+            <span class="vc-meta"><span><i class="fa-solid fa-tag"></i> قرآنی</span></span>
+          </span>
+        </a>
+        <a href="assets/videos/clip-prayer.mp4" class="video-card glightbox" data-glightbox="type: video;" data-cat="event" data-gallery="vids" data-aos="zoom-in">
+          <img src="assets/images/news-1.jpg" alt="مراسم حرم">
+          <span class="vc-duration"><i class="fa-regular fa-clock"></i> ۰۰:۰۷</span>
+          <span class="vc-play"><i class="fa-solid fa-play"></i></span>
+          <span class="vc-overlay">
+            <span class="vc-title">گزارش تصویری مراسم صحن مطهر</span>
+            <span class="vc-meta"><span><i class="fa-solid fa-tag"></i> مراسم</span></span>
+          </span>
+        </a>
+      </div>
+
+      <p class="g-count-note">این آرشیو در نسخه نمایشی شامل ۸ کلیپ نمونه است؛ در نسخه نهایی، بارگذاری صفحه‌بندی‌شده و جستجوی ویدیویی نیز فعال می‌شود.</p>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-about">
+          <div class="footer-brand">
+            <img src="assets/images/logo.jpg" alt="لوگو گنجینه نور">
+            <span><strong>گنجینه نور</strong><span>پایگاه فرهنگی مذهبی</span></span>
+          </div>
+          <p>گنجینه نور با هدف گردآوری، آرشیوسازی و انتشار محتوای معتبر مذهبی فعالیت می‌کند؛ آرشیوی غنی از تصاویر و ویدیوهای باکیفیت به‌همراه اخبار روز و احادیث مستند از منابع معتبر اهل‌بیت علیهم‌السلام.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="اینستاگرام"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="تلگرام"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#" aria-label="ایتا"><i class="fa-solid fa-at"></i></a>
+            <a href="#" aria-label="آپارات"><i class="fa-solid fa-video"></i></a>
+            <a href="#" aria-label="یوتیوب"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="f-title">دسترسی سریع</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-angle-left"></i> صفحه اصلی</a></li>
+            <li><a href="about.html"><i class="fa-solid fa-angle-left"></i> درباره ما</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-angle-left"></i> تماس با ما</a></li>
+            <li><a href="news.html"><i class="fa-solid fa-angle-left"></i> آخرین اخبار</a></li>
+            <li><a href="hadith.html"><i class="fa-solid fa-angle-left"></i> حدیث روز</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="f-title">بخش‌های سایت</h4>
+          <ul class="footer-links">
+            <li><a href="gallery.html"><i class="fa-solid fa-angle-left"></i> آرشیو تصاویر</a></li>
+            <li><a href="videos.html"><i class="fa-solid fa-angle-left"></i> آرشیو ویدیوها</a></li>
+            <li><a href="news.html"><i class="fa-solid fa-angle-left"></i> اخبار فرهنگی</a></li>
+            <li><a href="hadith.html"><i class="fa-solid fa-angle-left"></i> احادیث و روایات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="f-title">اطلاعات تماس</h4>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-location-dot"></i> تهران، خیابان انقلاب، کوچه فرهنگ، پلاک ۱۲، طبقه دوم</li>
+            <li><i class="fa-solid fa-phone"></i> <a href="tel:+982188776655">۰۲۱-۸۸۷۷۶۶۵۵</a></li>
+            <li><i class="fa-solid fa-envelope"></i> <a href="mailto:info@ganjine-noor.ir">info@ganjine-noor.ir</a></li>
+            <li><i class="fa-regular fa-clock"></i> پاسخگویی: شنبه تا پنجشنبه، ۹ تا ۱۸</li>
+          </ul>
+          <div class="footer-tags">
+            <a href="gallery.html">مساجد</a>
+            <a href="gallery.html">قرآن</a>
+            <a href="gallery.html">خطاطی</a>
+            <a href="videos.html">مناجات</a>
+            <a href="hadith.html">اخلاق</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ۱۴۰۵ پایگاه فرهنگی مذهبی گنجینه نور — تمامی حقوق محفوظ است.</span>
+        <span>طراحی و توسعه با <i class="fa-solid fa-heart" style="color:#e0bc53"></i> برای فرهنگ اسلامی</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="بازگشت به بالا"><i class="fa-solid fa-chevron-up"></i></button>
+
+  <!-- ===== Scripts ===== -->
+  <script src="assets/vendor/glightbox/glightbox.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

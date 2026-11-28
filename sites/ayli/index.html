@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کریتیو آیلی — دمو بازطراحی</title>
+  <meta name="description" content="کریتیو آیلی یه فروشگاه کوچیک و پر از رنگه؛ استیکر و محصولات هنری برای اینکه وسایلت شبیه خودت بشن.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preload" as="image" href="assets/images/hero.webp">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/images/p1.webp">
+</head>
+<body class="is-loading">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="loader" id="loader" aria-live="polite">
+    <div class="loader-inner">
+      <span class="logo-mark">آیلی</span>
+      <div class="loader-bar"><i></i></div>
+      <p>داره رنگ می‌پاشه…</p>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="کریتیو آیلی">
+        <span class="logo-mark">آیلی</span>
+      </a>
+      <nav class="nav" aria-label="منوی اصلی">
+        <a href="#cats">دسته‌ها</a>
+        <a href="#products">محصولات</a>
+        <a href="#lookbook">گالری</a>
+        <a href="#custom">سفارش اختصاصی</a>
+      </nav>
+      <form class="search" id="searchForm" role="search">
+        <input type="search" name="s" placeholder="جستجو در دنیای آیلی…" aria-label="جستجو">
+        <button type="submit">برو</button>
+      </form>
+      <a class="btn btn-pink header-cta magnetic" href="https://creativeayli.ir" target="_blank" rel="noopener">فروشگاه</a>
+      <button class="nav-toggle" type="button" aria-label="منو" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/images/hero.webp" alt="" decoding="async" fetchpriority="high">
+      </div>
+      <div class="hero-veil" aria-hidden="true"></div>
+      <canvas class="hero-spark" id="spark" aria-hidden="true"></canvas>
+
+      <div class="hero-stickers" aria-hidden="true">
+        <img class="hs hs-1" src="assets/images/sticker-star.webp" alt="" width="256" height="256" decoding="async">
+        <img class="hs hs-2" src="assets/images/sticker-heart.webp" alt="" width="256" height="256" decoding="async">
+        <img class="hs hs-3" src="assets/images/sticker-dino.webp" alt="" width="256" height="256" decoding="async">
+      </div>
+
+      <div class="wrap hero-copy">
+        <p class="brand-mark">کریتیو آیلی</p>
+        <h1>
+          <span class="hl">دنیای خلاق</span>
+        </h1>
+        <p class="hero-lead">کریتیو آیلی یه فروشگاه کوچیک و پر از رنگه؛ استیکر و محصولات هنری برای اینکه وسایلت شبیه خودت بشن.</p>
+        <div class="hero-actions">
+          <a class="btn btn-pink magnetic" href="#products">ببین چی داریم</a>
+          <a class="btn btn-ghost magnetic" href="#custom">طرح اختصاصی</a>
+        </div>
+        <div class="hero-scroll" aria-hidden="true">
+          <span></span>
+          اسکرول کن
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee marquee-a" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>استیکر دست‌ساز</span>
+          <span class="dot">★</span>
+          <span>رنگِ خودت رو پیدا کن</span>
+          <span class="dot">★</span>
+          <span>بوک‌مارک و نوت‌پد</span>
+          <span class="dot">★</span>
+          <span>طرح اختصاصی</span>
+          <span class="dot">★</span>
+          <span>کریتیو آیلی</span>
+          <span class="dot">★</span>
+          <span>دنیای خلاق</span>
+          <span class="dot">★</span>
+          <span>ناخن پرس‌آن</span>
+          <span class="dot">★</span>
+          <span>پک‌های بامزه</span>
+          <span class="dot">★</span>
+        </div>
+        <div class="marquee-group">
+          <span>استیکر دست‌ساز</span>
+          <span class="dot">★</span>
+          <span>رنگِ خودت رو پیدا کن</span>
+          <span class="dot">★</span>
+          <span>بوک‌مارک و نوت‌پد</span>
+          <span class="dot">★</span>
+          <span>طرح اختصاصی</span>
+          <span class="dot">★</span>
+          <span>کریتیو آیلی</span>
+          <span class="dot">★</span>
+          <span>دنیای خلاق</span>
+          <span class="dot">★</span>
+          <span>ناخن پرس‌آن</span>
+          <span class="dot">★</span>
+          <span>پک‌های بامزه</span>
+          <span class="dot">★</span>
+        </div>
+      </div>
+    </div>
+    <div class="marquee marquee-b" aria-hidden="true">
+      <div class="marquee-track reverse">
+        <div class="marquee-group">
+          <span>پک‌های بامزه</span>
+          <span class="dot">✦</span>
+          <span>ناخن پرس‌آن</span>
+          <span class="dot">✦</span>
+          <span>دنیای خلاق</span>
+          <span class="dot">✦</span>
+          <span>کریتیو آیلی</span>
+          <span class="dot">✦</span>
+          <span>طرح اختصاصی</span>
+          <span class="dot">✦</span>
+          <span>بوک‌مارک و نوت‌پد</span>
+          <span class="dot">✦</span>
+          <span>رنگِ خودت رو پیدا کن</span>
+          <span class="dot">✦</span>
+          <span>استیکر دست‌ساز</span>
+          <span class="dot">✦</span>
+        </div>
+        <div class="marquee-group">
+          <span>پک‌های بامزه</span>
+          <span class="dot">✦</span>
+          <span>ناخن پرس‌آن</span>
+          <span class="dot">✦</span>
+          <span>دنیای خلاق</span>
+          <span class="dot">✦</span>
+          <span>کریتیو آیلی</span>
+          <span class="dot">✦</span>
+          <span>طرح اختصاصی</span>
+          <span class="dot">✦</span>
+          <span>بوک‌مارک و نوت‌پد</span>
+          <span class="dot">✦</span>
+          <span>رنگِ خودت رو پیدا کن</span>
+          <span class="dot">✦</span>
+          <span>استیکر دست‌ساز</span>
+          <span class="dot">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="banner-strip" aria-label="بنرها">
+      <div class="wrap">
+        <div class="banner-swiper reveal" id="bannerSlider">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <a class="banner-slide" href="#products">
+                <img src="assets/images/ban1.webp" alt="رنگِ خودت رو بچسبون" loading="lazy" decoding="async">
+                <span>رنگِ خودت رو بچسبون</span>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a class="banner-slide" href="#products">
+                <img src="assets/images/ban2.webp" alt="پک‌های ویژه استیکر" loading="lazy" decoding="async">
+                <span>پک‌های ویژه استیکر</span>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a class="banner-slide" href="#cats">
+                <img src="assets/images/ban3.webp" alt="جدید و بامزه" loading="lazy" decoding="async">
+                <span>جدید و بامزه</span>
+              </a>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cats" id="cats">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">دسته‌بندی</p>
+          <h2>چی می‌خوای؟</h2>
+          <p>از استیکر دونه‌ای تا ناخن پرس‌آن — هرچی که حالِ میزت رو عوض کنه</p>
+        </header>
+        <div class="cat-grid">
+          <a class="cat-item reveal" href="https://creativeayli.ir/product-category/sticker/single-sticker/" target="_blank" rel="noopener" style="--tint: #FFE08A; --delay: 0s; --i: 0">
+            <div class="cat-art">
+              <img src="assets/images/p1.webp" alt="استیکر دونه‌ای" loading="lazy" decoding="async">
+            </div>
+            <span>استیکر دونه‌ای</span>
+          </a>
+          <a class="cat-item reveal" href="https://creativeayli.ir/product-category/sticker/sheet-sticker/" target="_blank" rel="noopener" style="--tint: #FFB4D4; --delay: 0.07s; --i: 1">
+            <div class="cat-art">
+              <img src="assets/images/p2.webp" alt="استیکر ورقه‌ای" loading="lazy" decoding="async">
+            </div>
+            <span>استیکر ورقه‌ای</span>
+          </a>
+          <a class="cat-item reveal" href="https://creativeayli.ir/product-category/sticker/%d9%be%da%a9-%d8%a7%d8%b3%d8%aa%db%8c%da%a9%d8%b1/" target="_blank" rel="noopener" style="--tint: #C8F0E0; --delay: 0.14s; --i: 2">
+            <div class="cat-art">
+              <img src="assets/images/p3.webp" alt="پک استیکر" loading="lazy" decoding="async">
+            </div>
+            <span>پک استیکر</span>
+          </a>
+          <a class="cat-item reveal" href="https://creativeayli.ir/product-category/book-mark/" target="_blank" rel="noopener" style="--tint: #D4E4FF; --delay: 0.21s; --i: 3">
+            <div class="cat-art">
+              <img src="assets/images/p4.webp" alt="بوک‌مارک" loading="lazy" decoding="async">
+            </div>
+            <span>بوک‌مارک</span>
+          </a>
+          <a class="cat-item reveal" href="https://creativeayli.ir/product-category/note-pad/" target="_blank" rel="noopener" style="--tint: #FFE0C8; --delay: 0.28s; --i: 4">
+            <div class="cat-art">
+              <img src="assets/images/look.webp" alt="نوت‌پد" loading="lazy" decoding="async">
+            </div>
+            <span>نوت‌پد</span>
+          </a>
+          <a class="cat-item reveal" href="https://creativeayli.ir/product-category/press-on-nails/" target="_blank" rel="noopener" style="--tint: #F5D0FF; --delay: 0.35s; --i: 5">
+            <div class="cat-art">
+              <img src="assets/images/p6.webp" alt="ناخن پرس‌آن" loading="lazy" decoding="async">
+            </div>
+            <span>ناخن پرس‌آن</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products" id="products">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">فروشگاه</p>
+          <h2>جدیدترین محصولات</h2>
+          <p>همان محصولات واقعی فروشگاه — با حسِ تازه</p>
+        </header>
+
+        <div class="filters reveal" role="tablist" aria-label="فیلتر محصولات">
+          <button class="filter is-active" type="button" data-filter="all" role="tab" aria-selected="true">همه</button>
+          <button class="filter" type="button" data-filter="sticker" role="tab" aria-selected="false">استیکر</button>
+          <button class="filter" type="button" data-filter="pack" role="tab" aria-selected="false">پک</button>
+          <button class="filter" type="button" data-filter="bookmark" role="tab" aria-selected="false">بوک‌مارک</button>
+          <button class="filter" type="button" data-filter="notepad" role="tab" aria-selected="false">نوت‌پد</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <article class="product reveal" data-cat="sticker" style="--tilt: -1.6deg; --delay: 0s">
+            <span class="badge">پرفروش</span>
+            <a class="product-media" href="https://creativeayli.ir/product/%d8%a7%d8%b3%d8%aa%db%8c%da%a9%d8%b1-%d9%85%d8%a7%d9%86%d8%af%d8%a7%d9%84%d8%a7-%d8%b3%d9%87-%d8%aa%d8%a7%db%8c%db%8c/" target="_blank" rel="noopener">
+              <img src="assets/images/p5.webp" alt="استیکر ماندالا سه‌تایی" loading="lazy" decoding="async">
+              <span class="shine" aria-hidden="true"></span>
+            </a>
+            <div class="product-body">
+              <h3><a href="https://creativeayli.ir/product/%d8%a7%d8%b3%d8%aa%db%8c%da%a9%d8%b1-%d9%85%d8%a7%d9%86%d8%af%d8%a7%d9%84%d8%a7-%d8%b3%d9%87-%d8%aa%d8%a7%db%8c%db%8c/" target="_blank" rel="noopener">استیکر ماندالا سه‌تایی</a></h3>
+              <div class="product-meta">
+                <p class="price"><span>۱۵٬۰۰۰</span> تومان</p>
+                <a class="add magnetic" href="https://creativeayli.ir/product/%d8%a7%d8%b3%d8%aa%db%8c%da%a9%d8%b1-%d9%85%d8%a7%d9%86%d8%af%d8%a7%d9%84%d8%a7-%d8%b3%d9%87-%d8%aa%d8%a7%db%8c%db%8c/" target="_blank" rel="noopener" aria-label="مشاهده استیکر ماندالا سه‌تایی">+</a>
+              </div>
+            </div>
+          </article>
+          <article class="product reveal" data-cat="sticker" style="--tilt: 1.6deg; --delay: 0.08s">
+            <span class="badge">جدید</span>
+            <a class="product-media" href="https://creativeayli.ir/product/%d8%a7%d8%b3%d8%aa%db%8c%da%a9%d8%b1-%d9%85%d8%a7%d9%86%d8%af%d8%a7%d9%84%d8%a7-%d8%a8%d9%86%d9%81%d8%b4/" target="_blank" rel="noopener">
+              <img src="assets/images/p2.webp" alt="استیکر ماندالا بنفش" loading="lazy" decoding="async">
+              <span class="shine" aria-hidden="true"></span>
+            </a>
+            <div class="product-body">
+              <h3><a href="https://creativeayli.ir/product/%d8%a7%d8%b3%d8%aa%db%8c%da%a9%d8%b1-%d9%85%d8%a7%d9%86%d8%af%d8%a7%d9%84%d8%a7-%d8%a8%d9%86%d9%81%d8%b4/" target="_blank" rel="noopener">استیکر ماندالا بنفش</a></h3>
+              <div class="product-meta">
+                <p class="price"><span>۱۵٬۰۰۰</span> تومان</p>
+                <a class="add magnetic" href="https://creativeayli.ir/product/%d8%a7%d8%b3%d8%aa%db%8c%da%a9%d8%b1-%d9%85%d8%a7%d9%86%d8%af%d8%a7%d9%84%d8%a7-%d8%a8%d9%86%d9%81%d8%b4/" target="_blank" rel="noopener" aria-label="مشاهده استیکر ماندالا بنفش">+</a>
+              </div>
+            </div>
+          </article>
+          <article class="product reveal" data-cat="sticker" style="--tilt: -1.6deg; --delay: 0.16s">
+            <a class="product-media" href="https://creativeayli.ir/product/%d8%a7%d8%b3%d8%aa%db%8c%da%a9%d8%b1-%d9%85%d8%a7%d9%86%d8%af%d8%a7%d9%84%d8%a7-%d8%a2%d8%a8%db%8c/" target="_blank" rel="noopener">
+              <img src="assets/images/p6.webp" alt="استیکر ماندالا آبی" loading="lazy" decoding="async">
+              <span class="shine" aria-hidden="true"></span>
+            </a>
+            <div class="product-body">
+              <h3><a href="https://creativeayli.ir/product/%d8%a7%d8%b3%d8%aa%db%8c%da%a9%d8%b1-%d9%85%d8%a7%d9%86%d8%af%d8%a7%d9%84%d8%a7-%d8%a2%d8%a8%db%8c/" target="_blank" rel="noopener">استیکر ماندالا آبی</a></h3>
+              <div class="product-meta">
+                <p class="price"><span>۱۵٬۰۰۰</span> تومان</p>
+                <a class="add magnetic" href="https://creativeayli.ir/product/%d8%a7%d8%b3%d8%aa%db%8c%da%a9%d8%b1-%d9%85%d8%a7%d9%86%d8%af%d8%a7%d9%84%d8%a7-%d8%a2%d8%a8%db%8c/" target="_blank" rel="noopener" aria-label="مشاهده استیکر ماندالا آبی">+</a>
+              </div>
+            </div>
+          </article>
+          <article class="product reveal" data-cat="bookmark" style="--tilt: 1.6deg; --delay: 0s">
+            <span class="badge">محبوب</span>
+            <a class="product-media" href="https://creativeayli.ir/product-category/book-mark/" target="_blank" rel="noopener">
+              <img src="assets/images/p4.webp" alt="بوک‌مارک رنگی" loading="lazy" decoding="async">
+              <span class="shine" aria-hidden="true"></span>
+            </a>
+            <div class="product-body">
+              <h3><a href="https://creativeayli.ir/product-category/book-mark/" target="_blank" rel="noopener">بوک‌مارک رنگی</a></h3>
+              <div class="product-meta">
+                <p class="price"><span>۲۵٬۰۰۰</span> تومان</p>
+                <a class="add magnetic" href="https://creativeayli.ir/product-category/book-mark/" target="_blank" rel="noopener" aria-label="مشاهده بوک‌مارک رنگی">+</a>
+              </div>
+            </div>
+          </article>
+          <article class="product reveal" data-cat="notepad" style="--tilt: -1.6deg; --delay: 0.08s">
+            <a class="product-media" href="https://creativeayli.ir/product-category/note-pad/" target="_blank" rel="noopener">
+              <img src="assets/images/look.webp" alt="نوت‌پد آیلی" loading="lazy" decoding="async">
+              <span class="shine" aria-hidden="true"></span>
+            </a>
+            <div class="product-body">
+              <h3><a href="https://creativeayli.ir/product-category/note-pad/" target="_blank" rel="noopener">نوت‌پد آیلی</a></h3>
+              <div class="product-meta">
+                <p class="price"><span>۴۵٬۰۰۰</span> تومان</p>
+                <a class="add magnetic" href="https://creativeayli.ir/product-category/note-pad/" target="_blank" rel="noopener" aria-label="مشاهده نوت‌پد آیلی">+</a>
+              </div>
+            </div>
+          </article>
+          <article class="product reveal" data-cat="pack" style="--tilt: 1.6deg; --delay: 0.16s">
+            <span class="badge">پیشنهاد</span>
+            <a class="product-media" href="https://creativeayli.ir/product-category/sticker/%d9%be%da%a9-%d8%a7%d8%b3%d8%aa%db%8c%da%a9%d8%b1/" target="_blank" rel="noopener">
+              <img src="assets/images/p3.webp" alt="پک استیکر ویژه" loading="lazy" decoding="async">
+              <span class="shine" aria-hidden="true"></span>
+            </a>
+            <div class="product-body">
+              <h3><a href="https://creativeayli.ir/product-category/sticker/%d9%be%da%a9-%d8%a7%d8%b3%d8%aa%db%8c%da%a9%d8%b1/" target="_blank" rel="noopener">پک استیکر ویژه</a></h3>
+              <div class="product-meta">
+                <p class="price"><span>۶۵٬۰۰۰</span> تومان</p>
+                <a class="add magnetic" href="https://creativeayli.ir/product-category/sticker/%d9%be%da%a9-%d8%a7%d8%b3%d8%aa%db%8c%da%a9%d8%b1/" target="_blank" rel="noopener" aria-label="مشاهده پک استیکر ویژه">+</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="sec-foot reveal">
+          <a class="btn btn-ink magnetic" href="https://creativeayli.ir" target="_blank" rel="noopener">همه محصولات در فروشگاه</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lookbook" id="lookbook">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">الهام</p>
+          <h2>گالری حال‌خوب</h2>
+          <p>یه نگاه به دنیای رنگی آیلی</p>
+        </header>
+        <div class="gallery">
+          <figure class="g-item reveal g-1" style="--delay: 0s">
+            <img src="assets/images/look.webp" alt="میز رنگی" loading="lazy" decoding="async">
+            <figcaption>میز رنگی</figcaption>
+          </figure>
+          <figure class="g-item reveal g-2" style="--delay: 0.06s">
+            <img src="assets/images/p4.webp" alt="جزئیات استیکر" loading="lazy" decoding="async">
+            <figcaption>جزئیات استیکر</figcaption>
+          </figure>
+          <figure class="g-item reveal g-3" style="--delay: 0.12s">
+            <img src="assets/images/p3.webp" alt="پک استیکر" loading="lazy" decoding="async">
+            <figcaption>پک استیکر</figcaption>
+          </figure>
+          <figure class="g-item reveal g-4" style="--delay: 0.18s">
+            <img src="assets/images/p4.webp" alt="بوک‌مارک" loading="lazy" decoding="async">
+            <figcaption>بوک‌مارک</figcaption>
+          </figure>
+          <figure class="g-item reveal g-5" style="--delay: 0.24s">
+            <img src="assets/images/look.webp" alt="نوت‌پد" loading="lazy" decoding="async">
+            <figcaption>نوت‌پد</figcaption>
+          </figure>
+          <figure class="g-item reveal g-6" style="--delay: 0.3s">
+            <img src="assets/images/p5.webp" alt="ماندالا" loading="lazy" decoding="async">
+            <figcaption>ماندالا</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps" id="how">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">ساده و سریع</p>
+          <h2>چطور کار می‌کنه؟</h2>
+        </header>
+        <ol class="steps-row">
+          <li class="step reveal" style="--delay: 0s">
+            <span class="step-n">۱</span>
+            <h3>انتخاب کن</h3>
+            <p>از دسته‌ها یا محصولات، همون چیزی که دوست داری رو پیدا کن</p>
+          </li>
+          <li class="step reveal" style="--delay: 0.12s">
+            <span class="step-n">۲</span>
+            <h3>سفارش بده</h3>
+            <p>اگه طرح اختصاصی می‌خوای، ایده و عکست رو بفرست</p>
+          </li>
+          <li class="step reveal" style="--delay: 0.24s">
+            <span class="step-n">۳</span>
+            <h3>بچسبون!</h3>
+            <p>بسته‌ت با عشق می‌رسه — وقتشه وسایلت شبیه خودت بشن</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section custom" id="custom">
+      <div class="wrap custom-inner reveal">
+        <div class="custom-copy">
+          <p class="eyebrow">سفارش ویژه</p>
+          <h2>طرح مالِ خودت</h2>
+          <p>برای سفارش و طراحی محصولات با طرح اختصاصی شما به تلگرام ما پیام بدین!</p>
+          <a class="btn btn-pink magnetic" href="https://creativeayli.ir" target="_blank" rel="noopener">ثبت سفارش اختصاصی</a>
+        </div>
+        <div class="custom-art" aria-hidden="true">
+          <div class="orbit">
+            <img class="orbit-main" src="assets/images/p5.webp" alt="" loading="lazy" decoding="async">
+            <img class="orbit-a" src="assets/images/p4.webp" alt="" loading="lazy" decoding="async">
+            <img class="orbit-b" src="assets/images/p1.webp" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features">
+      <div class="wrap feature-row">
+        <div class="feature reveal" style="--delay: 0s">
+          <span class="feature-icon" aria-hidden="true">✦</span>
+          <h3>ارسال سریع</h3>
+          <p>سفارش‌هات با عشق بسته‌بندی می‌شن</p>
+        </div>
+        <div class="feature reveal" style="--delay: 0.08s">
+          <span class="feature-icon" aria-hidden="true">♡</span>
+          <h3>طرح اختصاصی</h3>
+          <p>استیکر با تصویر خودت سفارش بده</p>
+        </div>
+        <div class="feature reveal" style="--delay: 0.16s">
+          <span class="feature-icon" aria-hidden="true">◎</span>
+          <h3>کیفیت چاپ</h3>
+          <p>رنگ زنده و دوام بالا روی هر سطح</p>
+        </div>
+        <div class="feature reveal" style="--delay: 0.24s">
+          <span class="feature-icon" aria-hidden="true">★</span>
+          <h3>پشتیبانی گرم</h3>
+          <p>هر سوالی داشتی، همون‌جا جواب می‌دیم</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/p5.webp" alt="کریتیو آیلی" width="140" height="68" loading="lazy" decoding="async" class="footer-logo">
+        <p>کریتیو آیلی یه فروشگاه کوچیک و پر از رنگه؛ استیکر و محصولات هنری برای اینکه وسایلت شبیه خودت بشن.</p>
+      </div>
+      <div class="footer-links">
+        <h4>میانبر</h4>
+        <a href="#cats">دسته‌ها</a>
+        <a href="#products">محصولات</a>
+        <a href="#lookbook">گالری</a>
+        <a href="#custom">سفارش اختصاصی</a>
+      </div>
+      <div class="footer-links">
+        <h4>فروشگاه</h4>
+        <a href="https://creativeayli.ir" target="_blank" rel="noopener">سایت اصلی</a>
+        <a href="https://creativeayli.ir/shop/" target="_blank" rel="noopener">همه کالاها</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="copy">© ۱۴۰۵ کریتیو آیلی · همه حقوق محفوظ است · <span class="demo-tag">نسخه دمو بازطراحی</span></p>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="ناوبری موبایل">
+    <a href="#cats"><span>✦</span>دسته‌ها</a>
+    <a class="bn-home" href="#top"><span>⌂</span>خانه</a>
+    <a href="#products"><span>♡</span>محصولات</a>
+  </nav>
+
+  <button class="to-top" id="toTop" type="button" aria-label="بازگشت به بالا">↑</button>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

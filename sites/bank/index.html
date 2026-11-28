@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>بانک شاهکار | Shahkar Bank</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --primary: #1a3a6b;
+    --primary-light: #2456a4;
+    --primary-dark: #0f2347;
+    --secondary: #c8a84b;
+    --secondary-light: #e8c96a;
+    --accent: #e63946;
+    --bg-light: #f4f7fc;
+    --bg-white: #ffffff;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a5568;
+    --text-light: #718096;
+    --border: #e2e8f0;
+    --shadow: 0 4px 24px rgba(26,58,107,0.10);
+    --shadow-lg: 0 8px 40px rgba(26,58,107,0.18);
+    --radius: 14px;
+    --transition: all 0.3s cubic-bezier(.4,0,.2,1);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  body {
+    font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+    background: var(--bg-white);
+    color: var(--text-dark);
+    direction: rtl;
+    line-height: 1.7;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  body.en { direction: ltr; font-family: 'Segoe UI', Arial, sans-serif; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f1f1; }
+  ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 3px; }
+
+  /* ===== TOP BAR ===== */
+  .top-bar {
+    background: var(--primary-dark);
+    color: rgba(255,255,255,0.8);
+    font-size: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(200,168,75,0.3);
+    width: 100%;
+    overflow: hidden;
+  }
+  .top-bar-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .top-bar-left { display: flex; gap: 16px; align-items: center; }
+  .top-bar-right { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
+  .top-bar a { color: rgba(255,255,255,0.75); text-decoration: none; transition: var(--transition); font-size: 12px; white-space: nowrap; }
+  .top-bar a:hover { color: var(--secondary-light); }
+  .top-bar-divider { width: 1px; height: 14px; background: rgba(255,255,255,0.2); flex-shrink: 0; }
+  .lang-switcher { display: flex; gap: 4px; flex-shrink: 0; }
+  .lang-btn {
+    background: transparent;
+    border: 1px solid rgba(200,168,75,0.4);
+    color: rgba(255,255,255,0.75);
+    padding: 2px 8px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: var(--transition);
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .lang-btn.active, .lang-btn:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: var(--bg-white);
+    box-shadow: 0 2px 16px rgba(26,58,107,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    transition: var(--transition);
+    width: 100%;
+    overflow: hidden;
+  }
+  header.scrolled { box-shadow: 0 4px 24px rgba(26,58,107,0.15); }
+  .header-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .logo-icon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,168,75,0.3) 0%, transparent 60%);
+  }
+  .logo-icon svg { width: 28px; height: 28px; fill: white; position: relative; z-index: 1; }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-name { font-size: 18px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; line-height: 1.2; white-space: nowrap; }
+  .logo-sub { font-size: 10px; color: var(--secondary); font-weight: 600; letter-spacing: 1px; }
+
+  nav { display: flex; align-items: center; gap: 2px; flex: 1; justify-content: center; }
+  .nav-item { position: relative; }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 9px 11px;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: var(--transition);
+    white-space: nowrap;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: inherit;
+  }
+  .nav-link:hover, .nav-link.active { color: var(--primary-light); background: var(--bg-light); }
+  .nav-link svg { width: 13px; height: 13px; transition: var(--transition); stroke: currentColor; fill: none; stroke-width: 2; }
+  .nav-item:hover .nav-link svg { transform: rotate(180deg); }
+
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    min-width: 210px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: var(--transition);
+    z-index: 100;
+    overflow: hidden;
+  }
+  .nav-item:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 13px;
+    transition: var(--transition);
+    border-bottom: 1px solid var(--border);
+  }
+  .dropdown a:last-child { border-bottom: none; }
+  .dropdown a:hover { background: var(--bg-light); color: var(--primary); padding-right: 20px; }
+  .dropdown a svg { width: 15px; height: 15px; color: var(--primary-light); flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+  .header-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    font-family: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+  }
+  .btn-outline:hover { background: var(--primary); color: white; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    color: white;
+    box-shadow: 0 4px 16px rgba(36,86,164,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(36,86,164,0.4); }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+    color: var(--primary-dark);
+    box-shadow: 0 4px 16px rgba(200,168,75,0.3);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,168,75,0.4); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+    border: none;
+    background: none;
+    flex-shrink: 0;
+  }
+  .hamburger span {
+    width: 22px;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: var(--transition);
+    display: block;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    animation: float 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .hero-bg-circle:nth-child(1) { width: 400px; height: 400px; top: -100px; left: -80px; animation-delay: 0s; }
+  .hero-bg-circle:nth-child(2) { width: 250px; height: 250px; bottom: -60px; right: 80px; animation-delay: 2s; }
+  .hero-bg-circle:nth-child(3) { width: 160px; height: 160px; top: 50%; right: 20%; animation-delay: 4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-16px) scale(1.04); }
+  }
+
+  .hero-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 70px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+  }
+  .hero-content { color: white; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,168,75,0.2);
+    border: 1px solid rgba(200,168,75,0.4);
+    color: var(--secondary-light);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--secondary-light);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  .hero h1 {
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 span { color: var(--secondary-light); }
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 32px;
+    line-height: 1.9;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num { font-size: 24px; font-weight: 900; color: var(--secondary-light); }
+  .hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 2px; }
+
+  .hero-visual { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+
+  /* Bank Card */
+  .bank-card {
+    width: 100%;
+    max-width: 360px;
+    height: 210px;
+    background: linear-gradient(135deg, #1a2a5e 0%, #2456a4 50%, #1a3a6b 100%);
+    border-radius: 20px;
+    padding: 24px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    transform: perspective(800px) rotateY(-5deg) rotateX(3deg);
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .bank-card:hover { transform: perspective(800px) rotateY(0deg) rotateX(0deg) scale(1.02); }
+  .bank-card::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 200px;
+    height: 200px;
+    background: rgba(200,168,75,0.18);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .bank-card::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: -60px;
+    width: 150px;
+    height: 150px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .card-logo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+  .card-logo-name { font-size: 15px; font-weight: 700; }
+  .card-chip {
+    width: 40px;
+    height: 30px;
+    background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+    border-radius: 6px;
+    position: relative;
+  }
+  .card-chip::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 26px;
+    height: 18px;
+    border: 2px solid rgba(0,0,0,0.2);
+    border-radius: 3px;
+  }
+  .card-number { font-size: 16px; letter-spacing: 3px; margin-bottom: 18px; opacity: 0.9; font-family: monospace; }
+  .card-info { display: flex; justify-content: space-between; align-items: flex-end; }
+  .card-holder { font-size: 11px; opacity: 0.7; margin-bottom: 2px; }
+  .card-name { font-size: 13px; font-weight: 600; }
+  .card-expiry { text-align: left; }
+  .card-expiry-label { font-size: 10px; opacity: 0.7; margin-bottom: 2px; }
+  .card-expiry-val { font-size: 13px; font-weight: 600; }
+  .card-network { display: flex; }
+  .card-network-circle { width: 30px; height: 30px; border-radius: 50%; opacity: 0.85; }
+  .card-network-circle:first-child { background: #eb001b; }
+  .card-network-circle:last-child { background: #f79e1b; margin-right: -12px; }
+
+  /* Mini Widgets */
+  .hero-widgets { display: flex; gap: 10px; width: 100%; max-width: 360px; }
+  .hero-widget {
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 14px 10px;
+    color: white;
+    text-align: center;
+  }
+  .hero-widget-icon { font-size: 20px; margin-bottom: 5px; }
+  .hero-widget-val { font-size: 13px; font-weight: 700; }
+  .hero-widget-label { font-size: 10px; opacity: 0.7; margin-top: 2px; }
+
+  /* ===== TICKER ===== */
+  .ticker {
+    background: var(--primary);
+    color: white;
+    padding: 11px 0;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+  .ticker::before, .ticker::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 60px;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .ticker::before { right: 0; background: linear-gradient(to left, var(--primary), transparent); }
+  .ticker::after { left: 0; background: linear-gradient(to right, var(--primary), transparent); }
+  .ticker-inner { display: flex; animation: ticker 35s linear infinite; width: max-content; }
+  .ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 24px;
+    font-size: 12.5px;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255,255,255,0.2);
+  }
+  .ticker-item:last-child { border-right: none; }
+  .ticker-label { color: rgba(255,255,255,0.7); }
+  .ticker-val { font-weight: 700; }
+  .ticker-change { font-size: 11px; padding: 2px 6px; border-radius: 4px; }
+  .ticker-up { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+  .ticker-down { background: rgba(239,68,68,0.2); color: #fca5a5; }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ===== SECTIONS ===== */
+  .section { padding: 80px 0; }
+  .section-alt { background: var(--bg-light); }
+  .container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 16px;
+    width: 100%;
+  }
+  .section-head { text-align: center; margin-bottom: 50px; }
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(36,86,164,0.08);
+    color: var(--primary-light);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .section-sub {
+    font-size: 15.5px;
+    color: var(--text-light);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+  .gold-line {
+    width: 56px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--secondary), var(--secondary-light));
+    border-radius: 2px;
+    margin: 14px auto 0;
+  }
+
+  /* Services Grid */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .service-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    transition: var(--transition);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    transform: scaleX(0);
+    transition: var(--transition);
+  }
+  .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: transparent; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, rgba(36,86,164,0.1), rgba(26,58,107,0.05));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    transition: var(--transition);
+  }
+  .service-card:hover .service-icon {
+    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    transform: scale(1.1) rotate(5deg);
+  }
+  .service-card:hover .service-icon svg { stroke: white; }
+  .service-icon svg { width: 30px; height: 30px; stroke: var(--primary-light); fill: none; stroke-width: 1.8; }
+  .service-title { font-size: 15px; font-weight: 700; color: var(--primary-dark); margin-bottom: 9px; }
+  .service-desc { font-size: 13px; color: var(--text-light); line-height: 1.8; }
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--primary-light);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 14px;
+    text-decoration: none;
+    transition: var(--transition);
+  }
+  .service-link:hover { gap: 9px; }
+
+  /* Digital Banking */
+  .digital-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .feature-list { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    background: var(--bg-white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+  }
+  .feature-item:hover { border-color: var(--primary-light); box-shadow: var(--shadow); transform: translateX(-4px); }
+  .feature-check {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .feature-check svg { width: 17px; height: 17px; stroke: white; fill: none; stroke-width: 2.5; }
+  .feature-text h4 { font-size: 14.5px; font-weight: 700; color: var(--primary-dark); margin-bottom: 2px; }
+  .feature-text p { font-size: 12.5px; color: var(--text-light); }
+
+  .digital-visual { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .phone-mockup {
+    width: 230px;
+    height: 460px;
+    background: var(--primary-dark);
+    border-radius: 34px;
+    padding: 14px;
+    box-shadow: 0 28px 70px rgba(26,58,107,0.35);
+    position: relative;
+    border: 2px solid rgba(200,168,75,0.3);
+    flex-shrink: 0;
+  }
+  .phone-notch {
+    width: 90px;
+    height: 22px;
+    background: var(--primary-dark);
+    border-radius: 0 0 14px 14px;
+    margin: 0 auto 10px;
+    position: relative;
+    z-index: 2;
+    border-bottom: 2px solid rgba(200,168,75,0.2);
+  }
+  .phone-screen {
+    background: linear-gradient(135deg, #f4f7fc 0%, #fff 100%);
+    border-radius: 22px;
+    height: calc(100% - 18px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .phone-header-bar {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    padding: 13px;
+    color: white;
+  }
+  .phone-header-bar .greet { font-size: 10.5px; opacity: 0.8; }
+  .phone-header-bar .balance-label { font-size: 10.5px; opacity: 0.7; margin-top: 7px; }
+  .phone-header-bar .balance-amount { font-size: 18px; font-weight: 800; }
+  .phone-body { padding: 12px; flex: 1; }
+  .phone-quick-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
+  .phone-action { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .phone-action-icon {
+    width: 34px;
+    height: 34px;
+    background: rgba(36,86,164,0.1);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+  .phone-action-label { font-size: 9px; color: var(--text-mid); text-align: center; }
+  .phone-recent-label { font-size: 10.5px; font-weight: 700; color: var(--text-mid); margin-bottom: 7px; }
+  .phone-tx {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 10.5px;
+  }
+  .phone-tx-icon { width: 26px; height: 26px; background: rgba(36,86,164,0.1); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+  .phone-tx-info .title { font-weight: 600; color: var(--text-dark); margin-bottom: 1px; }
+  .phone-tx-info .date { color: var(--text-light); font-size: 9px; }
+  .phone-tx-amount { font-weight: 700; }
+  .phone-tx-amount.neg { color: #ef4444; }
+  .phone-tx-amount.pos { color: #10b981; }
+  .phone-tx-main { display: flex; align-items: center; gap: 7px; }
+
+  /* Exchange Rates */
+  .rates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .rate-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: var(--transition);
+  }
+  .rate-card:hover { box-shadow: var(--shadow); border-color: var(--primary-light); }
+  .rate-flag { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+  .rate-info { flex: 1; min-width: 0; }
+  .rate-name { font-size: 12.5px; color: var(--text-light); margin-bottom: 2px; }
+  .rate-val { font-size: 20px; font-weight: 800; color: var(--primary-dark); }
+  .rate-unit { font-size: 11px; color: var(--text-light); font-weight: 400; }
+  .rate-change {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .rate-up { background: rgba(16,185,129,0.1); color: #059669; }
+  .rate-down { background: rgba(239,68,68,0.1); color: #dc2626; }
+
+  /* News */
+  .news-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+  .news-card {
+    background: var(--bg-white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+  }
+  .news-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .news-img {
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .news-img-bg { position: absolute; inset: 0; }
+  .news-cat {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--secondary);
+    color: var(--primary-dark);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    z-index: 1;
+  }
+  .news-body { padding: 18px; }
+  .news-meta { display: flex; gap: 12px; margin-bottom: 9px; }
+  .news-meta span { font-size: 11.5px; color: var(--text-light); display: flex; align-items: center; gap: 3px; }
+  .news-title { font-size: 14.5px; font-weight: 700; color: var(--primary-dark); margin-bottom: 9px; line-height: 1.6; }
+  .news-excerpt { font-size: 13px; color: var(--text-light); line-height: 1.8; margin-bottom: 14px; }
+  .news-read {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--primary-light);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+  }
+  .news-read:hover { gap: 9px; }
+
+  /* Calculator */
+  .calc-tabs { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+  .calc-tab {
+    padding: 9px 20px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--bg-white);
+    color: var(--text-mid);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+  }
+  .calc-tab.active, .calc-tab:hover {
+    border-color: var(--primary-light);
+    color: var(--primary-light);
+    background: rgba(36,86,164,0.05);
+  }
+  .calc-body {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .calc-form { display: flex; flex-direction: column; gap: 18px; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-label { font-size: 13.5px; font-weight: 600; color: var(--text-mid); }
+  .form-input, .form-select {
+    padding: 11px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text-dark);
+    transition: var(--transition);
+    background: var(--bg-white);
+    width: 100%;
+  }
+  .form-input:focus, .form-select:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(36,86,164,0.1);
+  }
+  .range-input { -webkit-appearance: none; height: 6px; background: var(--border); border-radius: 3px; border: none; padding: 0; cursor: pointer; }
+  .range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(36,86,164,0.3);
+  }
+  .range-labels { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-light); margin-top: 4px; }
+  .calc-result {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    border-radius: var(--radius);
+    padding: 28px;
+    color: white;
+    text-align: center;
+  }
+  .calc-result-title { font-size: 13.5px; opacity: 0.8; margin-bottom: 7px; }
+  .calc-result-val { font-size: 32px; font-weight: 900; color: var(--secondary-light); margin-bottom: 3px; }
+  .calc-result-unit { font-size: 13px; opacity: 0.7; margin-bottom: 20px; }
+  .calc-breakdown { display: flex; flex-direction: column; gap: 9px; text-align: right; }
+  .calc-breakdown-item { display: flex; justify-content: space-between; font-size: 12.5px; padding-bottom: 7px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .calc-breakdown-item:last-child { border-bottom: none; }
+  .calc-breakdown-label { opacity: 0.7; }
+  .calc-breakdown-val { font-weight: 700; }
+
+  /* Branches */
+  .branches-inner { display: grid; grid-template-columns: 1fr 1.5fr; gap: 36px; align-items: start; }
+  .branch-list { display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; }
+  .branch-item {
+    background: var(--bg-white);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .branch-item:hover, .branch-item.active { border-color: var(--primary-light); box-shadow: var(--shadow); }
+  .branch-item.active { background: rgba(36,86,164,0.04); }
+  .branch-item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 8px; }
+  .branch-name { font-size: 14px; font-weight: 700; color: var(--primary-dark); }
+  .branch-badge { font-size: 11px; background: rgba(16,185,129,0.1); color: #059669; padding: 2px 7px; border-radius: 10px; font-weight: 600; flex-shrink: 0; }
+  .branch-addr { font-size: 12.5px; color: var(--text-light); }
+  .branch-phone { font-size: 12.5px; color: var(--primary-light); font-weight: 600; margin-top: 4px; direction: ltr; text-align: right; }
+  .map-placeholder {
+    background: linear-gradient(135deg, #e8f0fe, #dbeafe);
+    border-radius: var(--radius);
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .map-content { text-align: center; z-index: 1; }
+  .map-content svg { width: 56px; height: 56px; stroke: var(--primary-light); fill: none; margin-bottom: 10px; }
+  .map-content p { color: var(--primary); font-size: 14.5px; font-weight: 600; }
+  .map-pins { position: absolute; inset: 0; pointer-events: none; }
+  .map-pin {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: var(--accent);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    border: 3px solid white;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: var(--transition);
+    pointer-events: all;
+  }
+  .map-pin:hover { transform: rotate(-45deg) scale(1.3); }
+  .map-pin::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 7px;
+    height: 7px;
+    background: white;
+    border-radius: 50%;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10z' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .cta-inner { text-align: center; color: white; position: relative; z-index: 1; }
+  .cta-inner h2 { font-size: 38px; font-weight: 900; margin-bottom: 14px; }
+  .cta-inner p { font-size: 16px; opacity: 0.85; margin-bottom: 32px; max-width: 580px; margin-left: auto; margin-right: auto; }
+  .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .cta-apps { display: flex; gap: 14px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+  .app-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+  .app-btn:hover { background: rgba(255,255,255,0.2); transform: translateY(-3px); }
+  .app-btn svg { width: 26px; height: 26px; fill: white; flex-shrink: 0; }
+  .app-btn-text { text-align: right; }
+  .app-btn-sub { font-size: 10px; opacity: 0.75; }
+  .app-btn-name { font-size: 15px; font-weight: 700; }
+
+  /* Testimonials */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .testimonial-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    position: relative;
+    transition: var(--transition);
+    overflow: hidden;
+  }
+  .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    font-size: 70px;
+    line-height: 1;
+    color: var(--primary-light);
+    opacity: 0.08;
+    font-family: serif;
+    pointer-events: none;
+  }
+  .testimonial-stars { color: var(--secondary); font-size: 15px; margin-bottom: 10px; }
+  .testimonial-text { font-size: 13.5px; color: var(--text-mid); line-height: 1.9; margin-bottom: 18px; }
+  .testimonial-author { display: flex; align-items: center; gap: 10px; }
+  .testimonial-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .testimonial-info .name { font-size: 13.5px; font-weight: 700; color: var(--primary-dark); }
+  .testimonial-info .role { font-size: 11.5px; color: var(--text-light); }
+
+  /* Awards */
+  .awards-row { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .award-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    flex: 1;
+    min-width: 130px;
+    max-width: 180px;
+  }
+  .award-icon-wrap {
+    width: 74px;
+    height: 74px;
+    background: linear-gradient(135deg, rgba(200,168,75,0.1), rgba(200,168,75,0.2));
+    border: 2px solid rgba(200,168,75,0.3);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    transition: var(--transition);
+  }
+  .award-item:hover .award-icon-wrap {
+    transform: scale(1.1) rotate(5deg);
+    background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+  }
+  .award-title { font-size: 13px; font-weight: 700; color: var(--primary-dark); }
+  .award-year { font-size: 11.5px; color: var(--text-light); }
+
+  /* Footer */
+  footer {
+    background: var(--primary-dark);
+    color: rgba(255,255,255,0.8);
+    padding: 60px 0 0;
+    width: 100%;
+    overflow: hidden;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-about p { font-size: 13.5px; line-height: 1.9; opacity: 0.72; margin-top: 14px; margin-bottom: 18px; }
+  .footer-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .footer-logo-icon {
+    width: 42px;
+    height: 42px;
+    background: rgba(200,168,75,0.15);
+    border: 1px solid rgba(200,168,75,0.3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .footer-logo-icon svg { width: 24px; height: 24px; fill: var(--secondary-light); }
+  .footer-logo-name { font-size: 17px; font-weight: 800; color: white; }
+  .footer-logo-sub { font-size: 10px; color: var(--secondary-light); letter-spacing: 1px; }
+  .social-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .social-link {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: var(--transition);
+    font-size: 15px;
+  }
+  .social-link:hover { background: var(--secondary); border-color: var(--secondary); color: var(--primary-dark); transform: translateY(-3px); }
+  .footer-col-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(200,168,75,0.3);
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .footer-links a {
+    color: rgba(255,255,255,0.62);
+    text-decoration: none;
+    font-size: 13.5px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .footer-links a::before { content: '›'; color: var(--secondary); font-size: 16px; flex-shrink: 0; }
+  .footer-links a:hover { color: white; padding-right: 4px; }
+  .footer-contact { display: flex; flex-direction: column; gap: 11px; }
+  .footer-contact-item { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; color: rgba(255,255,255,0.62); }
+  .footer-contact-item svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 2px; opacity: 0.6; stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 18px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .footer-bottom p { font-size: 12.5px; opacity: 0.52; }
+  .footer-certificates { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .cert-badge {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.58);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .cert-badge svg { width: 13px; height: 13px; fill: var(--secondary); }
+
+  /* Mobile Menu */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(4px);
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu-panel {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: min(300px, 85vw);
+    background: var(--bg-white);
+    box-shadow: -8px 0 40px rgba(0,0,0,0.2);
+    overflow-y: auto;
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  .mobile-menu-header {
+    background: var(--primary);
+    padding: 18px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .mobile-menu-header .logo-name { color: white; font-size: 17px; font-weight: 800; }
+  .mobile-close {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    flex-shrink: 0;
+  }
+  .mobile-close:hover { background: rgba(255,255,255,0.25); }
+  .mobile-nav { padding: 12px; }
+  .mobile-nav a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 14px;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 10px;
+    transition: var(--transition);
+    margin-bottom: 3px;
+  }
+  .mobile-nav a:hover { background: var(--bg-light); color: var(--primary-light); }
+  .mobile-nav a svg { width: 17px; height: 17px; stroke: var(--primary-light); fill: none; stroke-width: 1.8; flex-shrink: 0; }
+  .mobile-actions { padding: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 9px; }
+
+  /* Cookie Banner */
+  .cookie-banner {
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    background: var(--primary-dark);
+    color: white;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: space-between;
+    box-shadow: var(--shadow-lg);
+    z-index: 8000;
+    animation: slideUpAnim 0.4s ease;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  @keyframes slideUpAnim {
+    from { transform: translateY(100px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .cookie-banner.hidden { display: none; }
+  .cookie-text { font-size: 13px; opacity: 0.85; flex: 1; }
+  .cookie-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .btn-sm { padding: 7px 16px; font-size: 12.5px; border-radius: 8px; }
+
+  /* Back to Top */
+  .back-to-top {
+    position: fixed;
+    bottom: 80px;
+    left: 16px;
+    width: 42px;
+    height: 42px;
+    background: var(--primary-light);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(36,86,164,0.35);
+    transition: var(--transition);
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .back-to-top.visible { opacity: 1; transform: translateY(0); }
+  .back-to-top:hover { transform: translateY(-3px); background: var(--primary); }
+  .back-to-top svg { width: 19px; height: 19px; stroke: white; fill: none; stroke-width: 2.5; }
+
+  /* Accessibility Bar */
+  .accessibility-bar {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 800;
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-left: none;
+    padding: 10px 7px;
+    box-shadow: 4px 0 16px rgba(0,0,0,0.07);
+    border-radius: 0 8px 8px 0;
+  }
+  .access-btn {
+    width: 34px;
+    height: 34px;
+    background: var(--bg-light);
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    transition: var(--transition);
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .access-btn:hover { background: var(--primary); color: white; }
+
+  /* Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Modal */
+  #modalOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 10000;
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #modalBox {
+    background: white;
+    border-radius: 20px;
+    padding: 36px 32px;
+    width: 100%;
+    max-width: 440px;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: slideUpAnim 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1100px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .rates-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .news-grid { grid-template-columns: 1fr 1fr; }
+    .calc-body { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .hamburger { display: flex; }
+    .accessibility-bar { display: none; }
+  }
+  @media (max-width: 900px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 50px 16px;
+      gap: 0;
+    }
+    .hero h1 { font-size: 32px; }
+    .hero p { margin: 0 auto 26px; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; gap: 20px; }
+    .hero-visual { display: none; }
+    .digital-inner { grid-template-columns: 1fr; gap: 32px; }
+    .phone-mockup { display: none; }
+    .branches-inner { grid-template-columns: 1fr; }
+    .header-actions .btn-outline { display: none; }
+    .top-bar-left { display: none; }
+    .logo-sub { display: none; }
+    .section { padding: 56px 0; }
+    .section-title { font-size: 28px; }
+    .cta-inner h2 { font-size: 28px; }
+  }
+  @media (max-width: 640px) {
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .rates-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .news-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 26px; }
+    .section-title { font-size: 24px; }
+    .section { padding: 48px 0; }
+    .calc-body { padding: 18px 14px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .awards-row { gap: 14px; }
+    .award-item { min-width: 110px; }
+    .cookie-banner { flex-direction: column; padding: 14px; gap: 10px; }
+    .cookie-actions { width: 100%; justify-content: center; }
+    .cta-inner h2 { font-size: 24px; }
+    .hero-stats { gap: 16px; }
+    .hero-stat-num { font-size: 20px; }
+    .calc-body { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 400px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .rates-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 22px; }
+    .logo-name { font-size: 16px; }
+    .logo-icon { width: 40px; height: 40px; }
+    .btn { padding: 8px 14px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Accessibility Bar -->
+<div class="accessibility-bar">
+  <button class="access-btn" onclick="changeFontSize(1)" title="افزایش فونت">A+</button>
+  <button class="access-btn" onclick="changeFontSize(-1)" title="کاهش فونت">A-</button>
+  <button class="access-btn" onclick="toggleContrast()" title="کنتراست بالا">◑</button>
+</div>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="top-bar-left">
+      <a href="#">سامانه بانکداری اینترنتی</a>
+      <div class="top-bar-divider"></div>
+      <a href="#">همراه بانک</a>
+      <div class="top-bar-divider"></div>
+      <a href="#">اعلانات بانک</a>
+    </div>
+    <div class="top-bar-right">
+      <a href="#">۰۲۱-۸۱۰۱۰</a>
+      <div class="top-bar-divider"></div>
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="switchLang('fa',event)">فا</button>
+        <button class="lang-btn" onclick="switchLang('en',event)">EN</button>
+        <button class="lang-btn" onclick="switchLang('ar',event)">عر</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header id="mainHeader">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+          <rect x="3" y="9" width="18" height="12" rx="2"/>
+          <path d="M3 9l9-6 9 6"/>
+          <line x1="9" y1="21" x2="9" y2="13"/>
+          <line x1="15" y1="21" x2="15" y2="13"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">بانک شاهکار</span>
+        <span class="logo-sub">SHAHKAR BANK</span>
+      </div>
+    </a>
+
+    <nav>
+      <div class="nav-item">
+        <button class="nav-link">
+          خدمات بانکی
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="dropdown">
+          <a href="#">
+            <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            حساب‌های بانکی
+          </a>
+          <a href="#">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            وام و اعتبار
+          </a>
+          <a href="#">
+            <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            سرمایه‌گذاری
+          </a>
+          <a href="#">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            بیمه و تضمین
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link">
+          بانکداری دیجیتال
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="dropdown">
+          <a href="#">
+            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            همراه بانک
+          </a>
+          <a href="#">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            اینترنت بانک
+          </a>
+          <a href="#">
+            <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            درگاه پرداخت
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link">
+          ارز و صرافی
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="dropdown">
+          <a href="#">💱 نرخ ارز</a>
+          <a href="#">🌍 حواله بین‌الملل</a>
+          <a href="#">💰 طلا و سکه</a>
+        </div>
+      </div>
+      <a href="#" class="nav-link">شعب و ATM</a>
+      <a href="#" class="nav-link">اخبار</a>
+      <a href="#" class="nav-link">درباره ما</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn btn-outline btn-sm" onclick="showModal('login')">ورود</button>
+      <button class="btn btn-primary btn-sm" onclick="showModal('register')">افتتاح حساب</button>
+    </div>
+    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="منو">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" onclick="closeMobileMenuOutside(event)">
+  <div class="mobile-menu-panel">
+    <div class="mobile-menu-header">
+      <span class="logo-name">بانک شاهکار</span>
+      <button class="mobile-close" onclick="toggleMobileMenu()">✕</button>
+    </div>
+    <div class="mobile-nav">
+      <a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 9l9-6 9 6"/></svg>حساب‌های بانکی</a>
+      <a href="#"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>همراه بانک</a>
+      <a href="#"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>وام و اعتبار</a>
+      <a href="#"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>نرخ ارز</a>
+      <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>شعب و ATM</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>تماس با ما</a>
+    </div>
+    <div class="mobile-actions">
+      <button class="btn btn-outline" style="width:100%;justify-content:center;" onclick="showModal('login')">ورود به اینترنت بانک</button>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showModal('register')">افتتاح حساب آنلاین</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle"></div>
+  <img src="assets/images/hero.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;pointer-events:none">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>بانک دیجیتال نسل جدید</span>
+      </div>
+      <h1>بانکداری هوشمند<br><span>با اعتماد و امنیت</span></h1>
+      <p>بانک شاهکار با ارائه خدمات جامع بانکداری دیجیتال، اعتبارات، سرمایه‌گذاری و تجارت بین‌الملل، شریک مطمئن رشد مالی شما در هر قدم از زندگی است.</p>
+      <div class="hero-actions">
+        <button class="btn btn-gold" onclick="showModal('register')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          افتتاح حساب رایگان
+        </button>
+        <button class="btn btn-outline" style="border-color:rgba(255,255,255,0.4);color:white;" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+          مشاهده خدمات
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">۴.۲M</div><div class="hero-stat-label">مشتری فعال</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">۳۸ سال</div><div class="hero-stat-label">سابقه درخشان</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">+۵۸۰</div><div class="hero-stat-label">شعبه سراسری</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">۲۴/۷</div><div class="hero-stat-label">پشتیبانی آنلاین</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="bank-card">
+        <div class="card-logo">
+          <div class="card-logo-name">بانک شاهکار</div>
+          <div class="card-chip"></div>
+        </div>
+        <div class="card-number">۴۷۴۷  ****  ****  ۱۳۸۵</div>
+        <div class="card-info">
+          <div>
+            <div class="card-holder">صاحب کارت</div>
+            <div class="card-name">علی احمدی</div>
+          </div>
+          <div class="card-expiry">
+            <div class="card-expiry-label">انقضا</div>
+            <div class="card-expiry-val">۰۷/۲۸</div>
+          </div>
+          <div class="card-network">
+            <div class="card-network-circle"></div>
+            <div class="card-network-circle"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-widgets">
+        <div class="hero-widget">
+          <div class="hero-widget-icon">💳</div>
+          <div class="hero-widget-val">+۱,۲۵۰,۰۰۰</div>
+          <div class="hero-widget-label">واریز امروز</div>
+        </div>
+        <div class="hero-widget">
+          <div class="hero-widget-icon">📈</div>
+          <div class="hero-widget-val">۲۲٪ سود</div>
+          <div class="hero-widget-label">سپرده کوتاه‌مدت</div>
+        </div>
+        <div class="hero-widget">
+          <div class="hero-widget-icon">⚡</div>
+          <div class="hero-widget-val">۳ ثانیه</div>
+          <div class="hero-widget-label">انتقال لحظه‌ای</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ticker-item"><span class="ticker-label">دلار آمریکا:</span><span class="ticker-val">۶۸,۴۵۰</span><span class="ticker-change ticker-up">▲ ۲.۱٪</span></div>
+    <div class="ticker-item"><span class="ticker-label">یورو:</span><span class="ticker-val">۷۴,۲۰۰</span><span class="ticker-change ticker-down">▼ ۰.۸٪</span></div>
+    <div class="ticker-item"><span class="ticker-label">پوند:</span><span class="ticker-val">۸۶,۱۰۰</span><span class="ticker-change ticker-up">▲ ۱.۳٪</span></div>
+    <div class="ticker-item"><span class="ticker-label">درهم:</span><span class="ticker-val">۱۸,۶۳۰</span><span class="ticker-change ticker-up">▲ ۰.۵٪</span></div>
+    <div class="ticker-item"><span class="ticker-label">طلای ۱۸ عیار:</span><span class="ticker-val">۵,۲۴۰,۰۰۰</span><span class="ticker-change ticker-up">▲ ۳.۲٪</span></div>
+    <div class="ticker-item"><span class="ticker-label">سکه تمام بهار:</span><span class="ticker-val">۴۸,۵۰۰,۰۰۰</span><span class="ticker-change ticker-down">▼ ۱.۱٪</span></div>
+    <div class="ticker-item"><span class="ticker-label">شاخص کل بورس:</span><span class="ticker-val">۲,۱۴۷,۳۸۰</span><span class="ticker-change ticker-up">▲ ۰.۹٪</span></div>
+    <!-- Duplicate -->
+    <div class="ticker-item"><span class="ticker-label">دلار آمریکا:</span><span class="ticker-val">۶۸,۴۵۰</span><span class="ticker-change ticker-up">▲ ۲.۱٪</span></div>
+    <div class="ticker-item"><span class="ticker-label">یورو:</span><span class="ticker-val">۷۴,۲۰۰</span><span class="ticker-change ticker-down">▼ ۰.۸٪</span></div>
+    <div class="ticker-item"><span class="ticker-label">پوند:</span><span class="ticker-val">۸۶,۱۰۰</span><span class="ticker-change ticker-up">▲ ۱.۳٪</span></div>
+    <div class="ticker-item"><span class="ticker-label">درهم:</span><span class="ticker-val">۱۸,۶۳۰</span><span class="ticker-change ticker-up">▲ ۰.۵٪</span></div>
+    <div class="ticker-item"><span class="ticker-label">طلای ۱۸ عیار:</span><span class="ticker-val">۵,۲۴۰,۰۰۰</span><span class="ticker-change ticker-up">▲ ۳.۲٪</span></div>
+    <div class="ticker-item"><span class="ticker-label">سکه تمام بهار:</span><span class="ticker-val">۴۸,۵۰۰,۰۰۰</span><span class="ticker-change ticker-down">▼ ۱.۱٪</span></div>
+    <div class="ticker-item"><span class="ticker-label">شاخص کل بورس:</span><span class="ticker-val">۲,۱۴۷,۳۸۰</span><span class="ticker-change ticker-up">▲ ۰.۹٪</span></div>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-badge">🏦 خدمات ما</div>
+      <h2 class="section-title">خدمات جامع بانکداری</h2>
+      <p class="section-sub">بانک شاهکار با ارائه طیف گسترده‌ای از خدمات مالی و بانکی، تمام نیازهای مالی شما را در یک جا برآورده می‌کند.</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div class="service-title">حساب‌های بانکی</div>
+        <div class="service-desc">افتتاح انواع حساب جاری، پس‌انداز، و سپرده‌گذاری با بهترین نرخ سود بازار</div>
+        <a href="#" class="service-link">اطلاعات بیشتر ›</a>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div class="service-title">وام و اعتبار</div>
+        <div class="service-desc">دریافت تسهیلات مسکن، خودرو، ازدواج و کسب‌وکار با شرایط اقساطی مناسب</div>
+        <a href="#" class="service-link">اطلاعات بیشتر ›</a>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        <div class="service-title">سرمایه‌گذاری</div>
+        <div class="service-desc">مدیریت سرمایه، صندوق‌های سرمایه‌گذاری، بورس و اوراق بهادار</div>
+        <a href="#" class="service-link">اطلاعات بیشتر ›</a>
+      </div>
+      <div class="service-card reveal reveal-delay-4">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="service-title">تجارت بین‌الملل</div>
+        <div class="service-desc">حواله ارزی، اعتبار اسنادی و تضمین‌نامه‌های بانکی برای تجارت جهانی</div>
+        <a href="#" class="service-link">اطلاعات بیشتر ›</a>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="service-title">بیمه و ضمانت</div>
+        <div class="service-desc">خدمات بیمه عمر، حوادث، درمان و ضمانت‌نامه‌های بانکی معتبر</div>
+        <a href="#" class="service-link">اطلاعات بیشتر ›</a>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <div class="service-title">خدمات شرکتی</div>
+        <div class="service-desc">حساب‌های تجاری، پردازش پرداخت، حقوق و دستمزد و خدمات خزانه‌داری</div>
+        <a href="#" class="service-link">اطلاعات بیشتر ›</a>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <div class="service-title">همراه بانک</div>
+        <div class="service-desc">مدیریت کامل حساب، انتقال وجه و پرداخت‌ها از طریق اپلیکیشن هوشمند</div>
+        <a href="#" class="service-link">دانلود اپ ›</a>
+      </div>
+      <div class="service-card reveal reveal-delay-4">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div class="service-title">پشتیبانی ۲۴/۷</div>
+        <div class="service-desc">مرکز تماس اختصاصی، چت آنلاین و پشتیبانی هوش مصنوعی همیشه در دسترس</div>
+        <a href="#" class="service-link">تماس با ما ›</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Digital Banking -->
+<section class="section section-alt" id="digital">
+  <div class="container">
+    <div class="digital-inner">
+      <div class="digital-content reveal">
+        <div class="section-badge">📱 بانکداری دیجیتال</div>
+        <h2 class="section-title">بانکداری در نوک انگشتانتان</h2>
+        <p style="font-size:15px;color:var(--text-light);line-height:1.8;">با همراه بانک شاهکار، تمام خدمات بانکی را بدون نیاز به مراجعه حضوری و در هر زمان و مکانی تجربه کنید.</p>
+        <ul class="feature-list">
+          <li class="feature-item reveal reveal-delay-1">
+            <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="feature-text"><h4>انتقال فوری پول</h4><p>انتقال وجه لحظه‌ای بین حساب‌ها و سایر بانک‌ها با امنیت کامل</p></div>
+          </li>
+          <li class="feature-item reveal reveal-delay-2">
+            <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="feature-text"><h4>پرداخت قبوض و خدمات</h4><p>پرداخت آنلاین تمام قبوض، شارژ، اینترنت و خدمات دولتی</p></div>
+          </li>
+          <li class="feature-item reveal reveal-delay-3">
+            <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="feature-text"><h4>احراز هویت بیومتریک</h4><p>ورود با اثر انگشت و تشخیص چهره برای امنیت حداکثری</p></div>
+          </li>
+          <li class="feature-item reveal reveal-delay-4">
+            <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="feature-text"><h4>مدیریت هوشمند مالی</h4><p>گزارش‌های تحلیلی و داشبورد هوشمند برای مدیریت بهتر دارایی‌ها</p></div>
+          </li>
+        </ul>
+        <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>دانلود اپ اندروید</button>
+          <button class="btn btn-outline">دانلود iOS</button>
+        </div>
+      </div>
+      <div class="digital-visual reveal reveal-delay-2">
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-header-bar">
+              <div class="greet">👋 سلام، علی عزیز</div>
+              <div class="balance-label">موجودی کل</div>
+              <div class="balance-amount">۱۲,۴۵۷,۰۰۰ تومان</div>
+            </div>
+            <div class="phone-body">
+              <div class="phone-quick-actions">
+                <div class="phone-action"><div class="phone-action-icon">💸</div><div class="phone-action-label">انتقال</div></div>
+                <div class="phone-action"><div class="phone-action-icon">📄</div><div class="phone-action-label">قبوض</div></div>
+                <div class="phone-action"><div class="phone-action-icon">💰</div><div class="phone-action-label">وام</div></div>
+                <div class="phone-action"><div class="phone-action-icon">📊</div><div class="phone-action-label">بورس</div></div>
+              </div>
+              <div class="phone-recent-label">تراکنش‌های اخیر</div>
+              <div class="phone-tx">
+                <div class="phone-tx-main"><div class="phone-tx-icon">🛒</div><div class="phone-tx-info"><div class="title">خرید آنلاین</div><div class="date">امروز، ۱۴:۳۵</div></div></div>
+                <div class="phone-tx-amount neg">-۲۵۰,۰۰۰</div>
+              </div>
+              <div class="phone-tx">
+                <div class="phone-tx-main"><div class="phone-tx-icon">💳</div><div class="phone-tx-info"><div class="title">واریز حقوق</div><div class="date">دیروز</div></div></div>
+                <div class="phone-tx-amount pos">+۱۵,۰۰۰,۰۰۰</div>
+              </div>
+              <div class="phone-tx">
+                <div class="phone-tx-main"><div class="phone-tx-icon">📱</div><div class="phone-tx-info"><div class="title">شارژ موبایل</div><div class="date">۲ روز پیش</div></div></div>
+                <div class="phone-tx-amount neg">-۵۰,۰۰۰</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Exchange Rates -->
+<section class="section" id="rates">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-badge">💱 نرخ ارز</div>
+      <h2 class="section-title">نرخ ارز و طلا</h2>
+      <p class="section-sub">نرخ لحظه‌ای ارزهای معتبر جهانی و فلزات گرانبها</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="rates-grid">
+      <div class="rate-card reveal reveal-delay-1"><div class="rate-flag">🇺🇸</div><div class="rate-info"><div class="rate-name">دلار آمریکا</div><div class="rate-val">۶۸,۴۵۰ <span class="rate-unit">تومان</span></div></div><div class="rate-change rate-up">▲ ۲.۱٪</div></div>
+      <div class="rate-card reveal reveal-delay-2"><div class="rate-flag">🇪🇺</div><div class="rate-info"><div class="rate-name">یورو</div><div class="rate-val">۷۴,۲۰۰ <span class="rate-unit">تومان</span></div></div><div class="rate-change rate-down">▼ ۰.۸٪</div></div>
+      <div class="rate-card reveal reveal-delay-3"><div class="rate-flag">🇬🇧</div><div class="rate-info"><div class="rate-name">پوند انگلستان</div><div class="rate-val">۸۶,۱۰۰ <span class="rate-unit">تومان</span></div></div><div class="rate-change rate-up">▲ ۱.۳٪</div></div>
+      <div class="rate-card reveal reveal-delay-1"><div class="rate-flag">🇦🇪</div><div class="rate-info"><div class="rate-name">درهم امارات</div><div class="rate-val">۱۸,۶۳۰ <span class="rate-unit">تومان</span></div></div><div class="rate-change rate-up">▲ ۰.۵٪</div></div>
+      <div class="rate-card reveal reveal-delay-2"><div class="rate-flag">🥇</div><div class="rate-info"><div class="rate-name">طلای ۱۸ عیار</div><div class="rate-val">۵,۲۴۰,۰۰۰ <span class="rate-unit">ریال/گرم</span></div></div><div class="rate-change rate-up">▲ ۳.۲٪</div></div>
+      <div class="rate-card reveal reveal-delay-3"><div class="rate-flag">🪙</div><div class="rate-info"><div class="rate-name">سکه تمام بهار</div><div class="rate-val">۴۸,۵۰۰,۰۰۰ <span class="rate-unit">ریال</span></div></div><div class="rate-change rate-down">▼ ۱.۱٪</div></div>
+    </div>
+    <div style="text-align:center;margin-top:28px;"><button class="btn btn-outline">مشاهده همه نرخ‌ها</button></div>
+  </div>
+</section>
+
+<!-- Calculator -->
+<section class="section section-alt" id="calculator">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-badge">🔢 ماشین‌حساب</div>
+      <h2 class="section-title">ماشین‌حساب بانکی</h2>
+      <p class="section-sub">محاسبه آنلاین اقساط وام، سود سپرده و برنامه‌ریزی مالی</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="calc-tabs">
+      <button class="calc-tab active" onclick="switchCalc(this)">محاسبه وام</button>
+      <button class="calc-tab" onclick="switchCalc(this)">سود سپرده</button>
+      <button class="calc-tab" onclick="switchCalc(this)">وام مسکن</button>
+    </div>
+    <div class="calc-body reveal">
+      <div class="calc-form">
+        <div class="form-group">
+          <label class="form-label">مبلغ وام (تومان)</label>
+          <input type="number" class="form-input" id="loanAmount" value="500000000" oninput="calcLoan()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">مدت بازپرداخت: <span id="termVal">36</span> ماه</label>
+          <input type="range" class="form-input range-input" id="loanTerm" min="6" max="120" value="36" oninput="updateTerm(this.value)">
+          <div class="range-labels"><span>۶ ماه</span><span>۱۲۰ ماه</span></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">نوع وام</label>
+          <select class="form-select" onchange="calcLoan()">
+            <option>وام مصرفی - ۲۴٪ سالانه</option>
+            <option>وام ازدواج - ۱۸٪ سالانه</option>
+            <option>وام مسکن - ۲۰٪ سالانه</option>
+            <option>وام خودرو - ۲۲٪ سالانه</option>
+            <option>وام کسب‌وکار - ۲۶٪ سالانه</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="calcLoan()">محاسبه اقساط</button>
+      </div>
+      <div class="calc-result">
+        <div class="calc-result-title">قسط ماهانه</div>
+        <div class="calc-result-val" id="monthlyPayment">۲۰,۸۷۳,۰۰۰</div>
+        <div class="calc-result-unit">تومان</div>
+        <div class="calc-breakdown">
+          <div class="calc-breakdown-item"><span class="calc-breakdown-label">مبلغ وام:</span><span class="calc-breakdown-val" id="calcPrincipal">۵۰۰,۰۰۰,۰۰۰ تومان</span></div>
+          <div class="calc-breakdown-item"><span class="calc-breakdown-label">مجموع سود:</span><span class="calc-breakdown-val" id="calcInterest">۲۵۱,۴۲۸,۰۰۰ تومان</span></div>
+          <div class="calc-breakdown-item"><span class="calc-breakdown-label">مجموع پرداخت:</span><span class="calc-breakdown-val" id="calcTotal">۷۵۱,۴۲۸,۰۰۰ تومان</span></div>
+          <div class="calc-breakdown-item"><span class="calc-breakdown-label">مدت:</span><span class="calc-breakdown-val" id="calcTerm">۳۶ ماه</span></div>
+        </div>
+        <div style="margin-top:18px;">
+          <button class="btn btn-gold" style="width:100%;justify-content:center;font-size:13px;" onclick="showModal('loan')">درخواست آنلاین وام</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Awards -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-badge">🏆 افتخارات</div>
+      <h2 class="section-title">جوایز و افتخارات بانکی</h2>
+      <p class="section-sub">جوایز و تقدیرنامه‌های معتبر ملی و بین‌المللی در طول سال‌های فعالیت</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="awards-row reveal">
+      <div class="award-item"><div class="award-icon-wrap">🏆</div><div class="award-title">بهترین بانک دیجیتال</div><div class="award-year">ایران ۱۴۰۲</div></div>
+      <div class="award-item"><div class="award-icon-wrap">🌟</div><div class="award-title">برترین خدمات مشتری</div><div class="award-year">جایزه ملی ۱۴۰۱</div></div>
+      <div class="award-item"><div class="award-icon-wrap">🔒</div><div class="award-title">امن‌ترین بانک کشور</div><div class="award-year">سه سال متوالی</div></div>
+      <div class="award-item"><div class="award-icon-wrap">💡</div><div class="award-title">نوآورترین بانک</div><div class="award-year">جایزه فین‌تک ۱۴۰۲</div></div>
+      <div class="award-item"><div class="award-icon-wrap">🌍</div><div class="award-title">بهترین بانک منطقه</div><div class="award-year">Middle East Awards</div></div>
+      <div class="award-item"><div class="award-icon-wrap">📱</div><div class="award-title">بهترین اپلیکیشن بانکی</div><div class="award-year">اپ استور ایران ۱۴۰۲</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Branches -->
+<section class="section section-alt" id="branches">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-badge">📍 شعب</div>
+      <h2 class="section-title">شعب و ATM بانک شاهکار</h2>
+      <p class="section-sub">با بیش از ۵۸۰ شعبه و ۲,۴۰۰ دستگاه خودپرداز در سراسر ایران</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="branches-inner">
+      <div class="branch-list">
+        <div class="branch-item active reveal reveal-delay-1" onclick="selectBranch(this)">
+          <div class="branch-item-head"><div class="branch-name">شعبه مرکزی تهران</div><div class="branch-badge">● باز</div></div>
+          <div class="branch-addr">تهران، خیابان ولیعصر، بالاتر از میرداماد</div>
+          <div class="branch-phone">021-88001234</div>
+        </div>
+        <div class="branch-item reveal reveal-delay-2" onclick="selectBranch(this)">
+          <div class="branch-item-head"><div class="branch-name">شعبه مشهد - وکیل‌آباد</div><div class="branch-badge">● باز</div></div>
+          <div class="branch-addr">مشهد، بلوار وکیل‌آباد، نرسیده به میدان فردوسی</div>
+          <div class="branch-phone">051-37001234</div>
+        </div>
+        <div class="branch-item reveal reveal-delay-3" onclick="selectBranch(this)">
+          <div class="branch-item-head"><div class="branch-name">شعبه اصفهان</div><div class="branch-badge" style="background:rgba(239,68,68,0.1);color:#dc2626;">● بسته</div></div>
+          <div class="branch-addr">اصفهان، خیابان شریف‌واقفی</div>
+          <div class="branch-phone">031-35001234</div>
+        </div>
+        <div class="branch-item reveal reveal-delay-4" onclick="selectBranch(this)">
+          <div class="branch-item-head"><div class="branch-name">شعبه شیراز - خیابان زند</div><div class="branch-badge">● باز</div></div>
+          <div class="branch-addr">شیراز، خیابان زند</div>
+          <div class="branch-phone">071-32001234</div>
+        </div>
+        <div class="branch-item reveal" onclick="selectBranch(this)">
+          <div class="branch-item-head"><div class="branch-name">شعبه تبریز - آزادی</div><div class="branch-badge">● باز</div></div>
+          <div class="branch-addr">تبریز، خیابان آزادی، برج سینا</div>
+          <div class="branch-phone">041-33001234</div>
+        </div>
+      </div>
+      <div class="map-placeholder reveal reveal-delay-2">
+        <div class="map-pins">
+          <div class="map-pin" style="top:35%;right:40%;" title="تهران"></div>
+          <div class="map-pin" style="top:25%;right:65%;" title="مشهد"></div>
+          <div class="map-pin" style="top:55%;right:43%;" title="اصفهان"></div>
+          <div class="map-pin" style="top:70%;right:37%;" title="شیراز"></div>
+          <div class="map-pin" style="top:22%;right:25%;" title="تبریز"></div>
+          <div class="map-pin" style="top:60%;right:55%;" title="اهواز"></div>
+        </div>
+        <div class="map-content">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p>نقشه تعاملی شعب</p>
+          <p style="font-size:12px;color:var(--text-light);margin-top:4px;">کلیک کنید تا موقعیت دقیق را ببینید</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- News -->
+<section class="section" id="news">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-badge">📰 اخبار</div>
+      <h2 class="section-title">اخبار و رویدادهای بانک</h2>
+      <p class="section-sub">آخرین اخبار، اطلاعیه‌ها و مقالات بانکی را اینجا بخوانید</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="news-grid">
+      <div class="news-card reveal reveal-delay-1">
+        <div class="news-img">
+          <div class="news-img-bg" style="background:linear-gradient(135deg,#1a3a6b,#2456a4);"></div>
+          <div class="news-cat">اعلانیه</div>
+          <span style="font-size:44px;position:relative;z-index:1;">📢</span>
+        </div>
+        <div class="news-body">
+          <div class="news-meta"><span>📅 ۱۵ دی ۱۴۰۲</span><span>👁 ۴,۲۳۰</span></div>
+          <div class="news-title">افزایش سقف تسهیلات قرض‌الحسنه ازدواج به ۱۵۰ میلیون تومان</div>
+          <div class="news-excerpt">بانک شاهکار با هدف حمایت از جوانان، سقف تسهیلات قرض‌الحسنه ازدواج را افزایش داد...</div>
+          <a href="#" class="news-read">ادامه مطلب ›</a>
+        </div>
+      </div>
+      <div class="news-card reveal reveal-delay-2">
+        <div class="news-img">
+          <div class="news-img-bg" style="background:linear-gradient(135deg,#c8a84b,#e8c96a);"></div>
+          <div class="news-cat">فناوری</div>
+          <span style="font-size:44px;position:relative;z-index:1;">📱</span>
+        </div>
+        <div class="news-body">
+          <div class="news-meta"><span>📅 ۱۰ دی ۱۴۰۲</span><span>👁 ۶,۸۷۰</span></div>
+          <div class="news-title">رونمایی از نسخه ۵.۰ همراه بانک شاهکار با هوش مصنوعی</div>
+          <div class="news-excerpt">نسخه جدید همراه بانک با امکانات پیشرفته مبتنی بر هوش مصنوعی...</div>
+          <a href="#" class="news-read">ادامه مطلب ›</a>
+        </div>
+      </div>
+      <div class="news-card reveal reveal-delay-3">
+        <div class="news-img">
+          <div class="news-img-bg" style="background:linear-gradient(135deg,#0f2347,#1a3a6b);"></div>
+          <div class="news-cat">سرمایه‌گذاری</div>
+          <span style="font-size:44px;position:relative;z-index:1;">📈</span>
+        </div>
+        <div class="news-body">
+          <div class="news-meta"><span>📅 ۵ دی ۱۴۰۲</span><span>👁 ۳,۵۱۰</span></div>
+          <div class="news-title">صندوق سرمایه‌گذاری شاهکار رشد ۳۵٪ را ثبت کرد</div>
+          <div class="news-excerpt">صندوق سرمایه‌گذاری مشترک بانک شاهکار در ۶ ماه گذشته بازدهی ۳۵ درصدی...</div>
+          <a href="#" class="news-read">ادامه مطلب ›</a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px;"><button class="btn btn-outline">مشاهده همه اخبار</button></div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-badge">💬 نظرات</div>
+      <h2 class="section-title">مشتریان ما چه می‌گویند؟</h2>
+      <p class="section-sub">رضایت مشتریان، بزرگ‌ترین افتخار بانک شاهکار است</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">«اپلیکیشن همراه بانک شاهکار واقعاً عالیه! انتقال پول در کمتر از ۵ ثانیه انجام میشه و رابط کاربری خیلی راحته.»</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,var(--primary-light),var(--primary));">م</div>
+          <div class="testimonial-info"><div class="name">محمد رضایی</div><div class="role">مدیر شرکت فناوری</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">«وام ازدواج خودم رو در کمتر از یک هفته از طریق اینترنت‌بانک دریافت کردم. فرایند خیلی سریع و شفاف بود.»</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#c8a84b,#e8c96a);color:var(--primary-dark);">س</div>
+          <div class="testimonial-info"><div class="name">سارا محمدی</div><div class="role">معلم</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">«خدمات ارزی بانک شاهکار برای کسب‌وکار بین‌المللی ما بسیار مفید بوده. حواله‌های ارزی با کمترین کارمزد انجام میشه.»</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#059669,#10b981);">ع</div>
+          <div class="testimonial-info"><div class="name">علی اکبری</div><div class="role">بازرگان بین‌الملل</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <h2 class="reveal">همین امروز حساب باز کنید</h2>
+      <p class="reveal reveal-delay-1">افتتاح حساب آنلاین، رایگان و در کمتر از ۵ دقیقه. بدون نیاز به مراجعه حضوری.</p>
+      <div class="cta-actions reveal reveal-delay-2">
+        <button class="btn btn-gold" onclick="showModal('register')">
+          افتتاح حساب رایگان
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="btn" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.3);color:white;" onclick="showModal('login')">
+          ورود به اینترنت بانک
+        </button>
+      </div>
+      <div class="cta-apps reveal reveal-delay-3">
+        <a href="#" class="app-btn">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.31.07 2.22.64 2.98.68 1.14-.23 2.24-.89 3.44-.79 1.46.13 2.56.66 3.26 1.67-2.99 1.78-2.29 5.75.33 6.84-.47 1.29-1.09 2.55-2.01 3.48zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          <div class="app-btn-text"><div class="app-btn-sub">دانلود از</div><div class="app-btn-name">App Store</div></div>
+        </a>
+        <a href="#" class="app-btn">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M3.18 23.76c.31.17.64.24.98.24.35 0 .7-.08 1.04-.26l10.5-5.98L12.38 14.4 3.18 23.76zm-1.82-19.52v15.52l9.5-7.76-9.5-7.76zM19.6 9.51l-2.26-1.3-3.31 2.69 3.31 2.7 2.29-1.31c.65-.37.98-.87.98-1.39s-.35-1.01-1.01-1.39zm-17.24-5l9.22 9.3 3.32-2.7-10.5-5.98a2.17 2.17 0 0 0-2.04-.62z"/></svg>
+          <div class="app-btn-text"><div class="app-btn-sub">دانلود از</div><div class="app-btn-name">Google Play</div></div>
+        </a>
+        <a href="#" class="app-btn">
+          <span style="font-size:24px;">📱</span>
+          <div class="app-btn-text"><div class="app-btn-sub">دانلود از</div><div class="app-btn-name">بازار</div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#" class="footer-logo">
+          <div class="footer-logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--secondary-light)" stroke-width="1.5"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 9l9-6 9 6"/></svg>
+          </div>
+          <div><div class="footer-logo-name">بانک شاهکار</div><div class="footer-logo-sub">SHAHKAR BANK</div></div>
+        </a>
+        <p>بانک شاهکار با بیش از ۳۸ سال سابقه، یکی از پیشگامان صنعت بانکداری ایران است. ما با تعهد به نوآوری، امنیت و خدمات مشتریان، آینده‌ای روشن‌تر برای همه می‌سازیم.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">📷</a>
+          <a href="#" class="social-link">✈️</a>
+          <a href="#" class="social-link">🐦</a>
+          <a href="#" class="social-link">💼</a>
+          <a href="#" class="social-link">▶️</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">خدمات بانکی</div>
+        <ul class="footer-links">
+          <li><a href="#">حساب‌های جاری و پس‌انداز</a></li>
+          <li><a href="#">تسهیلات و وام</a></li>
+          <li><a href="#">کارت‌های اعتباری</a></li>
+          <li><a href="#">سپرده‌گذاری</a></li>
+          <li><a href="#">خدمات ارزی</a></li>
+          <li><a href="#">بیمه و تضمین</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">بانکداری دیجیتال</div>
+        <ul class="footer-links">
+          <li><a href="#">همراه بانک</a></li>
+          <li><a href="#">اینترنت بانک</a></li>
+          <li><a href="#">درگاه پرداخت</a></li>
+          <li><a href="#">کیف پول دیجیتال</a></li>
+          <li><a href="#">رمز پویا</a></li>
+          <li><a href="#">احراز هویت آنلاین</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">تماس با ما</div>
+        <div class="footer-contact">
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l1-1.01a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div><div style="color:white;font-weight:600;">۸۱۰۱۰ (۰۲۱)</div><div style="font-size:11px;margin-top:1px;">مرکز تماس ۲۴/۷</div></div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            info@shahkarbank.ir
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            تهران، خیابان ولیعصر، بالاتر از میرداماد، پلاک ۱۲۳
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            شنبه تا چهارشنبه ۸ تا ۱۶
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© تمامی حقوق این وب‌سایت متعلق به بانک شاهکار می‌باشد | ۱۴۰۲</p>
+      <div class="footer-certificates">
+        <div class="cert-badge"><svg viewBox="0 0 24 24" fill="var(--secondary)"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5L12 1z"/></svg>SSL Secured</div>
+        <div class="cert-badge"><svg viewBox="0 0 24 24" fill="var(--secondary)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>مجاز بانک مرکزی</div>
+        <div class="cert-badge"><svg viewBox="0 0 24 24" fill="var(--secondary)"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>PCI DSS</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- Cookie Banner -->
+<div class="cookie-banner hidden" id="cookieBanner">
+  <div class="cookie-text">🍪 ما از کوکی‌ها برای بهبود تجربه شما استفاده می‌کنیم. با ادامه، موافقت خود را با <a href="#" style="color:var(--secondary-light);">سیاست حریم خصوصی</a> اعلام می‌کنید.</div>
+  <div class="cookie-actions">
+    <button class="btn btn-outline btn-sm" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.75);" onclick="closeCookie()">رد کردن</button>
+    <button class="btn btn-gold btn-sm" onclick="closeCookie()">موافقم</button>
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="modalOverlay" onclick="handleModalClick(event)">
+  <div id="modalBox">
+    <button onclick="closeModal()" style="position:absolute;top:14px;left:14px;background:var(--bg-light);border:none;width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--text-mid);">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// Fix overflow
+document.addEventListener('DOMContentLoaded', function() {
+  document.documentElement.style.overflowX = 'hidden';
+  document.body.style.overflowX = 'hidden';
+});
+
+// Language
+const translations = {
+  fa: { dir: 'rtl', heroTitle: 'بانکداری هوشمند<br><span>با اعتماد و امنیت</span>', heroSub: 'بانک دیجیتال نسل جدید', heroDesc: 'بانک شاهکار با ارائه خدمات جامع بانکداری دیجیتال، اعتبارات، سرمایه‌گذاری و تجارت بین‌الملل، شریک مطمئن رشد مالی شما در هر قدم از زندگی است.', logoName: 'بانک شاهکار', ctaTitle: 'همین امروز حساب باز کنید' },
+  en: { dir: 'ltr', heroTitle: 'Smart Banking<br><span>Trusted & Secure</span>', heroSub: 'Next-Gen Digital Banking', heroDesc: 'Shahkar Bank offers comprehensive digital banking, credit, investment, and international trade services — your trusted financial partner at every step.', logoName: 'Shahkar Bank', ctaTitle: 'Open Your Account Today' },
+  ar: { dir: 'rtl', heroTitle: 'الخدمات المصرفية الذكية<br><span>بثقة وأمان</span>', heroSub: 'البنك الرقمي للجيل القادم', heroDesc: 'يقدم بنك شاهكار خدمات مصرفية شاملة واستثمارية وتجارة دولية.', logoName: 'بنك شاهكار', ctaTitle: 'افتح حسابك اليوم' }
+};
+
+function switchLang(lang, e) {
+  if (e) e.stopPropagation();
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  if (e && e.target) e.target.classList.add('active');
+  const t = translations[lang];
+  document.documentElement.setAttribute('dir', t.dir);
+  document.body.className = lang === 'en' ? 'en' : '';
+  const h1 = document.querySelector('.hero h1');
+  if (h1) h1.innerHTML = t.heroTitle;
+  const badge = document.querySelector('.hero .hero-badge span');
+  if (badge) badge.textContent = t.heroSub;
+  const desc = document.querySelector('.hero p');
+  if (desc) desc.textContent = t.heroDesc;
+  document.querySelectorAll('.logo-name').forEach(el => el.textContent = t.logoName);
+  const cta = document.querySelector('.cta-inner h2');
+  if (cta) cta.textContent = t.ctaTitle;
+}
+
+// Scroll
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('mainHeader');
+  const backTop = document.getElementById('backToTop');
+  if (window.scrollY > 80) {
+    header && header.classList.add('scrolled');
+    backTop && backTop.classList.add('visible');
+  } else {
+    header && header.classList.remove('scrolled');
+    backTop && backTop.classList.remove('visible');
+  }
+}, { passive: true });
+
+// Reveal
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Mobile Menu
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+function closeMobileMenuOutside(e) {
+  if (e.target === document.getElementById('mobileMenu')) {
+    toggleMobileMenu();
+  }
+}
+
+// Calc
+function updateTerm(val) {
+  const el = document.getElementById('termVal');
+  if (el) el.textContent = val;
+  calcLoan();
+}
+function calcLoan() {
+  const amountEl = document.getElementById('loanAmount');
+  const termEl = document.getElementById('loanTerm');
+  if (!amountEl || !termEl) return;
+  const amount = parseFloat(amountEl.value) || 500000000;
+  const term = parseInt(termEl.value) || 36;
+  const rate = 24 / 100 / 12;
+  let monthly;
+  if (rate === 0) { monthly = amount / term; }
+  else { monthly = amount * rate * Math.pow(1 + rate, term) / (Math.pow(1 + rate, term) - 1); }
+  const total = monthly * term;
+  const interest = total - amount;
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('monthlyPayment', formatNum(Math.round(monthly)));
+  set('calcPrincipal', formatNum(amount) + ' تومان');
+  set('calcInterest', formatNum(Math.round(interest)) + ' تومان');
+  set('calcTotal', formatNum(Math.round(total)) + ' تومان');
+  set('calcTerm', term + ' ماه');
+}
+function formatNum(n) {
+  try { return n.toLocaleString('fa-IR'); } catch(e) { return n.toLocaleString(); }
+}
+function switchCalc(btn) {
+  document.querySelectorAll('.calc-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  calcLoan();
+}
+
+// Cookie
+function closeCookie() {
+  const el = document.getElementById('cookieBanner');
+  if (el) el.classList.add('hidden');
+}
+setTimeout(() => {
+  const el = document.getElementById('cookieBanner');
+  if (el) el.classList.remove('hidden');
+}, 2000);
+
+// Modal
+const modalContents = {
+  login: `<div style="text-align:center;margin-bottom:22px;"><div style="font-size:38px;margin-bottom:7px;">🏦</div><h2 style="font-size:21px;font-weight:800;color:var(--primary-dark);margin-bottom:4px;">ورود به اینترنت‌بانک</h2><p style="font-size:13px;color:var(--text-light);">لطفاً اطلاعات ورود خود را وارد کنید</p></div><div style="display:flex;flex-direction:column;gap:15px;"><div class="form-group"><label class="form-label">شماره حساب / شماره ملی</label><input type="text" class="form-input" placeholder="شماره حساب را وارد کنید"></div><div class="form-group"><label class="form-label">رمز عبور</label><input type="password" class="form-input" placeholder="رمز عبور اینترنت بانک"></div><button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="alert('به زودی...')">ورود به حساب</button><div style="text-align:center;"><a href="#" style="font-size:13px;color:var(--primary-light);">رمز عبور را فراموش کرده‌ام</a></div><div style="border-top:1px solid var(--border);padding-top:14px;text-align:center;"><p style="font-size:13px;color:var(--text-light);">حساب ندارید؟ <a href="#" style="color:var(--primary-light);font-weight:600;" onclick="showModal('register')">افتتاح حساب</a></p></div></div>`,
+  register: `<div style="text-align:center;margin-bottom:22px;"><div style="font-size:38px;margin-bottom:7px;">🎉</div><h2 style="font-size:21px;font-weight:800;color:var(--primary-dark);margin-bottom:4px;">افتتاح حساب آنلاین</h2><p style="font-size:13px;color:var(--text-light);">رایگان و در کمتر از ۵ دقیقه</p></div><div style="display:flex;flex-direction:column;gap:14px;"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div class="form-group"><label class="form-label">نام</label><input type="text" class="form-input" placeholder="نام"></div><div class="form-group"><label class="form-label">نام خانوادگی</label><input type="text" class="form-input" placeholder="نام خانوادگی"></div></div><div class="form-group"><label class="form-label">کد ملی</label><input type="text" class="form-input" placeholder="۱۰ رقم"></div><div class="form-group"><label class="form-label">شماره موبایل</label><input type="tel" class="form-input" placeholder="09xx"></div><div class="form-group"><label class="form-label">نوع حساب</label><select class="form-select"><option>حساب پس‌انداز</option><option>حساب جاری</option><option>حساب سپرده‌گذاری</option><option>حساب تجاری</option></select></div><button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="alert('درخواست شما ثبت شد!')">ثبت درخواست</button></div>`,
+  loan: `<div style="text-align:center;margin-bottom:22px;"><div style="font-size:38px;margin-bottom:7px;">💰</div><h2 style="font-size:21px;font-weight:800;color:var(--primary-dark);margin-bottom:4px;">درخواست تسهیلات</h2><p style="font-size:13px;color:var(--text-light);">فرم اولیه درخواست وام</p></div><div style="display:flex;flex-direction:column;gap:14px;"><div class="form-group"><label class="form-label">نوع تسهیلات</label><select class="form-select"><option>وام مصرفی</option><option>وام ازدواج</option><option>وام مسکن</option><option>وام خودرو</option><option>وام کسب‌وکار</option></select></div><div class="form-group"><label class="form-label">مبلغ درخواستی (تومان)</label><input type="number" class="form-input" placeholder="مبلغ مورد نیاز"></div><div class="form-group"><label class="form-label">شماره موبایل</label><input type="tel" class="form-input" placeholder="09xx"></div><button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="alert('درخواست شما ثبت شد.')">ثبت درخواست</button></div>`
+};
+
+function showModal(type) {
+  const overlay = document.getElementById('modalOverlay');
+  const content = document.getElementById('modalContent');
+  if (!overlay || !content) return;
+  content.innerHTML = modalContents[type] || modalContents.login;
+  overlay.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  const overlay = document.getElementById('modalOverlay');
+  if (overlay) overlay.style.display = 'none';
+  document.body.style.overflow = '';
+}
+function handleModalClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+// Branch
+function selectBranch(el) {
+  document.querySelectorAll('.branch-item').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Accessibility
+let fontSize = 16;
+function changeFontSize(delta) {
+  fontSize = Math.min(22, Math.max(12, fontSize + delta));
+  document.body.style.fontSize = fontSize + 'px';
+}
+let highContrast = false;
+function toggleContrast() {
+  highContrast = !highContrast;
+  document.body.style.filter = highContrast ? 'contrast(1.4) brightness(0.9)' : '';
+}
+
+// Init
+calcLoan();
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) el.classList.add('visible');
+    });
+  }, 150);
+});
+</script>
+</body>
+</html>

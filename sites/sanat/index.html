@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شرکت فنی و مهندسی ایده پردازان آناهیتا</title>
+
+  <link rel="preload" href="assets/images/hero.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <link rel="stylesheet" href="assets/css/aos.css" />
+  <script src="assets/js/aos.js"></script>
+
+  <style>
+    /* ===== BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --secondary: #0d9488;
+      --secondary-light: #14b8a6;
+      --accent: #06b6d4;
+      --bg-light: #f0f4f8;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: rgba(30,64,175,0.12);
+    }
+
+    .dark {
+      --bg-light: #0f172a;
+      --bg-card: #1e293b;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: rgba(148,163,184,0.1);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      transition: background-color 0.4s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #1e40af, #0d9488); border-radius: 10px; }
+
+    /* ===== ANIMATED GRADIENT BG ===== */
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33%       { transform: translateY(-18px) rotate(2deg); }
+      66%       { transform: translateY(-8px) rotate(-2deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33%       { transform: translateY(14px) rotate(-3deg); }
+      66%       { transform: translateY(6px) rotate(3deg); }
+    }
+
+    @keyframes pulse-ring {
+      0%   { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes borderGlow {
+      0%, 100% { box-shadow: 0 0 5px rgba(59,130,246,0.3); }
+      50%       { box-shadow: 0 0 20px rgba(59,130,246,0.7), 0 0 40px rgba(13,148,136,0.3); }
+    }
+
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes particleFloat {
+      0%   { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(-10vh) translateX(80px) scale(1); opacity: 0; }
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero-bg {
+      background: linear-gradient(-45deg, #0f172a, #1e3a5f, #0f3460, #1a1a4e, #0c2461, #1e40af, #065f46);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(59,130,246,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 20%, rgba(13,148,136,0.12) 0%, transparent 50%),
+                  radial-gradient(ellipse at 80% 80%, rgba(6,182,212,0.1) 0%, transparent 50%);
+    }
+
+    /* ===== GRID PATTERN ===== */
+    .grid-pattern {
+      background-image:
+        linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    /* ===== GLASSMORPHISM ===== */
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .glass-header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(30,64,175,0.1);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+      transition: all 0.4s ease;
+    }
+
+    .dark .glass-header {
+      background: rgba(15, 23, 42, 0.88);
+      border-bottom: 1px solid rgba(148,163,184,0.08);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+
+    /* ===== LOGO ===== */
+    .logo-icon {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, #1e40af, #0d9488);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: white;
+      box-shadow: 0 4px 15px rgba(30,64,175,0.4);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-icon::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+      animation: shimmer 3s infinite;
+    }
+
+    /* ===== NAV LINKS ===== */
+    .nav-link {
+      position: relative;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 6px 4px;
+      transition: color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #0d9488, #1e40af);
+      border-radius: 2px;
+      transition: width 0.35s ease;
+    }
+
+    .nav-link:hover { color: #1e40af; }
+    .nav-link:hover::after { width: 100%; }
+    .dark .nav-link:hover { color: #60a5fa; }
+    .dark .nav-link::after { background: linear-gradient(90deg, #14b8a6, #60a5fa); }
+
+    /* ===== THEME TOGGLE ===== */
+    .theme-toggle {
+      width: 52px;
+      height: 28px;
+      background: linear-gradient(135deg, #1e40af, #0d9488);
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      outline: none;
+      box-shadow: 0 2px 10px rgba(30,64,175,0.3);
+    }
+
+    .theme-toggle-knob {
+      width: 22px;
+      height: 22px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      transition: all 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .dark .theme-toggle-knob {
+      right: auto;
+      left: 3px;
+      background: #0f172a;
+      color: #fbbf24;
+    }
+
+    /* ===== HAMBURGER ===== */
+    .hamburger-line {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-main);
+      border-radius: 2px;
+      transition: all 0.35s ease;
+    }
+
+    .hamburger.open .hamburger-line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.open .hamburger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open .hamburger-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1), opacity 0.35s ease;
+      opacity: 0;
+    }
+
+    .mobile-menu.open { max-height: 400px; opacity: 1; }
+
+    /* ===== HERO TEXT ===== */
+    .hero-gradient-text {
+      background: linear-gradient(135deg, #60a5fa 0%, #34d399 40%, #06b6d4 70%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% auto;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* ===== CTA BUTTONS ===== */
+    .btn-primary {
+      background: linear-gradient(135deg, #1e40af 0%, #0d9488 100%);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 25px rgba(30,64,175,0.4);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #2563eb 0%, #0f766e 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(30,64,175,0.5); }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-primary i { position: relative; z-index: 1; }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      padding: 13px 32px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 2px solid rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.8);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    /* ===== FLOATING SHAPES ===== */
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.06;
+      background: radial-gradient(circle, #60a5fa, transparent);
+    }
+
+    .shape-1 { width: 500px; height: 500px; top: -150px; left: -100px; animation: float 8s ease-in-out infinite; }
+    .shape-2 { width: 350px; height: 350px; bottom: -80px; right: -80px; animation: floatReverse 10s ease-in-out infinite; background: radial-gradient(circle, #34d399, transparent); }
+    .shape-3 { width: 200px; height: 200px; top: 40%; left: 50%; animation: float 6s ease-in-out infinite 2s; background: radial-gradient(circle, #a78bfa, transparent); }
+
+    /* ===== TECH ORBIT ===== */
+    .orbit-container {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      margin: 0 auto;
+    }
+
+    .orbit-center {
+      width: 110px;
+      height: 110px;
+      background: linear-gradient(135deg, #1e40af, #0d9488);
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      color: white;
+      box-shadow: 0 0 0 0 rgba(30,64,175,0.4);
+      animation: borderGlow 3s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      border: 1px solid rgba(59,130,246,0.2);
+      transform: translate(-50%, -50%);
+    }
+
+    .orbit-ring-1 { width: 180px; height: 180px; animation: rotateSlow 8s linear infinite; }
+    .orbit-ring-2 { width: 260px; height: 260px; animation: rotateSlow 14s linear infinite reverse; }
+    .orbit-ring-3 { width: 320px; height: 320px; animation: rotateSlow 20s linear infinite; border-color: rgba(13,148,136,0.15); }
+
+    .orbit-dot {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      border-radius: 50%;
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .orbit-ring-1 .orbit-dot { top: -19px; left: calc(50% - 19px); }
+    .orbit-ring-2 .orbit-dot { bottom: -19px; left: calc(50% - 19px); }
+    .orbit-ring-3 .orbit-dot { top: -19px; left: calc(50% - 19px); }
+
+    /* ===== SERVICES SECTION ===== */
+    .section-title-line {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #1e40af, #0d9488);
+      border-radius: 2px;
+      margin: 0 auto 12px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--c1), var(--c2));
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, var(--c1), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      transform: scale(0.5);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 60px rgba(30,64,175,0.15), 0 8px 25px rgba(0,0,0,0.08);
+      border-color: rgba(30,64,175,0.25);
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover::after { opacity: 0.04; transform: scale(1); }
+
+    .service-icon-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 20px;
+      transition: all 0.4s ease;
+      position: relative;
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      color: white;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .service-card:hover .service-icon-wrap {
+      transform: scale(1.1) rotate(-5deg);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    /* ===== STATS SECTION ===== */
+    .stats-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #0f3460 70%, #065f46 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(13,148,136,0.1) 0%, transparent 50%);
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 32px 20px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--c1, #1e40af), var(--c2, #0d9488));
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,0.09);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .stat-number {
+      font-size: 3.2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .feature-item:hover {
+      transform: translateX(-6px);
+      box-shadow: 0 8px 25px rgba(30,64,175,0.12);
+      border-color: rgba(30,64,175,0.25);
+    }
+
+    /* ===== TESTIMONIAL / TRUST SECTION ===== */
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+
+    .trust-badge:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(30,64,175,0.1);
+      border-color: rgba(30,64,175,0.2);
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(30,64,175,0.04);
+      border: 1px solid rgba(30,64,175,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .dark .contact-info-item {
+      background: rgba(59,130,246,0.06);
+      border-color: rgba(59,130,246,0.1);
+    }
+
+    .contact-info-item:hover {
+      background: rgba(30,64,175,0.08);
+      transform: translateX(-4px);
+    }
+
+    /* ===== FORM INPUTS ===== */
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus {
+      border-color: #1e40af;
+      box-shadow: 0 0 0 4px rgba(30,64,175,0.1);
+    }
+
+    .dark .form-input {
+      background: #0f172a;
+      border-color: rgba(148,163,184,0.15);
+    }
+
+    .dark .form-input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.12);
+    }
+
+    .form-input::placeholder { color: var(--text-muted); }
+
+    /* ===== FOOTER ===== */
+    .footer-bg {
+      background: linear-gradient(180deg, #0f172a 0%, #0a1020 100%);
+    }
+
+    .footer-link {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-link:hover { color: #60a5fa; }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #94a3b8;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-4px);
+      color: white;
+    }
+
+    .social-btn.linkedin:hover { background: #0077b5; border-color: #0077b5; box-shadow: 0 6px 20px rgba(0,119,181,0.4); }
+    .social-btn.instagram:hover { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); border-color: transparent; box-shadow: 0 6px 20px rgba(220,39,67,0.4); }
+    .social-btn.telegram:hover { background: #0088cc; border-color: #0088cc; box-shadow: 0 6px 20px rgba(0,136,204,0.4); }
+    .social-btn.whatsapp:hover { background: #25D366; border-color: #25D366; box-shadow: 0 6px 20px rgba(37,211,102,0.4); }
+
+    /* ===== PARTICLES ===== */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.8), transparent);
+      animation: particleFloat linear infinite;
+    }
+
+    /* ===== BACK TO TOP ===== */
+    .back-top {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #1e40af, #0d9488);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.35s ease;
+      box-shadow: 0 6px 20px rgba(30,64,175,0.4);
+      border: none;
+      outline: none;
+    }
+
+    .back-top.visible { opacity: 1; transform: translateY(0); }
+    .back-top:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(30,64,175,0.5); }
+
+    /* ===== SECTION BG ALTERNATION ===== */
+    .section-alt {
+      background-color: rgba(30,64,175,0.03);
+    }
+
+    .dark .section-alt {
+      background-color: rgba(255,255,255,0.02);
+    }
+
+    /* ===== DIVIDER ===== */
+    .gradient-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(30,64,175,0.3), rgba(13,148,136,0.3), transparent);
+    }
+
+    /* ===== PROGRESS BAR (top of page) ===== */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #1e40af, #0d9488, #06b6d4);
+      z-index: 10000;
+      transform-origin: right;
+      transform: scaleX(0);
+      transition: transform 0.1s linear;
+    }
+
+    .photo-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .service-photo { height: 168px; margin: -36px -28px 18px; overflow: hidden; }
+    .trust-photo { width: 56px; height: 56px; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
+    .feat-photo { width: 56px; height: 56px; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
+    .hero-bg-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: .38; pointer-events: none;
+    }
+    .hero-collage { display: grid; grid-template-columns: 1.15fr .85fr; gap: 10px; width: 100%; max-width: 540px; }
+    .hero-collage img { width: 100%; object-fit: cover; border-radius: 18px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+    .hero-collage .tall { height: 280px; grid-row: span 2; }
+    .hero-collage .short { height: 135px; }
+    .logo-icon { padding: 0; overflow: hidden; }
+    .logo-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .css-arrow { display: inline-block; width: .55rem; height: .55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(135deg); }
+    .works-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; }
+    .works-grid figure { margin: 0; border-radius: 18px; overflow: hidden; position: relative; min-height: 160px; }
+    .works-grid img { width: 100%; height: 100%; object-fit: cover; min-height: 160px; }
+    .works-grid figcaption {
+      position: absolute; inset-inline: 0; bottom: 0; padding: 10px 14px;
+      background: linear-gradient(transparent, rgba(15,23,42,.75)); color: #fff; font-size: 13px; font-weight: 700;
+    }
+    @media (max-width: 768px) {
+      .works-grid, .hero-collage { grid-template-columns: 1fr 1fr; }
+      .hero-collage .tall { grid-row: auto; height: 180px; }
+    }
+
+    /* ===== HERO IMAGE CARD ===== */
+    .hero-img-card {
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hero-img-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.85;
+      transition: opacity 0.3s;
+    }
+
+    .hero-img-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(30,64,175,0.3), rgba(13,148,136,0.2));
+    }
+
+    /* ===== BADGE ===== */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: rgba(59,130,246,0.15);
+      border: 1px solid rgba(59,130,246,0.3);
+      border-radius: 40px;
+      color: #93c5fd;
+      font-size: 0.82rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      margin-bottom: 20px;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: #34d399;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .hero-badge-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: rgba(52,211,153,0.4);
+      animation: pulse-ring 1.5s ease-out infinite;
+    }
+
+    /* ===== RESPONSIVE ADJUSTMENTS ===== */
+    @media (max-width: 768px) {
+      .orbit-container { width: 240px; height: 240px; }
+      .orbit-center { width: 80px; height: 80px; font-size: 30px; }
+      .orbit-ring-1 { width: 130px; height: 130px; }
+      .orbit-ring-2 { width: 195px; height: 195px; }
+      .orbit-ring-3 { width: 240px; height: 240px; }
+      .stat-number { font-size: 2.4rem; }
+    }
+
+    /* ===== SECTION LABEL ===== */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(30,64,175,0.08);
+      border: 1px solid rgba(30,64,175,0.15);
+      border-radius: 40px;
+      color: #1e40af;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+    }
+
+    .dark .section-label {
+      background: rgba(59,130,246,0.1);
+      border-color: rgba(59,130,246,0.2);
+      color: #60a5fa;
+    }
+
+    /* ===== ANIMATED UNDERLINE HEADING ===== */
+    .underline-gradient {
+      position: relative;
+      display: inline-block;
+    }
+
+    .underline-gradient::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #1e40af, #0d9488);
+      border-radius: 2px;
+    }
+
+    /* ===== PROCESS STEP ===== */
+    .process-step {
+      position: relative;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .process-step::after {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: -50%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(30,64,175,0.3), transparent);
+    }
+
+    .process-step:first-child::after { display: none; }
+
+    /* ===== number counter animation ==== */
+    .counter-animated { display: inline-block; }
+  </style>
+</head>
+<body class="light">
+
+  <!-- Progress Bar -->
+  <div id="progress-bar"></div>
+
+  <!-- Back to Top -->
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="بازگشت به بالا">↑</button>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="glass-header fixed top-0 right-0 left-0 z-50" id="main-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[70px]">
+
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-3 group text-decoration-none" style="text-decoration:none;">
+          <div class="logo-icon">
+            <img src="assets/images/plc.webp" alt="آناهیتا" width="46" height="46">
+          </div>
+          <div class="hidden sm:block">
+            <div class="font-black text-[15px] leading-tight" style="color:var(--text-main);">ایده پردازان آناهیتا</div>
+            <div class="text-[10px] font-medium" style="color:var(--text-muted);">شرکت فنی و مهندسی</div>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-8">
+          <a href="#home" class="nav-link">خانه</a>
+          <a href="#services" class="nav-link">خدمات</a>
+          <a href="#about" class="nav-link">درباره ما</a>
+          <a href="#stats" class="nav-link">آمار</a>
+          <a href="#contact" class="nav-link">تماس</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-3">
+          <!-- CTA Button Desktop -->
+          <a href="#contact" class="hidden lg:inline-flex btn-primary text-sm" style="padding:10px 22px; border-radius:10px; font-size:0.85rem;">
+            <span>مشاوره رایگان</span>
+            <span class="css-arrow"></span>
+          </a>
+
+          <!-- Theme Toggle -->
+          <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+            <div class="theme-toggle-knob" id="themeKnob">
+              <span id="themeIcon">☀</span>
+            </div>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button class="hamburger lg:hidden flex flex-col gap-[6px] p-2" id="hamburger" aria-label="منوی موبایل">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu lg:hidden" id="mobileMenu">
+      <div class="glass-header border-t border-opacity-10" style="border-top: 1px solid var(--border);">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
+          <a href="#home" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all hover:bg-blue-50 dark:hover:bg-blue-900/20" style="color:var(--text-main);" onclick="closeMobileMenu()">خانه</a>
+          <a href="#services" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all hover:bg-blue-50 dark:hover:bg-blue-900/20" style="color:var(--text-main);" onclick="closeMobileMenu()">خدمات</a>
+          <a href="#about" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all hover:bg-blue-50 dark:hover:bg-blue-900/20" style="color:var(--text-main);" onclick="closeMobileMenu()">درباره ما</a>
+          <a href="#stats" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all hover:bg-blue-50 dark:hover:bg-blue-900/20" style="color:var(--text-main);" onclick="closeMobileMenu()">آمار و دستاوردها</a>
+          <a href="#contact" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all hover:bg-blue-50 dark:hover:bg-blue-900/20" style="color:var(--text-main);" onclick="closeMobileMenu()">تماس با ما</a>
+          <div class="pt-2 pb-1">
+            <a href="#contact" class="btn-primary w-full justify-center text-sm" onclick="closeMobileMenu()">
+              <span>مشاوره رایگان دریافت کنید</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section id="home" class="hero-bg grid-pattern min-h-screen flex items-center pt-[70px] relative">
+    <img class="hero-bg-img" src="assets/images/hero.webp" alt="" width="1400" height="934" decoding="async">
+
+    <!-- Floating Shapes -->
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+
+    <!-- Particles -->
+    <div id="particles-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 lg:py-24 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+        <!-- Hero Text -->
+        <div data-aos="fade-right" data-aos-duration="900">
+
+          <!-- Badge -->
+          <div class="hero-badge">
+            <div class="hero-badge-dot"></div>
+            پیشرو در مهندسی و فناوری ایران
+          </div>
+
+          <!-- Headline -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6 text-white">
+            آینده‌ای
+            <span class="hero-gradient-text block mt-1">هوشمندتر</span>
+            با مهندسی
+            <br class="hidden sm:block" />
+            <span class="text-white">نوین</span>
+          </h1>
+
+          <p class="text-blue-100/80 text-base sm:text-lg leading-8 mb-8 max-w-xl font-light">
+            ارائه‌دهنده راهکارهای پیشرفته در اتوماسیون صنعتی، امنیت شبکه، توسعه نرم‌افزار و مهندسی یکپارچه — با بیش از یک دهه تجربه موفق در صنعت.
+          </p>
+
+          <!-- Buttons -->
+          <div class="flex flex-wrap gap-4 mb-10">
+            <a href="#services" class="btn-primary">
+              <span>مشاهده خدمات</span>
+            </a>
+            <a href="#contact" class="btn-secondary">
+              <span>تماس با ما</span>
+            </a>
+          </div>
+
+          <!-- Mini Stats -->
+          <div class="flex flex-wrap gap-6">
+            <div class="flex items-center gap-3">
+              <img src="assets/images/robot.webp" alt="" class="w-12 h-12 rounded-xl object-cover" width="48" height="48">
+              <div>
+                <div class="text-white font-bold text-lg leading-none">+۱۵۰</div>
+                <div class="text-blue-200/70 text-xs mt-0.5">پروژه موفق</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <img src="assets/images/control.webp" alt="" class="w-12 h-12 rounded-xl object-cover" width="48" height="48">
+              <div>
+                <div class="text-white font-bold text-lg leading-none">+۱۰</div>
+                <div class="text-blue-200/70 text-xs mt-0.5">سال تجربه</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <img src="assets/images/team.webp" alt="" class="w-12 h-12 rounded-xl object-cover" width="48" height="48">
+              <div>
+                <div class="text-white font-bold text-lg leading-none">+۸۰</div>
+                <div class="text-blue-200/70 text-xs mt-0.5">کارشناس متخصص</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual: Orbit + Image -->
+        <div class="flex flex-col items-center gap-6" data-aos="fade-left" data-aos-duration="900" data-aos-delay="200">
+          <div class="hero-collage">
+            <img class="tall" src="assets/images/control.webp" width="1400" height="934" alt="اتاق کنترل صنعتی">
+            <img class="short" src="assets/images/robot.webp" width="1400" height="934" alt="ربات خط تولید">
+            <img class="short" src="assets/images/plc.webp" width="1400" height="934" alt="تابلو PLC">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Wave -->
+    <div class="absolute bottom-0 left-0 right-0">
+      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full" style="display:block;">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="var(--bg-light)" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICES SECTION ===================== -->
+  <section id="services" class="py-20 lg:py-28" style="background:var(--bg-light);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center mb-14" data-aos="fade-up">
+        <div class="section-label mx-auto">حوزه‌های تخصصی ما</div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4" style="color:var(--text-main);">
+          خدمات <span class="underline-gradient" style="color:#1e40af;">تخصصی</span> ما
+        </h2>
+        <p class="text-base sm:text-lg max-w-2xl mx-auto leading-7" style="color:var(--text-muted);">
+          ما با ترکیب دانش مهندسی و فناوری روز، راهکارهایی ارائه می‌دهیم که کسب‌وکار شما را متحول می‌کند
+        </p>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+        <!-- Card 1: Software & IT -->
+        <div class="service-card" style="--c1:#1e40af;--c2:#3b82f6;" data-aos="fade-up" data-aos-delay="0">
+          <div class="service-photo"><img src="assets/images/software.webp" alt="توسعه نرم‌افزار" class="photo-cover" width="1400" height="934" loading="lazy"></div>
+          <h3 class="text-xl font-bold mb-3" style="color:var(--text-main);">توسعه نرم‌افزار و IT</h3>
+          <p class="text-sm leading-7 mb-5" style="color:var(--text-muted);">
+            طراحی و توسعه اپلیکیشن‌های تخصصی، سیستم‌های مدیریت سازمانی، API‌های پیشرفته و راهکارهای نرم‌افزاری مبتنی بر هوش مصنوعی.
+          </p>
+          <ul class="space-y-2 text-xs" style="color:var(--text-muted);">
+            <li class="flex items-center gap-2">توسعه اپلیکیشن موبایل</li>
+            <li class="flex items-center gap-2">سیستم‌های ERP و CRM</li>
+            <li class="flex items-center gap-2">یکپارچه‌سازی هوش مصنوعی</li>
+          </ul>
+          <div class="mt-6 text-blue-600 dark:text-blue-400 text-sm font-semibold">جزئیات خدمات</div>
+        </div>
+
+        <!-- Card 2: Industrial Automation -->
+        <div class="service-card" style="--c1:#0d9488;--c2:#14b8a6;" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-photo"><img src="assets/images/robot.webp" alt="اتوماسیون صنعتی" class="photo-cover" width="1400" height="934" loading="lazy"></div>
+          <h3 class="text-xl font-bold mb-3" style="color:var(--text-main);">اتوماسیون صنعتی</h3>
+          <p class="text-sm leading-7 mb-5" style="color:var(--text-muted);">
+            پیاده‌سازی سیستم‌های کنترل SCADA، PLC و DCS، طراحی خطوط تولید هوشمند و یکپارچه‌سازی رباتیک با فرآیندهای صنعتی.
+          </p>
+          <ul class="space-y-2 text-xs" style="color:var(--text-muted);">
+            <li class="flex items-center gap-2">برنامه‌نویسی PLC و SCADA</li>
+            <li class="flex items-center gap-2">یکپارچه‌سازی رباتیک</li>
+            <li class="flex items-center gap-2">نظارت و کنترل هوشمند</li>
+          </ul>
+          <div class="mt-6 text-teal-600 dark:text-teal-400 text-sm font-semibold">جزئیات خدمات</div>
+        </div>
+
+        <!-- Card 3: Network & Security -->
+        <div class="service-card" style="--c1:#7c3aed;--c2:#a78bfa;" data-aos="fade-up" data-aos-delay="200">
+          <div class="service-photo"><img src="assets/images/network.webp" alt="شبکه و امنیت" class="photo-cover" width="1400" height="934" loading="lazy"></div>
+          <h3 class="text-xl font-bold mb-3" style="color:var(--text-main);">شبکه و امنیت داده</h3>
+          <p class="text-sm leading-7 mb-5" style="color:var(--text-muted);">
+            طراحی و پیاده‌سازی زیرساخت‌های شبکه سازمانی، امنیت سایبری، SOC، فایروال پیشرفته و راهکارهای رمزگذاری داده.
+          </p>
+          <ul class="space-y-2 text-xs" style="color:var(--text-muted);">
+            <li class="flex items-center gap-2">طراحی شبکه سازمانی</li>
+            <li class="flex items-center gap-2">امنیت سایبری و SOC</li>
+            <li class="flex items-center gap-2">آزمون نفوذ و ممیزی</li>
+          </ul>
+          <div class="mt-6 text-purple-600 dark:text-purple-400 text-sm font-semibold">جزئیات خدمات</div>
+        </div>
+
+        <!-- Card 4: Supply & Commerce -->
+        <div class="service-card" style="--c1:#d97706;--c2:#f59e0b;" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-photo"><img src="assets/images/warehouse.webp" alt="تامین تجهیزات" class="photo-cover" width="1400" height="934" loading="lazy"></div>
+          <h3 class="text-xl font-bold mb-3" style="color:var(--text-main);">تامین و بازرگانی</h3>
+          <p class="text-sm leading-7 mb-5" style="color:var(--text-muted);">
+            تامین تجهیزات صنعتی، الکترونیکی و فناوری از معتبرترین برندهای جهانی با گارانتی اصالت، خدمات پس از فروش و مشاوره تخصصی.
+          </p>
+          <ul class="space-y-2 text-xs" style="color:var(--text-muted);">
+            <li class="flex items-center gap-2">واردات مستقیم تجهیزات</li>
+            <li class="flex items-center gap-2">قطعات صنعتی و الکترونیک</li>
+            <li class="flex items-center gap-2">خدمات پس از فروش</li>
+          </ul>
+          <div class="mt-6 text-amber-600 dark:text-amber-400 text-sm font-semibold">جزئیات خدمات</div>
+        </div>
+
+        <!-- Card 5: Design & Engineering -->
+        <div class="service-card sm:col-span-2 lg:col-span-1" style="--c1:#0891b2;--c2:#06b6d4;" data-aos="fade-up" data-aos-delay="200">
+          <div class="service-photo"><img src="assets/images/cad.webp" alt="طراحی مهندسی" class="photo-cover" width="1400" height="934" loading="lazy"></div>
+          <h3 class="text-xl font-bold mb-3" style="color:var(--text-main);">طراحی و مهندسی</h3>
+          <p class="text-sm leading-7 mb-5" style="color:var(--text-muted);">
+            طراحی سیستم‌های مکانیکی، برقی و کنترلی، مدل‌سازی سه‌بعدی، شبیه‌سازی فرآیند و تهیه مدارک فنی مهندسی سطح بین‌المللی.
+          </p>
+          <ul class="space-y-2 text-xs" style="color:var(--text-muted);">
+            <li class="flex items-center gap-2">مدل‌سازی ۳ بعدی (CAD/CAE)</li>
+            <li class="flex items-center gap-2">طراحی مدارات برقی و کنترل</li>
+            <li class="flex items-center gap-2">مستندات فنی بین‌المللی</li>
+          </ul>
+          <div class="mt-6 text-cyan-600 dark:text-cyan-400 text-sm font-semibold">جزئیات خدمات</div>
+        </div>
+
+        <!-- Card 6: CTA Placeholder -->
+        <div class="service-card flex flex-col p-0 overflow-hidden min-h-[280px]" style="--c1:#1e40af;--c2:#0d9488;" data-aos="fade-up" data-aos-delay="300">
+          <img src="assets/images/office.webp" alt="مشاوره پروژه سفارشی" class="h-36 w-full object-cover" loading="lazy">
+          <div class="p-6 text-center">
+          <h3 class="text-lg font-bold mb-2" style="color:var(--text-main);">پروژه سفارشی</h3>
+          <p class="text-sm mb-5" style="color:var(--text-muted);">نیاز خاصی دارید؟ با تیم ما مشورت کنید</p>
+          <a href="#contact" class="btn-primary" style="padding:10px 24px; font-size:0.85rem; border-radius:10px;">
+            <span>مشاوره بگیرید</span>
+          </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="gradient-divider"></div>
+
+  <section class="py-16 lg:py-20" style="background:var(--bg-light);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10" data-aos="fade-up">
+        <div class="section-label mx-auto">پروژه‌های در حال اجرا</div>
+        <h2 class="text-3xl sm:text-4xl font-black" style="color:var(--text-main);">از کارخانه تا اتاق کنترل</h2>
+      </div>
+      <div class="works-grid" data-aos="fade-up">
+        <figure><img src="assets/images/hero.webp" alt="سالن تولید" loading="lazy"><figcaption>سالن تولید و جرثقیل سقفی</figcaption></figure>
+        <figure><img src="assets/images/control.webp" alt="اتاق کنترل" loading="lazy"><figcaption>اتاق کنترل SCADA</figcaption></figure>
+        <figure><img src="assets/images/warehouse.webp" alt="انبار تجهیزات" loading="lazy"><figcaption>انبار تجهیزات صنعتی</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="gradient-divider"></div>
+
+  <!-- ===================== ABOUT SECTION ===================== -->
+  <section id="about" class="py-20 lg:py-28 section-alt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+        <!-- Left: Image + Badges -->
+        <div class="relative" data-aos="fade-right" data-aos-duration="900">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+            <img
+              src="assets/images/team.webp"
+              alt="تیم مهندسی آناهیتا"
+              class="w-full h-72 sm:h-96 object-cover"
+              width="1400" height="934"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-blue-900/60 via-transparent to-transparent"></div>
+            <div class="absolute bottom-6 right-6 left-6">
+              <div class="glass rounded-2xl p-4 text-white">
+                  <div>
+                    <div class="font-bold text-sm">شرکت برتر مهندسی ۱۴۰۳</div>
+                    <div class="text-blue-200/80 text-xs mt-0.5">دریافت جایزه ملی کیفیت</div>
+                  </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Stat Card -->
+          <div class="absolute -top-5 -left-5 hidden sm:block">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-5 border border-blue-100 dark:border-slate-700">
+              <div class="text-3xl font-black text-blue-700 dark:text-blue-400">+۱۰</div>
+              <div class="text-xs text-gray-500 dark:text-slate-400 mt-1">سال تجربه</div>
+              <div class="flex mt-2 gap-0.5 text-amber-400 text-xs">★★★★★</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Text -->
+        <div data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
+          <div class="section-label">درباره ما</div>
+          <h2 class="text-3xl sm:text-4xl font-black mb-5 leading-snug" style="color:var(--text-main);">
+            یک دهه <span style="color:#1e40af;">تخصص</span> و<br />
+            نوآوری در مهندسی
+          </h2>
+          <p class="leading-8 mb-6 text-sm sm:text-base" style="color:var(--text-muted);">
+            شرکت فنی و مهندسی ایده پردازان آناهیتا با تکیه بر دانش فنی متخصصان خبره، سابقه‌ای درخشان در پیاده‌سازی پروژه‌های پیچیده مهندسی دارد. ما به ارائه راهکارهای جامع، هوشمند و پایدار در حوزه‌های اتوماسیون، نرم‌افزار و امنیت افتخار می‌کنیم.
+          </p>
+
+          <!-- Features -->
+          <div class="space-y-3">
+            <div class="feature-item" data-aos="fade-left" data-aos-delay="200">
+              <div class="feat-photo"><img src="assets/images/team.webp" alt="" class="photo-cover" loading="lazy"></div>
+              <div>
+                <div class="font-bold text-sm mb-0.5" style="color:var(--text-main);">تیم متخصص و خبره</div>
+                <div class="text-xs leading-5" style="color:var(--text-muted);">بیش از ۸۰ کارشناس مهندسی با مدارک بین‌المللی و تجربه عملی</div>
+              </div>
+            </div>
+            <div class="feature-item" data-aos="fade-left" data-aos-delay="300">
+              <div class="feat-photo"><img src="assets/images/plc.webp" alt="" class="photo-cover" loading="lazy"></div>
+              <div>
+                <div class="font-bold text-sm mb-0.5" style="color:var(--text-main);">تضمین کیفیت ISO</div>
+                <div class="text-xs leading-5" style="color:var(--text-muted);">دارای گواهینامه‌های ISO 9001 و ISO 27001 در مدیریت کیفیت و امنیت</div>
+              </div>
+            </div>
+            <div class="feature-item" data-aos="fade-left" data-aos-delay="400">
+              <div class="feat-photo"><img src="assets/images/control.webp" alt="" class="photo-cover" loading="lazy"></div>
+              <div>
+                <div class="font-bold text-sm mb-0.5" style="color:var(--text-main);">پشتیبانی ۲۴/۷</div>
+                <div class="text-xs leading-5" style="color:var(--text-muted);">تیم پشتیبانی فنی آماده در تمام ساعات شبانه‌روز برای رفع هرگونه مشکل</div>
+              </div>
+            </div>
+            <div class="feature-item" data-aos="fade-left" data-aos-delay="500">
+              <div class="feat-photo"><img src="assets/images/warehouse.webp" alt="" class="photo-cover" loading="lazy"></div>
+              <div>
+                <div class="font-bold text-sm mb-0.5" style="color:var(--text-main);">مشارکت استراتژیک</div>
+                <div class="text-xs leading-5" style="color:var(--text-muted);">شراکت با برندهای اروپایی، آمریکایی و آسیایی برای تامین بهترین فناوری</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gradient-divider"></div>
+
+  <!-- ===================== STATS SECTION ===================== -->
+  <section id="stats" class="stats-bg py-20 lg:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Header -->
+      <div class="text-center mb-14" data-aos="fade-up">
+        <div class="section-label mx-auto" style="background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.2);color:#60a5fa;">دستاوردهای ما</div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4">
+          اعداد که <span class="hero-gradient-text">حرف می‌زنند</span>
+        </h2>
+        <p class="text-blue-200/70 max-w-xl mx-auto text-base">
+          عملکرد ما را با واقعیت‌های قابل اندازه‌گیری بسنجید
+        </p>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+        <div class="stat-card" style="--c1:#1e40af;--c2:#3b82f6;" data-aos="zoom-in" data-aos-delay="0">
+          <img src="assets/images/control.webp" alt="" class="w-full h-20 object-cover rounded-xl mb-3">
+          <div class="stat-number" data-target="10">+۱۰</div>
+          <div class="text-blue-200/70 text-sm font-medium">سال تجربه</div>
+        </div>
+        <div class="stat-card" style="--c1:#0d9488;--c2:#14b8a6;" data-aos="zoom-in" data-aos-delay="100">
+          <img src="assets/images/robot.webp" alt="" class="w-full h-20 object-cover rounded-xl mb-3">
+          <div class="stat-number" data-target="150">+۱۵۰</div>
+          <div class="text-blue-200/70 text-sm font-medium">پروژه موفق</div>
+        </div>
+        <div class="stat-card" style="--c1:#7c3aed;--c2:#a78bfa;" data-aos="zoom-in" data-aos-delay="200">
+          <img src="assets/images/team.webp" alt="" class="w-full h-20 object-cover rounded-xl mb-3">
+          <div class="stat-number" data-target="80">+۸۰</div>
+          <div class="text-blue-200/70 text-sm font-medium">متخصص فنی</div>
+        </div>
+        <div class="stat-card" style="--c1:#d97706;--c2:#f59e0b;" data-aos="zoom-in" data-aos-delay="300">
+          <img src="assets/images/office.webp" alt="" class="w-full h-20 object-cover rounded-xl mb-3">
+          <div class="stat-number" data-target="60">+۶۰</div>
+          <div class="text-blue-200/70 text-sm font-medium">کارفرمای راضی</div>
+        </div>
+      </div>
+
+      <!-- Tech Stack / Badges -->
+      <div data-aos="fade-up" data-aos-delay="300">
+        <p class="text-center text-blue-200/50 text-sm mb-6 font-medium">فناوری‌ها و ابزارهای مورد استفاده</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <span class="px-4 py-2 rounded-xl text-xs font-semibold text-blue-300 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default">SCADA</span>
+          <span class="px-4 py-2 rounded-xl text-xs font-semibold text-teal-300 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default">PLC / DCS</span>
+          <span class="px-4 py-2 rounded-xl text-xs font-semibold text-purple-300 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default">Python / AI</span>
+          <span class="px-4 py-2 rounded-xl text-xs font-semibold text-cyan-300 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default">Cisco / Fortinet</span>
+          <span class="px-4 py-2 rounded-xl text-xs font-semibold text-blue-300 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default">React / Vue</span>
+          <span class="px-4 py-2 rounded-xl text-xs font-semibold text-amber-300 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default">AutoCAD / SolidWorks</span>
+          <span class="px-4 py-2 rounded-xl text-xs font-semibold text-green-300 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default">ISO 9001 / 27001</span>
+          <span class="px-4 py-2 rounded-xl text-xs font-semibold text-pink-300 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default">Docker / Kubernetes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TRUST SECTION ===================== -->
+  <section class="py-20 lg:py-24" style="background:var(--bg-light);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-12" data-aos="fade-up">
+        <div class="section-label mx-auto">چرا ما را انتخاب کنید</div>
+        <h2 class="text-3xl sm:text-4xl font-black mb-4" style="color:var(--text-main);">
+          مزایای <span style="color:#1e40af;">همکاری</span> با آناهیتا
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="trust-badge" data-aos="fade-up" data-aos-delay="0">
+          <div class="trust-photo"><img src="assets/images/robot.webp" alt="" class="photo-cover" loading="lazy"></div>
+          <div>
+            <div class="font-bold text-sm mb-0.5" style="color:var(--text-main);">اجرای سریع پروژه</div>
+            <div class="text-xs" style="color:var(--text-muted);">تحویل به موقع با متدولوژی Agile و Scrum</div>
+          </div>
+        </div>
+        <div class="trust-badge" data-aos="fade-up" data-aos-delay="80">
+          <div class="trust-photo"><img src="assets/images/network.webp" alt="" class="photo-cover" loading="lazy"></div>
+          <div>
+            <div class="font-bold text-sm mb-0.5" style="color:var(--text-main);">امنیت سطح سازمانی</div>
+            <div class="text-xs" style="color:var(--text-muted);">رعایت استانداردهای امنیتی بین‌المللی در تمام مراحل</div>
+          </div>
+        </div>
+        <div class="trust-badge" data-aos="fade-up" data-aos-delay="160">
+          <div class="trust-photo"><img src="assets/images/control.webp" alt="" class="photo-cover" loading="lazy"></div>
+          <div>
+            <div class="font-bold text-sm mb-0.5" style="color:var(--text-main);">نرخ موفقیت ۹۸٪</div>
+            <div class="text-xs" style="color:var(--text-muted);">بالاترین نرخ رضایت مشتری در صنعت مهندسی</div>
+          </div>
+        </div>
+        <div class="trust-badge" data-aos="fade-up" data-aos-delay="0">
+          <div class="trust-photo"><img src="assets/images/cad.webp" alt="" class="photo-cover" loading="lazy"></div>
+          <div>
+            <div class="font-bold text-sm mb-0.5" style="color:var(--text-main);">نوآوری مستمر</div>
+            <div class="text-xs" style="color:var(--text-muted);">بهره‌گیری از جدیدترین فناوری‌های روز دنیا</div>
+          </div>
+        </div>
+        <div class="trust-badge" data-aos="fade-up" data-aos-delay="80">
+          <div class="trust-photo"><img src="assets/images/software.webp" alt="" class="photo-cover" loading="lazy"></div>
+          <div>
+            <div class="font-bold text-sm mb-0.5" style="color:var(--text-main);">استانداردهای جهانی</div>
+            <div class="text-xs" style="color:var(--text-muted);">پروژه‌های همتراز با شرکت‌های اروپایی و آمریکایی</div>
+          </div>
+        </div>
+        <div class="trust-badge" data-aos="fade-up" data-aos-delay="160">
+          <div class="trust-photo"><img src="assets/images/hero.webp" alt="" class="photo-cover" loading="lazy"></div>
+          <div>
+            <div class="font-bold text-sm mb-0.5" style="color:var(--text-main);">توسعه پایدار</div>
+            <div class="text-xs" style="color:var(--text-muted);">رویکرد سبز و انرژی‌محور در طراحی سیستم‌ها</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gradient-divider"></div>
+
+  <!-- ===================== CONTACT SECTION ===================== -->
+  <section id="contact" class="py-20 lg:py-28 section-alt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-14" data-aos="fade-up">
+        <div class="section-label mx-auto">ارتباط با ما</div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4" style="color:var(--text-main);">
+          یک قدم تا <span style="color:#1e40af;">همکاری</span> فاصله دارید
+        </h2>
+        <p class="max-w-xl mx-auto text-sm sm:text-base leading-7" style="color:var(--text-muted);">
+          برای مشاوره رایگان، درخواست پروژه یا کسب اطلاعات بیشتر با ما در تماس باشید
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
+
+        <!-- Contact Info -->
+        <div data-aos="fade-right" data-aos-duration="800">
+          <div class="contact-card h-full">
+            <h3 class="text-xl font-bold mb-6" style="color:var(--text-main);">اطلاعات تماس</h3>
+
+            <div class="space-y-4 mb-8">
+              <div class="contact-info-item">
+                <div class="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
+                  <img src="assets/images/office.webp" alt="" class="photo-cover">
+                </div>
+                <div>
+                  <div class="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-0.5">آدرس دفتر مرکزی</div>
+                  <div class="text-sm font-medium" style="color:var(--text-main);">تهران، خیابان ولیعصر، پلاک ۲۴۶، طبقه ۵، واحد ۵۱۰</div>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <div class="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
+                  <img src="assets/images/team.webp" alt="" class="photo-cover">
+                </div>
+                <div>
+                  <div class="text-xs font-semibold text-teal-600 dark:text-teal-400 mb-0.5">شماره تماس</div>
+                  <div class="text-sm font-medium" style="color:var(--text-main);" dir="ltr">+98 21 8800 1234</div>
+                  <div class="text-sm font-medium" style="color:var(--text-main);" dir="ltr">+98 912 345 6789</div>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <div class="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
+                  <img src="assets/images/software.webp" alt="" class="photo-cover">
+                </div>
+                <div>
+                  <div class="text-xs font-semibold text-purple-600 dark:text-purple-400 mb-0.5">ایمیل</div>
+                  <div class="text-sm font-medium" style="color:var(--text-main);" dir="ltr">info@anahita-eng.ir</div>
+                  <div class="text-sm font-medium" style="color:var(--text-main);" dir="ltr">projects@anahita-eng.ir</div>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <div class="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
+                  <img src="assets/images/control.webp" alt="" class="photo-cover">
+                </div>
+                <div>
+                  <div class="text-xs font-semibold text-amber-600 dark:text-amber-400 mb-0.5">ساعات کاری</div>
+                  <div class="text-sm font-medium" style="color:var(--text-main);">شنبه تا چهارشنبه: ۸:۰۰ - ۱۷:۳۰</div>
+                  <div class="text-sm font-medium" style="color:var(--text-main);">پنجشنبه: ۸:۰۰ - ۱۳:۰۰</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Map Placeholder -->
+            <div class="rounded-2xl overflow-hidden h-44 relative">
+              <img src="assets/images/office.webp" alt="دفتر مرکزی تهران" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+              <div class="absolute bottom-3 right-4 text-white text-sm font-bold">دفتر مرکزی · ولیعصر</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div data-aos="fade-left" data-aos-duration="800" data-aos-delay="150">
+          <div class="contact-card">
+            <h3 class="text-xl font-bold mb-6" style="color:var(--text-main);">ارسال پیام</h3>
+
+            <form id="contactForm" class="space-y-4" onsubmit="handleFormSubmit(event)">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold mb-2" style="color:var(--text-muted);">نام و نام‌خانوادگی *</label>
+                  <input type="text" placeholder="مثال: علی محمدی" class="form-input" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-2" style="color:var(--text-muted);">نام شرکت</label>
+                  <input type="text" placeholder="نام سازمان یا شرکت" class="form-input" />
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold mb-2" style="color:var(--text-muted);">شماره تماس *</label>
+                  <input type="tel" placeholder="09xx xxx xxxx" class="form-input" dir="ltr" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-2" style="color:var(--text-muted);">ایمیل</label>
+                  <input type="email" placeholder="example@email.com" class="form-input" dir="ltr" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-2" style="color:var(--text-muted);">حوزه درخواست *</label>
+                <select class="form-input" required>
+                  <option value="" disabled selected>انتخاب کنید...</option>
+                  <option>توسعه نرم‌افزار و IT</option>
+                  <option>اتوماسیون صنعتی</option>
+                  <option>شبکه و امنیت داده</option>
+                  <option>تامین و بازرگانی</option>
+                  <option>طراحی و مهندسی</option>
+                  <option>مشاوره عمومی</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-2" style="color:var(--text-muted);">شرح درخواست *</label>
+                <textarea rows="5" placeholder="لطفاً پروژه یا نیاز خود را به طور مختصر توضیح دهید..." class="form-input resize-none" required></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary w-full justify-center text-base" style="border-radius:12px; padding:15px;">
+                <span>ارسال پیام</span>
+              </button>
+            </form>
+
+            <!-- Success Message -->
+            <div id="successMsg" class="hidden mt-4 p-4 rounded-xl bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800 text-center">
+              <div class="font-bold text-teal-700 dark:text-teal-300 text-sm">پیام شما با موفقیت ارسال شد!</div>
+              <div class="text-teal-600/70 dark:text-teal-400/70 text-xs mt-1">تیم ما در اسرع وقت با شما تماس خواهد گرفت.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer-bg pt-16 pb-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Main Footer Content -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+        <!-- Brand Column -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="logo-icon flex-shrink-0">
+              <img src="assets/images/plc.webp" alt="آناهیتا">
+            </div>
+            <div>
+              <div class="text-white font-black text-sm leading-tight">ایده پردازان آناهیتا</div>
+              <div class="text-slate-400 text-xs mt-0.5">شرکت فنی و مهندسی</div>
+            </div>
+          </div>
+          <p class="text-slate-400 text-sm leading-7 mb-6">
+            ارائه‌دهنده راهکارهای جامع مهندسی با بهره‌گیری از دانش روز و تجربه یک دهه در صنعت ایران.
+          </p>
+          <!-- Social Links -->
+          <div class="flex gap-2.5">
+            <a href="#" class="social-btn linkedin" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-btn instagram" aria-label="Instagram">ig</a>
+            <a href="#" class="social-btn telegram" aria-label="Telegram">tg</a>
+            <a href="#" class="social-btn whatsapp" aria-label="WhatsApp">wa</a>
+          </div>
+        </div>
+
+        <!-- Services Column -->
+        <div>
+          <h4 class="text-white font-bold text-sm mb-5 flex items-center gap-2">
+            <span class="w-1.5 h-4 bg-blue-500 rounded-full inline-block"></span>
+            خدمات
+          </h4>
+          <ul class="space-y-3">
+            <li><a href="#services" class="footer-link">توسعه نرم‌افزار و IT</a></li>
+            <li><a href="#services" class="footer-link">اتوماسیون صنعتی</a></li>
+            <li><a href="#services" class="footer-link">شبکه و امنیت</a></li>
+            <li><a href="#services" class="footer-link">تامین و بازرگانی</a></li>
+            <li><a href="#services" class="footer-link">طراحی و مهندسی</a></li>
+          </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold text-sm mb-5 flex items-center gap-2">
+            <span class="w-1.5 h-4 bg-teal-500 rounded-full inline-block"></span>
+            دسترسی سریع
+          </h4>
+          <ul class="space-y-3">
+            <li><a href="#home" class="footer-link">صفحه اصلی</a></li>
+            <li><a href="#about" class="footer-link">درباره ما</a></li>
+            <li><a href="#stats" class="footer-link">دستاوردها</a></li>
+            <li><a href="#contact" class="footer-link">تماس با ما</a></li>
+            <li><a href="#contact" class="footer-link">مشاوره رایگان</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h4 class="text-white font-bold text-sm mb-5 flex items-center gap-2">
+            <span class="w-1.5 h-4 bg-purple-500 rounded-full inline-block"></span>
+            اطلاعات تماس
+          </h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="text-slate-400 text-sm leading-6">تهران، خیابان ولیعصر، پلاک ۲۴۶، طبقه ۵</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="text-slate-400 text-sm" dir="ltr">+98 21 8800 1234</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="text-slate-400 text-sm" dir="ltr">info@anahita-eng.ir</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="text-slate-400 text-sm" dir="ltr">www.anahita-eng.ir</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="h-px bg-gradient-to-r from-transparent via-slate-700 to-transparent mb-6"></div>
+
+      <!-- Bottom Bar -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-slate-500 text-xs text-center">
+          &copy; ۱۴۰۳ تمامی حقوق برای شرکت فنی و مهندسی ایده پردازان آناهیتا محفوظ است.
+        </p>
+        <div class="flex items-center gap-4">
+          <a href="#" class="text-slate-500 text-xs hover:text-slate-300 transition-colors">حریم خصوصی</a>
+          <span class="text-slate-700">|</span>
+          <a href="#" class="text-slate-500 text-xs hover:text-slate-300 transition-colors">شرایط استفاده</a>
+          <span class="text-slate-700">|</span>
+          <a href="#" class="text-slate-500 text-xs hover:text-slate-300 transition-colors">نقشه سایت</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+
+    // ===== THEME TOGGLE (همیشه قبل از AOS اجرا می‌شود تا با خطای AOS متوقف نشود) =====
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    let isDark = false;
+
+    themeToggle.addEventListener('click', () => {
+      isDark ? enableLight() : enableDark();
+    });
+
+    function enableDark() {
+      html.classList.add('dark');
+      isDark = true;
+      themeIcon.textContent = '☾';
+      localStorage.setItem('theme', 'dark');
+    }
+
+    function enableLight() {
+      html.classList.remove('dark');
+      isDark = false;
+      themeIcon.textContent = '☀';
+      localStorage.setItem('theme', 'light');
+    }
+
+    // Restore saved theme، در غیر این صورت بر اساس ترجیح سیستم
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') enableDark();
+    else if (savedTheme === 'light') enableLight();
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) enableDark();
+
+    // ===== HAMBURGER MENU =====
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    function closeMobileMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    }
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    // ===== AOS INIT (با try/catch تا در صورت خطا بقیه اسکریپت متوقف نشود) =====
+    try {
+      AOS.init({
+        duration: 750,
+        once: true,
+        easing: 'ease-out-cubic',
+        offset: 60,
+      });
+
+      // رفرش بعد از لود کامل فونت و تصاویر، چون قبل از آن موقعیت‌ها هنوز نهایی نیستند
+      // و ممکن است المان‌های بالای صفحه در حالت اولیه (جابه‌جا/شفاف) گیر کنند
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => AOS.refresh());
+      }
+      window.addEventListener('load', () => AOS.refresh());
+    } catch (err) {
+      console.warn('AOS init failed:', err);
+    }
+
+    // ===== PROGRESS BAR =====
+    const progressBar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+      progressBar.style.transform = `scaleX(${progress})`;
+    });
+
+    // ===== BACK TO TOP BUTTON =====
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backTop.classList.add('visible');
+      } else {
+        backTop.classList.remove('visible');
+      }
+    });
+
+    // ===== HEADER SCROLL EFFECT =====
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        header.style.boxShadow = '0 8px 40px rgba(0,0,0,0.12)';
+      } else {
+        header.style.boxShadow = '';
+      }
+    });
+
+    // ===== SMOOTH ANCHOR SCROLL =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          const offset = 75;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ===== PARTICLE GENERATOR =====
+    function createParticles() {
+      const container = document.getElementById('particles-container');
+      if (!container) return;
+      const count = 20;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 4 + 1;
+        const x = Math.random() * 100;
+        const delay = Math.random() * 15;
+        const dur = Math.random() * 15 + 10;
+        p.style.cssText = `
+          width: ${size}px;
+          height: ${size}px;
+          left: ${x}%;
+          animation-duration: ${dur}s;
+          animation-delay: ${delay}s;
+          opacity: ${Math.random() * 0.4 + 0.1};
+        `;
+        container.appendChild(p);
+      }
+    }
+    createParticles();
+
+    // ===== COUNTER ANIMATION =====
+    function animateCounter(el, target, suffix = '') {
+      let current = 0;
+      const increment = target / 60;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = '+' + Math.round(current).toLocaleString('fa-IR');
+      }, 25);
+    }
+
+    // Use IntersectionObserver for counters
+    const statsSection = document.getElementById('stats');
+    let countersStarted = false;
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersStarted) {
+          countersStarted = true;
+          document.querySelectorAll('.stat-number').forEach(el => {
+            const target = parseInt(el.getAttribute('data-target') || '0');
+            if (target > 0) animateCounter(el, target);
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    if (statsSection) statsObserver.observe(statsSection);
+
+    // ===== FORM SUBMIT =====
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('contactForm');
+      const successMsg = document.getElementById('successMsg');
+      const btn = form.querySelector('button[type="submit"]');
+
+      btn.textContent = 'در حال ارسال...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        form.style.display = 'none';
+        successMsg.classList.remove('hidden');
+        setTimeout(() => {
+          form.style.display = 'block';
+          form.reset();
+          successMsg.classList.add('hidden');
+          btn.textContent = 'ارسال پیام';
+          btn.disabled = false;
+        }, 5000);
+      }, 1800);
+    }
+
+    // ===== ACTIVE NAV LINK ON SCROLL =====
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.style.color = '';
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.style.color = '#1e40af';
+            }
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(section => navObserver.observe(section));
+
+    // ===== SERVICE CARD RIPPLE EFFECT =====
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        const ripple = document.createElement('div');
+        const rect = card.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.cssText = `
+          position:absolute;
+          border-radius:50%;
+          background:rgba(30,64,175,0.1);
+          width:${size}px;
+          height:${size}px;
+          top:${e.clientY - rect.top - size/2}px;
+          left:${e.clientX - rect.left - size/2}px;
+          transform:scale(0);
+          animation:ripple 0.6s ease-out forwards;
+          pointer-events:none;
+          z-index:10;
+        `;
+        card.style.position = 'relative';
+        card.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 700);
+      });
+    });
+
+    // Add ripple keyframe dynamically
+    const rippleStyle = document.createElement('style');
+    rippleStyle.textContent = `
+      @keyframes ripple {
+        to { transform: scale(2); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(rippleStyle);
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نگین پارچه | فروشگاه آنلاین پارچه</title>
+    <meta name="description" content="پارچه‌های منتخب برای دوخت، لباس و دکوراسیون">
+    <meta name="theme-color" content="#1a3d32">
+    <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/images/hero/hero-main.webp" as="image">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">رفتن به محتوا</a>
+
+<header class="site-header" id="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="نگین پارچه">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-text">
+                <strong>نگین پارچه</strong>
+                <small>فروشگاه آنلاین پارچه</small>
+            </span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="منوی اصلی">
+            <a href="index.html" class="is-active">خانه</a>
+            <a href="shop.html">فروشگاه</a>
+            <a href="about.html">درباره ما</a>
+            <a href="contact.html">تماس</a>
+        </nav>
+
+        <div class="header-actions">
+            <button type="button" class="icon-btn search-toggle" aria-label="جستجو" data-search-open>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            </button>
+            <a class="icon-btn cart-link" href="cart.html" aria-label="سبد خرید">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+                <span class="cart-count" data-cart-count>0</span>
+            </a>
+            <button type="button" class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false" data-menu-toggle>
+                <span></span><span></span>
+            </button>
+        </div>
+    </div>
+
+    <div class="mobile-nav" data-mobile-nav hidden>
+        <a href="index.html">خانه</a>
+        <a href="shop.html">فروشگاه</a>
+        <a href="about.html">درباره ما</a>
+        <a href="contact.html">تماس</a>
+        <a href="cart.html">سبد خرید</a>
+    </div>
+</header>
+
+<div class="search-overlay" data-search-overlay hidden>
+    <form class="search-box" action="shop.html" method="get">
+        <input type="search" name="q" placeholder="جستجوی پارچه، جنس، رنگ..." autocomplete="off">
+        <button type="submit">جستجو</button>
+    </form>
+</div>
+
+<main id="main">
+
+<section class="hero">
+    <div class="hero-media" aria-hidden="true">
+        <img src="assets/images/hero/hero-main.webp" alt="" width="1400" height="2100" fetchpriority="high">
+    </div>
+    <div class="hero-content">
+        <p class="hero-brand">نگین پارچه</p>
+        <h1>پارچه‌های منتخب، مستقیم از رول تا دوخت</h1>
+        <p>نخی، ابریشم، لینن و مخمل — با برش دقیق، ارسال سریع و تجربه خرید روان برای فروشگاه آنلاین پارچه.</p>
+        <div class="hero-cta">
+            <a class="btn btn-primary" href="shop.html">مشاهده فروشگاه</a>
+            <a class="btn btn-ghost" href="about.html">داستان نگین پارچه</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="feature-strip reveal">
+        <div class="feature"><strong>ارسال سراسری</strong><span>بسته‌بندی مطمئن رول و برش</span></div>
+        <div class="feature"><strong>برش دقیق</strong><span>سفارش به متر با دقت بالا</span></div>
+        <div class="feature"><strong>مشاوره رایگان</strong><span>راهنمای انتخاب جنس و عرض</span></div>
+        <div class="feature"><strong>پرداخت امن</strong><span>در نسخه نهایی متصل به درگاه</span></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <div>
+            <h2>دسته‌بندی پارچه‌ها</h2>
+            <p>از پارچه روزمره تا بافت‌های لوکس — مسیر خرید را سریع شروع کنید.</p>
+        </div>
+    </div>
+    <div class="cat-grid" data-category-grid></div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <div>
+            <h2>محصولات منتخب</h2>
+            <p>نمونه‌ای از موجودی فروشگاه برای دموی کارفرما.</p>
+        </div>
+        <a class="section-link" href="shop.html">همه محصولات ←</a>
+    </div>
+    <div class="product-grid" data-featured-products></div>
+</section>
+
+<section class="section">
+    <div class="story">
+        <div class="story-visual reveal">
+            <img src="assets/images/about/workshop.webp" alt="فضای فروشگاه پارچه" loading="lazy" width="900" height="700">
+        </div>
+        <div class="story-copy reveal">
+            <h2>فروشگاهی که برای پارچه ساخته شده</h2>
+            <p>این دمو نشان می‌دهد تجربه خرید آنلاین پارچه چطور می‌تواند سریع، واضح و حرفه‌ای باشد: دسته‌بندی درست، صفحه محصول با مشخصات عرض و متر، سبد خرید و مسیر تماس.</p>
+            <p>نسخه نهایی روی وردپرس با ووکامرس پیاده‌سازی می‌شود — با تمرکز روی سرعت، سئو و امکانات کامل فروشگاه آنلاین.</p>
+            <a class="btn btn-solid" href="contact.html">درخواست مشاوره</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <div>
+            <h2>از انتخاب تا درِ خانه</h2>
+            <p>مسیر خرید پارچه کوتاه و شفاف است — بدون حدس زدن عرض و متراژ.</p>
+        </div>
+    </div>
+    <div class="steps">
+        <article><span>۰۱</span><h3>جنس را انتخاب کنید</h3><p>نخی، لینن، ابریشم یا مخمل را از دسته‌ها باز کنید.</p></article>
+        <article><span>۰۲</span><h3>متر و عرض را ببینید</h3><p>هر محصول عرض رول و قیمت هر متر را واضح نشان می‌دهد.</p></article>
+        <article><span>۰۳</span><h3>به سبد اضافه کنید</h3><p>سفارش را جمع کنید؛ در نسخه نهایی پرداخت آنلاین وصل می‌شود.</p></article>
+        <article><span>۰۴</span><h3>برش و ارسال</h3><p>رول با بسته‌بندی مطمئن به سراسر کشور ارسال می‌شود.</p></article>
+    </div>
+</section>
+
+<section class="section faq-section">
+    <div class="section-head">
+        <div>
+            <h2>پرسش‌های متداول</h2>
+            <p>چند نکته که معمولاً قبل از خرید پارچه پرسیده می‌شود.</p>
+        </div>
+    </div>
+    <div class="faq">
+        <details open>
+            <summary>حداقل سفارش چند متر است؟</summary>
+            <p>در این دمو هر محصول به متر فروخته می‌شود. در نسخه نهایی حداقل متراژ هر رول قابل تنظیم است.</p>
+        </details>
+        <details>
+            <summary>عرض پارچه‌ها چقدر است؟</summary>
+            <p>عرض هر رول روی کارت محصول نوشته شده؛ معمولاً بین ۱۱۰ تا ۱۶۰ سانتی‌متر.</p>
+        </details>
+        <details>
+            <summary>ارسال به شهرستان دارید؟</summary>
+            <p>بله — بسته‌بندی رول و برش برای ارسال سراسری در نظر گرفته شده است.</p>
+        </details>
+    </div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <strong>نگین پارچه</strong>
+            <p>پارچه‌های منتخب برای دوخت، لباس و دکوراسیون</p>
+        </div>
+        <div>
+            <h3>دسترسی سریع</h3>
+            <a href="shop.html">فروشگاه</a>
+            <a href="about.html">درباره ما</a>
+            <a href="contact.html">تماس با ما</a>
+            <a href="cart.html">سبد خرید</a>
+        </div>
+        <div>
+            <h3>خدمات فروشگاه</h3>
+            <p>ارسال به سراسر کشور</p>
+            <p>برش دقیق و بسته‌بندی مطمئن</p>
+            <p>مشاوره انتخاب پارچه</p>
+            <p>پرداخت امن در نسخه نهایی</p>
+        </div>
+        <div>
+            <h3>ارتباط</h3>
+            <p>تهران · بازار بزرگ پارچه</p>
+            <p>۰۲۱-۱۲۳۴۵۶۷۸</p>
+            <p>info@neginparche.ir</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 نگین پارچه — دموی نمایشی</span>
+        <span>طراحی و توسعه توسط mmcoders</span>
+    </div>
+</footer>
+
+<div class="toast" data-toast hidden></div>
+<script src="data/catalog.js"></script>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

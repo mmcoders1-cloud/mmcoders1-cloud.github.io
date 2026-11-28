@@ -1,0 +1,1316 @@
+[
+  {
+    "id": "attari",
+    "folder": "attari",
+    "featured": true,
+    "category": "shop",
+    "tags": [
+      "HTML",
+      "JS",
+      "Food"
+    ],
+    "title": {
+      "fa": "عطارخانه",
+      "en": "Attarkhane"
+    },
+    "summary": {
+      "fa": "فروشگاه آنلاین عطاری و خشکبار با دسته، محصول، فیلتر و سبد خرید.",
+      "en": "Herbal and nuts shop with categories, product pages, filters and a cart."
+    },
+    "thumb": "portfolio/images/thumbs/attari.webp",
+    "gallery": [
+      "portfolio/images/gallery/attari-1.webp",
+      "portfolio/images/gallery/attari-2.webp",
+      "portfolio/images/gallery/attari-3.webp"
+    ],
+    "demo": "sites/attari/index.html",
+    "body": {
+      "fa": "دموی استاتیک فروشگاه عطاری: صفحه اصلی، لیست دسته با فیلتر قیمت، جزئیات محصول با انتخاب وزن، و سبد خرید با localStorage. مناسب ارائه به کارفرمای خوراکی و خشکبار.",
+      "en": "Static herbal shop demo: home, category filters, product weights and a localStorage cart — ready to present to a food retailer."
+    },
+    "rank": 1
+  },
+  {
+    "id": "automotive-electronics-demo",
+    "folder": "automotive-electronics-demo",
+    "featured": true,
+    "category": "corporate",
+    "tags": [
+      "HTML",
+      "Bilingual",
+      "Industrial"
+    ],
+    "title": {
+      "fa": "الکترا موتیو",
+      "en": "Electra Motive"
+    },
+    "summary": {
+      "fa": "سایت شرکتی دوزبانه برای الکترونیک خودرو، محصولات و توانمندی تولید.",
+      "en": "Bilingual corporate site for automotive electronics, products and manufacturing."
+    },
+    "thumb": "portfolio/images/thumbs/automotive-electronics-demo.webp",
+    "gallery": [
+      "portfolio/images/gallery/automotive-electronics-demo-1.webp",
+      "portfolio/images/gallery/automotive-electronics-demo-2.webp",
+      "portfolio/images/gallery/automotive-electronics-demo-3.webp"
+    ],
+    "demo": "sites/automotive-electronics-demo/index.html",
+    "body": {
+      "fa": "سایت شرکتی دوزبانه با صفحات محصول، کیفیت و توان تولید برای برند الکترونیک خودرو.",
+      "en": "Bilingual corporate site with product, quality and manufacturing pages for an automotive electronics brand."
+    },
+    "rank": 2
+  },
+  {
+    "id": "boomrah",
+    "folder": "boomrah",
+    "featured": true,
+    "category": "platform",
+    "tags": [
+      "HTML",
+      "Marketplace",
+      "Travel"
+    ],
+    "title": {
+      "fa": "بومراه",
+      "en": "Boomrah"
+    },
+    "summary": {
+      "fa": "پلتفرم طبیعت‌گردی و فروش تجهیزات کمپ با تور، مقاله و سبد خرید.",
+      "en": "Outdoor marketplace for camping gear, tours, guides and a cart."
+    },
+    "thumb": "portfolio/images/thumbs/boomrah.webp",
+    "gallery": [
+      "portfolio/images/gallery/boomrah-1.webp",
+      "portfolio/images/gallery/boomrah-2.webp",
+      "portfolio/images/gallery/boomrah-3.webp"
+    ],
+    "demo": "sites/boomrah/index.html",
+    "body": {
+      "fa": "تور، مقصد، فروش تجهیزات کمپ و سبد خرید. مناسب ارائه به کارفرمای گردشگری.",
+      "en": "Tours, destinations, camping gear and a cart — built to present to a travel client."
+    },
+    "rank": 3
+  },
+  {
+    "id": "sarati",
+    "folder": "sarati",
+    "featured": true,
+    "category": "shop",
+    "tags": [
+      "HTML",
+      "JS",
+      "Luxury"
+    ],
+    "title": {
+      "fa": "ساراتی",
+      "en": "Sarati"
+    },
+    "summary": {
+      "fa": "ویترین لوکس جواهرات دست‌ساز با کالکشن، محصول و صفحات برند.",
+      "en": "Luxury handmade jewelry showcase with collections, products and brand pages."
+    },
+    "thumb": "portfolio/images/thumbs/sarati.webp",
+    "gallery": [
+      "portfolio/images/gallery/sarati-1.webp",
+      "portfolio/images/gallery/sarati-2.webp",
+      "portfolio/images/gallery/sarati-3.webp"
+    ],
+    "demo": "sites/sarati/index.html",
+    "body": {
+      "fa": "سایت نمایشی برند جواهرات: هیرو، کالکشن‌ها، کاتالوگ محصول، درباره و تماس. دمو استاتیک بدون فروش آنلاین.",
+      "en": "Jewelry brand showcase: hero, collections, product catalog, about and contact. Static demo with no checkout."
+    },
+    "rank": 4
+  },
+  {
+    "id": "b2b",
+    "folder": "b2b",
+    "featured": true,
+    "category": "corporate",
+    "tags": [
+      "HTML",
+      "JS",
+      "B2B"
+    ],
+    "title": {
+      "fa": "نکسورا",
+      "en": "Nexora"
+    },
+    "summary": {
+      "fa": "سایت شرکتی استودیوی مهندسی نرم‌افزار سازمانی با خدمات، کیس‌استادی و فرم همکاری.",
+      "en": "B2B software studio site with services, case studies and a contact flow."
+    },
+    "thumb": "portfolio/images/thumbs/b2b.webp",
+    "gallery": [
+      "portfolio/images/gallery/b2b-1.webp",
+      "portfolio/images/gallery/b2b-2.webp",
+      "portfolio/images/gallery/b2b-3.webp"
+    ],
+    "demo": "sites/b2b/index.html",
+    "body": {
+      "fa": "لندینگ B2B نکسورا: خدمات IT سازمانی، نمونه‌کار صنایع، تیم، دارک‌مود و فرم تماس بدون بک‌اند.",
+      "en": "Nexora B2B landing: enterprise IT services, industry cases, team, dark mode and a client-side contact form."
+    },
+    "rank": 5
+  },
+  {
+    "id": "nobat",
+    "folder": "nobat",
+    "featured": true,
+    "category": "health",
+    "tags": [
+      "HTML",
+      "JS",
+      "Marketplace"
+    ],
+    "title": {
+      "fa": "نوبت",
+      "en": "Nobat"
+    },
+    "summary": {
+      "fa": "مارکت‌پلیس رزرو آنلاین سالن زیبایی با پنل سالن، کاربر و مدیر.",
+      "en": "Salon booking marketplace with salon, customer and admin panels."
+    },
+    "thumb": "portfolio/images/thumbs/nobat.webp",
+    "gallery": [
+      "portfolio/images/gallery/nobat-1.webp",
+      "portfolio/images/gallery/nobat-2.webp",
+      "portfolio/images/gallery/nobat-3.webp"
+    ],
+    "demo": "sites/nobat/index.html",
+    "body": {
+      "fa": "کاربر سالن را می‌بیند، ساعت می‌گیرد و رزرو را در مرورگر ذخیره می‌کند. پنل سالن و مدیر هم برای نمایش جریان کار شبیه‌سازی شده‌اند.",
+      "en": "Users pick a salon, choose a slot and keep the booking in the browser. Salon and admin screens mock the real workflow."
+    },
+    "rank": 6
+  },
+  {
+    "id": "book",
+    "folder": "book",
+    "featured": true,
+    "category": "shop",
+    "tags": [
+      "HTML",
+      "Bookstore"
+    ],
+    "title": {
+      "fa": "نشر باران",
+      "en": "Baran Publishing"
+    },
+    "summary": {
+      "fa": "فروشگاه کتاب فارسی با نویسنده، وبلاگ، سبد و صفحه پرداخت.",
+      "en": "Persian bookstore with authors, blog, cart and checkout."
+    },
+    "thumb": "portfolio/images/thumbs/book.webp",
+    "gallery": [
+      "portfolio/images/gallery/book-1.webp",
+      "portfolio/images/gallery/book-2.webp",
+      "portfolio/images/gallery/book-3.webp"
+    ],
+    "demo": "sites/book/index.html",
+    "body": {
+      "fa": "فروشگاه کتاب فارسی با نویسنده، وبلاگ، سبد و صفحه پرداخت. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Persian bookstore with authors, blog, cart and checkout. The demo is static HTML and ready to present."
+    },
+    "rank": 7
+  },
+  {
+    "id": "piano",
+    "folder": "piano",
+    "featured": true,
+    "category": "shop",
+    "tags": [
+      "HTML",
+      "Catalog",
+      "Showroom"
+    ],
+    "title": {
+      "fa": "گالری پیانو",
+      "en": "Piano Gallery"
+    },
+    "summary": {
+      "fa": "فروشگاه و شوروم پیانو با کاتالوگ محصول و فضای نمایشگاهی.",
+      "en": "Piano shop and showroom with a product catalog and gallery."
+    },
+    "thumb": "portfolio/images/thumbs/piano.webp",
+    "gallery": [
+      "portfolio/images/gallery/piano-1.webp",
+      "portfolio/images/gallery/piano-2.webp",
+      "portfolio/images/gallery/piano-3.webp"
+    ],
+    "demo": "sites/piano/index.html",
+    "body": {
+      "fa": "کاتالوگ پیانو، معلمان، اخبار و سبد خرید برای گالری ساز.",
+      "en": "Piano catalog, teachers, news and a cart for an instrument gallery."
+    },
+    "rank": 8
+  },
+  {
+    "id": "rahyar",
+    "folder": "rahyar",
+    "featured": true,
+    "category": "platform",
+    "tags": [
+      "HTML",
+      "Consulting"
+    ],
+    "title": {
+      "fa": "رهیار",
+      "en": "Rahyar"
+    },
+    "summary": {
+      "fa": "مشاوره مهاجرت به استرالیا با خدمات، مقالات و فرم درخواست.",
+      "en": "Australia immigration consultancy with services, articles and inquiry forms."
+    },
+    "thumb": "portfolio/images/thumbs/rahyar.webp",
+    "gallery": [
+      "portfolio/images/gallery/rahyar-1.webp",
+      "portfolio/images/gallery/rahyar-2.webp",
+      "portfolio/images/gallery/rahyar-3.webp"
+    ],
+    "demo": "sites/rahyar/index.html",
+    "body": {
+      "fa": "مشاوره مهاجرت به استرالیا با خدمات، مقالات و فرم درخواست. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Australia immigration consultancy with services, articles and inquiry forms. The demo is static HTML and ready to present."
+    },
+    "rank": 9
+  },
+  {
+    "id": "daroo",
+    "folder": "daroo",
+    "featured": true,
+    "category": "health",
+    "tags": [
+      "HTML",
+      "SPA",
+      "API",
+      "Maps"
+    ],
+    "title": {
+      "fa": "سامانه داروخانه‌ها",
+      "en": "Pharmacy Locator"
+    },
+    "summary": {
+      "fa": "جستجوی داروخانه با نقشه نشان، فیلتر شعاعی، API و پنل مدیریت.",
+      "en": "Pharmacy search with Neshan maps, radius filters, a REST API and an admin panel."
+    },
+    "thumb": "portfolio/images/thumbs/daroo.webp",
+    "gallery": [
+      "portfolio/images/gallery/daroo-1.webp",
+      "portfolio/images/gallery/daroo-2.webp"
+    ],
+    "demo": "sites/daroo/index.html",
+    "body": {
+      "fa": "جستجو روی نقشه، فیلتر دسته و شعاع، و یک پنل مدیریت ساده برای ثبت داروخانه. نسخهٔ فعلی کاملاً استاتیک است و داده را از JSON و حافظهٔ مرورگر می‌خواند.",
+      "en": "Map search, category and radius filters, plus a simple admin for pharmacies. The current demo is fully static and reads JSON plus browser storage."
+    },
+    "rank": 10
+  },
+  {
+    "id": "ai-platform-demo",
+    "folder": "ai-platform-demo",
+    "featured": true,
+    "category": "platform",
+    "tags": [
+      "HTML",
+      "SaaS",
+      "Dashboard"
+    ],
+    "title": {
+      "fa": "نئورا",
+      "en": "Neura AI"
+    },
+    "summary": {
+      "fa": "دموی پلتفرم هوش مصنوعی با لندینگ، قیمت، ورود و داشبورد.",
+      "en": "AI SaaS demo with landing, pricing, login and a dashboard."
+    },
+    "thumb": "portfolio/images/thumbs/ai-platform-demo.webp",
+    "gallery": [
+      "portfolio/images/gallery/ai-platform-demo-1.webp",
+      "portfolio/images/gallery/ai-platform-demo-2.webp",
+      "portfolio/images/gallery/ai-platform-demo-3.webp"
+    ],
+    "demo": "sites/ai-platform-demo/index.html",
+    "body": {
+      "fa": "لندینگ SaaS هوش مصنوعی با قیمت‌گذاری، ورود و داشبورد نمایشی.",
+      "en": "AI SaaS landing with pricing, login and a showcase dashboard."
+    },
+    "rank": 11
+  },
+  {
+    "id": "mench",
+    "folder": "mench",
+    "featured": false,
+    "category": "platform",
+    "tags": [
+      "HTML",
+      "JS",
+      "PWA",
+      "Game"
+    ],
+    "title": {
+      "fa": "منچرز ایرانی",
+      "en": "Iranian Ludo"
+    },
+    "summary": {
+      "fa": "بازی منچ آنلاین با چت، رده‌بندی، رویداد و نصب به‌صورت PWA.",
+      "en": "Online Ludo with chat, rankings, events and a PWA install."
+    },
+    "thumb": "portfolio/images/thumbs/mench.webp",
+    "gallery": [
+      "portfolio/images/gallery/mench-1.webp"
+    ],
+    "demo": "sites/mench/index.html",
+    "body": {
+      "fa": "منچ کلاسیک ایرانی با صفحهٔ موبایل‌محور، نصب PWA و حالت آفلاین برای بازی آزمایشی بدون سرور.",
+      "en": "Classic Iranian ludo with a mobile-first board, PWA install and an offline demo mode that needs no server."
+    },
+    "rank": 12
+  },
+  {
+    "id": "dental",
+    "folder": "dental",
+    "featured": false,
+    "category": "health",
+    "tags": [
+      "HTML",
+      "Booking",
+      "Clinic"
+    ],
+    "title": {
+      "fa": "آسمان دنتال",
+      "en": "Aseman Dental"
+    },
+    "summary": {
+      "fa": "سایت مطب دندانپزشکی با گالری، مقالات و رزرو نوبت در مرورگر.",
+      "en": "Dental clinic site with gallery, articles and in-browser booking."
+    },
+    "thumb": "portfolio/images/thumbs/dental.webp",
+    "gallery": [
+      "portfolio/images/gallery/dental-1.webp",
+      "portfolio/images/gallery/dental-2.webp",
+      "portfolio/images/gallery/dental-3.webp"
+    ],
+    "demo": "sites/dental/index.html",
+    "body": {
+      "fa": "معرفی مطب، گالری درمان و رزرو نوبت داخل مرورگر برای کلینیک دندانپزشکی.",
+      "en": "Clinic story, treatment gallery and in-browser booking for a dental practice."
+    },
+    "rank": 13
+  },
+  {
+    "id": "sport",
+    "folder": "sport",
+    "featured": false,
+    "category": "shop",
+    "tags": [
+      "HTML",
+      "JS",
+      "Admin"
+    ],
+    "title": {
+      "fa": "اسپورت‌هاب",
+      "en": "SportHub"
+    },
+    "summary": {
+      "fa": "فروشگاه تجهیزات ورزشی با پنل ادمین و دیتابیس SQLite.",
+      "en": "Sports gear store with an admin panel and SQLite."
+    },
+    "thumb": "portfolio/images/thumbs/sport.webp",
+    "gallery": [
+      "portfolio/images/gallery/sport-1.webp",
+      "portfolio/images/gallery/sport-2.webp"
+    ],
+    "demo": "sites/sport/index.html",
+    "body": {
+      "fa": "فروشگاه تجهیزات ورزشی با پنل ادمین و دیتابیس SQLite. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Sports gear store with an admin panel and SQLite. The demo is static HTML and ready to present."
+    },
+    "rank": 14
+  },
+  {
+    "id": "parche",
+    "folder": "parche",
+    "featured": false,
+    "category": "shop",
+    "tags": [
+      "HTML",
+      "Catalog"
+    ],
+    "title": {
+      "fa": "نگین پارچه",
+      "en": "Negin Parche"
+    },
+    "summary": {
+      "fa": "فروشگاه پارچه با کاتالوگ مخمل و کارگاه، بدون نیاز به دیتابیس.",
+      "en": "Fabric shop with velvet catalog and workshop pages, no database."
+    },
+    "thumb": "portfolio/images/thumbs/parche.webp",
+    "gallery": [
+      "portfolio/images/gallery/parche-1.webp",
+      "portfolio/images/gallery/parche-2.webp",
+      "portfolio/images/gallery/parche-3.webp"
+    ],
+    "demo": "sites/parche/index.html",
+    "body": {
+      "fa": "فروشگاه پارچه با کاتالوگ مخمل و کارگاه، بدون نیاز به دیتابیس. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Fabric shop with velvet catalog and workshop pages, no database. The demo is static HTML and ready to present."
+    },
+    "rank": 15
+  },
+  {
+    "id": "plato-coffee",
+    "folder": "plato-coffee",
+    "featured": false,
+    "category": "shop",
+    "tags": [
+      "HTML",
+      "Food"
+    ],
+    "title": {
+      "fa": "قهوه پلاتو",
+      "en": "Plato Coffee"
+    },
+    "summary": {
+      "fa": "فروشگاه قهوه با بسته محصول، روستری و داستان برند.",
+      "en": "Coffee shop with product packs, roastery photos and brand story."
+    },
+    "thumb": "portfolio/images/thumbs/plato-coffee.webp",
+    "gallery": [
+      "portfolio/images/gallery/plato-coffee-1.webp",
+      "portfolio/images/gallery/plato-coffee-2.webp",
+      "portfolio/images/gallery/plato-coffee-3.webp"
+    ],
+    "demo": "sites/plato-coffee/index.html",
+    "body": {
+      "fa": "فروشگاه قهوه با بسته محصول، روستری و داستان برند. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Coffee shop with product packs, roastery photos and brand story. The demo is static HTML and ready to present."
+    },
+    "rank": 16
+  },
+  {
+    "id": "nimo",
+    "folder": "nimo",
+    "featured": false,
+    "category": "shop",
+    "tags": [
+      "HTML",
+      "Fashion"
+    ],
+    "title": {
+      "fa": "نیمو شاپ",
+      "en": "Nimo Shop"
+    },
+    "summary": {
+      "fa": "فروشگاه پوشاک کودک با هیرو، دسته‌بندی و فضای رنگی کودکانه.",
+      "en": "Kidswear store with hero banners, categories and a playful look."
+    },
+    "thumb": "portfolio/images/thumbs/nimo.webp",
+    "gallery": [
+      "portfolio/images/gallery/nimo-1.webp",
+      "portfolio/images/gallery/nimo-2.webp",
+      "portfolio/images/gallery/nimo-3.webp"
+    ],
+    "demo": "sites/nimo/index.html",
+    "body": {
+      "fa": "فروشگاه پوشاک کودک با هیرو، دسته‌بندی و فضای رنگی کودکانه. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Kidswear store with hero banners, categories and a playful look. The demo is static HTML and ready to present."
+    },
+    "rank": 17
+  },
+  {
+    "id": "motor",
+    "folder": "motor",
+    "featured": false,
+    "category": "shop",
+    "tags": [
+      "HTML",
+      "Parts"
+    ],
+    "title": {
+      "fa": "موتور یدک",
+      "en": "Motor Yadak"
+    },
+    "summary": {
+      "fa": "فروشگاه قطعات موتورسیکلت با دسته‌بندی بدنه، موتور و لوازم.",
+      "en": "Motorcycle parts shop with body, engine and accessory categories."
+    },
+    "thumb": "portfolio/images/thumbs/motor.webp",
+    "gallery": [
+      "portfolio/images/gallery/motor-1.webp",
+      "portfolio/images/gallery/motor-2.webp",
+      "portfolio/images/gallery/motor-3.webp"
+    ],
+    "demo": "sites/motor/index.html",
+    "body": {
+      "fa": "فروشگاه قطعات موتورسیکلت با دسته‌بندی بدنه، موتور و لوازم. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Motorcycle parts shop with body, engine and accessory categories. The demo is static HTML and ready to present."
+    },
+    "rank": 18
+  },
+  {
+    "id": "dar",
+    "folder": "dar",
+    "featured": false,
+    "category": "corporate",
+    "tags": [
+      "HTML",
+      "Video",
+      "Manufacturing"
+    ],
+    "title": {
+      "fa": "کریستال‌وین",
+      "en": "Crystal Win"
+    },
+    "summary": {
+      "fa": "سایت تولید در و پنجره با گالری فضا و ویدیوی سیستم‌ها.",
+      "en": "Window and door manufacturer with space galleries and system videos."
+    },
+    "thumb": "portfolio/images/thumbs/dar.webp",
+    "gallery": [
+      "portfolio/images/gallery/dar-1.webp",
+      "portfolio/images/gallery/dar-2.webp",
+      "portfolio/images/gallery/dar-3.webp"
+    ],
+    "demo": "sites/dar/index.html",
+    "body": {
+      "fa": "سایت تولید در و پنجره با گالری فضا و ویدیوی سیستم‌ها. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Window and door manufacturer with space galleries and system videos. The demo is static HTML and ready to present."
+    },
+    "rank": 19
+  },
+  {
+    "id": "melk",
+    "folder": "melk",
+    "featured": false,
+    "category": "realestate",
+    "tags": [
+      "HTML",
+      "Listings"
+    ],
+    "title": {
+      "fa": "املاک هوشمند",
+      "en": "Smart Real Estate"
+    },
+    "summary": {
+      "fa": "سایت املاک با هیرو، پروژه‌ها و معرفی خدمات هوشمند.",
+      "en": "Real-estate site with hero, projects and smart-service pages."
+    },
+    "thumb": "portfolio/images/thumbs/melk.webp",
+    "gallery": [
+      "portfolio/images/gallery/melk-1.webp",
+      "portfolio/images/gallery/melk-2.webp",
+      "portfolio/images/gallery/melk-3.webp"
+    ],
+    "demo": "sites/melk/index.html",
+    "body": {
+      "fa": "سایت املاک با هیرو، پروژه‌ها و معرفی خدمات هوشمند. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Real-estate site with hero, projects and smart-service pages. The demo is static HTML and ready to present."
+    },
+    "rank": 20
+  },
+  {
+    "id": "salamat",
+    "folder": "salamat",
+    "featured": false,
+    "category": "health",
+    "tags": [
+      "PWA",
+      "HTML",
+      "Health"
+    ],
+    "title": {
+      "fa": "نبض‌من",
+      "en": "Nabzeman"
+    },
+    "summary": {
+      "fa": "اپ سلامت Progressive با فروش محصول، پزشک و تجربهٔ موبایل‌محور.",
+      "en": "Health PWA with products, doctors and a mobile-first flow."
+    },
+    "thumb": "portfolio/images/thumbs/salamat.webp",
+    "gallery": [
+      "portfolio/images/gallery/salamat-1.webp",
+      "portfolio/images/gallery/salamat-2.webp"
+    ],
+    "demo": "sites/salamat/index.html",
+    "body": {
+      "fa": "اپ سلامت Progressive با فروش محصول، پزشک و تجربهٔ موبایل‌محور. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Health PWA with products, doctors and a mobile-first flow. The demo is static HTML and ready to present."
+    },
+    "rank": 21
+  },
+  {
+    "id": "certificate-demo",
+    "folder": "certificate-demo",
+    "featured": false,
+    "category": "platform",
+    "tags": [
+      "HTML",
+      "SaaS"
+    ],
+    "title": {
+      "fa": "گواهینو",
+      "en": "Gavahino"
+    },
+    "summary": {
+      "fa": "پلتفرم صدور گواهی دیجیتال با پروفایل و نمونه مدارک.",
+      "en": "Digital certificate platform with profiles and sample credentials."
+    },
+    "thumb": "portfolio/images/thumbs/certificate-demo.webp",
+    "gallery": [
+      "portfolio/images/gallery/certificate-demo-1.webp",
+      "portfolio/images/gallery/certificate-demo-2.webp"
+    ],
+    "demo": "sites/certificate-demo/index.html",
+    "body": {
+      "fa": "پلتفرم صدور گواهی دیجیتال با پروفایل و نمونه مدارک. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Digital certificate platform with profiles and sample credentials. The demo is static HTML and ready to present."
+    },
+    "rank": 22
+  },
+  {
+    "id": "headphone",
+    "folder": "headphone",
+    "featured": false,
+    "category": "shop",
+    "tags": [
+      "HTML",
+      "Landing"
+    ],
+    "title": {
+      "fa": "آواز — آئرو پرو",
+      "en": "Avaz — Aero Pro"
+    },
+    "summary": {
+      "fa": "لندینگ محصول هدفون با رنگ‌بندی، جزئیات و تجربهٔ شنیداری.",
+      "en": "Headphone product landing with variants, details and lifestyle shots."
+    },
+    "thumb": "portfolio/images/thumbs/headphone.webp",
+    "gallery": [
+      "portfolio/images/gallery/headphone-1.webp",
+      "portfolio/images/gallery/headphone-2.webp",
+      "portfolio/images/gallery/headphone-3.webp"
+    ],
+    "demo": "sites/headphone/index.html",
+    "body": {
+      "fa": "لندینگ محصول هدفون با رنگ‌بندی، جزئیات و تجربهٔ شنیداری. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Headphone product landing with variants, details and lifestyle shots. The demo is static HTML and ready to present."
+    },
+    "rank": 23
+  },
+  {
+    "id": "shir",
+    "folder": "shir",
+    "featured": false,
+    "category": "shop",
+    "tags": [
+      "HTML",
+      "Wholesale"
+    ],
+    "title": {
+      "fa": "شیرآلات پلاستیکی",
+      "en": "PlasticValves"
+    },
+    "summary": {
+      "fa": "سایت پخش شیرآلات پلاستیکی با انبار، محصول و سفارش عمده.",
+      "en": "Plastic-valve wholesale site with warehouse and product shots."
+    },
+    "thumb": "portfolio/images/thumbs/shir.webp",
+    "gallery": [
+      "portfolio/images/gallery/shir-1.webp",
+      "portfolio/images/gallery/shir-2.webp",
+      "portfolio/images/gallery/shir-3.webp"
+    ],
+    "demo": "sites/shir/index.html",
+    "body": {
+      "fa": "سایت پخش شیرآلات پلاستیکی با انبار، محصول و سفارش عمده. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Plastic-valve wholesale site with warehouse and product shots. The demo is static HTML and ready to present."
+    },
+    "rank": 24
+  },
+  {
+    "id": "ayli",
+    "folder": "ayli",
+    "featured": false,
+    "category": "shop",
+    "tags": [
+      "HTML",
+      "Creative"
+    ],
+    "title": {
+      "fa": "کریتیو آیلی",
+      "en": "Creative Ayli"
+    },
+    "summary": {
+      "fa": "فروشگاه استیکر و محصولات خلاق با کاتالوگ PHP.",
+      "en": "Creative sticker shop with a PHP-driven catalog."
+    },
+    "thumb": "portfolio/images/thumbs/ayli.webp",
+    "gallery": [
+      "portfolio/images/gallery/ayli-1.webp",
+      "portfolio/images/gallery/ayli-2.webp"
+    ],
+    "demo": "sites/ayli/index.html",
+    "body": {
+      "fa": "فروشگاه استیکر و محصولات خلاق با کاتالوگ PHP. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Creative sticker shop with a PHP-driven catalog. The demo is static HTML and ready to present."
+    },
+    "rank": 25
+  },
+  {
+    "id": "ahan",
+    "folder": "ahan",
+    "featured": false,
+    "category": "corporate",
+    "tags": [
+      "HTML",
+      "PDF",
+      "Pricing"
+    ],
+    "title": {
+      "fa": "استعلام قیمت آهن",
+      "en": "Steel Quote System"
+    },
+    "summary": {
+      "fa": "سامانه قیمت‌گذاری فولاد و صدور پیش‌فاکتور PDF.",
+      "en": "Steel pricing tool that generates PDF proforma invoices."
+    },
+    "thumb": "portfolio/images/thumbs/ahan.webp",
+    "gallery": [
+      "portfolio/images/gallery/ahan-1.webp",
+      "portfolio/images/gallery/ahan-2.webp"
+    ],
+    "demo": "sites/ahan/index.html",
+    "body": {
+      "fa": "سامانه قیمت‌گذاری فولاد و صدور پیش‌فاکتور PDF. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Steel pricing tool that generates PDF proforma invoices. The demo is static HTML and ready to present."
+    },
+    "rank": 26
+  },
+  {
+    "id": "sanat",
+    "folder": "sanat",
+    "featured": false,
+    "category": "corporate",
+    "tags": [
+      "HTML",
+      "Engineering"
+    ],
+    "title": {
+      "fa": "ایده‌پردازان آناهیتا",
+      "en": "Anahita Engineering"
+    },
+    "summary": {
+      "fa": "سایت شرکت مهندسی با معرفی خدمات و فضای صنعتی.",
+      "en": "Engineering company site with services and industrial imagery."
+    },
+    "thumb": "portfolio/images/thumbs/sanat.webp",
+    "gallery": [
+      "portfolio/images/gallery/sanat-1.webp"
+    ],
+    "demo": "sites/sanat/index.html",
+    "body": {
+      "fa": "سایت شرکت مهندسی با معرفی خدمات و فضای صنعتی. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Engineering company site with services and industrial imagery. The demo is static HTML and ready to present."
+    },
+    "rank": 27
+  },
+  {
+    "id": "bank",
+    "folder": "bank",
+    "featured": false,
+    "category": "corporate",
+    "tags": [
+      "HTML",
+      "Finance"
+    ],
+    "title": {
+      "fa": "بانک شاهکار",
+      "en": "Shahkar Bank"
+    },
+    "summary": {
+      "fa": "مفهوم سایت بانکی با صفحهٔ بزرگ تک‌فایل و هویت بصری اختصاصی.",
+      "en": "Bank website concept as a large single-page with its own visual identity."
+    },
+    "thumb": "portfolio/images/thumbs/bank.webp",
+    "gallery": [
+      "portfolio/images/gallery/bank-1.webp",
+      "portfolio/images/gallery/bank-2.webp"
+    ],
+    "demo": "sites/bank/index.html",
+    "body": {
+      "fa": "مفهوم سایت بانکی با صفحهٔ بزرگ تک‌فایل و هویت بصری اختصاصی. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Bank website concept as a large single-page with its own visual identity. The demo is static HTML and ready to present."
+    },
+    "rank": 28
+  },
+  {
+    "id": "asan",
+    "folder": "asan",
+    "featured": false,
+    "category": "corporate",
+    "tags": [
+      "HTML",
+      "Landing"
+    ],
+    "title": {
+      "fa": "آسانسور پارسه",
+      "en": "Parseh Elevators"
+    },
+    "summary": {
+      "fa": "لندینگ شرکت آسانسور با معرفی خدمات نصب و نگهداری.",
+      "en": "Elevator company landing for install and maintenance services."
+    },
+    "thumb": "portfolio/images/thumbs/asan.webp",
+    "gallery": [
+      "portfolio/images/gallery/asan-1.webp",
+      "portfolio/images/gallery/asan-2.webp"
+    ],
+    "demo": "sites/asan/index.html",
+    "body": {
+      "fa": "لندینگ شرکت آسانسور با معرفی خدمات نصب و نگهداری. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Elevator company landing for install and maintenance services. The demo is static HTML and ready to present."
+    },
+    "rank": 29
+  },
+  {
+    "id": "pos",
+    "folder": "pos",
+    "featured": false,
+    "category": "corporate",
+    "tags": [
+      "HTML",
+      "Hardware"
+    ],
+    "title": {
+      "fa": "سلام‌پاس",
+      "en": "SalamPOS"
+    },
+    "summary": {
+      "fa": "لندینگ تجهیزات صندوق فروش و سخت‌افزار فروشگاهی.",
+      "en": "Landing for POS hardware and store equipment."
+    },
+    "thumb": "portfolio/images/thumbs/pos.webp",
+    "gallery": [
+      "portfolio/images/gallery/pos-1.webp",
+      "portfolio/images/gallery/pos-2.webp"
+    ],
+    "demo": "sites/pos/index.html",
+    "body": {
+      "fa": "لندینگ تجهیزات صندوق فروش و سخت‌افزار فروشگاهی. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Landing for POS hardware and store equipment. The demo is static HTML and ready to present."
+    },
+    "rank": 30
+  },
+  {
+    "id": "bazar",
+    "folder": "bazar",
+    "featured": false,
+    "category": "corporate",
+    "tags": [
+      "HTML",
+      "Trading"
+    ],
+    "title": {
+      "fa": "آریا ماده",
+      "en": "Arya Madeh"
+    },
+    "summary": {
+      "fa": "سایت بازرگانی مواد صنعتی با طراحی تک‌صفحه‌ای.",
+      "en": "Single-page site for industrial materials trading."
+    },
+    "thumb": "portfolio/images/thumbs/bazar.webp",
+    "gallery": [
+      "portfolio/images/gallery/bazar-1.webp",
+      "portfolio/images/gallery/bazar-2.webp"
+    ],
+    "demo": "sites/bazar/index.html",
+    "body": {
+      "fa": "سایت بازرگانی مواد صنعتی با طراحی تک‌صفحه‌ای. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Single-page site for industrial materials trading. The demo is static HTML and ready to present."
+    },
+    "rank": 31
+  },
+  {
+    "id": "bazargani",
+    "folder": "bazargani",
+    "featured": true,
+    "category": "corporate",
+    "tags": [
+      "HTML",
+      "Corporate",
+      "Multipage"
+    ],
+    "title": {
+      "fa": "گروه بازرگانی آوین",
+      "en": "Avin Trading Group"
+    },
+    "summary": {
+      "fa": "وب‌سایت چندصفحه‌ای گروه بازرگانی؛ واردات قطعات خودرو و تجارت بین‌الملل.",
+      "en": "Multi-page corporate site for an import/export group focused on auto parts."
+    },
+    "thumb": "portfolio/images/thumbs/bazargani.webp",
+    "gallery": [
+      "portfolio/images/gallery/bazargani-1.webp",
+      "portfolio/images/gallery/bazargani-2.webp"
+    ],
+    "demo": "sites/bazargani/index.html",
+    "body": {
+      "fa": "سایت مادر گروه آوین با صفحات خدمات، حوزه‌های فعالیت، شرکا، اخبار، زیرمجموعه‌ها و تماس. دو زبانه (FA/EN) و آمادهٔ ارائه به‌صورت HTML استاتیک.",
+      "en": "Avin group mother site with services, activities, partners, news, subsidiaries and contact pages. Bilingual FA/EN static HTML demo."
+    },
+    "rank": 32
+  },
+  {
+    "id": "sakhteman",
+    "folder": "sakhteman",
+    "featured": false,
+    "category": "corporate",
+    "tags": [
+      "HTML",
+      "Landing"
+    ],
+    "title": {
+      "fa": "صنایع مصالح",
+      "en": "Building Materials"
+    },
+    "summary": {
+      "fa": "لندینگ مصالح ساختمانی با معرفی محصول و تماس.",
+      "en": "Building-materials landing with products and contact."
+    },
+    "thumb": "portfolio/images/thumbs/sakhteman.webp",
+    "gallery": [
+      "portfolio/images/gallery/sakhteman-1.webp",
+      "portfolio/images/gallery/sakhteman-2.webp"
+    ],
+    "demo": "sites/sakhteman/index.html",
+    "body": {
+      "fa": "لندینگ مصالح ساختمانی با معرفی محصول و تماس. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Building-materials landing with products and contact. The demo is static HTML and ready to present."
+    },
+    "rank": 33
+  },
+  {
+    "id": "car",
+    "folder": "car",
+    "featured": false,
+    "category": "corporate",
+    "tags": [
+      "HTML",
+      "Automotive"
+    ],
+    "title": {
+      "fa": "گیربکس‌کلاچ",
+      "en": "Gearbox & Clutch"
+    },
+    "summary": {
+      "fa": "سایت قطعات گیربکس و کلاچ برای فروش و معرفی برند.",
+      "en": "Gearbox and clutch parts company site."
+    },
+    "thumb": "portfolio/images/thumbs/car.webp",
+    "gallery": [
+      "portfolio/images/gallery/car-1.webp",
+      "portfolio/images/gallery/car-2.webp"
+    ],
+    "demo": "sites/car/index.html",
+    "body": {
+      "fa": "سایت قطعات گیربکس و کلاچ برای فروش و معرفی برند. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Gearbox and clutch parts company site. The demo is static HTML and ready to present."
+    },
+    "rank": 34
+  },
+  {
+    "id": "omran",
+    "folder": "omran",
+    "featured": false,
+    "category": "corporate",
+    "tags": [
+      "HTML",
+      "Construction"
+    ],
+    "title": {
+      "fa": "عمران‌سازه",
+      "en": "Omran Sazeh"
+    },
+    "summary": {
+      "fa": "لندینگ شرکت عمران و خدمات مهندسی ساخت.",
+      "en": "Construction engineering company landing."
+    },
+    "thumb": "portfolio/images/thumbs/omran.webp",
+    "gallery": [
+      "portfolio/images/gallery/omran-1.webp",
+      "portfolio/images/gallery/omran-2.webp"
+    ],
+    "demo": "sites/omran/index.html",
+    "body": {
+      "fa": "لندینگ شرکت عمران و خدمات مهندسی ساخت. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Construction engineering company landing. The demo is static HTML and ready to present."
+    },
+    "rank": 35
+  },
+  {
+    "id": "red",
+    "folder": "red",
+    "featured": false,
+    "category": "landing",
+    "tags": [
+      "HTML",
+      "Culture"
+    ],
+    "title": {
+      "fa": "دماغ قرمز",
+      "en": "Damagh Ghermez"
+    },
+    "summary": {
+      "fa": "لندینگ گروه تئاتر با معرفی اجرا و هویت نمایشی.",
+      "en": "Theater group landing with shows and a stage-led identity."
+    },
+    "thumb": "portfolio/images/thumbs/red.webp",
+    "gallery": [
+      "portfolio/images/gallery/red-1.webp",
+      "portfolio/images/gallery/red-2.webp"
+    ],
+    "demo": "sites/red/index.html",
+    "body": {
+      "fa": "لندینگ گروه تئاتر با معرفی اجرا و هویت نمایشی. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Theater group landing with shows and a stage-led identity. The demo is static HTML and ready to present."
+    },
+    "rank": 36
+  },
+  {
+    "id": "landsellers",
+    "folder": "landsellers",
+    "featured": false,
+    "category": "realestate",
+    "tags": [
+      "HTML",
+      "English"
+    ],
+    "title": {
+      "fa": "لندسلرز",
+      "en": "LandSellers"
+    },
+    "summary": {
+      "fa": "مارکت‌پلیس زمین به زبان انگلیسی برای خرید و فروش پلاک.",
+      "en": "English land marketplace for buying and listing parcels."
+    },
+    "thumb": "portfolio/images/thumbs/landsellers.webp",
+    "gallery": [
+      "portfolio/images/gallery/landsellers-1.webp",
+      "portfolio/images/gallery/landsellers-2.webp"
+    ],
+    "demo": "sites/landsellers/index.html",
+    "body": {
+      "fa": "مارکت‌پلیس زمین به زبان انگلیسی برای خرید و فروش پلاک. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "English land marketplace for buying and listing parcels. The demo is static HTML and ready to present."
+    },
+    "rank": 37
+  },
+  {
+    "id": "sell",
+    "folder": "sell",
+    "featured": false,
+    "category": "landing",
+    "tags": [
+      "HTML",
+      "Trust"
+    ],
+    "title": {
+      "fa": "امن‌خرید",
+      "en": "Amankharid"
+    },
+    "summary": {
+      "fa": "لندینگ خرید امن با تاکید روی اعتماد و فرآیند سفارش.",
+      "en": "Secure-shopping landing focused on trust and the order flow."
+    },
+    "thumb": "portfolio/images/thumbs/sell.webp",
+    "gallery": [
+      "portfolio/images/gallery/sell-1.webp",
+      "portfolio/images/gallery/sell-2.webp"
+    ],
+    "demo": "sites/sell/index.html",
+    "body": {
+      "fa": "لندینگ خرید امن با تاکید روی اعتماد و فرآیند سفارش. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Secure-shopping landing focused on trust and the order flow. The demo is static HTML and ready to present."
+    },
+    "rank": 38
+  },
+  {
+    "id": "film",
+    "folder": "film",
+    "featured": false,
+    "category": "landing",
+    "tags": [
+      "HTML",
+      "Schedule"
+    ],
+    "title": {
+      "fa": "جدول پخش هفتگی",
+      "en": "Weekly TV Guide"
+    },
+    "summary": {
+      "fa": "صفحه جدول پخش سریال با چیدمان هفتگی خوانا.",
+      "en": "Weekly series schedule page with a clear grid."
+    },
+    "thumb": "portfolio/images/thumbs/film.webp",
+    "gallery": [
+      "portfolio/images/gallery/film-1.webp",
+      "portfolio/images/gallery/film-2.webp"
+    ],
+    "demo": "sites/film/index.html",
+    "body": {
+      "fa": "صفحه جدول پخش سریال با چیدمان هفتگی خوانا. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Weekly series schedule page with a clear grid. The demo is static HTML and ready to present."
+    },
+    "rank": 39
+  },
+  {
+    "id": "question",
+    "folder": "question",
+    "featured": false,
+    "category": "landing",
+    "tags": [
+      "HTML",
+      "Forms"
+    ],
+    "title": {
+      "fa": "پرسشنامه شرطی",
+      "en": "Conditional Survey"
+    },
+    "summary": {
+      "fa": "دموی پرسشنامه با منطق شرطی و مسیر پاسخ پویا.",
+      "en": "Survey demo with conditional logic and a dynamic path."
+    },
+    "thumb": "portfolio/images/thumbs/question.webp",
+    "gallery": [
+      "portfolio/images/gallery/question-1.webp",
+      "portfolio/images/gallery/question-2.webp"
+    ],
+    "demo": "sites/question/index.html",
+    "body": {
+      "fa": "دموی پرسشنامه با منطق شرطی و مسیر پاسخ پویا. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Survey demo with conditional logic and a dynamic path. The demo is static HTML and ready to present."
+    },
+    "rank": 40
+  },
+  {
+    "id": "price",
+    "folder": "price",
+    "featured": false,
+    "category": "landing",
+    "tags": [
+      "HTML",
+      "Admin"
+    ],
+    "title": {
+      "fa": "پنل لیست قیمت",
+      "en": "Price Admin"
+    },
+    "summary": {
+      "fa": "پنل مدیریت محصول و لیست قیمت در یک صفحه.",
+      "en": "Single-page product and price-list admin UI."
+    },
+    "thumb": "portfolio/images/thumbs/price.webp",
+    "gallery": [
+      "portfolio/images/gallery/price-1.webp",
+      "portfolio/images/gallery/price-2.webp"
+    ],
+    "demo": "sites/price/index.html",
+    "body": {
+      "fa": "پنل مدیریت محصول و لیست قیمت در یک صفحه. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Single-page product and price-list admin UI. The demo is static HTML and ready to present."
+    },
+    "rank": 41
+  },
+  {
+    "id": "yadak",
+    "folder": "yadak",
+    "featured": false,
+    "category": "corporate",
+    "tags": [
+      "HTML",
+      "JS",
+      "Automotive"
+    ],
+    "title": {
+      "fa": "آریا یدک",
+      "en": "Arya Yadak"
+    },
+    "summary": {
+      "fa": "سایت شرکتی توزیع لوازم یدکی با نقشه نمایندگی‌ها و کاتالوگ قطعات.",
+      "en": "Auto-parts distributor site with a dealer map and parts catalog."
+    },
+    "thumb": "portfolio/images/thumbs/yadak.webp",
+    "gallery": [
+      "portfolio/images/gallery/yadak-1.webp",
+      "portfolio/images/gallery/yadak-2.webp"
+    ],
+    "demo": "sites/yadak/index.html",
+    "body": {
+      "fa": "لندینگ شرکتی آریا یدک: معرفی تأمین، خدمات، نقشه نمایندگی‌ها، دسته‌بندی قطعات و فرم تماس. دمو استاتیک با نقشه Leaflet.",
+      "en": "Arya Yadak corporate landing: supply intro, services, dealer map, parts categories and a contact form. Static demo with Leaflet."
+    },
+    "rank": 42
+  },
+  {
+    "id": "dastresi",
+    "folder": "dastresi",
+    "featured": true,
+    "category": "platform",
+    "tags": [
+      "HTML",
+      "JS",
+      "Portal"
+    ],
+    "title": {
+      "fa": "پورتال دسترسی",
+      "en": "Access Portal"
+    },
+    "summary": {
+      "fa": "سامانه ورود سازمانی: هر کاربر فقط لینک‌های گروه خودش را می‌بیند.",
+      "en": "Internal access portal: each user only sees the links for their group."
+    },
+    "thumb": "portfolio/images/thumbs/dastresi.webp",
+    "gallery": [
+      "portfolio/images/gallery/dastresi-1.webp",
+      "portfolio/images/gallery/dastresi-2.webp"
+    ],
+    "demo": "sites/dastresi/index.html",
+    "body": {
+      "fa": "دموی پورتال دسترسی با ورود نقش‌محور. مدیر همه لینک‌ها، کاربران و گروه‌ها را مدیریت می‌کند؛ بازاریابی و پشتیبانی فقط ابزارهای خودشان را می‌بینند. حساب نمونه: admin / admin123",
+      "en": "Role-based access portal demo. Admins manage users, groups and links; other roles only see their tools. Sample login: admin / admin123"
+    },
+    "rank": 5
+  },
+  {
+    "id": "azmon",
+    "folder": "azmon",
+    "featured": true,
+    "category": "platform",
+    "tags": [
+      "HTML",
+      "JS",
+      "PWA"
+    ],
+    "title": {
+      "fa": "آزمون‌سرا",
+      "en": "Azmon Sara"
+    },
+    "summary": {
+      "fa": "سامانه برگزاری آزمون تستی با پنل مدیر، بازه دسترسی ساعتی و کارنامه.",
+      "en": "Online test platform with admin panel, timed access windows and score reports."
+    },
+    "thumb": "portfolio/images/thumbs/azmon.webp",
+    "gallery": [
+      "portfolio/images/gallery/azmon-1.webp",
+      "portfolio/images/gallery/azmon-2.webp"
+    ],
+    "demo": "sites/azmon/index.html",
+    "body": {
+      "fa": "دموی آزمون‌سرا برای مدارس و آموزشگاه‌ها: دانش‌آموز فقط در بازهٔ مجاز وارد آزمون می‌شود؛ مدیر آزمون، سوالات و نتایج را مدیریت می‌کند. حساب نمونه: admin / 1234 یا ali / 1234",
+      "en": "School exam demo: students enter only during allowed hours; admins manage exams, questions and results. Sample login: admin / 1234 or ali / 1234"
+    },
+    "rank": 43
+  }
+]

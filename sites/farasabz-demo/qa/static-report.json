@@ -1,0 +1,328 @@
+{
+  "pages": 40,
+  "jsonLdBlocks": 40,
+  "issues": [],
+  "checks": [
+    {
+      "page": "404.html",
+      "h1": 1,
+      "titleLength": 60,
+      "descriptionLength": 151,
+      "bytes": 29490,
+      "issues": []
+    },
+    {
+      "page": "about.html",
+      "h1": 1,
+      "titleLength": 59,
+      "descriptionLength": 157,
+      "bytes": 34421,
+      "issues": []
+    },
+    {
+      "page": "article/bronopol/index.html",
+      "h1": 1,
+      "titleLength": 56,
+      "descriptionLength": 153,
+      "bytes": 34143,
+      "issues": []
+    },
+    {
+      "page": "article/industrial-water/index.html",
+      "h1": 1,
+      "titleLength": 55,
+      "descriptionLength": 154,
+      "bytes": 34174,
+      "issues": []
+    },
+    {
+      "page": "article/microbial-control/index.html",
+      "h1": 1,
+      "titleLength": 60,
+      "descriptionLength": 157,
+      "bytes": 34317,
+      "issues": []
+    },
+    {
+      "page": "article.html",
+      "h1": 1,
+      "titleLength": 58,
+      "descriptionLength": 153,
+      "bytes": 34124,
+      "issues": []
+    },
+    {
+      "page": "blog.html",
+      "h1": 1,
+      "titleLength": 59,
+      "descriptionLength": 156,
+      "bytes": 33176,
+      "issues": []
+    },
+    {
+      "page": "category/building/index.html",
+      "h1": 1,
+      "titleLength": 54,
+      "descriptionLength": 156,
+      "bytes": 32770,
+      "issues": []
+    },
+    {
+      "page": "category/cosmetic/index.html",
+      "h1": 1,
+      "titleLength": 57,
+      "descriptionLength": 155,
+      "bytes": 32886,
+      "issues": []
+    },
+    {
+      "page": "category/metal/index.html",
+      "h1": 1,
+      "titleLength": 51,
+      "descriptionLength": 155,
+      "bytes": 32724,
+      "issues": []
+    },
+    {
+      "page": "category/oil/index.html",
+      "h1": 1,
+      "titleLength": 57,
+      "descriptionLength": 151,
+      "bytes": 34167,
+      "issues": []
+    },
+    {
+      "page": "category/paint/index.html",
+      "h1": 1,
+      "titleLength": 58,
+      "descriptionLength": 152,
+      "bytes": 35531,
+      "issues": []
+    },
+    {
+      "page": "category/paper/index.html",
+      "h1": 1,
+      "titleLength": 59,
+      "descriptionLength": 153,
+      "bytes": 32743,
+      "issues": []
+    },
+    {
+      "page": "category/water/index.html",
+      "h1": 1,
+      "titleLength": 57,
+      "descriptionLength": 155,
+      "bytes": 34174,
+      "issues": []
+    },
+    {
+      "page": "category.html",
+      "h1": 1,
+      "titleLength": 59,
+      "descriptionLength": 155,
+      "bytes": 34156,
+      "issues": []
+    },
+    {
+      "page": "contact.html",
+      "h1": 1,
+      "titleLength": 57,
+      "descriptionLength": 157,
+      "bytes": 34405,
+      "issues": []
+    },
+    {
+      "page": "en/index.html",
+      "h1": 1,
+      "titleLength": 55,
+      "descriptionLength": 154,
+      "bytes": 42470,
+      "issues": []
+    },
+    {
+      "page": "index.html",
+      "h1": 1,
+      "titleLength": 60,
+      "descriptionLength": 157,
+      "bytes": 62995,
+      "issues": []
+    },
+    {
+      "page": "product/almut-b20/index.html",
+      "h1": 1,
+      "titleLength": 52,
+      "descriptionLength": 153,
+      "bytes": 38319,
+      "issues": []
+    },
+    {
+      "page": "product/almut-b50/index.html",
+      "h1": 1,
+      "titleLength": 52,
+      "descriptionLength": 153,
+      "bytes": 38279,
+      "issues": []
+    },
+    {
+      "page": "product/almut-d20/index.html",
+      "h1": 1,
+      "titleLength": 52,
+      "descriptionLength": 153,
+      "bytes": 38544,
+      "issues": []
+    },
+    {
+      "page": "product/almut-g25/index.html",
+      "h1": 1,
+      "titleLength": 52,
+      "descriptionLength": 153,
+      "bytes": 38544,
+      "issues": []
+    },
+    {
+      "page": "product/almut-g50/index.html",
+      "h1": 1,
+      "titleLength": 52,
+      "descriptionLength": 153,
+      "bytes": 38429,
+      "issues": []
+    },
+    {
+      "page": "product/almut-v-300/index.html",
+      "h1": 1,
+      "titleLength": 54,
+      "descriptionLength": 155,
+      "bytes": 38600,
+      "issues": []
+    },
+    {
+      "page": "product/almut-v-302/index.html",
+      "h1": 1,
+      "titleLength": 54,
+      "descriptionLength": 155,
+      "bytes": 38600,
+      "issues": []
+    },
+    {
+      "page": "product/almut-v-350/index.html",
+      "h1": 1,
+      "titleLength": 54,
+      "descriptionLength": 155,
+      "bytes": 38600,
+      "issues": []
+    },
+    {
+      "page": "product/almut-v-400/index.html",
+      "h1": 1,
+      "titleLength": 54,
+      "descriptionLength": 155,
+      "bytes": 38600,
+      "issues": []
+    },
+    {
+      "page": "product/almut-v-600/index.html",
+      "h1": 1,
+      "titleLength": 54,
+      "descriptionLength": 155,
+      "bytes": 38600,
+      "issues": []
+    },
+    {
+      "page": "product/gamasa-v-300/index.html",
+      "h1": 1,
+      "titleLength": 55,
+      "descriptionLength": 156,
+      "bytes": 38628,
+      "issues": []
+    },
+    {
+      "page": "product/gamasa-v-301/index.html",
+      "h1": 1,
+      "titleLength": 55,
+      "descriptionLength": 156,
+      "bytes": 38628,
+      "issues": []
+    },
+    {
+      "page": "product/gamasa-v-350/index.html",
+      "h1": 1,
+      "titleLength": 55,
+      "descriptionLength": 156,
+      "bytes": 38628,
+      "issues": []
+    },
+    {
+      "page": "product/gamasa-v-400/index.html",
+      "h1": 1,
+      "titleLength": 55,
+      "descriptionLength": 156,
+      "bytes": 38628,
+      "issues": []
+    },
+    {
+      "page": "product/gamasa-v-401/index.html",
+      "h1": 1,
+      "titleLength": 55,
+      "descriptionLength": 156,
+      "bytes": 38628,
+      "issues": []
+    },
+    {
+      "page": "product/gamasa-v-402/index.html",
+      "h1": 1,
+      "titleLength": 55,
+      "descriptionLength": 156,
+      "bytes": 38723,
+      "issues": []
+    },
+    {
+      "page": "product/gamasa-v-500/index.html",
+      "h1": 1,
+      "titleLength": 55,
+      "descriptionLength": 156,
+      "bytes": 38628,
+      "issues": []
+    },
+    {
+      "page": "product/gamasa-v-5008/index.html",
+      "h1": 1,
+      "titleLength": 56,
+      "descriptionLength": 157,
+      "bytes": 38656,
+      "issues": []
+    },
+    {
+      "page": "product/gamasa-v-5800/index.html",
+      "h1": 1,
+      "titleLength": 56,
+      "descriptionLength": 157,
+      "bytes": 38656,
+      "issues": []
+    },
+    {
+      "page": "product/gamasa-v600/index.html",
+      "h1": 1,
+      "titleLength": 55,
+      "descriptionLength": 156,
+      "bytes": 38613,
+      "issues": []
+    },
+    {
+      "page": "product.html",
+      "h1": 1,
+      "titleLength": 59,
+      "descriptionLength": 153,
+      "bytes": 38285,
+      "issues": []
+    },
+    {
+      "page": "products.html",
+      "h1": 1,
+      "titleLength": 60,
+      "descriptionLength": 157,
+      "bytes": 60258,
+      "issues": []
+    }
+  ],
+  "note": "JSON parsing and required vocabulary/field checks; not a Google rich-results eligibility certification."
+}

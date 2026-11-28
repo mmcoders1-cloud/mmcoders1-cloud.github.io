@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فروش آثار | پیوستن به گالری‌خانه</title>
+<meta name="description" content="به‌عنوان هنرمند در گالری‌خانه ثبت‌نام کن، پنل اختصاصی بگیر و آثارت را بفروش. کمیسیون فقط از فروش موفق.">
+<meta name="theme-color" content="#17171b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2317171b'/><text x='50' y='68' font-size='58' font-family='sans-serif' fill='white' text-anchor='middle'>گ</text></svg>">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="sell">
+<header data-header></header>
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb"><a href="index.html">خانه</a><span data-icon-inline="chevronLeft"></span><span class="muted">فروش آثار</span></nav>
+  </div>
+  <section class="section-sm"><div class="wrap wrap-narrow center">
+    <span class="eyebrow" style="justify-content:center">برای هنرمندان</span>
+    <h1>آثارت را در گالری‌خانه بفروش</h1>
+    <p class="lead">ثبت‌نام رایگان است. کمیسیون فقط از فروش موفق کسر می‌شود و سهم تو به‌صورت خودکار در پنل محاسبه می‌شود.</p>
+    <div class="hero-actions" style="justify-content:center;margin-top:24px">
+      <a class="btn btn-primary btn-lg" href="#form">فرم ثبت‌نام</a>
+      <a class="btn btn-outline btn-lg" href="dashboard.html">نمایش پنل هنرمند</a>
+    </div>
+  </div></section>
+  <section class="section-sm"><div class="wrap"><div class="grid grid-4" id="sell-benefits"></div></div></section>
+  <section class="section-sm"><div class="wrap wrap-narrow">
+    <div class="steps" id="sell-steps"></div>
+  </div></section>
+  <section class="section" id="form"><div class="wrap wrap-narrow">
+    <div class="card card-lg">
+      <div class="panel-head"><h2 style="margin:0;font-size:1.3rem">فرم درخواست فروشندگی</h2></div>
+      <form class="form-grid cols-2" id="sell-form" novalidate>
+        <div class="field"><label for="sf-name">نام و نام خانوادگی *</label><input class="input" id="sf-name" required placeholder="مثلاً نگار رستمی"></div>
+        <div class="field"><label for="sf-nick">نام هنری / نام گالری</label><input class="input" id="sf-nick" placeholder="اختیاری"></div>
+        <div class="field"><label for="sf-mail">ایمیل *</label><input class="input" id="sf-mail" type="email" required placeholder="name@example.com"></div>
+        <div class="field"><label for="sf-phone">شماره تماس *</label><input class="input" id="sf-phone" required placeholder="۰۹۱۲۳۴۵۶۷۸۹"></div>
+        <div class="field"><label for="sf-style">سبک اصلی آثار</label>
+          <select class="select" id="sf-style"><option>منظره و طبیعت</option><option>چهره و فیگور</option><option>انتزاعی و مدرن</option><option>خوشنویسی و نگارگری</option><option>عکاسی هنری</option><option>دیجیتال آرت</option></select></div>
+        <div class="field"><label for="sf-count">تعداد آثار آماده</label>
+          <select class="select" id="sf-count"><option>۱ تا ۵ اثر</option><option>۶ تا ۱۵ اثر</option><option>۱۶ تا ۴۰ اثر</option><option>بیش از ۴۰ اثر</option></select></div>
+        <div class="field field-full"><label for="sf-bio">درباره من و آثارم *</label>
+          <textarea class="textarea" id="sf-bio" required placeholder="کوتاه از خودت، تجربه و سبک کاری‌ات بنویس…"></textarea></div>
+        <div class="field field-full">
+          <label>نمونه آثار</label>
+          <div class="card card-flat" style="border:1.5px dashed var(--line-2);text-align:center;cursor:pointer" id="sf-drop">
+            <div class="row" style="justify-content:center;gap:10px;color:var(--ink-2)">
+              <span data-icon="upload" data-icon-class="ico-lg"></span>
+              <span><b>فایل‌ها را اینجا رها کن یا کلیک کن</b><br><span class="tiny muted">JPG یا PNG، حداکثر ۵ مگابایت برای هر تصویر (نمایشی)</span></span>
+            </div>
+            <input type="file" id="sf-files" accept="image/*" multiple hidden aria-label="انتخاب نمونه آثار">
+          </div>
+          <div class="tiny muted" style="margin-top:8px" id="sf-file-list">فایلی انتخاب نشده است.</div>
+        </div>
+        <label class="check field-full"><input type="checkbox" id="sf-terms" required><span>با قواعد فروش، سیاست کمیسیون و شرایط انتشار آثار موافقم.</span></label>
+        <div class="field field-full row" style="gap:12px">
+          <button class="btn btn-primary btn-lg" type="submit">ارسال درخواست</button>
+          <button class="btn btn-ghost" type="reset">پاک کردن فرم</button>
+        </div>
+        <div class="field-full" id="sell-result"></div>
+      </form>
+    </div>
+  </div></section>
+  <section class="section-sm"><div class="wrap wrap-narrow">
+    <div class="accordion" id="sell-faq"></div>
+  </div></section>
+</main>
+<footer data-footer></footer>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

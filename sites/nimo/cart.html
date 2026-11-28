@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>سبد خرید | نیمو شاپ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>.material-symbols-outlined{opacity:0;overflow:hidden;display:inline-block;width:1.2em;height:1.2em;line-height:1;font-size:1.35em;speak:never}html.icons-ready .material-symbols-outlined{opacity:1}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html"><img src="assets/logo.webp" alt="Nimo Shop" /></a>
+        <nav class="nav-pill">
+          <a href="index.html">صفحه اصلی</a>
+          <a href="girls.html">پوشاک دخترانه</a>
+          <a href="boys.html">پوشاک پسرانه</a>
+          <a href="baby.html">نوزادی</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <a class="icon-btn" href="cart.html"><span class="material-symbols-outlined">shopping_cart</span><span class="cart-badge" data-cart-count>۰</span></a>
+        <a class="btn btn-primary btn-login" href="login.html">ورود | ثبت‌نام</a>
+        <button class="icon-btn menu-toggle" type="button" data-open-menu><span class="material-symbols-outlined">menu</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav">
+    <div class="mobile-nav-backdrop"></div>
+    <div class="mobile-nav-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>منو</strong><button class="icon-btn" type="button" data-close-menu><span class="material-symbols-outlined">close</span></button></div>
+      <a href="index.html">صفحه اصلی</a>
+      <a href="girls.html">پوشاک دخترانه</a>
+      <a href="boys.html">پوشاک پسرانه</a>
+      <a href="baby.html">نوزادی</a>
+      <a class="active" href="cart.html">سبد خرید</a>
+      <a href="login.html">ورود | ثبت‌نام</a>
+    </div>
+  </div>
+
+  <main class="section">
+    <div class="container">
+      <h1 style="margin:0 0 .35rem;color:var(--primary-deep);font-size:clamp(1.6rem,3vw,2.4rem)">سبد خرید شما</h1>
+      <p style="margin:0 0 1.75rem;color:var(--muted)" data-cart-items-label>۰ کالا در سبد خرید شما وجود دارد.</p>
+
+      <div class="empty-state" data-cart-empty>
+        <span class="material-symbols-outlined" style="font-size:3rem;color:var(--primary)">shopping_bag</span>
+        <p>سبد خرید خالی است.</p>
+        <a class="btn btn-primary" href="index.html">شروع خرید</a>
+      </div>
+
+      <div class="cart-layout" data-cart-content hidden>
+        <div>
+          <div data-cart-list></div>
+          <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem">
+            <div style="position:relative;flex:1;min-width:220px">
+              <span class="material-symbols-outlined" style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--muted)">local_offer</span>
+              <input class="input" style="padding-right:2.8rem" placeholder="کد تخفیف" />
+            </div>
+            <button class="btn btn-ghost" type="button" onclick="alert('در دمو اعمال شد')">اعمال کد</button>
+          </div>
+        </div>
+
+        <aside class="summary-card">
+          <h2 style="margin:0 0 1.25rem;font-size:1.2rem;display:flex;align-items:center;gap:.4rem">
+            <span class="material-symbols-outlined" style="color:var(--primary)">receipt_long</span>
+            فاکتور شما
+          </h2>
+          <div class="summary-row"><span>جمع اقلام</span><strong data-subtotal>۰ تومان</strong></div>
+          <div class="summary-row"><span>تخفیف</span><strong style="color:#e53e3e">۰ تومان</strong></div>
+          <div class="summary-row"><span>هزینه ارسال</span><strong>وابسته به آدرس</strong></div>
+          <div class="summary-total"><span>مبلغ قابل پرداخت</span><span data-total>۰ تومان</span></div>
+          <a class="btn btn-primary" href="checkout.html" style="width:100%;margin-top:1.25rem">ادامه جهت تسویه حساب <span class="material-symbols-outlined">arrow_back</span></a>
+          <div style="display:flex;justify-content:center;gap:1.25rem;margin-top:1rem;color:var(--muted)">
+            <span class="material-symbols-outlined" title="مرجوعی">cached</span>
+            <span class="material-symbols-outlined" title="ارسال">local_shipping</span>
+            <span class="material-symbols-outlined" title="امن">lock</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border:none;margin:0">تمامی حقوق برای فروشگاه نیمو محفوظ است</div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

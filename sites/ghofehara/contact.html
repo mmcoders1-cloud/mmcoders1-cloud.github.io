@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تماس با ما | غرفه‌آرا</title>
+  <meta name="description" content="راه‌های ارتباط با استودیو غرفه‌آرا: تلفن، ایمیل، آدرس دفتر و فرم تماس آنلاین.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero" style="padding-bottom:30px">
+      <div class="container">
+        <span class="crumbs"><a href="index.html">خانه</a> / تماس با ما</span>
+        <h1 class="h1">در خدمت <span class="text-gradient">شما هستیم</span></h1>
+        <p class="lead">برای مشاوره رایگان، استعلام پروژه‌های خاص یا هر پرسشی — از هر راهی که راحت‌ترید پیام بدهید.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="container contact-grid">
+        <!-- ستون اطلاعات -->
+        <div>
+          <div class="contact-cards">
+            <div class="contact-card reveal">
+              <span class="cc-ico" data-ico-c1></span>
+              <b>تلفن دفتر</b>
+              <p dir="rtl" class="rtl">۰۲۱-۸۸۷۷۶۶۵۵ (داخلی ۲)</p>
+              <p dir="rtl" class="rtl">۰۹۱۲-۳۴۵-۶۷۸۹ (واتساپ/تلگرام)</p>
+            </div>
+            <div class="contact-card reveal" data-delay="1">
+              <span class="cc-ico" data-ico-c2></span>
+              <b>ایمیل</b>
+              <p>info@ghofehara.ir</p>
+              <p>orders@ghofehara.ir</p>
+            </div>
+            <div class="contact-card reveal" data-delay="2">
+              <span class="cc-ico" data-ico-c3></span>
+              <b>ساعات کاری</b>
+              <p dir="rtl" class="rtl">شنبه تا چهارشنبه: ۹ تا ۱۸</p>
+              <p dir="rtl" class="rtl">پنجشنبه: ۹ تا ۱۳</p>
+            </div>
+            <div class="contact-card reveal" data-delay="3">
+              <span class="cc-ico" data-ico-c4></span>
+              <b>آدرس دفتر</b>
+              <p dir="rtl" class="rtl">تهران، خیابان ولیعصر، بالاتر از پارک ساعی، برج نگین، طبقه ۹، واحد ۹۰۲</p>
+            </div>
+          </div>
+
+          <div class="map-card reveal">
+            <img src="assets/img/map.jpg" alt="نقشه موقعیت دفتر غرفه‌آرا" loading="lazy">
+            <span class="map-tag"><b>دفتر مرکزی غرفه‌آرا</b> — برج نگین، ولیعصر</span>
+          </div>
+
+          <div class="card mt-3 reveal" style="display:flex;gap:14px;align-items:flex-start">
+            <span style="color:var(--amber);flex:none" data-ico-c5></span>
+            <div>
+              <h4 style="font-size:.98rem">نزدیک نمایشگاهید و عجله دارید؟</h4>
+              <p class="muted small">اگر نمایشگاه شما کمتر از ۱۰ روز فاصله دارد، در فرم تیک «فوری» را بزنید تا تماس را در همان روز کاری انجام دهیم و گزینه تحویل فوری را فعال کنیم.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ستون فرم -->
+        <div class="wizard-main reveal" data-delay="1">
+          <div class="pane-title"><span class="pt-ico" data-ico-c6></span><div><h3>فرم تماس و درخواست مشاوره</h3><span>حداکثر ظرف ۴ ساعت کاری پاسخ می‌دهیم</span></div></div>
+          <form id="contactForm" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label>نام و نام خانوادگی <i class="req">*</i></label>
+                <input class="input" name="name" placeholder="نام کامل شما" required>
+                <span class="err-msg">نام را وارد کنید</span>
+              </div>
+              <div class="field">
+                <label>شماره تماس <i class="req">*</i></label>
+                <input class="input" name="phone" type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required>
+                <span class="err-msg">شماره تماس را وارد کنید</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>موضوع درخواست</label>
+              <select class="select" name="subject">
+                <option>مشاوره طراحی غرفه</option>
+                <option>استعلام پروژه خاص (خارج از تعرفه‌ها)</option>
+                <option>همکاری به‌عنوان طراح</option>
+                <option>همکاری به‌عنوان سازنده غرفه</option>
+                <option>پشتیبانی سفارش‌های ثبت‌شده</option>
+                <option>سایر موارد</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>پیام شما <i class="req">*</i></label>
+              <textarea class="textarea" name="message" placeholder="نمایشگاه، متراژ تقریبی و هر توضیحی که کمک می‌کند دقیق‌تر راهنمایی‌تان کنیم…" required></textarea>
+              <span class="err-msg">پیام خود را بنویسید</span>
+            </div>
+            <label class="flex small muted" style="gap:10px;cursor:pointer;margin-bottom:16px">
+              <input type="checkbox" name="urgent" style="accent-color:var(--amber);width:17px;height:17px">
+              پروژه‌ام فوری است (کمتر از ۱۰ روز تا نمایشگاه)
+            </label>
+            <button class="btn btn-primary btn-block btn-lg" type="submit">ارسال درخواست مشاوره</button>
+            <p class="muted small center mt-2">اطلاعات شما فقط برای تماس همین درخواست استفاده می‌شود.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const map = {'data-ico-c1':'phone','data-ico-c2':'mail','data-ico-c3':'clock','data-ico-c4':'mapPin','data-ico-c5':'zap','data-ico-c6':'message'};
+      Object.entries(map).forEach(([a, n]) => document.querySelectorAll('[' + a + ']').forEach(el => el.innerHTML = GH.icon(n)));
+
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        if(!GH.validate(form)) return;
+        const urgent = form.querySelector('[name=urgent]').checked;
+        GH.toast('درخواست شما ثبت شد', urgent ? 'چون پروژه فوری است، همین امروز با شما تماس می‌گیریم.' : 'تا ۴ ساعت کاری آینده با شما تماس می‌گیریم.', 'success');
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>

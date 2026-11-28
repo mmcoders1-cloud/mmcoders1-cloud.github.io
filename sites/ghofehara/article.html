@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مقاله | غرفه‌آرا</title>
+  <meta name="description" content="مقاله آموزشی درباره طراحی غرفه نمایشگاهی از مجله غرفه‌آرا.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero article-hero" style="padding-bottom:20px">
+      <div class="container">
+        <span class="crumbs"><a href="index.html">خانه</a> / <a href="articles.html">مقالات</a> / <span id="aCrumb">مقاله</span></span>
+        <span class="badge badge-violet mt-2" id="aCat">مقاله</span>
+        <h1 class="h1" id="aTitle" style="max-width:820px;margin-inline:auto">—</h1>
+        <div class="a-meta flex" style="justify-content:center;gap:18px;color:var(--faint);font-size:.85rem">
+          <span id="aDate"></span><span id="aMins"></span><span id="aViews"></span>
+        </div>
+        <div class="cover"><img id="aCover" src="assets/img/blog/b1.jpg" alt="کاور مقاله" width="1200" height="675"></div>
+      </div>
+    </section>
+
+    <section class="section-sm" style="padding-top:0">
+      <div class="container">
+        <div class="article-body" id="aBody"><div class="loading-box"><div class="spinner"></div><p>در حال بارگذاری مقاله…</p></div></div>
+
+        <div class="share-row" id="shareRow">
+          <a href="#" aria-label="اینستاگرام"></a>
+          <a href="#" aria-label="لینکدین"></a>
+          <a href="#" aria-label="تلگرام"></a>
+          <a href="#" id="copyLink" aria-label="کپی لینک"></a>
+        </div>
+
+        <div style="max-width:780px;margin:0 auto" class="mt-3">
+          <div class="card reveal in" style="text-align:center;padding:34px">
+            <h3 class="h3">از ایده تا غرفه، با غرفه‌آرا</h3>
+            <p class="muted" style="font-size:.92rem;margin:10px 0 20px">مطالب این مقاله را می‌توانید همین حالا در سفارش خود پیاده کنید — قیمت را قبل از پرداخت ببینید.</p>
+            <a class="btn btn-primary btn-lg" href="order-design.html">شروع سفارش طراحی</a>
+          </div>
+        </div>
+
+        <div class="container mt-4" style="max-width:1000px">
+          <h3 class="h3 mb-2 center">مقالات مرتبط</h3>
+          <div class="grid grid-3" id="relatedGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/articles.js"></script>
+</body>
+</html>

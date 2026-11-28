@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>درباره ما | گنجینه نور — پایگاه فرهنگی مذهبی</title>
+  <meta name="description" content="درباره پایگاه فرهنگی مذهبی گنجینه نور؛ مأموریت، چشم‌انداز، ارزش‌ها و مسیر رشد یک آرشیو دیجیتال مذهبی">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/vendor/aos/aos.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+  <!-- ===== Preloader ===== -->
+  <div id="preloader">
+    <div class="ring"></div>
+    <div class="pl-name">گنجینه <span>نور</span></div>
+    <div class="pl-sub">پایگاه فرهنگی مذهبی</div>
+  </div>
+
+  <!-- ===== Topbar ===== -->
+  <div class="topbar">
+    <div class="container">
+      <div class="tb-right">
+        <span class="tb-date"><i class="fa-regular fa-calendar"></i> پنجشنبه، ۱۸ مهر ۱۴۰۵</span>
+        <span><i class="fa-solid fa-phone"></i> <a href="tel:+982188776655">۰۲۱-۸۸۷۷۶۶۵۵</a></span>
+        <span><i class="fa-solid fa-envelope"></i> <a href="mailto:info@ganjine-noor.ir">info@ganjine-noor.ir</a></span>
+      </div>
+      <div class="tb-social">
+        <a href="#" aria-label="اینستاگرام"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="تلگرام"><i class="fa-brands fa-telegram"></i></a>
+        <a href="#" aria-label="ایتا"><i class="fa-solid fa-at"></i></a>
+        <a href="#" aria-label="آپارات"><i class="fa-solid fa-video"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/images/logo.jpg" alt="لوگوی گنجینه نور">
+        <span>
+          <span class="b-name">گنجینه نور</span><br>
+          <span class="b-tag">پایگاه فرهنگی مذهبی</span>
+        </span>
+      </a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">خانه</a></li>
+          <li><a href="gallery.html">آرشیو تصاویر</a></li>
+          <li><a href="videos.html">آرشیو ویدیوها</a></li>
+          <li><a href="news.html">اخبار</a></li>
+          <li><a href="hadith.html">احادیث</a></li>
+          <li><a href="about.html" class="active">درباره ما</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="openSearch" aria-label="جستجو"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="icon-btn theme-toggle" aria-label="تغییر تم"><i class="fa-solid fa-moon"></i></button>
+        <a href="contact.html" class="btn btn-gold btn-sm btn-cta"><i class="fa-solid fa-hand-holding-heart"></i> همکاری با ما</a>
+        <button class="hamburger" id="hamburger" aria-label="منو"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Mobile drawer ===== -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div class="md-head">
+      <span class="md-brand"><img src="assets/images/logo.jpg" alt=""> گنجینه نور</span>
+      <button class="icon-btn" id="closeDrawer" aria-label="بستن"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul>
+      <li><a href="index.html">خانه <i class="fa-solid fa-angle-left"></i></a></li>
+      <li><a href="gallery.html">آرشیو تصاویر <i class="fa-solid fa-angle-left"></i></a></li>
+      <li><a href="videos.html">آرشیو ویدیوها <i class="fa-solid fa-angle-left"></i></a></li>
+      <li><a href="news.html">اخبار <i class="fa-solid fa-angle-left"></i></a></li>
+      <li><a href="hadith.html">احادیث <i class="fa-solid fa-angle-left"></i></a></li>
+      <li><a href="about.html" class="active">درباره ما <i class="fa-solid fa-angle-left"></i></a></li>
+      <li><a href="contact.html">تماس با ما <i class="fa-solid fa-angle-left"></i></a></li>
+    </ul>
+    <div class="md-foot">نسخه نمایشی — طراحی اختصاصی برای پروژه سایت مذهبی</div>
+  </aside>
+
+  <!-- ===== Search overlay ===== -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <form id="globalSearchForm">
+        <input type="text" id="globalSearchInput" placeholder="جستجو در تصاویر، ویدیوها، اخبار و احادیث...">
+        <button type="submit" class="btn btn-gold"><i class="fa-solid fa-magnifying-glass"></i> جستجو</button>
+      </form>
+      <div class="search-hints">
+        <span>جستجوهای پرطرفدار:</span>
+        <a href="gallery.html">مساجد و حرمین</a>
+        <a href="videos.html">تلاوت قرآن</a>
+        <a href="hadith.html">حدیث اخلاقی</a>
+        <a href="news.html">اخبار قرآنی</a>
+      </div>
+      <button class="search-close" id="closeSearch"><i class="fa-solid fa-xmark"></i> بستن (Esc)</button>
+    </div>
+  </div>
+
+  <!-- ===== Page banner ===== -->
+  <section class="page-banner">
+    <img src="assets/images/banner-about.jpg" alt="رواق‌های مسجد کوردوبا">
+    <div class="pb-inner">
+      <h1>درباره <span>گنجینه نور</span></h1>
+      <div class="breadcrumb">
+        <a href="index.html">خانه</a>
+        <i class="fa-solid fa-chevron-left"></i>
+        <span class="current">درباره ما</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== About intro ===== -->
+  <section>
+    <div class="container">
+      <div class="about-intro">
+        <div class="about-collage" data-aos="fade-up">
+          <img class="ac-1" src="assets/images/about-1.jpg" alt="معماری تاریخی مسجد">
+          <img class="ac-2" src="assets/images/about-2.jpg" alt="گنبدهای آبی مسجد در شب">
+          <span class="ac-badge"><i class="fa-solid fa-award"></i> از سال ۱۳۹۵</span>
+        </div>
+        <div class="about-text" data-aos="fade-up" data-aos-delay="120">
+          <span class="at-kicker">داستان ما</span>
+          <h2>یک دهه تلاش برای حفظ و نشر <span style="color:var(--gold)">میراث نورانی</span></h2>
+          <p>پایگاه فرهنگی مذهبی «گنجینه نور» در سال ۱۳۹۵ با یک هدف ساده اما بزرگ آغاز به کار کرد: گردآوری و نگهداری منظم از تصاویر، ویدیوها و متون ارزشمند مذهبی که هر روز در گوشه‌گوشه این سرزمین و جهان اسلام خلق می‌شوند. ما باور داریم که حافظه بصری جامعه مذهبی، همان‌قدر ارزشمند است که کتابخانه‌های متونی و باید با استانداردهای روز آرشیوسازی و مهندسی وب نگهداری شود.</p>
+          <p>امروز گنجینه نور با بیش از ۱۲ هزار تصویر، ۳ هزار کلیپ ویدیویی و هزاران حدیث مستند، به مرجعی برای پژوهشگران، رسانه‌ها، مدیران مساجد و مؤسسات فرهنگی تبدیل شده است. تمام محتوای سایت به‌صورت دسته‌بندی‌شده، با ذکر منبع و قابلیت جستجوی سریع در اختیار کاربران قرار می‌گیرد.</p>
+          <ul class="about-points">
+            <li><i class="fa-solid fa-circle-check"></i> آرشیو معتبر با ذکر منبع</li>
+            <li><i class="fa-solid fa-circle-check"></i> دسته‌بندی موضوعی دقیق</li>
+            <li><i class="fa-solid fa-circle-check"></i> جستجوی سریع پیشرفته</li>
+            <li><i class="fa-solid fa-circle-check"></i> به‌روزرسانی هفتگی محتوا</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary"><i class="fa-solid fa-handshake"></i> همکاری با گنجینه نور</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Mission / Vision / Values ===== -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="sec-head" data-aos="fade-up">
+        <span class="kicker">مأموریت، چشم‌انداز و ارزش‌ها</span>
+        <h2>ما چه باوری داریم؟</h2>
+        <div class="ornament"><span class="dot"></span></div>
+      </div>
+      <div class="mv-grid">
+        <div class="mv-card" data-aos="fade-up">
+          <div class="mv-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <h3>مأموریت ما</h3>
+          <p>گردآوری، آرشیوسازی و انتشار منظم محتوای معتبر مذهبی شامل تصاویر، ویدیوها، اخبار و احادیث با ذکر منبع دقیق؛ به‌گونه‌ای که هر کاربر در کوتاه‌ترین زمان به منبع مورد نیاز خود دسترسی پیدا کند.</p>
+        </div>
+        <div class="mv-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="mv-icon"><i class="fa-solid fa-eye"></i></div>
+          <h3>چشم‌انداز ما</h3>
+          <p>تبدیل شدن به کامل‌ترین و منسجم‌ترین آرشیو دیجیتال مذهبی فارسی‌زبان؛ مرجعی که رسانه‌ها، پژوهشگران و عموم علاقه‌مندان به فرهنگ اسلامی با اطمینان کامل به آن اعتماد کنند.</p>
+        </div>
+        <div class="mv-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="mv-icon"><i class="fa-solid fa-gem"></i></div>
+          <h3>ارزش‌های ما</h3>
+          <p>اعتبار و صحت محتوا، احترام به مالکیت معنوی اثرها، طراحی زیبا و کاربرمحور، سرعت دسترسی و به‌روزرسانی مستمر؛ سه‌گانه‌ای که هیچ محتوایی بدون گذر از آن منتشر نمی‌شود.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Timeline ===== -->
+  <section>
+    <div class="container">
+      <div class="sec-head" data-aos="fade-up">
+        <span class="kicker">مسیر رشد</span>
+        <h2>سفر یک دهه‌ای گنجینه نور</h2>
+        <p>نگاهی به نقاط عطف شکل‌گیری و توسعه پایگاه</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item" data-aos="fade-up">
+          <span class="tl-year">۱۳۹۵</span>
+          <h3>آغاز فعالیت با یک وبلاگ ساده</h3>
+          <p>انتشار نخستین مجموعه‌های عکس از مراسم محرم و مساجد تهران؛ شکل‌گیری هسته اولیه تیم محتوایی.</p>
+        </div>
+        <div class="tl-item" data-aos="fade-up" data-aos-delay="60">
+          <span class="tl-year">۱۳۹۸</span>
+          <h3>راه‌اندازی آرشیو تصاویر حرفه‌ای</h3>
+          <p>مهاجرت به سامانه اختصاصی با دسته‌بندی موضوعی، جستجوی پیشرفته و انتشار پرونده‌های موضوعی حرمین شریفین.</p>
+        </div>
+        <div class="tl-item" data-aos="fade-up" data-aos-delay="120">
+          <span class="tl-year">۱۴۰۱</span>
+          <h3>توسعه بخش ویدیو و مستندهای اختصاصی</h3>
+          <p>تولید نخستین مستندهای کوتاه معماری اسلامی و انعقاد قرارداد همکاری با قاریان و مداحان برای انتشار آثار.</p>
+        </div>
+        <div class="tl-item" data-aos="fade-up" data-aos-delay="180">
+          <span class="tl-year">۱۴۰۵</span>
+          <h3>بازطراحی کامل و گنجینه احادیث</h3>
+          <p>بازطراحی مدرن رابط کاربری، افزودن بخش احادیث با متن عربی و ترجمه، و رسیدن آرشیو تصاویر به ۱۲ هزار قاب.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section>
+    <div class="container">
+      <div class="cta-band" data-aos="zoom-in">
+        <div class="cta-text">
+          <h3>محتوای مذهبی دارید؟ آن را در گنجینه نور منتشر کنید</h3>
+          <p>عکاسان، فیلم‌سازان و پژوهشگران می‌توانند آثار خود را با نام و ذکر منبع در آرشیو ثبت کنند.</p>
+        </div>
+        <a href="contact.html" class="btn btn-gold"><i class="fa-solid fa-cloud-arrow-up"></i> ارسال محتوا و همکاری</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-about">
+          <div class="footer-brand">
+            <img src="assets/images/logo.jpg" alt="لوگو گنجینه نور">
+            <span><strong>گنجینه نور</strong><span>پایگاه فرهنگی مذهبی</span></span>
+          </div>
+          <p>گنجینه نور با هدف گردآوری، آرشیوسازی و انتشار محتوای معتبر مذهبی فعالیت می‌کند؛ آرشیوی غنی از تصاویر و ویدیوهای باکیفیت به‌همراه اخبار روز و احادیث مستند از منابع معتبر اهل‌بیت علیهم‌السلام.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="اینستاگرام"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="تلگرام"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#" aria-label="ایتا"><i class="fa-solid fa-at"></i></a>
+            <a href="#" aria-label="آپارات"><i class="fa-solid fa-video"></i></a>
+            <a href="#" aria-label="یوتیوب"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="f-title">دسترسی سریع</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-angle-left"></i> صفحه اصلی</a></li>
+            <li><a href="about.html"><i class="fa-solid fa-angle-left"></i> درباره ما</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-angle-left"></i> تماس با ما</a></li>
+            <li><a href="news.html"><i class="fa-solid fa-angle-left"></i> آخرین اخبار</a></li>
+            <li><a href="hadith.html"><i class="fa-solid fa-angle-left"></i> حدیث روز</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="f-title">بخش‌های سایت</h4>
+          <ul class="footer-links">
+            <li><a href="gallery.html"><i class="fa-solid fa-angle-left"></i> آرشیو تصاویر</a></li>
+            <li><a href="videos.html"><i class="fa-solid fa-angle-left"></i> آرشیو ویدیوها</a></li>
+            <li><a href="news.html"><i class="fa-solid fa-angle-left"></i> اخبار فرهنگی</a></li>
+            <li><a href="hadith.html"><i class="fa-solid fa-angle-left"></i> احادیث و روایات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="f-title">اطلاعات تماس</h4>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-location-dot"></i> تهران، خیابان انقلاب، کوچه فرهنگ، پلاک ۱۲، طبقه دوم</li>
+            <li><i class="fa-solid fa-phone"></i> <a href="tel:+982188776655">۰۲۱-۸۸۷۷۶۶۵۵</a></li>
+            <li><i class="fa-solid fa-envelope"></i> <a href="mailto:info@ganjine-noor.ir">info@ganjine-noor.ir</a></li>
+            <li><i class="fa-regular fa-clock"></i> پاسخگویی: شنبه تا پنجشنبه، ۹ تا ۱۸</li>
+          </ul>
+          <div class="footer-tags">
+            <a href="gallery.html">مساجد</a>
+            <a href="gallery.html">قرآن</a>
+            <a href="gallery.html">خطاطی</a>
+            <a href="videos.html">مناجات</a>
+            <a href="hadith.html">اخلاق</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ۱۴۰۵ پایگاه فرهنگی مذهبی گنجینه نور — تمامی حقوق محفوظ است.</span>
+        <span>طراحی و توسعه با <i class="fa-solid fa-heart" style="color:#e0bc53"></i> برای فرهنگ اسلامی</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="بازگشت به بالا"><i class="fa-solid fa-chevron-up"></i></button>
+
+  <!-- ===== Scripts ===== -->
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

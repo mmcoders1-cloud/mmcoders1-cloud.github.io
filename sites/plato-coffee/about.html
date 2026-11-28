@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درباره ما | قهوه پلاتو</title>
+    <meta name="description" content="درباره قهوه پلاتو - داستان ما، ماموریت و ارزش‌هایمان در ارائه بهترین قهوه و تجهیزات">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        tailwind.config = { theme: { extend: {
+            colors: {
+                cream: { 50:'#FDFBF7', 100:'#F8F1E7', 200:'#F1E5D1', 300:'#E8D5B7' },
+                coffee: { 50:'#F7F3EE', 100:'#E8DAD0', 200:'#C9A98A', 300:'#A8825A', 400:'#8B5A2B', 500:'#6B4423', 600:'#5A3A1E', 700:'#4A3018', 800:'#3A2618', 900:'#2D1B0F', 950:'#1F130A' },
+                accent: '#C8A876',
+            },
+            fontFamily: { vazir: ['Vazirmatn', 'sans-serif'] },
+            boxShadow: { 'soft':'0 4px 20px rgba(58,38,24,0.08)', 'card':'0 8px 30px rgba(58,38,24,0.12)', 'hover':'0 16px 40px rgba(58,38,24,0.18)' }
+        }}}
+    </script>
+</head>
+<body class="font-vazir bg-cream-50 text-coffee-900">
+
+    <header id="header" class="sticky top-0 z-50 bg-cream-50 transition-all duration-300">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-between py-4">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-full bg-coffee-800 flex items-center justify-center shadow-soft group-hover:rotate-12 transition-transform duration-500"><i class="fas fa-mug-hot text-cream-100 text-xl"></i></div>
+                    <div class="flex flex-col leading-tight"><span class="text-lg font-bold text-coffee-900">قهوه پلاتو</span><span class="text-[10px] tracking-[0.2em] text-coffee-400 font-medium">PLATO COFFEE</span></div>
+                </a>
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+                    <a href="index.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">خانه</a>
+                    <a href="shop.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">فروشگاه</a>
+                    <a href="about.html" class="nav-link active text-coffee-900 hover:text-coffee-600 transition py-2">درباره ما</a>
+                    <a href="blog.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">آموزش‌ها</a>
+                    <a href="blog.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">وبلاگ</a>
+                    <a href="contact.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">تماس با ما</a>
+                </nav>
+                <div class="flex items-center gap-1 sm:gap-2">
+                    <button onclick="toggleSearch()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700"><i class="fas fa-search"></i></button>
+                    <a href="#" class="w-10 h-10 hidden sm:flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700"><i class="far fa-user"></i></a>
+                    <a href="#" class="w-10 h-10 hidden sm:flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700 relative"><i class="far fa-heart"></i><span class="wishlist-count absolute -top-0.5 -right-0.5 w-4 h-4 bg-accent text-white text-[9px] rounded-full flex items-center justify-center font-bold">۰</span></a>
+                    <button onclick="openCart()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700 relative"><i class="fas fa-shopping-bag"></i><span class="cart-count absolute -top-0.5 -right-0.5 w-4 h-4 bg-coffee-600 text-white text-[9px] rounded-full flex items-center justify-center font-bold">۰</span></button>
+                    <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-72 h-full bg-white shadow-2xl z-50 lg:hidden overflow-y-auto">
+        <div class="p-4 border-b border-cream-200 flex justify-between items-center">
+            <span class="font-bold text-coffee-900">منوی اصلی</span>
+            <button onclick="toggleMobileMenu()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-cream-100"><i class="fas fa-times text-coffee-700"></i></button>
+        </div>
+        <nav class="p-4 flex flex-col gap-1 text-sm font-medium">
+            <a href="index.html" class="py-3 px-4 rounded-lg hover:bg-cream-100 transition flex items-center gap-2"><i class="fas fa-home text-coffee-400 w-5"></i> خانه</a>
+            <a href="shop.html" class="py-3 px-4 rounded-lg hover:bg-cream-100 transition flex items-center gap-2"><i class="fas fa-store text-coffee-400 w-5"></i> فروشگاه</a>
+            <a href="about.html" class="py-3 px-4 rounded-lg bg-cream-100 transition flex items-center gap-2"><i class="fas fa-info-circle text-coffee-400 w-5"></i> درباره ما</a>
+            <a href="blog.html" class="py-3 px-4 rounded-lg hover:bg-cream-100 transition flex items-center gap-2"><i class="fas fa-blog text-coffee-400 w-5"></i> وبلاگ</a>
+            <a href="contact.html" class="py-3 px-4 rounded-lg hover:bg-cream-100 transition flex items-center gap-2"><i class="fas fa-phone text-coffee-400 w-5"></i> تماس با ما</a>
+        </nav>
+    </div>
+    <div id="mobile-menu-overlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-coffee-900/50 z-40 lg:hidden hidden"></div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero py-16 lg:py-24 relative">
+        <div class="container mx-auto px-4 lg:px-8 relative z-10 text-center">
+            <nav class="breadcrumb flex justify-center items-center gap-2 text-cream-200 text-sm mb-4">
+                <a href="index.html" class="hover:text-accent">خانه</a>
+                <i class="fas fa-chevron-left text-[10px]"></i>
+                <span class="text-cream-50">درباره ما</span>
+            </nav>
+            <h1 class="text-4xl lg:text-5xl font-black text-cream-50 mb-3">داستان قهوه پلاتو</h1>
+            <p class="text-cream-200 max-w-xl mx-auto">سفری به دنیای قهوه با عشق، تخصص و تعهد به کیفیت</p>
+        </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="py-16 bg-cream-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <span class="text-accent text-sm font-medium mb-2 block">داستان ما</span>
+                    <h2 class="text-3xl lg:text-4xl font-black text-coffee-900 mb-6">از یک ایده تا برند محبوب قهوه</h2>
+                    <p class="text-coffee-600 leading-relaxed mb-4">قهوه پلاتو در سال ۱۴۰۰ با یک ایده ساده آغاز شد: ارائه قهوه تازه و باکیفیت به همراه دانش تخصصی برای همه علاقه‌مندان به قهوه در ایران. ما باور داشتیم که هر فرد شایسته تجربه یک فنجان قهوه عالی است، چه یک باریستای حرفه‌ای باشد و چه کسی که تازه قدم در این دنیا گذاشته است.</p>
+                    <p class="text-coffee-600 leading-relaxed mb-4">از همان ابتدا، تمرکز ما بر انتخاب بهترین دانه‌های قهوه از مزارع معتبر جهان، رست تخصصی با دستگاه‌های مدرن و بسته‌بندی استاندارد برای حفظ تازگی بود. به مرور زمان، با توجه به نیاز مشتریان، تجهیزات و لوازم جانبی قهوه نیز به مجموعه محصولات ما اضافه شد.</p>
+                    <p class="text-coffee-600 leading-relaxed mb-6">امروز پس از بیش از ۳ سال فعالیت، با افتخار به بیش از ۱۰ هزار مشتری راضی و ۵۰ محصول متنوع، یکی از برندهای محبوب قهوه در ایران هستیم. اما ماجرای ما هنوز تمام نشده؛ ما همچنان در تلاشیم تا بهترین تجربه قهوه را برای شما رقم بزنیم.</p>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="text-center bg-white rounded-2xl p-4 shadow-soft">
+                            <div class="text-2xl font-black text-coffee-800">۳+</div>
+                            <div class="text-xs text-coffee-500 mt-1">سال تجربه</div>
+                        </div>
+                        <div class="text-center bg-white rounded-2xl p-4 shadow-soft">
+                            <div class="text-2xl font-black text-coffee-800">۵۰+</div>
+                            <div class="text-xs text-coffee-500 mt-1">محصول</div>
+                        </div>
+                        <div class="text-center bg-white rounded-2xl p-4 shadow-soft">
+                            <div class="text-2xl font-black text-coffee-800">۱۰هزار+</div>
+                            <div class="text-xs text-coffee-500 mt-1">مشتری</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal relative">
+                    <img src="images/about/roastery.webp" alt="کارگاه رست قهوه پلاتو" class="w-full h-[500px] object-cover rounded-3xl shadow-card">
+                    <div class="absolute -bottom-6 -left-6 bg-coffee-800 text-cream-50 rounded-2xl p-6 shadow-card hidden sm:block">
+                        <div class="text-3xl font-black text-accent">۱۴۰۰</div>
+                        <div class="text-xs text-cream-200 mt-1">سال تاسیس</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="py-16 bg-cream-100">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-accent text-sm font-medium mb-2 block">ارزش‌های ما</span>
+                <h2 class="text-3xl lg:text-4xl font-black text-coffee-900">آنچه به آن پایبندیم</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="reveal bg-white rounded-2xl p-6 shadow-soft hover:shadow-card transition text-center">
+                    <div class="w-16 h-16 bg-coffee-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><i class="fas fa-leaf text-3xl text-coffee-700"></i></div>
+                    <h3 class="font-bold text-coffee-900 mb-2">تازگی</h3>
+                    <p class="text-sm text-coffee-500 leading-relaxed">ارائه قهوه تازه رست شده با بسته‌بندی استاندارد برای حفظ عطر و طعم</p>
+                </div>
+                <div class="reveal bg-white rounded-2xl p-6 shadow-soft hover:shadow-card transition text-center" style="transition-delay:0.1s">
+                    <div class="w-16 h-16 bg-coffee-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><i class="fas fa-award text-3xl text-coffee-700"></i></div>
+                    <h3 class="font-bold text-coffee-900 mb-2">کیفیت</h3>
+                    <p class="text-sm text-coffee-500 leading-relaxed">انتخاب بهترین دانه‌ها و تجهیزات از برندهای معتبر جهانی</p>
+                </div>
+                <div class="reveal bg-white rounded-2xl p-6 shadow-soft hover:shadow-card transition text-center" style="transition-delay:0.2s">
+                    <div class="w-16 h-16 bg-coffee-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><i class="fas fa-graduation-cap text-3xl text-coffee-700"></i></div>
+                    <h3 class="font-bold text-coffee-900 mb-2">دانش</h3>
+                    <p class="text-sm text-coffee-500 leading-relaxed">اشتراک‌گذاری دانش تخصصی قهوه از طریق آموزش‌ها و مقالات</p>
+                </div>
+                <div class="reveal bg-white rounded-2xl p-6 shadow-soft hover:shadow-card transition text-center" style="transition-delay:0.3s">
+                    <div class="w-16 h-16 bg-coffee-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><i class="fas fa-heart text-3xl text-coffee-700"></i></div>
+                    <h3 class="font-bold text-coffee-900 mb-2">تعهد</h3>
+                    <p class="text-sm text-coffee-500 leading-relaxed">پاسخگویی به نیاز مشتریان و ارائه بهترین خدمات پس از فروش</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="py-16 bg-cream-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-accent text-sm font-medium mb-2 block">فرآیند ما</span>
+                <h2 class="text-3xl lg:text-4xl font-black text-coffee-900">از مزرعه تا فنجان شما</h2>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <img src="images/about/process.webp" alt="فرآیند رست قهوه" class="w-full h-[400px] object-cover rounded-3xl shadow-card">
+                </div>
+                <div class="reveal space-y-6">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-coffee-800 text-cream-50 rounded-full flex items-center justify-center font-bold">۱</div>
+                        <div>
+                            <h3 class="font-bold text-coffee-900 mb-1">انتخاب دانه</h3>
+                            <p class="text-sm text-coffee-600 leading-relaxed">انتخاب بهترین دانه‌های قهوه از مزارع معتبر برزیل، کلمبیا، اتیوپی و کنیا با بررسی کیفیت و طعم</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-coffee-800 text-cream-50 rounded-full flex items-center justify-center font-bold">۲</div>
+                        <div>
+                            <h3 class="font-bold text-coffee-900 mb-1">رست تخصصی</h3>
+                            <p class="text-sm text-coffee-600 leading-relaxed">رست دانه‌ها با دستگاه‌های مدرن و پروفایل‌های تخصصی برای استخراج بهترین طعم و عطر</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-coffee-800 text-cream-50 rounded-full flex items-center justify-center font-bold">۳</div>
+                        <div>
+                            <h3 class="font-bold text-coffee-900 mb-1">بسته‌بندی</h3>
+                            <p class="text-sm text-coffee-600 leading-relaxed">بسته‌بندی با کیسه‌های یک‌طرفه و درپوش زیپ‌دار برای حفظ تازگی قهوه تا زمان مصرف</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-coffee-800 text-cream-50 rounded-full flex items-center justify-center font-bold">۴</div>
+                        <div>
+                            <h3 class="font-bold text-coffee-900 mb-1">ارسال سریع</h3>
+                            <p class="text-sm text-coffee-600 leading-relaxed">ارسال به سراسر کشور در کوتاه‌ترین زمان ممکن با بسته‌بندی ایمن و تخصصی</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="py-16 bg-cream-100">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-accent text-sm font-medium mb-2 block">تیم ما</span>
+                <h2 class="text-3xl lg:text-4xl font-black text-coffee-900">آشنایی با اعضای تیم</h2>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="reveal bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card transition group">
+                    <div class="aspect-square overflow-hidden"><img src="images/about/team.webp" alt="تیم قهوه پلاتو" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-coffee-900">امیر رضایی</h3>
+                        <p class="text-sm text-coffee-500">بنیان‌گذار و رستر</p>
+                    </div>
+                </div>
+                <div class="reveal bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card transition group" style="transition-delay:0.1s">
+                    <div class="aspect-square overflow-hidden"><img src="images/about/team.webp" alt="تیم قهوه پلاتو" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-coffee-900">مریم حسینی</h3>
+                        <p class="text-sm text-coffee-500">باریستای ارشد</p>
+                    </div>
+                </div>
+                <div class="reveal bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card transition group" style="transition-delay:0.2s">
+                    <div class="aspect-square overflow-hidden"><img src="images/about/team.webp" alt="تیم قهوه پلاتو" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-coffee-900">محمد کریمی</h3>
+                        <p class="text-sm text-coffee-500">مدیر فروش</p>
+                    </div>
+                </div>
+                <div class="reveal bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card transition group" style="transition-delay:0.3s">
+                    <div class="aspect-square overflow-hidden"><img src="images/about/team.webp" alt="تیم قهوه پلاتو" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-coffee-900">نگار صادقی</h3>
+                        <p class="text-sm text-coffee-500">کارشناس محتوا</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 bg-cream-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="why-us-bg rounded-3xl p-8 lg:p-12 text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 right-0 w-80 h-80 bg-coffee-400/10 rounded-full blur-3xl"></div>
+                <div class="relative z-10 max-w-2xl mx-auto">
+                    <h2 class="text-3xl lg:text-4xl font-black text-cream-50 mb-4">به خانواده قهوه پلاتو بپیوندید</h2>
+                    <p class="text-cream-200 mb-8 leading-relaxed">تجربه قهوه‌ای متفاوت و حرفه‌ای را با ما آغاز کنید. ما همراه شما در مسیر کشف طعم‌های جدید هستیم.</p>
+                    <a href="shop.html" class="inline-flex items-center gap-2 bg-accent hover:bg-cream-50 text-coffee-900 px-8 py-4 rounded-full font-bold transition btn-shine">
+                        مشاهده محصولات <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-coffee-950 text-cream-200 pt-16 pb-8">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-cream-50 font-bold text-lg mb-5 flex items-center gap-2"><i class="fas fa-headset text-accent"></i> اطلاعات تماس</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt text-accent mt-1"></i><span>تهران، خیابان ولیعصر، نبش کوچه آهنی، پلاک ۱۲۳</span></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-phone-alt text-accent"></i><span dir="ltr">۰۲۱-۸۸۷۷۶۶۵۵</span></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-accent"></i><span>info@platocoffee.ir</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-cream-50 font-bold text-lg mb-5 flex items-center gap-2"><i class="fas fa-th-large text-accent"></i> دسته‌بندی‌ها</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="shop.html?cat=beans" class="hover:text-accent transition">دانه قهوه</a></li>
+                        <li><a href="shop.html?cat=espresso" class="hover:text-accent transition">اسپرسوساز</a></li>
+                        <li><a href="shop.html?cat=grinder" class="hover:text-accent transition">آسیاب قهوه</a></li>
+                        <li><a href="shop.html?cat=accessories" class="hover:text-accent transition">لوازم جانبی</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-cream-50 font-bold text-lg mb-5 flex items-center gap-2"><i class="fas fa-link text-accent"></i> دسترسی سریع</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="shop.html" class="hover:text-accent transition">فروشگاه</a></li>
+                        <li><a href="about.html" class="hover:text-accent transition">درباره ما</a></li>
+                        <li><a href="blog.html" class="hover:text-accent transition">وبلاگ</a></li>
+                        <li><a href="contact.html" class="hover:text-accent transition">تماس با ما</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-coffee-700 flex items-center justify-center"><i class="fas fa-mug-hot text-cream-100 text-xl"></i></div>
+                        <div class="flex flex-col leading-tight"><span class="text-lg font-bold text-cream-50">قهوه پلاتو</span><span class="text-[10px] tracking-[0.2em] text-cream-200/70 font-medium">PLATO COFFEE</span></div>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-5">تجربه‌ای متفاوت از قهوه با قهوه پلاتو.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-10 h-10 bg-coffee-800 hover:bg-accent hover:text-coffee-900 rounded-full flex items-center justify-center transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-coffee-800 hover:bg-accent hover:text-coffee-900 rounded-full flex items-center justify-center transition"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-coffee-800 hover:bg-accent hover:text-coffee-900 rounded-full flex items-center justify-center transition"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-coffee-800 pt-6 text-center text-sm text-coffee-400">
+                <p>تمامی حقوق برای سایت قهوه پلاتو محفوظ است. &copy; ۱۴۰۳</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cart-drawer" class="cart-drawer fixed top-0 left-0 w-full sm:w-96 h-full bg-cream-50 shadow-2xl z-50 overflow-y-auto">
+        <div class="p-5 border-b border-cream-200 flex justify-between items-center bg-white sticky top-0">
+            <h3 class="font-bold text-coffee-900 flex items-center gap-2"><i class="fas fa-shopping-bag text-coffee-600"></i> سبد خرید <span class="cart-count text-xs bg-coffee-100 text-coffee-700 px-2 py-0.5 rounded-full">۰</span></h3>
+            <button onclick="closeCart()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-cream-100"><i class="fas fa-times text-coffee-700"></i></button>
+        </div>
+        <div id="cart-items" class="p-5 min-h-[200px]"></div>
+        <div id="cart-footer" class="p-5 border-t border-cream-200 bg-white sticky bottom-0 hidden">
+            <div class="flex justify-between items-center mb-4"><span class="text-coffee-500">مجموع:</span><span id="cart-total" class="font-black text-coffee-900 text-lg">۰ تومان</span></div>
+            <button class="w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-3 rounded-full font-bold transition">تکمیل سفارش</button>
+        </div>
+    </div>
+    <div id="cart-overlay" onclick="closeCart()" class="fixed inset-0 bg-coffee-900/50 z-40 hidden"></div>
+    <div id="toast" class="toast fixed bottom-6 right-6 bg-coffee-900 text-cream-50 px-6 py-4 rounded-2xl shadow-2xl z-50 flex items-center gap-3 max-w-sm">
+        <div class="w-10 h-10 bg-green-500/20 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-green-400"></i></div>
+        <div><div id="toast-title" class="font-bold text-sm">به سبد خرید اضافه شد</div><div id="toast-message" class="text-xs text-cream-200 mt-0.5"></div></div>
+    </div>
+    <a href="#" class="fixed bottom-6 left-6 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-2xl z-40 transition-all hover:scale-110"><i class="fab fa-whatsapp text-white text-2xl"></i></a>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

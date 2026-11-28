@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تماس با ما | پیانو گالری</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>window.SITE_BASE='.'; window.siteUrl=function(p){if(!p)return'./';return p.replace(/\.php/g,'.html');};</script>
+</head>
+<body data-page="contact">
+<header class="site-header" id="siteHeader">
+    <div class="top-bar"><div class="container top-bar-inner"><div class="top-bar-right"><span><i class="fas fa-phone"></i> ۰۲۱-۸۸۱۲۳۴۵۶</span><span><i class="fas fa-envelope"></i> info@piano-gallery.ir</span></div></div></div>
+    <div class="main-header"><div class="container header-inner">
+        <a href="index.html" class="logo"><i class="fas fa-music"></i><div class="logo-text"><span class="logo-title">پیانو گالری</span><span class="logo-sub">Piano Gallery</span></div></a>
+        <form class="search-box" action="products.html" method="get"><input type="text" name="q" placeholder="جستجو..."><button type="submit"><i class="fas fa-search"></i></button></form>
+        <div class="header-actions">
+            <a href="cart.html" class="header-action" title="سبد خرید"><i class="fas fa-shopping-cart"></i><span class="badge cart-count">۰</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="منو"><i class="fas fa-bars"></i></button>
+        </div>
+    </div></div>
+    <nav class="main-nav" id="mainNav"><div class="container nav-inner">
+        <ul class="nav-list">
+            <li><a href="index.html"><i class="fas fa-home"></i> خانه</a></li>
+            <li><a href="products.html"><i class="fas fa-store"></i> محصولات</a></li>
+            <li><a href="teachers.html"><i class="fas fa-chalkboard-teacher"></i> اساتید</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+            <li><a href="news.html"><i class="fas fa-newspaper"></i> مقالات</a></li>
+            <li><a href="contact.html" class="active"><i class="fas fa-headset"></i> تماس با ما</a></li>
+        </ul>
+    </div></nav>
+</header>
+<main class="main-content">
+<div class="page-header"><div class="container page-header-content"><h1>تماس با ما</h1><div class="breadcrumb"><span><a href="index.html">خانه</a></span><span>تماس با ما</span></div></div></div>
+<section class="section"><div class="container">
+    <div class="contact-grid">
+        <div class="contact-info-card">
+            <h3>اطلاعات تماس</h3>
+            <div class="contact-info-item"><div class="icon"><i class="fas fa-map-marker-alt"></i></div><div class="text"><h5>آدرس</h5><p>تهران، خیابان ولیعصر، بالاتر از پارک‌وی، برج هنر، طبقه ۵</p></div></div>
+            <div class="contact-info-item"><div class="icon"><i class="fas fa-phone"></i></div><div class="text"><h5>تلفن تماس</h5><p>۰۲۱-۸۸۱۲۳۴۵۶<br>موبایل: ۰۹۱۲۳۴۵۶۷۸۹</p></div></div>
+            <div class="contact-info-item"><div class="icon"><i class="fas fa-envelope"></i></div><div class="text"><h5>ایمیل</h5><p>info@piano-gallery.ir<br>sales@piano-gallery.ir</p></div></div>
+            <div class="contact-info-item"><div class="icon"><i class="fas fa-clock"></i></div><div class="text"><h5>ساعات کاری</h5><p>شنبه تا پنجشنبه: ۱۰ تا ۲۰<br>جمعه: تعطیل</p></div></div>
+            <div class="footer-social" style="margin-top: 24px;">
+                <a href="https://instagram.com/"><i class="fab fa-instagram"></i></a>
+                <a href="https://telegram.org/"><i class="fab fa-telegram"></i></a>
+                <a href="https://youtube.com/"><i class="fab fa-youtube"></i></a>
+                <a href="https://wa.me/989123456789"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="contact-form-card">
+            <h3>فرم تماس</h3>
+            <p style="color: var(--color-text-soft); margin-bottom: 24px;">فرم زیر را پر کنید تا در اسرع وقت با شما تماس بگیریم.</p>
+            <form id="contactForm">
+                <div class="form-row">
+                    <div class="form-group"><label>نام و نام خانوادگی *</label><input type="text" required></div>
+                    <div class="form-group"><label>شماره تماس *</label><input type="tel" required></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>ایمیل</label><input type="email"></div>
+                    <div class="form-group"><label>موضوع</label>
+                        <select>
+                            <option>مشاوره خرید پیانو</option>
+                            <option>رزرو وقت آموزش</option>
+                            <option>سرویس و تعمیرات</option>
+                            <option>همکاری</option>
+                            <option>سایر</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group"><label>پیام شما *</label><textarea placeholder="پیام خود را بنویسید..." required></textarea></div>
+                <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-paper-plane"></i> ارسال پیام</button>
+            </form>
+        </div>
+    </div>
+    <div class="map-section">
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=51.3890%2C35.7560%2C51.4250%2C35.7780&layer=mapnik&marker=35.7670%2C51.4070" loading="lazy"></iframe>
+    </div>
+</div></section>
+<section class="section section-alt"><div class="container">
+    <h2 class="section-title">شعبه‌های ما</h2>
+    <p class="section-subtitle">در سراسر تهران در خدمت شما هستیم</p>
+    <div class="stats-grid">
+        <div class="stat-card" style="text-align: right;"><h4 style="margin-bottom: 12px; color: var(--color-accent);"><i class="fas fa-store"></i> شعبه مرکزی</h4><p style="font-size: 0.88rem; color: var(--color-text-soft); line-height: 1.8;">تهران، خیابان ولیعصر، بالاتر از پارک‌وی، برج هنر، طبقه ۵<br>تلفن: ۰۲۱-۸۸۱۲۳۴۵۶</p></div>
+        <div class="stat-card" style="text-align: right;"><h4 style="margin-bottom: 12px; color: var(--color-accent);"><i class="fas fa-store"></i> شعبه شمال</h4><p style="font-size: 0.88rem; color: var(--color-text-soft); line-height: 1.8;">تهران، خیابان میرداماد، بالاتر از میدان مادر، پلاک ۱۴۲<br>تلفن: ۰۲۱-۲۲۸۱۲۳۴۵</p></div>
+        <div class="stat-card" style="text-align: right;"><h4 style="margin-bottom: 12px; color: var(--color-accent);"><i class="fas fa-store"></i> شعبه غرب</h4><p style="font-size: 0.88rem; color: var(--color-text-soft); line-height: 1.8;">تهران، شهرک غرب، بلوار فروردین، نبش خیابان ۱۴<br>تلفن: ۰۲۱-۸۸۷۱۲۳۴۵</p></div>
+        <div class="stat-card" style="text-align: right;"><h4 style="margin-bottom: 12px; color: var(--color-accent);"><i class="fas fa-graduation-cap"></i> آکادمی موسیقی</h4><p style="font-size: 0.88rem; color: var(--color-text-soft); line-height: 1.8;">تهران، خیابان کارگر شمالی، روبروی تئاتر شهر<br>تلفن: ۰۲۱-۶۶۱۲۳۴۵۶</p></div>
+    </div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="footer-bottom"><div class="container footer-bottom-inner"><p>&copy; ۱۴۰۵ پیانو گالری</p></div></div></footer>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></button>
+<a href="https://wa.me/989123456789" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

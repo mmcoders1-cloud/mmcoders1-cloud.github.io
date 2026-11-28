@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" aria-label="رویال اتولند">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07080a"/>
+      <stop offset="1" stop-color="#1d1b15"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e3b4"/>
+      <stop offset="1" stop-color="#d9b877"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#g)"/>
+  <circle cx="654" cy="86" r="190" fill="#d9b877" opacity=".08"/>
+  <circle cx="120" cy="504" r="150" fill="#d9b877" opacity=".05"/>
+  <text x="400" y="318" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="234" font-weight="bold" fill="url(#gold)" opacity=".16">R</text>
+  <text x="400" y="382" text-anchor="middle" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="40" font-weight="bold" fill="#f4f1ea">رویال اتولند</text>
+  <text x="400" y="418" text-anchor="middle" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="16" fill="#d9b877">اکوسیستم یکپارچه خودروهای لوکس</text>
+  <rect x="318" y="444" width="164" height="34" rx="17" fill="#d9b877" opacity=".14"/>
+  <text x="400" y="466" text-anchor="middle" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="13" fill="#f6e3b4">HTML · CSS · JS · PWA</text>
+</svg>

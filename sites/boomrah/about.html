@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="درباره ما">
+    <title>درباره ما | بومراه | سفارش ماجراجویی و طبیعت‌گردی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'forest': {
+                            50: '#f0f5f1', 100: '#dbe8e0', 200: '#b7d1c1', 300: '#8fb59d',
+                            400: '#6a9879', 500: '#496B57', 600: '#3a5746', 700: '#2d4537',
+                            800: '#1E3D2F', 900: '#163024', 950: '#0c1d15'
+                        },
+                        'sand': {
+                            50: '#fdfbf7', 100: '#F6F3EE', 200: '#ede5d7', 300: '#e0d2b8',
+                            400: '#DCC7A1', 500: '#c9ad7e', 600: '#b39464', 700: '#917751',
+                            800: '#745e44', 900: '#5f4d39'
+                        },
+                        'terra': {
+                            50: '#fdf5ed', 100: '#fae6d1', 200: '#f4cb9c', 300: '#eda861',
+                            400: '#E07A3A', 500: '#d4662a', 600: '#bb4f22', 700: '#973e1e',
+                            800: '#7a341e', 900: '#642d1c'
+                        },
+                    },
+                    fontFamily: { 'vazir': ['Vazirmatn', 'sans-serif'] },
+                    boxShadow: {
+                        'soft': '0 2px 15px -3px rgba(0,0,0,0.07), 0 10px 20px -2px rgba(0,0,0,0.04)',
+                        'card': '0 4px 20px rgba(30, 61, 47, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>window.BASE_URL = '';</script>
+</head>
+<body class="font-vazir bg-sand-50 text-gray-800 antialiased" data-page="about">
+<header class="sticky top-0 z-50 bg-sand-50/90 backdrop-blur-md border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 md:h-20">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-forest-800 rounded-2xl flex items-center justify-center relative">
+                    <span class="text-sand-100 font-bold text-xl md:text-2xl">b</span>
+                    <span class="absolute top-1 right-1 w-2.5 h-2.5 md:w-3 md:h-3 bg-terra-400 rounded-full"></span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-forest-800 font-bold text-lg md:text-xl leading-tight">بومراه</span>
+                    <span class="text-sand-600 text-[10px] md:text-xs leading-tight">سفارش ماجراجویی و طبیعت‌گردی</span>
+                </div>
+            </a>
+            <nav class="hidden lg:flex items-center gap-1">
+                <a href="index.html" class="px-4 py-2 rounded-full text-sm font-medium hover:bg-sand-200 transition text-gray-600">خانه</a>
+                <a href="adventures.html" class="px-4 py-2 rounded-full text-sm font-medium hover:bg-sand-200 transition text-gray-600">سفرها</a>
+                <a href="shop.html" class="px-4 py-2 rounded-full text-sm font-medium hover:bg-sand-200 transition text-gray-600">فروشگاه</a>
+                <a href="guides.html" class="px-4 py-2 rounded-full text-sm font-medium hover:bg-sand-200 transition text-gray-600">راهنماها</a>
+                <a href="about.html" class="px-4 py-2 rounded-full text-sm font-medium hover:bg-sand-200 transition text-forest-800">درباره ما</a>
+                <a href="contact.html" class="px-4 py-2 rounded-full text-sm font-medium hover:bg-sand-200 transition text-gray-600">تماس با ما</a>
+            </nav>
+            <div class="flex items-center gap-2">
+                <button class="hidden md:flex w-10 h-10 items-center justify-center rounded-full hover:bg-sand-200 transition text-gray-600">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+                <a href="cart.html" class="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-sand-200 transition text-gray-600">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span data-cart-count class="absolute -top-1 -left-1 w-5 h-5 bg-terra-400 text-white text-xs rounded-full items-center justify-center" style="display:none">۰</span>
+                </a>
+                <a href="adventures.html" class="hidden sm:inline-flex items-center gap-1.5 bg-terra-400 hover:bg-terra-500 text-white font-semibold text-sm px-5 py-2.5 rounded-full transition shadow-soft">
+                    <i data-lucide="compass" class="w-4 h-4"></i>
+                    <span>سفر رو بساز</span>
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-sand-200 transition">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden border-t border-sand-200 bg-sand-50">
+        <nav class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
+            <a href="index.html" class="px-4 py-3 rounded-xl text-sm font-medium hover:bg-sand-200 transition text-gray-700">خانه</a>
+            <a href="adventures.html" class="px-4 py-3 rounded-xl text-sm font-medium hover:bg-sand-200 transition text-gray-700">سفرها</a>
+            <a href="shop.html" class="px-4 py-3 rounded-xl text-sm font-medium hover:bg-sand-200 transition text-gray-700">فروشگاه</a>
+            <a href="guides.html" class="px-4 py-3 rounded-xl text-sm font-medium hover:bg-sand-200 transition text-gray-700">راهنماها</a>
+            <a href="about.html" class="px-4 py-3 rounded-xl text-sm font-medium hover:bg-sand-200 transition bg-sand-200 text-forest-800">درباره ما</a>
+            <a href="contact.html" class="px-4 py-3 rounded-xl text-sm font-medium hover:bg-sand-200 transition text-gray-700">تماس با ما</a>
+            <a href="adventures.html" class="mt-2 inline-flex items-center justify-center gap-1.5 bg-terra-400 text-white font-semibold text-sm px-5 py-3 rounded-full">سفر رو بساز</a>
+        </nav>
+    </div>
+</header>
+<main>
+
+<section class="relative py-16 md:py-24 text-white overflow-hidden">
+    <div class="absolute inset-0">
+        <img src="assets/images/community/about-us.webp" alt="درباره بومراه" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-900/85 to-forest-900/50"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="text-sand-400 text-sm mb-4 flex items-center gap-2"><a href="index.html" class="hover:text-terra-400">خانه</a><i data-lucide="chevron-left" class="w-4 h-4"></i><span class="text-sand-100">درباره ما</span></nav>
+        <span class="badge bg-terra-400 text-white mb-4">داستان ما</span>
+        <h1 class="text-3xl md:text-5xl font-bold mb-4">ما بومراه را برای تو ساختیم</h1>
+        <p class="text-sand-300 text-lg max-w-2xl leading-8">پلتفرمی برای کسانی که به دنبال تجربه‌های واقعی در طبیعت هستند، نه تورهای انبوهی و کلیشه‌ای.</p>
+    </div>
+</section>
+<section class="py-12 md:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-forest-800 mb-6">داستان شکل‌گیری بومراه</h2>
+        <div class="space-y-5 text-gray-600 leading-8">
+            <p>بومراه در سال ۱۴۰۱ توسط گروهی از طبیعت‌دوستان و کوهنوردان حرفه‌ای شکل گرفت که سال‌ها تجربه سفر در کوهستان، جنگل و کویر ایران را داشتند. ایده اصلی این بود که پلتفرمی بسازیم که در آن هر فرد بتواند بر اساس علاقه، سطح فنی و بودجه خود، تجربه‌ای کاملاً اختصاصی در طبیعت داشته باشد.</p>
+            <p>ما باور داریم که طبیعت‌گردی نباید یک فعالیت انبوهی و توریستی باشد. هر سفر باید منحصر به فرد باشد، هر مسیر باید بر اساس توان مسافر انتخاب شود، و هر تجربه باید خاطره‌ای ماندگار بسازد. به همین دلیل تمام تورهای بومراه با گروه‌های کوچک و راهنمایان مجرب برگزار می‌شوند.</p>
+            <p>در کنار تورها، فروشگاه تجهیزات بومراه با هدف ارائه محصولات اصلی و باکیفیت به علاقه‌مندان راه‌اندازی شد. ما مستقیماً با واردکنندگان و تولیدکنندگان معتبر در ارتباط هستیم تا بهترین قیمت را برای مشتریانمان تضمین کنیم.</p>
+        </div>
+    </div>
+</section>
+<section class="py-12 md:py-16 bg-forest-800 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div><p class="text-3xl md:text-4xl font-bold text-terra-400 mb-2">۱۵۰+</p><p class="text-sand-300 text-sm">تور فعال</p></div>
+            <div><p class="text-3xl md:text-4xl font-bold text-terra-400 mb-2">۱۲K+</p><p class="text-sand-300 text-sm">مسافر راضی</p></div>
+            <div><p class="text-3xl md:text-4xl font-bold text-terra-400 mb-2">۴۵+</p><p class="text-sand-300 text-sm">راهنمای حرفه‌ای</p></div>
+            <div><p class="text-3xl md:text-4xl font-bold text-terra-400 mb-2">۵۰۰+</p><p class="text-sand-300 text-sm">محصول متنوع</p></div>
+        </div>
+    </div>
+</section>
+<section class="py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl p-6 shadow-card" data-reveal><div class="w-14 h-14 mb-5 bg-terra-400 bg-opacity-10 rounded-2xl flex items-center justify-center"><i data-lucide="target" class="w-7 h-7 text-terra-400"></i></div><h3 class="font-bold text-forest-800 text-lg mb-2">مأموریت ما</h3><p class="text-gray-600 text-sm leading-7">ایجاد دسترسی آسان و امن به تجربه‌های واقعی طبیعت‌گردی برای همه ایرانیان، با حفظ احترام به محیط زیست و جوامع محلی.</p></div>
+            <div class="bg-white rounded-2xl p-6 shadow-card" data-reveal><div class="w-14 h-14 mb-5 bg-terra-400 bg-opacity-10 rounded-2xl flex items-center justify-center"><i data-lucide="eye" class="w-7 h-7 text-terra-400"></i></div><h3 class="font-bold text-forest-800 text-lg mb-2">چشم‌انداز</h3><p class="text-gray-600 text-sm leading-7">تبدیل شدن به مرجع شماره یک طبیعت‌گردی در خاورمیانه و ایجاد جامعه‌ای فعال از طبیعت‌دوستان واقعی در سراسر کشور.</p></div>
+            <div class="bg-white rounded-2xl p-6 shadow-card" data-reveal><div class="w-14 h-14 mb-5 bg-terra-400 bg-opacity-10 rounded-2xl flex items-center justify-center"><i data-lucide="heart" class="w-7 h-7 text-terra-400"></i></div><h3 class="font-bold text-forest-800 text-lg mb-2">ارزش‌های ما</h3><p class="text-gray-600 text-sm leading-7">صداقت، احترام به طبیعت، ایمنی در اولویت، پشتیبانی واقعی و قیمت منصفانه. این ارزش‌ها در همه تصمیمات ما لحاظ می‌شوند.</p></div>
+        </div>
+    </div>
+</section>
+<section class="py-12 md:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12" data-reveal><span class="text-terra-500 font-semibold text-sm">تیم ما</span><h2 class="text-2xl md:text-3xl font-bold text-forest-800 mt-2">آدم‌هایی که بومراه را می‌سازند</h2></div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="text-center" data-reveal><div class="w-24 h-24 mx-auto mb-4 bg-forest-800 rounded-3xl flex items-center justify-center text-terra-400 text-3xl font-bold">ر</div><h3 class="font-bold text-forest-800">رضا محمدی</h3><p class="text-sm text-gray-500">بنیان‌گذار و مدیرعامل</p></div>
+            <div class="text-center" data-reveal><div class="w-24 h-24 mx-auto mb-4 bg-forest-800 rounded-3xl flex items-center justify-center text-terra-400 text-3xl font-bold">م</div><h3 class="font-bold text-forest-800">مریم احمدی</h3><p class="text-sm text-gray-500">مدیر محتوا و راهنماها</p></div>
+            <div class="text-center" data-reveal><div class="w-24 h-24 mx-auto mb-4 bg-forest-800 rounded-3xl flex items-center justify-center text-terra-400 text-3xl font-bold">ع</div><h3 class="font-bold text-forest-800">علی کریمی</h3><p class="text-sm text-gray-500">مدیر فنی و عملیات</p></div>
+            <div class="text-center" data-reveal><div class="w-24 h-24 mx-auto mb-4 bg-forest-800 rounded-3xl flex items-center justify-center text-terra-400 text-3xl font-bold">س</div><h3 class="font-bold text-forest-800">سارا حسینی</h3><p class="text-sm text-gray-500">مدیر فروش و پشتیبانی</p></div>
+        </div>
+    </div>
+</section>
+<section class="py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-forest-800 rounded-3xl p-8 md:p-12 text-center text-sand-100" data-reveal>
+            <h2 class="text-2xl md:text-3xl font-bold mb-3">آماده‌ای به ما بپیوندی؟</h2>
+            <p class="text-sand-300 mb-6 max-w-xl mx-auto">همین حالا اولین سفرت رو با بومراه تجربه کن و به جامعه طبیعت‌دوستان ما اضافه شو.</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="adventures.html" class="inline-flex items-center gap-2 bg-terra-400 hover:bg-terra-500 text-white font-bold px-7 py-3.5 rounded-full transition">مشاهده سفرها</a>
+                <a href="contact.html" class="inline-flex items-center gap-2 bg-forest-950 hover:bg-forest-900 text-white font-semibold px-7 py-3.5 rounded-full transition">تماس با ما</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+<section class="bg-forest-800 py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="text-sand-100">
+                <h3 class="text-2xl md:text-3xl font-bold mb-3">آخرین خبرها، پیشنهاد ویژه</h3>
+                <p class="text-sand-300 text-sm md:text-base">جدیدترین سفرها، مقالات و تخفیف‌های ویژه رو در ایمیلت دریافت کن.</p>
+            </div>
+            <form class="flex gap-2 bg-sand-100 rounded-full p-2 shadow-card" onsubmit="return false;">
+                <input type="email" placeholder="ایمیلت رو وارد کن" class="flex-1 bg-transparent px-4 py-3 text-sm text-forest-800 outline-none placeholder:text-gray-500">
+                <button type="submit" class="bg-terra-400 hover:bg-terra-500 text-white font-semibold text-sm px-6 py-3 rounded-full transition whitespace-nowrap">عضویت</button>
+            </form>
+        </div>
+    </div>
+</section>
+<footer class="bg-forest-950 text-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+            <div class="col-span-2 md:col-span-1">
+                <a href="index.html" class="flex items-center gap-2 mb-4">
+                    <div class="w-10 h-10 bg-forest-700 rounded-2xl flex items-center justify-center relative">
+                        <span class="text-sand-100 font-bold text-xl">b</span>
+                        <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-terra-400 rounded-full"></span>
+                    </div>
+                    <span class="text-sand-100 font-bold text-lg">بومراه</span>
+                </a>
+                <p class="text-sm text-sand-300 leading-6 mb-4">پلتفرم تخصصی طبیعت‌گردی و ماجراجویی در ایران. سفر رو خودت بساز.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-9 h-9 rounded-full bg-forest-800 hover:bg-forest-700 flex items-center justify-center transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-forest-800 hover:bg-forest-700 flex items-center justify-center transition"><i data-lucide="send" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-forest-800 hover:bg-forest-700 flex items-center justify-center transition"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-sand-100 mb-4 text-sm">دسترسی سریع</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="index.html" class="hover:text-terra-400 transition">خانه</a></li>
+                    <li><a href="adventures.html" class="hover:text-terra-400 transition">سفرها</a></li>
+                    <li><a href="shop.html" class="hover:text-terra-400 transition">فروشگاه</a></li>
+                    <li><a href="guides.html" class="hover:text-terra-400 transition">راهنماها</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-sand-100 mb-4 text-sm">پشتیبانی</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="about.html" class="hover:text-terra-400 transition">درباره ما</a></li>
+                    <li><a href="contact.html" class="hover:text-terra-400 transition">تماس با ما</a></li>
+                    <li><a href="#" class="hover:text-terra-400 transition">قوانین و مقررات</a></li>
+                    <li><a href="#" class="hover:text-terra-400 transition">سوالات متداول</a></li>
+                </ul>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <h4 class="font-bold text-sand-100 mb-4 text-sm">تماس با ما</h4>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-terra-400"></i><span>۰۲۱-۹۱۰۰۰۰۰۰</span></li>
+                    <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-terra-400"></i><span>info@boomrah.ir</span></li>
+                    <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-terra-400 mt-0.5"></i><span>تهران، خیابان ولیعصر، پلاک ۱۲۰</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-forest-800 mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-xs text-sand-400">© ۱۴۰۳ بومره. تمامی حقوق محفوظ است.</p>
+            <div class="flex gap-4 text-xs text-sand-400">
+                <a href="#" class="hover:text-terra-400 transition">حریم خصوصی</a>
+                <a href="#" class="hover:text-terra-400 transition">شرایط استفاده</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<a href="contact.html" class="fixed bottom-6 left-6 z-40 w-14 h-14 bg-terra-400 hover:bg-terra-500 text-white rounded-full shadow-card flex items-center justify-center transition hover:scale-105">
+    <i data-lucide="headset" class="w-6 h-6"></i>
+</a>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages.js"></script>
+<script src="assets/js/chrome.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جزئیات خودرو | رویال اتولند</title>
+  <meta name="description" content="مشخصات فنی کامل، گالری، نمودار تغییرات قیمت و ثبت درخواست خرید خودرو با کد پیگیری.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="assets/img/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="mask-icon" href="assets/img/favicon.svg" color="#d9b877">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="car">
+  <a class="visually-hidden" href="#main">پرش به محتوای اصلی</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div id="carPage">
+      <section class="page-head" style="padding-bottom:18px">
+        <div class="container inner">
+          <nav class="breadcrumb" aria-label="مسیر">
+            <a href="index.html">خانه</a><span class="sep">/</span>
+            <a href="cars.html">فروش خودرو</a><span class="sep">/</span>
+            <span id="carCrumb">جزئیات خودرو</span>
+          </nav>
+          <div id="carHead" class="mt-16"></div>
+        </div>
+      </section>
+
+      <section class="section section--tight" style="padding-top:0">
+        <div class="container">
+          <div class="grid grid-2" style="gap:26px;align-items:start">
+            <div data-reveal>
+              <div class="gallery-main art art--steel" id="galleryMain">
+                <img src="assets/img/car-line.svg" alt="نمای خودرو" id="galleryImage" style="width:96%;padding-bottom:6%" width="1200" height="440">
+                <span class="badge badge-gold" id="galleryLabel" style="position:absolute;top:14px;inset-inline-start:14px">نمای جانبی</span>
+              </div>
+              <div class="gallery-thumbs" id="galleryThumbs"></div>
+              <div class="row wrap mt-16" style="gap:14px">
+                <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg> کارشناسی ۱۲۰ نقطه‌ای</span>
+                <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-file"></use></svg> سند و مدارک کامل</span>
+                <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg> گارانتی اصالت</span>
+              </div>
+            </div>
+
+            <div data-reveal style="--d:.08s">
+              <div class="panel" style="padding:24px" id="summaryPanel"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container">
+          <div class="panel chart-card" id="chartSection" data-reveal>
+            <div class="chart-head">
+              <div>
+                <span class="eyebrow">تاریخچهٔ قیمت</span>
+                <h2 style="font-size:1.3rem;margin-top:8px">روند تغییرات قیمت این خودرو</h2>
+              </div>
+              <div class="row wrap" style="gap:12px">
+                <span class="price-delta" id="chartDelta"></span>
+                <div class="tabs" id="chartTabs">
+                  <button class="tab is-active" type="button" data-range="week">هفتگی</button>
+                  <button class="tab" type="button" data-range="month">ماهانه</button>
+                </div>
+              </div>
+            </div>
+            <div class="chart-wrap" id="chartWrap">
+              <svg id="priceChart" viewBox="0 0 760 280" role="img" aria-label="نمودار تغییرات قیمت"></svg>
+              <div class="chart-tooltip" id="chartTooltip"></div>
+            </div>
+            <div class="row-between wrap mt-16" style="gap:12px">
+              <div class="chart-legend">
+                <span><i style="background:#d9b877"></i> قیمت خودرو</span>
+                <span><i style="background:rgba(255,255,255,.2)"></i> روند کلی</span>
+              </div>
+              <p class="small muted-2" id="chartSummary"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container">
+          <div class="grid grid-2" style="gap:24px;align-items:start">
+            <div class="panel" data-reveal>
+              <div class="panel-head"><h3>مشخصات فنی</h3><span class="badge" id="specCount"></span></div>
+              <div class="panel-body"><div class="spec-table" id="specTable"></div></div>
+            </div>
+            <div class="panel" data-reveal style="--d:.08s">
+              <div class="panel-head"><h3>امکانات و توضیحات</h3></div>
+              <div class="panel-body">
+                <div class="feature-chips" id="featureChips"></div>
+                <p class="lead mt-24" id="carDesc" style="font-size:.9rem"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="request">
+        <div class="container">
+          <div class="grid grid-2" style="gap:32px;align-items:start">
+            <div data-reveal>
+              <span class="eyebrow">درخواست خرید</span>
+              <h2 style="font-size:clamp(1.6rem,2.8vw,2.2rem);margin:12px 0 12px">این خودرو را می‌خواهید؟</h2>
+              <p class="lead">فرم را تکمیل کنید؛ کارشناس فروش در اولین فرصت با شما تماس می‌گیرد. پس از ثبت، یک شمارهٔ پیگیری دریافت می‌کنید و وضعیت درخواست را می‌توانید در داشبورد ببینید.</p>
+              <ul class="stack mt-24">
+                <li class="row" style="gap:10px"><svg class="ico gold" aria-hidden="true"><use href="#i-check"></use></svg><span class="small">مشاورهٔ رایگان و بدون تعهد</span></li>
+                <li class="row" style="gap:10px"><svg class="ico gold" aria-hidden="true"><use href="#i-check"></use></svg><span class="small">امکان بازدید حضوری و کارشناسی مستقل</span></li>
+                <li class="row" style="gap:10px"><svg class="ico gold" aria-hidden="true"><use href="#i-check"></use></svg><span class="small">پیامک اطلاع‌رسانی در هر مرحله</span></li>
+              </ul>
+              <div class="panel mt-24" style="padding:16px 18px;display:flex;gap:12px;align-items:center">
+                <div class="avatar avatar--dark"><svg class="ico" aria-hidden="true"><use href="#i-headset"></use></svg></div>
+                <div>
+                  <b style="font-size:.86rem">ترجیح می‌دهید تلفنی صحبت کنید؟</b>
+                  <div class="small muted-2">۰۲۱-۹۱۰۰۴۴۵۵ · هر روز ۹ تا ۲۱</div>
+                </div>
+              </div>
+            </div>
+
+            <form class="panel" id="carRequestForm" novalidate data-reveal style="--d:.08s">
+              <div class="panel-head">
+                <div><h3>فرم درخواست خرید</h3><p>اطلاعات شما محرمانه است.</p></div>
+                <span class="badge badge-gold">کد پیگیری</span>
+              </div>
+              <div class="panel-body">
+                <input type="hidden" id="cr-car" name="car">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="cr-name">نام و نام خانوادگی <span class="req">*</span></label>
+                    <input class="input" id="cr-name" name="name" type="text" placeholder="مثلاً امیرحسین کاظمی" required>
+                  </div>
+                  <div class="field">
+                    <label for="cr-phone">شمارهٔ موبایل <span class="req">*</span></label>
+                    <input class="input" id="cr-phone" name="phone" type="tel" placeholder="۰۹۱۲۱۲۳۴۵۶۷" inputmode="tel" required>
+                  </div>
+                  <div class="field">
+                    <label for="cr-city">شهر</label>
+                    <select class="select" id="cr-city" name="city">
+                      <option>تهران</option><option>کرج</option><option>اصفهان</option>
+                      <option>مشهد</option><option>شیراز</option><option>تبریز</option><option>سایر</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="cr-time">زمان تماس</label>
+                    <select class="select" id="cr-time" name="time">
+                      <option>۹ تا ۱۲</option><option>۱۲ تا ۱۵</option><option>۱۵ تا ۱۸</option><option>۱۸ تا ۲۱</option>
+                    </select>
+                  </div>
+                  <div class="field field--full">
+                    <label for="cr-note">توضیحات</label>
+                    <textarea class="textarea" id="cr-note" name="note" placeholder="مثلاً قصد معاوضه دارم یا زمان بازدید مشخصی مدنظر دارم…"></textarea>
+                  </div>
+                  <div class="field field--full">
+                    <label class="check"><input type="checkbox" id="cr-terms" required> با قوانین و شرایط خرید و همچنین تماس کارشناس فروش موافقم.</label>
+                  </div>
+                </div>
+                <button class="btn btn-gold btn-block mt-24" type="submit">ثبت درخواست و دریافت کد پیگیری</button>
+                <p class="form-note mt-16" style="justify-content:center"><svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg> اطلاعات شما فقط برای پیگیری این درخواست استفاده می‌شود.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" id="similarSection" hidden>
+        <div class="container">
+          <div class="row-between" style="align-items:flex-end;margin-bottom:28px">
+            <div class="sec-head" style="margin-bottom:0">
+              <span class="eyebrow">پیشنهادهای مشابه</span>
+              <h2 style="margin-bottom:0;font-size:clamp(1.4rem,2.4vw,1.9rem)">خودروهای مشابه</h2>
+            </div>
+            <a class="link-arrow" href="cars.html">همهٔ خودروها <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </div>
+          <div class="grid grid-3" id="similarCars"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/photos.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/pages/car.js" defer></script>
+</body>
+</html>

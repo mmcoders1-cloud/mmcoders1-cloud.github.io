@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دسته‌بندی محصولات | عطارخانه</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <button class="icon-btn menu-toggle" data-menu-toggle aria-label="منو"><img src="assets/icons/menu.svg" alt=""></button>
+      <a class="logo" href="index.html">عطارخانه</a>
+      <nav class="nav">
+        <a href="category.html">عطاری</a>
+        <a href="category.html">خشکبار</a>
+        <a href="category.html">خوراکی</a>
+        <a href="category.html">ادویه‌جات</a>
+      </nav>
+      <div class="header-actions">
+        <a class="phone-chip" href="tel:02191001234"><img src="assets/icons/whatsapp.svg" alt="">۰۲۱-۹۱۰۰۱۲۳۴</a>
+        <button class="icon-btn" data-search-toggle aria-label="جستجو"><img src="assets/icons/search.svg" alt=""></button>
+        <a class="icon-btn" href="cart.html" aria-label="سبد خرید"><img src="assets/icons/cart.svg" alt=""><span class="badge" data-cart-badge>۰</span></a>
+      </div>
+    </div>
+    <div class="container nav-mobile">
+      <a href="category.html">عطاری</a>
+      <a href="category.html">خشکبار</a>
+      <a href="category.html">خوراکی</a>
+      <a href="category.html">ادویه‌جات</a>
+    </div>
+    <div class="search-panel">
+      <form class="container" data-search-form>
+        <input type="search" placeholder="جستجوی محصول">
+        <button class="btn btn-brand" type="submit">جستجو</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container section" style="padding-top:1.5rem">
+    <h1>آجیل، عطاری و خوراکی</h1>
+    <p class="muted">فیلتر کنید و محصول مورد نظر را انتخاب کنید.</p>
+    <div class="layout">
+      <aside class="filters">
+        <h3>فیلتر</h3>
+        <div class="filter-group">
+          <strong>دسته</strong>
+          <label><input type="radio" name="cat" value="all" checked> همه</label>
+          <label><input type="radio" name="cat" value="attari"> عطاری</label>
+          <label><input type="radio" name="cat" value="khoshkbar"> خشکبار</label>
+          <label><input type="radio" name="cat" value="spice"> ادویه</label>
+          <label><input type="radio" name="cat" value="food"> خوراکی</label>
+        </div>
+        <div class="filter-group">
+          <strong>حداکثر قیمت</strong>
+          <input type="range" name="maxprice" min="50000" max="1000000" value="1000000">
+        </div>
+        <div class="filter-group">
+          <label><input type="checkbox" name="stock"> فقط موجود</label>
+        </div>
+      </aside>
+      <div>
+        <div class="toolbar">
+          <span class="muted">نمایش محصولات دمو</span>
+          <select name="sort">
+            <option value="featured">پیشنهادی</option>
+            <option value="cheap">ارزان‌ترین</option>
+            <option value="exp">گران‌ترین</option>
+          </select>
+        </div>
+        <div class="product-grid" id="category-grid"></div>
+        <div class="load-more">
+          <button class="btn btn-ghost" data-load-more>نمایش بیشتر</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>عطارخانه</h4>
+        <p>تهران، خیابان انقلاب، پلاک ۱۲ — ۰۲۱-۹۱۰۰۱۲۳۴</p>
+      </div>
+      <div><h4>دسته‌ها</h4><a href="category.html">عطاری</a><a href="category.html">خشکبار</a></div>
+      <div><h4>لینک‌ها</h4><a href="cart.html">سبد خرید</a><a href="index.html">خانه</a></div>
+      <div class="footer-badges">
+        <img src="assets/img/enamad.webp" alt="نماد اعتماد الکترونیکی (نمایشی)"><img src="assets/img/samandehi.webp" alt="نماد ساماندهی (نمایشی)">
+      </div>
+    </div>
+    <div class="container copyright">© ۱۴۰۴ عطارخانه</div>
+  </footer>
+
+  <div class="modal" id="quick-modal">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="icon-btn modal-close" data-modal-close><img src="assets/icons/close.svg" alt=""></button>
+      <img data-q-img src="assets/img/cashew.webp" alt="">
+      <h3 data-q-name></h3>
+      <p class="price" data-q-price></p>
+      <button class="btn btn-accent btn-block" data-q-add data-add>افزودن به سبد</button>
+    </div>
+  </div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

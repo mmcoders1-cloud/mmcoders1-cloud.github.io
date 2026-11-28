@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آریا یدک | لوازم یدکی خودرو</title>
+  <meta name="description" content="نمونه سایت شرکتی لوازم یدکی — معرفی شرکت، نمایندگی‌ها، محصولات و تماس." />
+  <link rel="preload" as="image" href="images/hero.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="font" href="fonts/Vazirmatn-Medium.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="fonts/Vazirmatn-Regular.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="#hero">
+      <span class="logo-mark"></span>
+      آریا یدک
+    </a>
+    <nav class="nav-links">
+      <a href="#about">شرکت</a>
+      <a href="#services">خدمات</a>
+      <a href="#agencies">نمایندگی‌ها</a>
+      <a href="#products">محصولات</a>
+      <a href="#contact">تماس</a>
+    </nav>
+    <a class="nav-cta" href="#contact">درخواست همکاری</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="منو">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">شرکت</a>
+    <a href="#services">خدمات</a>
+    <a href="#agencies">نمایندگی‌ها</a>
+    <a href="#products">محصولات</a>
+    <a href="#contact">تماس</a>
+  </div>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">توزیع تخصصی قطعات خودرو از ۱۳۷۸</p>
+        <h1 class="reveal">قطعات اصل،<br /><em>تحویل مطمئن.</em></h1>
+        <p class="hero-lead reveal">
+          شبکه تأمین لوازم یدکی برای نمایندگی‌ها و تعمیرگاه‌های سراسر کشور.
+          کیفیت کنترل‌شده، موجودی شفاف، پشتیبانی فنی.
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-fill" href="#products">مشاهده محصولات</a>
+          <a class="btn btn-ghost" href="#map">نقشه نمایندگی‌ها</a>
+        </div>
+        <div class="hero-stats reveal">
+          <div><strong data-count="1800">۰</strong><span>کد قطعه فعال</span></div>
+          <div><strong data-count="42">۰</strong><span>نمایندگی</span></div>
+          <div><strong data-count="26">۰</strong><span>سال تجربه</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <img src="images/hero.webp" width="1536" height="1024" alt="موتور خودرو در کارگاه تخصصی" fetchpriority="high" decoding="async" />
+        <div class="visual-badge">
+          <span>گارانتی اصالت</span>
+          <b>OEM / Aftermarket</b>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="section-head reveal">
+        <p class="eyebrow">معرفی شرکت</p>
+        <h2>زنجیره تأمین دقیق، نه انبار شلوغ.</h2>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p class="about-text reveal">
+            آریا یدک تأمین‌کننده قطعات موتوری، جلوبندی، ترمز و برق خودروهای داخلی و وارداتی است.
+            کار ما از انتخاب تأمین‌کننده شروع می‌شود و تا تحویل به نمایندگی و پشتیبانی فنی ادامه دارد.
+          </p>
+          <ul class="about-points">
+            <li class="reveal">کنترل کیفیت ورودی روی هر محموله</li>
+            <li class="reveal">رهگیری سری ساخت و گارانتی تعویض</li>
+            <li class="reveal">پشتیبانی فنی برای تعمیرگاه‌های همکار</li>
+            <li class="reveal">ارسال منظم به ۴۲ نقطه در کشور</li>
+          </ul>
+        </div>
+        <figure class="about-photo reveal">
+          <img src="images/warehouse.webp" width="1536" height="1024" alt="انبار مرکزی قطعات" loading="lazy" decoding="async" />
+          <figcaption>انبار مرکزی — شهرک صنعتی چهاردانگه</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="section-head reveal">
+        <p class="eyebrow">خدمات</p>
+        <h2>از سفارش تا نصب، یک مسیر مشخص.</h2>
+      </div>
+      <div class="service-grid">
+        <article class="service reveal">
+          <span>۰۱</span>
+          <h3>تأمین عمده</h3>
+          <p>سفارش نمایندگی و فروشگاه با موجودی به‌روز و زمان تحویل اعلام‌شده.</p>
+        </article>
+        <article class="service reveal">
+          <span>۰۲</span>
+          <h3>اصالت کالا</h3>
+          <p>تفکیک OEM و افترمارکت معتبر؛ بدون قطعه متفرقه در سبد اصلی.</p>
+        </article>
+        <article class="service reveal">
+          <span>۰۳</span>
+          <h3>پشتیبانی فنی</h3>
+          <p>مشاوره سازگاری قطعه با مدل خودرو قبل از ارسال.</p>
+        </article>
+        <article class="service reveal">
+          <span>۰۴</span>
+          <h3>گارانتی تعویض</h3>
+          <p>فرآیند مرجوعی شفاف برای کالای معیوب کارخانه‌ای.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="agencies" id="agencies">
+      <div class="section-head reveal">
+        <p class="eyebrow">نمایندگی‌ها</p>
+        <h2>حضور منطقه‌ای، پاسخ محلی.</h2>
+      </div>
+      <div class="map-layout">
+        <div class="map-wrap reveal" id="map"></div>
+        <div class="agency-list" id="agencyList">
+          <button class="agency-card active" type="button" data-lat="35.604" data-lng="51.31">
+            <span class="city">تهران</span>
+            <h3>دفتر مرکزی و انبار غرب</h3>
+            <p>توزیع عمده و هماهنگی سفارش‌های بین‌شهری</p>
+          </button>
+          <button class="agency-card" type="button" data-lat="32.6546" data-lng="51.668">
+            <span class="city">اصفهان</span>
+            <h3>نمایندگی مرکز</h3>
+            <p>پوشش استان و شهرستان‌های همجوار</p>
+          </button>
+          <button class="agency-card" type="button" data-lat="38.0962" data-lng="46.2738">
+            <span class="city">تبریز</span>
+            <h3>نمایندگی شمال‌غرب</h3>
+            <p>تأمین سریع بازار آذربایجان</p>
+          </button>
+          <button class="agency-card" type="button" data-lat="29.5918" data-lng="52.5836">
+            <span class="city">شیراز</span>
+            <h3>نمایندگی جنوب</h3>
+            <p>خدمات پس از فروش و موجودی فصلی</p>
+          </button>
+          <button class="agency-card" type="button" data-lat="36.2605" data-lng="59.6168">
+            <span class="city">مشهد</span>
+            <h3>نمایندگی شرق</h3>
+            <p>توزیع خراسان و مسیر شمال‌شرق</p>
+          </button>
+          <button class="agency-card" type="button" data-lat="31.3183" data-lng="48.6706">
+            <span class="city">اهواز</span>
+            <h3>نمایندگی خوزستان</h3>
+            <p>ارسال به بنادر و شهرهای جنوب‌غرب</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="section-head reveal">
+        <p class="eyebrow">محصولات</p>
+        <h2>نگاهی اجمالی به دسته‌ها.</h2>
+      </div>
+      <div class="product-grid">
+        <article class="product reveal">
+          <div class="product-img"><img src="images/engine.webp" width="1100" height="733" alt="قطعات موتوری" loading="lazy" decoding="async" /></div>
+          <h3>موتور و انتقال قدرت</h3>
+          <p>فیلتر، تسمه، کیت کلاچ، یاتاقان</p>
+        </article>
+        <article class="product reveal">
+          <div class="product-img"><img src="images/brake.webp" width="1100" height="733" alt="سیستم ترمز" loading="lazy" decoding="async" /></div>
+          <h3>ترمز</h3>
+          <p>لنت، دیسک، کاسه، شیلنگ</p>
+        </article>
+        <article class="product reveal">
+          <div class="product-img"><img src="images/suspension.webp" width="1100" height="733" alt="تعلیق و جلوبندی" loading="lazy" decoding="async" /></div>
+          <h3>تعلیق و جلوبندی</h3>
+          <p>کمک‌فنر، طبق، سیبک، بوش</p>
+        </article>
+        <article class="product reveal">
+          <div class="product-img"><img src="images/electric.webp" width="1100" height="733" alt="برق خودرو" loading="lazy" decoding="async" /></div>
+          <h3>برق و الکترونیک</h3>
+          <p>سنسور، دینام، استارت، دسته سیم</p>
+        </article>
+        <article class="product reveal">
+          <div class="product-img"><img src="images/filter.webp" width="1100" height="733" alt="فیلترها" loading="lazy" decoding="async" /></div>
+          <h3>فیلتر و مصرفی</h3>
+          <p>روغن، هوا، کابین، سوخت</p>
+        </article>
+        <article class="product reveal">
+          <div class="product-img"><img src="images/workshop.webp" width="1100" height="733" alt="خدمات کارگاهی" loading="lazy" decoding="async" /></div>
+          <h3>قطعات چرخ و هاب</h3>
+          <p>توپی، بلبرینگ، سنسور ABS</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <p class="eyebrow">تماس</p>
+          <h2>سفارش عمده یا درخواست نمایندگی.</h2>
+          <p class="contact-note">پاسخ در ساعات اداری، حداکثر یک روز کاری.</p>
+          <ul class="contact-ways">
+            <li><span>تلفن</span><a href="tel:+982144000000">۰۲۱ — ۴۴۰۰۰۰۰</a></li>
+            <li><span>ایمیل</span><a href="mailto:hello@aryayadak.ir">hello@aryayadak.ir</a></li>
+            <li><span>دفتر</span><span>تهران، شهرک صنعتی چهاردانگه</span></li>
+            <li><span>ساعت</span><span>شنبه تا چهارشنبه ۹ تا ۱۷</span></li>
+          </ul>
+          <form class="contact-form" id="contactForm">
+            <input type="text" name="name" placeholder="نام و نام خانوادگی" required />
+            <input type="tel" name="phone" placeholder="شماره تماس" required />
+            <textarea name="msg" rows="3" placeholder="موضوع پیام" required></textarea>
+            <button class="btn btn-fill" type="submit">ارسال پیام</button>
+            <p class="form-ok" id="formOk" hidden>پیام ثبت شد. در نسخه نهایی به ایمیل شرکت وصل می‌شود.</p>
+          </form>
+        </div>
+        <div class="map-wrap office-map reveal" id="officeMap"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>آریا یدک © ۱۴۰۵</span>
+    <span>نمونه دمو — تک‌صفحه شرکتی</span>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

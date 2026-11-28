@@ -1,0 +1,374 @@
+{
+  "sha": "e68d9f7bba1fa3f954869d2f397af982f63b17d5",
+  "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/trees/e68d9f7bba1fa3f954869d2f397af982f63b17d5",
+  "tree": [
+    {
+      "path": ".env",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c68bda5a3efedca8520ef7243f5b418326fef02b",
+      "size": 100,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/c68bda5a3efedca8520ef7243f5b418326fef02b"
+    },
+    {
+      "path": ".eslintrc.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9f683836c04beb72a3bf70d876ef37dd5356f83",
+      "size": 1512,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/b9f683836c04beb72a3bf70d876ef37dd5356f83"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "468a80c4a74b6afafbe306eee8ce23818fc2c4c2",
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/trees/468a80c4a74b6afafbe306eee8ce23818fc2c4c2"
+    },
+    {
+      "path": ".github/FUNDING.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ab3f557ff12224c141c12c8c84a04ac9d50f2de",
+      "size": 21,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/9ab3f557ff12224c141c12c8c84a04ac9d50f2de"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d29575de80483b005c29bfcac5061cd2f45313e",
+      "size": 310,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/4d29575de80483b005c29bfcac5061cd2f45313e"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72d9b108046736fab8cc7a558d73d45b3a108679",
+      "size": 373,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/72d9b108046736fab8cc7a558d73d45b3a108679"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89ecee53b7de699b96e8a1293a1ed10e5e397f77",
+      "size": 1143565,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/89ecee53b7de699b96e8a1293a1ed10e5e397f77"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dcc43cac405f0ecec9b0132e282a70017a5a7628",
+      "size": 1164,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/dcc43cac405f0ecec9b0132e282a70017a5a7628"
+    },
+    {
+      "path": "public",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a76b670e139262ab23c4fb8a7da839111c0be254",
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/trees/a76b670e139262ab23c4fb8a7da839111c0be254"
+    },
+    {
+      "path": "public/favicon.ico",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8756093374f60b72c32158c498ae9c21fb7095b",
+      "size": 15406,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/a8756093374f60b72c32158c498ae9c21fb7095b"
+    },
+    {
+      "path": "public/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8de554b289ec5dda38c9fd69c8f5597c8887b699",
+      "size": 654,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/8de554b289ec5dda38c9fd69c8f5597c8887b699"
+    },
+    {
+      "path": "public/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "080d6c77ac21bb2ef88a6992b2b73ad93daaca92",
+      "size": 492,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/080d6c77ac21bb2ef88a6992b2b73ad93daaca92"
+    },
+    {
+      "path": "public/robots.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9e57dc4d41b9b46e05112e9f45b7ea6ac0ba15e",
+      "size": 67,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/e9e57dc4d41b9b46e05112e9f45b7ea6ac0ba15e"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ac0e45c77d3f9c0baf3a8dabae7e75f8ebc893bc",
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/trees/ac0e45c77d3f9c0baf3a8dabae7e75f8ebc893bc"
+    },
+    {
+      "path": "src/App.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "626356c663322530335e6e0f430adc99a6b2019a",
+      "size": 2147,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/626356c663322530335e6e0f430adc99a6b2019a"
+    },
+    {
+      "path": "src/App.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "edc40f6c5abdf6e1d64939fc437f43df27a627e7",
+      "size": 590,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/edc40f6c5abdf6e1d64939fc437f43df27a627e7"
+    },
+    {
+      "path": "src/assets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f73c2d15dea0eca35efb8971227b1736ebc1e256",
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/trees/f73c2d15dea0eca35efb8971227b1736ebc1e256"
+    },
+    {
+      "path": "src/assets/icons",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ab8d4d84db83c7878be863ba016dbd3d55b267dd",
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/trees/ab8d4d84db83c7878be863ba016dbd3d55b267dd"
+    },
+    {
+      "path": "src/assets/icons/body-part.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d474a633a4f29a8b1092e373d2e94841430bf5ae",
+      "size": 1921,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/d474a633a4f29a8b1092e373d2e94841430bf5ae"
+    },
+    {
+      "path": "src/assets/icons/equipment.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33e935bd0e1c1557d3e5935db0cec456c6441dd0",
+      "size": 2297,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/33e935bd0e1c1557d3e5935db0cec456c6441dd0"
+    },
+    {
+      "path": "src/assets/icons/gym.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6579b51e98a3a6093a0cc993649d52753d9ee873",
+      "size": 11895,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/6579b51e98a3a6093a0cc993649d52753d9ee873"
+    },
+    {
+      "path": "src/assets/icons/left-arrow.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cde194c073b23aca8367f5cf2c1466a74253ba6c",
+      "size": 293,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/cde194c073b23aca8367f5cf2c1466a74253ba6c"
+    },
+    {
+      "path": "src/assets/icons/right-arrow.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2cae59b1c15649ed81e36f6f6e5ee0c97a604f97",
+      "size": 282,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/2cae59b1c15649ed81e36f6f6e5ee0c97a604f97"
+    },
+    {
+      "path": "src/assets/icons/target.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "682d553bf457976d1600a7b2746c5f3a6a5b4eb8",
+      "size": 2162,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/682d553bf457976d1600a7b2746c5f3a6a5b4eb8"
+    },
+    {
+      "path": "src/assets/images",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5291e55932ab51d66cb82dcd65ac1fce086b6030",
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/trees/5291e55932ab51d66cb82dcd65ac1fce086b6030"
+    },
+    {
+      "path": "src/assets/images/Logo-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49a0a98328822dbb2dc850018e232a0f7a71c730",
+      "size": 4255,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/49a0a98328822dbb2dc850018e232a0f7a71c730"
+    },
+    {
+      "path": "src/assets/images/Logo.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "685edaa35f6713092c5daeb82f9271ac1c053614",
+      "size": 1771,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/685edaa35f6713092c5daeb82f9271ac1c053614"
+    },
+    {
+      "path": "src/assets/images/banner.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "299c25233e22fc03ba75864327511b6f3832031d",
+      "size": 757962,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/299c25233e22fc03ba75864327511b6f3832031d"
+    },
+    {
+      "path": "src/components",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "eb567121b0b82c017d4170c224f5ff5dc73cdbb3",
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/trees/eb567121b0b82c017d4170c224f5ff5dc73cdbb3"
+    },
+    {
+      "path": "src/components/BodyPart.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "847a6d8438cc4b8e859d1e8f4eeb8f5236fdcbb5",
+      "size": 973,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/847a6d8438cc4b8e859d1e8f4eeb8f5236fdcbb5"
+    },
+    {
+      "path": "src/components/Detail.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ca58d648e3678b7ae257e8b4712f2721d3a9ec6",
+      "size": 1926,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/1ca58d648e3678b7ae257e8b4712f2721d3a9ec6"
+    },
+    {
+      "path": "src/components/ExerciseCard.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b87965818285c942d00c9cf509a009c0fca3c54",
+      "size": 950,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/0b87965818285c942d00c9cf509a009c0fca3c54"
+    },
+    {
+      "path": "src/components/ExerciseVideos.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1156677c0bd131eaba8727ec66027f01bea9a2f",
+      "size": 1500,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/f1156677c0bd131eaba8727ec66027f01bea9a2f"
+    },
+    {
+      "path": "src/components/Exercises.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "223a258059f4a5137f9e13be0be0b0d9a02bf16e",
+      "size": 2271,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/223a258059f4a5137f9e13be0be0b0d9a02bf16e"
+    },
+    {
+      "path": "src/components/Footer.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53c94312803def59e3c39ad01bfafec584c0613c",
+      "size": 574,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/53c94312803def59e3c39ad01bfafec584c0613c"
+    },
+    {
+      "path": "src/components/HeroBanner.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7433441cf83acbc91a2aa423f65b9e862115acf",
+      "size": 1244,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/e7433441cf83acbc91a2aa423f65b9e862115acf"
+    },
+    {
+      "path": "src/components/HorizontalScrollbar.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49cc2d671d486cd049d0536e8e7091581cc9e947",
+      "size": 1366,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/49cc2d671d486cd049d0536e8e7091581cc9e947"
+    },
+    {
+      "path": "src/components/Loader.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0a2c5e0c447421a9e5362a7a4bbeb5d4a2e85a0",
+      "size": 298,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/b0a2c5e0c447421a9e5362a7a4bbeb5d4a2e85a0"
+    },
+    {
+      "path": "src/components/Navbar.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c99a73adbdc1d5edf9ab4539911f2692a68039a",
+      "size": 868,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/2c99a73adbdc1d5edf9ab4539911f2692a68039a"
+    },
+    {
+      "path": "src/components/SearchExercises.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26519bfb4a48d3cdf9f485d8555ba193582e43f7",
+      "size": 2547,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/26519bfb4a48d3cdf9f485d8555ba193582e43f7"
+    },
+    {
+      "path": "src/components/SimilarExercises.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b92d78d68bdfb38587b33de04c026660fe01ef9a",
+      "size": 1228,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/b92d78d68bdfb38587b33de04c026660fe01ef9a"
+    },
+    {
+      "path": "src/index.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc70c000ab4b816c635f3a07f4115e74f530ec5c",
+      "size": 329,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/fc70c000ab4b816c635f3a07f4115e74f530ec5c"
+    },
+    {
+      "path": "src/pages",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c2d456242d8c85050616ad1030f91bdf77ca09d2",
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/trees/c2d456242d8c85050616ad1030f91bdf77ca09d2"
+    },
+    {
+      "path": "src/pages/ExerciseDetail.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de60575d16b8dcbb084059497d2c4f0c85a9f702",
+      "size": 2178,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/de60575d16b8dcbb084059497d2c4f0c85a9f702"
+    },
+    {
+      "path": "src/pages/Home.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bb2626f2e5dd6f10bc3a4fea44cebec4995d86c",
+      "size": 637,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/4bb2626f2e5dd6f10bc3a4fea44cebec4995d86c"
+    },
+    {
+      "path": "src/utils",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f37a7fa47a5c7b97d592f6a2daf8ba589f74d766",
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/trees/f37a7fa47a5c7b97d592f6a2daf8ba589f74d766"
+    },
+    {
+      "path": "src/utils/fetchData.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8d45a3054bd1f2b73977a11e5105abec545a8ab",
+      "size": 543,
+      "url": "https://api.github.com/repos/adrianhajdin/project_fitness_app/git/blobs/a8d45a3054bd1f2b73977a11e5105abec545a8ab"
+    }
+  ],
+  "truncated": false
+}

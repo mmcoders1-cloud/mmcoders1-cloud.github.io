@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشتریان | سامانه مدیریت طلافرو</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="adm">
+  <div id="adm-side-root"></div>
+  <main class="adm-main">
+    <div class="adm-top">
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="icon-btn adm-burger" id="adm-burger" style="display:none" title="منو"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <h1 id="adm-title">—</h1>
+      </div>
+      <div class="who"><span>مدیر سیستم — آخرین ورود: امروز ۱۶:۱۰</span><div class="avatar">م</div></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><small>مشتریان ثبت‌شده</small><b class="num">۲,۴۸۰</b><span class="d" style="color:var(--ok)">+۳۱ این ماه</span></div>
+      <div class="kpi"><small>مشتریان طلایی</small><b class="num">۱۴۴</b><span class="d mut">خرید بالای ۲۰۰ میلیون</span></div>
+      <div class="kpi"><small>نرخ بازگشت مشتری</small><b class="num">۳۸٪</b><span class="d" style="color:var(--ok)">▲ ۴٪</span></div>
+      <div class="kpi"><small>میانگین سبد خرید</small><b class="num">۸۴ میلیون</b><span class="d mut">سایت آنلاین</span></div>
+    </div>
+
+    <div class="filter-line">
+      <input class="inp" id="c-q" type="search" placeholder="جستجوی نام یا شماره…" style="flex:1;min-width:220px">
+      <select class="inp" id="c-tier"><option>همه سطوح</option><option>طلایی</option><option>نقره‌ای</option><option>عادی</option></select>
+    </div>
+
+    <div class="tbl-wrap"><table class="tbl" id="c-tbl"><thead>
+      <tr><th>مشتری</th><th>تماس</th><th>سفارش‌ها</th><th>مجموع خرید</th><th>آخرین خرید</th><th>سطح</th><th>عملیات</th></tr>
+    </thead><tbody id="c-body"></tbody></table></div>
+
+    <div class="box" style="margin-top:20px">
+      <h3>مشتریان برتر ماه</h3>
+      <span class="sub">بر اساس مبلغ خرید در ۳۰ روز اخیر</span>
+      <div style="padding-top:8px">
+        <div class="bar-stat"><span class="lbl">مریم اسدی</span><div class="track"><div class="fill" style="width:92%"></div></div><b class="num">۳۱۲م</b></div>
+        <div class="bar-stat"><span class="lbl">علی کاظمی</span><div class="track"><div class="fill" style="width:71%"></div></div><b class="num">۲۴۱م</b></div>
+        <div class="bar-stat"><span class="lbl">سارا محمدی</span><div class="track"><div class="fill" style="width:55%"></div></div><b class="num">۱۸۶م</b></div>
+        <div class="bar-stat"><span class="lbl">رضا نوری</span><div class="track"><div class="fill" style="width:38%"></div></div><b class="num">۱۲۹م</b></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+initAdmin('cst', 'مدیریت مشتریان');
+var CUST = [
+  { n: 'مریم اسدی', p: '۰۹۱۲ ۱۱۱ ۲۲۳۳', o: 7, s: 3120000000 / 10, d: '۱۴۰۵/۰۹/۱۳', t: 'طلایی' },
+  { n: 'علی کاظمی', p: '۰۹۳۵ ۴۴۴ ۵۵۶۶', o: 4, s: 2410000000 / 10, d: '۱۴۰۵/۰۹/۱۴', t: 'طلایی' },
+  { n: 'سارا محمدی', p: '۰۹۰۱ ۷۷۷ ۸۸۹۹', o: 3, s: 1860000000 / 10, d: '۱۴۰۵/۰۹/۱۵', t: 'طلایی' },
+  { n: 'رضا نوری', p: '۰۹۱۹ ۱۲۳ ۴۵۶۷', o: 2, s: 1290000000 / 10, d: '۱۴۰۵/۰۹/۱۲', t: 'نقره‌ای' },
+  { n: 'زهرا قنبری', p: '۰۹۳۶ ۹۸۷ ۶۵۴۳', o: 1, s: 470000000 / 10, d: '۱۴۰۵/۰۸/۳۰', t: 'نقره‌ای' },
+  { n: 'حسین توکلی', p: '۰۹۱۲ ۵۵۵ ۷۷۸۹', o: 1, s: 315000000 / 10, d: '۱۴۰۵/۰۸/۲۱', t: 'عادی' },
+  { n: 'نرگس شریفی', p: '۰۹۳۳ ۲۲۲ ۴۴۶۶', o: 2, s: 268000000 / 10, d: '۱۴۰۵/۰۹/۰۲', t: 'عادی' }
+];
+var tierCls = { 'طلایی': 's-ok', 'نقره‌ای': 's-run', 'عادی': 's-new' };
+function renderC(q, tier) {
+  document.getElementById('c-body').innerHTML = CUST
+    .filter(function (c) { return (!q || c.n.indexOf(q) > -1 || c.p.indexOf(q) > -1) && (!tier || c.t === tier); })
+    .map(function (c) {
+      return '<tr><td><b>' + c.n + '</b></td><td class="num">' + c.p + '</td>' +
+        '<td class="num">' + fa(c.o) + '</td><td class="num">' + fa(c.s) + ' میلیون</td>' +
+        '<td class="num mut">' + c.d + '</td>' +
+        '<td><span class="st-pill ' + tierCls[c.t] + '">' + c.t + '</span></td>' +
+        '<td><div class="actions"><button class="mini-btn" data-hist="' + c.n + '">سوابق</button>' +
+        '<button class="mini-btn" data-sms="' + c.n + '">پیام</button></div></td></tr>';
+    }).join('') || '<tr><td colspan="7" class="mut" style="text-align:center;padding:24px">مشتری‌ای با این مشخصات یافت نشد.</td></tr>';
+}
+renderC('', '');
+document.getElementById('c-q').addEventListener('input', function () { renderC(this.value.trim(), document.getElementById('c-tier').value); });
+document.getElementById('c-tier').addEventListener('change', function () { renderC(document.getElementById('c-q').value.trim(), this.value); });
+document.addEventListener('click', function (e) {
+  var h = e.target.closest('[data-hist]');
+  var s = e.target.closest('[data-sms]');
+  if (h) { toast('سوابق خرید «' + h.dataset.hist + '» — در نسخه نهایی، پرونده کامل با فاکتورها باز می‌شود.'); tfLog('مشاهده سوابق', 'مشتری: ' + h.dataset.hist); }
+  if (s) { toast('پیام خوش‌آمد نمونه برای «' + s.dataset.sms + '» ارسال شد (دمو).', 'ok'); tfLog('ارسال پیام', 'مشتری: ' + s.dataset.sms); }
+});
+</script>
+</body>
+</html>

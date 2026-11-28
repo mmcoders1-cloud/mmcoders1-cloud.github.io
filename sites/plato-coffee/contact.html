@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تماس با ما | قهوه پلاتو</title>
+    <meta name="description" content="تماس با قهوه پلاتو - آدرس، تلفن و فرم تماس برای پشتیبانی و مشاوره">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        tailwind.config = { theme: { extend: {
+            colors: {
+                cream: { 50:'#FDFBF7', 100:'#F8F1E7', 200:'#F1E5D1', 300:'#E8D5B7' },
+                coffee: { 50:'#F7F3EE', 100:'#E8DAD0', 200:'#C9A98A', 300:'#A8825A', 400:'#8B5A2B', 500:'#6B4423', 600:'#5A3A1E', 700:'#4A3018', 800:'#3A2618', 900:'#2D1B0F', 950:'#1F130A' },
+                accent: '#C8A876',
+            },
+            fontFamily: { vazir: ['Vazirmatn', 'sans-serif'] },
+            boxShadow: { 'soft':'0 4px 20px rgba(58,38,24,0.08)', 'card':'0 8px 30px rgba(58,38,24,0.12)', 'hover':'0 16px 40px rgba(58,38,24,0.18)' }
+        }}}
+    </script>
+</head>
+<body class="font-vazir bg-cream-50 text-coffee-900">
+
+    <header id="header" class="sticky top-0 z-50 bg-cream-50 transition-all duration-300">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-between py-4">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-full bg-coffee-800 flex items-center justify-center shadow-soft group-hover:rotate-12 transition-transform duration-500"><i class="fas fa-mug-hot text-cream-100 text-xl"></i></div>
+                    <div class="flex flex-col leading-tight"><span class="text-lg font-bold text-coffee-900">قهوه پلاتو</span><span class="text-[10px] tracking-[0.2em] text-coffee-400 font-medium">PLATO COFFEE</span></div>
+                </a>
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+                    <a href="index.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">خانه</a>
+                    <a href="shop.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">فروشگاه</a>
+                    <a href="about.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">درباره ما</a>
+                    <a href="blog.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">آموزش‌ها</a>
+                    <a href="blog.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">وبلاگ</a>
+                    <a href="contact.html" class="nav-link active text-coffee-900 hover:text-coffee-600 transition py-2">تماس با ما</a>
+                </nav>
+                <div class="flex items-center gap-1 sm:gap-2">
+                    <button onclick="toggleSearch()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700"><i class="fas fa-search"></i></button>
+                    <a href="#" class="w-10 h-10 hidden sm:flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700"><i class="far fa-user"></i></a>
+                    <a href="#" class="w-10 h-10 hidden sm:flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700 relative"><i class="far fa-heart"></i><span class="wishlist-count absolute -top-0.5 -right-0.5 w-4 h-4 bg-accent text-white text-[9px] rounded-full flex items-center justify-center font-bold">۰</span></a>
+                    <button onclick="openCart()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700 relative"><i class="fas fa-shopping-bag"></i><span class="cart-count absolute -top-0.5 -right-0.5 w-4 h-4 bg-coffee-600 text-white text-[9px] rounded-full flex items-center justify-center font-bold">۰</span></button>
+                    <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-72 h-full bg-white shadow-2xl z-50 lg:hidden overflow-y-auto">
+        <div class="p-4 border-b border-cream-200 flex justify-between items-center">
+            <span class="font-bold text-coffee-900">منوی اصلی</span>
+            <button onclick="toggleMobileMenu()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-cream-100"><i class="fas fa-times text-coffee-700"></i></button>
+        </div>
+        <nav class="p-4 flex flex-col gap-1 text-sm font-medium">
+            <a href="index.html" class="py-3 px-4 rounded-lg hover:bg-cream-100 transition flex items-center gap-2"><i class="fas fa-home text-coffee-400 w-5"></i> خانه</a>
+            <a href="shop.html" class="py-3 px-4 rounded-lg hover:bg-cream-100 transition flex items-center gap-2"><i class="fas fa-store text-coffee-400 w-5"></i> فروشگاه</a>
+            <a href="about.html" class="py-3 px-4 rounded-lg hover:bg-cream-100 transition flex items-center gap-2"><i class="fas fa-info-circle text-coffee-400 w-5"></i> درباره ما</a>
+            <a href="blog.html" class="py-3 px-4 rounded-lg hover:bg-cream-100 transition flex items-center gap-2"><i class="fas fa-blog text-coffee-400 w-5"></i> وبلاگ</a>
+            <a href="contact.html" class="py-3 px-4 rounded-lg bg-cream-100 transition flex items-center gap-2"><i class="fas fa-phone text-coffee-400 w-5"></i> تماس با ما</a>
+        </nav>
+    </div>
+    <div id="mobile-menu-overlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-coffee-900/50 z-40 lg:hidden hidden"></div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero py-16 lg:py-24 relative">
+        <div class="container mx-auto px-4 lg:px-8 relative z-10 text-center">
+            <nav class="breadcrumb flex justify-center items-center gap-2 text-cream-200 text-sm mb-4">
+                <a href="index.html" class="hover:text-accent">خانه</a>
+                <i class="fas fa-chevron-left text-[10px]"></i>
+                <span class="text-cream-50">تماس با ما</span>
+            </nav>
+            <h1 class="text-4xl lg:text-5xl font-black text-cream-50 mb-3">تماس با ما</h1>
+            <p class="text-cream-200 max-w-xl mx-auto">سوال یا پیشنهادی دارید؟ خوشحال می‌شویم از شما بشنویم</p>
+        </div>
+    </section>
+
+    <!-- CONTACT CARDS -->
+    <section class="py-12 bg-cream-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white rounded-2xl p-6 shadow-soft hover:shadow-card transition text-center group">
+                    <div class="w-16 h-16 bg-coffee-100 group-hover:bg-coffee-200 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors">
+                        <i class="fas fa-map-marker-alt text-3xl text-coffee-700"></i>
+                    </div>
+                    <h3 class="font-bold text-coffee-900 mb-2">آدرس</h3>
+                    <p class="text-sm text-coffee-500 leading-relaxed">تهران، خیابان ولیعصر، نبش کوچه آهنی، پلاک ۱۲۳، طبقه دوم</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-soft hover:shadow-card transition text-center group">
+                    <div class="w-16 h-16 bg-coffee-100 group-hover:bg-coffee-200 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors">
+                        <i class="fas fa-phone-alt text-3xl text-coffee-700"></i>
+                    </div>
+                    <h3 class="font-bold text-coffee-900 mb-2">تلفن تماس</h3>
+                    <p class="text-sm text-coffee-500 leading-relaxed" dir="ltr">۰۲۱-۸۸۷۷۶۶۵۵</p>
+                    <p class="text-sm text-coffee-500 leading-relaxed" dir="ltr">۰۹۱۲-۳۴۵۶۷۸۹</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-soft hover:shadow-card transition text-center group">
+                    <div class="w-16 h-16 bg-coffee-100 group-hover:bg-coffee-200 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors">
+                        <i class="fas fa-clock text-3xl text-coffee-700"></i>
+                    </div>
+                    <h3 class="font-bold text-coffee-900 mb-2">ساعات کاری</h3>
+                    <p class="text-sm text-coffee-500 leading-relaxed">شنبه تا پنجشنبه: ۹ تا ۲۱</p>
+                    <p class="text-sm text-coffee-500 leading-relaxed">جمعه: ۱۰ تا ۱۸</p>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Form -->
+                <div class="bg-white rounded-3xl p-8 shadow-soft">
+                    <h2 class="text-2xl font-black text-coffee-900 mb-2">فرم تماس</h2>
+                    <p class="text-coffee-500 text-sm mb-6">پیام خود را برای ما ارسال کنید، در اسرع وقت پاسخ خواهیم داد.</p>
+                    <form onsubmit="event.preventDefault(); showToast('پیام شما ارسال شد', 'به زودی با شما تماس می‌گیریم.'); this.reset();" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-coffee-700 mb-1.5">نام و نام خانوادگی</label>
+                                <input type="text" required placeholder="نام شما" class="form-input w-full px-4 py-3 bg-cream-50 border border-cream-200 rounded-xl focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-coffee-700 mb-1.5">شماره تماس</label>
+                                <input type="tel" required placeholder="۰۹۱۲۳۴۵۶۷۸۹" class="form-input w-full px-4 py-3 bg-cream-50 border border-cream-200 rounded-xl focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-coffee-700 mb-1.5">ایمیل</label>
+                            <input type="email" required placeholder="email@example.com" class="form-input w-full px-4 py-3 bg-cream-50 border border-cream-200 rounded-xl focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-coffee-700 mb-1.5">موضوع</label>
+                            <select class="form-input w-full px-4 py-3 bg-cream-50 border border-cream-200 rounded-xl focus:outline-none">
+                                <option>انتخاب موضوع</option>
+                                <option>پشتیبانی سفارش</option>
+                                <option>مشاوره خرید</option>
+                                <option>همکاری</option>
+                                <option>سایر</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-coffee-700 mb-1.5">پیام شما</label>
+                            <textarea required rows="5" placeholder="پیام خود را اینجا بنویسید..." class="form-input w-full px-4 py-3 bg-cream-50 border border-cream-200 rounded-xl focus:outline-none resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-3.5 rounded-full font-bold transition btn-shine flex items-center justify-center gap-2">
+                            <i class="fas fa-paper-plane"></i> ارسال پیام
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Map + Info -->
+                <div class="space-y-6">
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-soft">
+                        <div class="aspect-[4/3] bg-cream-100">
+                            <iframe
+                                src="https://maps.google.com/maps?q=tehran%20valiasr&output=embed"
+                                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                                class="grayscale-[20%]"></iframe>
+                        </div>
+                    </div>
+
+                    <div class="bg-coffee-900 rounded-3xl p-6 text-cream-50">
+                        <h3 class="font-bold text-lg mb-4 flex items-center gap-2"><i class="fas fa-comments text-accent"></i> راه‌های ارتباطی</h3>
+                        <div class="space-y-3">
+                            <a href="#" class="flex items-center justify-between bg-coffee-800 hover:bg-coffee-700 transition rounded-xl p-3">
+                                <div class="flex items-center gap-3">
+                                    <i class="fab fa-whatsapp text-green-400 text-xl"></i>
+                                    <span>واتساپ</span>
+                                </div>
+                                <i class="fas fa-arrow-left text-cream-200 text-xs"></i>
+                            </a>
+                            <a href="#" class="flex items-center justify-between bg-coffee-800 hover:bg-coffee-700 transition rounded-xl p-3">
+                                <div class="flex items-center gap-3">
+                                    <i class="fab fa-telegram text-blue-400 text-xl"></i>
+                                    <span>تلگرام</span>
+                                </div>
+                                <i class="fas fa-arrow-left text-cream-200 text-xs"></i>
+                            </a>
+                            <a href="#" class="flex items-center justify-between bg-coffee-800 hover:bg-coffee-700 transition rounded-xl p-3">
+                                <div class="flex items-center gap-3">
+                                    <i class="fab fa-instagram text-pink-400 text-xl"></i>
+                                    <span>اینستاگرام</span>
+                                </div>
+                                <i class="fas fa-arrow-left text-cream-200 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- FAQ -->
+                    <div class="bg-white rounded-3xl p-6 shadow-soft">
+                        <h3 class="font-bold text-lg text-coffee-900 mb-4 flex items-center gap-2"><i class="fas fa-question-circle text-coffee-500"></i> سوالات متداول</h3>
+                        <div class="space-y-3">
+                            <div class="accordion-item border border-cream-200 rounded-xl overflow-hidden">
+                                <button onclick="toggleAccordion(this.parentElement)" class="w-full p-4 text-right flex justify-between items-center font-medium text-coffee-900 hover:bg-cream-50 transition">
+                                    <span>زمان ارسال سفارش‌ها چقدر است؟</span>
+                                    <i class="fas fa-chevron-down accordion-icon text-coffee-400 text-sm"></i>
+                                </button>
+                                <div class="accordion-content px-4 text-sm text-coffee-500 leading-relaxed">سفارش‌های ثبت شده قبل از ساعت ۱۲ روز کاری، همان روز ارسال می‌شوند و معمولاً بین ۲۴ تا ۷۲ ساعت به دست شما می‌رسند.</div>
+                            </div>
+                            <div class="accordion-item border border-cream-200 rounded-xl overflow-hidden">
+                                <button onclick="toggleAccordion(this.parentElement)" class="w-full p-4 text-right flex justify-between items-center font-medium text-coffee-900 hover:bg-cream-50 transition">
+                                    <span>آیا امکان بازگشت کالا وجود دارد؟</span>
+                                    <i class="fas fa-chevron-down accordion-icon text-coffee-400 text-sm"></i>
+                                </button>
+                                <div class="accordion-content px-4 text-sm text-coffee-500 leading-relaxed">بله، تا ۷ روز پس از تحویل کالا در صورت عدم رضایت، امکان بازگشت وجود دارد.</div>
+                            </div>
+                            <div class="accordion-item border border-cream-200 rounded-xl overflow-hidden">
+                                <button onclick="toggleAccordion(this.parentElement)" class="w-full p-4 text-right flex justify-between items-center font-medium text-coffee-900 hover:bg-cream-50 transition">
+                                    <span>هزینه ارسال چقدر است؟</span>
+                                    <i class="fas fa-chevron-down accordion-icon text-coffee-400 text-sm"></i>
+                                </button>
+                                <div class="accordion-content px-4 text-sm text-coffee-500 leading-relaxed">ارسال برای سفارش‌های بالای ۵۰۰ هزار تومان رایگان است. برای سفارش‌های کمتر، هزینه ارسال بر اساس شهر مقصد محاسبه می‌شود.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-coffee-950 text-cream-200 pt-16 pb-8">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-cream-50 font-bold text-lg mb-5 flex items-center gap-2"><i class="fas fa-headset text-accent"></i> اطلاعات تماس</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt text-accent mt-1"></i><span>تهران، خیابان ولیعصر، نبش کوچه آهنی، پلاک ۱۲۳</span></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-phone-alt text-accent"></i><span dir="ltr">۰۲۱-۸۸۷۷۶۶۵۵</span></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-accent"></i><span>info@platocoffee.ir</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-cream-50 font-bold text-lg mb-5 flex items-center gap-2"><i class="fas fa-th-large text-accent"></i> دسته‌بندی‌ها</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="shop.html?cat=beans" class="hover:text-accent transition">دانه قهوه</a></li>
+                        <li><a href="shop.html?cat=espresso" class="hover:text-accent transition">اسپرسوساز</a></li>
+                        <li><a href="shop.html?cat=grinder" class="hover:text-accent transition">آسیاب قهوه</a></li>
+                        <li><a href="shop.html?cat=accessories" class="hover:text-accent transition">لوازم جانبی</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-cream-50 font-bold text-lg mb-5 flex items-center gap-2"><i class="fas fa-link text-accent"></i> دسترسی سریع</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="shop.html" class="hover:text-accent transition">فروشگاه</a></li>
+                        <li><a href="about.html" class="hover:text-accent transition">درباره ما</a></li>
+                        <li><a href="blog.html" class="hover:text-accent transition">وبلاگ</a></li>
+                        <li><a href="contact.html" class="hover:text-accent transition">تماس با ما</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-coffee-700 flex items-center justify-center"><i class="fas fa-mug-hot text-cream-100 text-xl"></i></div>
+                        <div class="flex flex-col leading-tight"><span class="text-lg font-bold text-cream-50">قهوه پلاتو</span><span class="text-[10px] tracking-[0.2em] text-cream-200/70 font-medium">PLATO COFFEE</span></div>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-5">تجربه‌ای متفاوت از قهوه با قهوه پلاتو.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-10 h-10 bg-coffee-800 hover:bg-accent hover:text-coffee-900 rounded-full flex items-center justify-center transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-coffee-800 hover:bg-accent hover:text-coffee-900 rounded-full flex items-center justify-center transition"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-coffee-800 hover:bg-accent hover:text-coffee-900 rounded-full flex items-center justify-center transition"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-coffee-800 pt-6 text-center text-sm text-coffee-400">
+                <p>تمامی حقوق برای سایت قهوه پلاتو محفوظ است. &copy; ۱۴۰۳</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cart-drawer" class="cart-drawer fixed top-0 left-0 w-full sm:w-96 h-full bg-cream-50 shadow-2xl z-50 overflow-y-auto">
+        <div class="p-5 border-b border-cream-200 flex justify-between items-center bg-white sticky top-0">
+            <h3 class="font-bold text-coffee-900 flex items-center gap-2"><i class="fas fa-shopping-bag text-coffee-600"></i> سبد خرید <span class="cart-count text-xs bg-coffee-100 text-coffee-700 px-2 py-0.5 rounded-full">۰</span></h3>
+            <button onclick="closeCart()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-cream-100"><i class="fas fa-times text-coffee-700"></i></button>
+        </div>
+        <div id="cart-items" class="p-5 min-h-[200px]"></div>
+        <div id="cart-footer" class="p-5 border-t border-cream-200 bg-white sticky bottom-0 hidden">
+            <div class="flex justify-between items-center mb-4"><span class="text-coffee-500">مجموع:</span><span id="cart-total" class="font-black text-coffee-900 text-lg">۰ تومان</span></div>
+            <button class="w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-3 rounded-full font-bold transition">تکمیل سفارش</button>
+        </div>
+    </div>
+    <div id="cart-overlay" onclick="closeCart()" class="fixed inset-0 bg-coffee-900/50 z-40 hidden"></div>
+    <div id="toast" class="toast fixed bottom-6 right-6 bg-coffee-900 text-cream-50 px-6 py-4 rounded-2xl shadow-2xl z-50 flex items-center gap-3 max-w-sm">
+        <div class="w-10 h-10 bg-green-500/20 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-green-400"></i></div>
+        <div><div id="toast-title" class="font-bold text-sm">به سبد خرید اضافه شد</div><div id="toast-message" class="text-xs text-cream-200 mt-0.5"></div></div>
+    </div>
+    <a href="#" class="fixed bottom-6 left-6 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-2xl z-40 transition-all hover:scale-110"><i class="fab fa-whatsapp text-white text-2xl"></i></a>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

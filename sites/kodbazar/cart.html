@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سبد خرید و پرداخت | کدبازار</title>
+  <meta name="description" content="سبد خرید کدبازار؛ بازبینی محصولات، مشاهده تخفیف عضویت و تکمیل خرید با درگاه پرداخت امن.">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="cart">
+  <div id="site-header-slot"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+          <a href="index.html">خانه</a>
+          <span class="sep">/</span>
+          <span class="cur">سبد خرید</span>
+        </nav>
+        <h1 class="ph-title">سبد خرید و پرداخت</h1>
+        <p class="ph-sub">محصولات سبد خود را بازبینی کنید، کد تخفیف را وارد کنید و خرید را با درگاه امن تکمیل نمایید.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- نشانگر مراحل -->
+      <div class="steps-ind" aria-hidden="true">
+        <div class="si-step on" id="si1"><span class="si-dot">۱</span><span>سبد خرید</span></div>
+        <span class="si-line"></span>
+        <div class="si-step" id="si2"><span class="si-dot">۲</span><span>اطلاعات پرداخت</span></div>
+        <span class="si-line"></span>
+        <div class="si-step" id="si3"><span class="si-dot">۳</span><span>تکمیل سفارش</span></div>
+      </div>
+
+      <div class="cart-layout" id="cartLayout">
+        <div class="cart-main">
+
+          <div class="cart-block" id="itemsBlock">
+            <h3><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> محصولات سبد خرید <small id="itemsCount"></small></h3>
+            <div id="cartItems"></div>
+          </div>
+
+          <div class="cart-block" id="checkoutBlock">
+            <h3><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> اطلاعات خریدار و پرداخت</h3>
+            <form id="checkoutForm" novalidate>
+              <div id="payerFields"></div>
+              <div id="payMethods"></div>
+              <div class="field">
+                <label class="ck" for="terms">
+                  <input type="checkbox" id="terms">
+                  <span class="box"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg></span>
+                  <span class="txt"><a href="about.html" target="_blank" style="text-decoration:underline; text-underline-offset:3px">قوانین و مقررات</a> کدبازار را می‌پذیرم و می‌دانم محصولات دیجیتال پس از دانلود، مشمول بازگشت وجه نیست (به‌جز ضمانت ۷ روزه مطابقت با توضیحات).</span>
+                </label>
+              </div>
+              <button class="btn btn-primary btn-lg btn-block" type="submit" id="payBtn"></button>
+              <p style="display:flex; align-items:center; justify-content:center; gap:7px; font-size:.76rem; color:var(--muted); margin-top:14px">
+                <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                پرداخت شما با رمزنگاری کامل انجام می‌شود و اطلاعات کارت هرگز ذخیره نمی‌گردد.
+              </p>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- خلاصه سفارش -->
+        <aside class="summary" id="summaryBox">
+          <h3><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> خلاصه سفارش</h3>
+          <div id="sumRows"></div>
+          <div class="coupon-row">
+            <input class="input" id="couponInput" aria-label="کد تخفیف" dir="ltr">
+            <button class="btn btn-outline" type="button" id="couponBtn">اعمال</button>
+          </div>
+          <p class="coupon-hint" id="couponHint">کد تخفیف دارید؟ آن را وارد کنید و دکمه اعمال را بزنید.</p>
+          <div id="couponApplied"></div>
+          <div class="sum-divider"></div>
+          <div class="sum-total"><span>قابل پرداخت</span><span><b id="grandTotal"></b> <small>تومان</small></span></div>
+          <div class="sum-note">
+            <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>برای اعضای ویژه، قیمت محصولات به‌صورت خودکار محاسبه و از سهمیه پلن کسر می‌شود.</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- حالت سبد خالی -->
+      <div id="cartEmpty" hidden></div>
+
+    </div>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[
+    {
+        "id": 1,
+        "username": "admin",
+        "password_hash": "$2y$12$rZAH5yZe76XPARAR.6h5Mu8mec6BA0BUkECEp9KW3ntDxx.8RGE3i",
+        "display_name": "مدیر سیستم",
+        "created_at": "2026-07-05 12:09:02"
+    }
+]

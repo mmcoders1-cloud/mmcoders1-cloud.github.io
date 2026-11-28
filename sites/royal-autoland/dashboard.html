@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>داشبورد مدیریت | رویال اتولند</title>
+  <meta name="description" content="نمونهٔ پنل مدیریت فروش و درخواست‌ها: مشاهده و فیلتر درخواست‌ها، تغییر وضعیت، ثبت یادداشت داخلی و گزارش‌های سریع.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="assets/img/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="mask-icon" href="assets/img/favicon.svg" color="#d9b877">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="dashboard">
+  <a class="visually-hidden" href="#main">پرش به محتوای اصلی</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head" style="padding-bottom:28px">
+      <div class="container inner">
+        <nav class="breadcrumb" aria-label="مسیر">
+          <a href="index.html">خانه</a><span class="sep">/</span><span>داشبورد</span>
+        </nav>
+        <div class="row-between wrap mt-16" style="gap:16px;align-items:flex-end">
+          <div>
+            <span class="eyebrow">پنل مدیریت</span>
+            <h1 style="margin-bottom:8px">داشبورد فروش و درخواست‌ها</h1>
+            <p>نمای یکپارچه از درخواست‌های تعمیر و خرید خودرو؛ تغییر وضعیت، یادداشت داخلی و پیگیری ارتباطات.</p>
+          </div>
+          <div class="row wrap">
+            <span class="badge badge-gold">نسخهٔ نمایشی</span>
+            <a class="btn btn-ghost btn-sm" href="services.html#request">درخواست جدید</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" style="padding-top:0">
+      <div class="container">
+        <div class="kpi-grid" id="dashKpis"></div>
+
+        <div class="panel mt-24" data-reveal>
+          <div class="panel-head">
+            <div>
+              <h3>مدیریت درخواست‌ها</h3>
+              <p>وضعیت هر درخواست را از همین‌جا به‌روز کنید.</p>
+            </div>
+            <div class="tabs" id="dashTabs">
+              <button class="tab is-active" type="button" data-tab="all">همه</button>
+              <button class="tab" type="button" data-tab="service">خدمات</button>
+              <button class="tab" type="button" data-tab="car">خرید خودرو</button>
+              <button class="tab" type="button" data-tab="sms">پیامک‌ها</button>
+            </div>
+          </div>
+          <div class="panel-body" style="padding:0">
+            <div class="table-wrap" id="dashTableWrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>کد پیگیری</th>
+                    <th>نوع</th>
+                    <th>موضوع</th>
+                    <th>مشتری / متخصص</th>
+                    <th>مبلغ</th>
+                    <th>تاریخ</th>
+                    <th>وضعیت</th>
+                    <th>اقدام</th>
+                  </tr>
+                </thead>
+                <tbody id="dashTableBody"></tbody>
+              </table>
+            </div>
+            <div id="dashEmpty" hidden></div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 mt-24" style="align-items:start">
+          <div class="panel" data-reveal>
+            <div class="panel-head">
+              <div><h3>درخواست‌های هفته</h3><p>توزیع روزانهٔ درخواست‌های ثبت‌شده</p></div>
+              <span class="badge">۷ روز</span>
+            </div>
+            <div class="panel-body">
+              <div class="bars" id="dashBars"></div>
+            </div>
+          </div>
+
+          <div class="panel" data-reveal style="--d:.08s">
+            <div class="panel-head">
+              <div><h3>وضعیت درخواست‌ها</h3><p>نسبت هر وضعیت به کل</p></div>
+            </div>
+            <div class="panel-body">
+              <div class="stack" id="dashStatuses"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-between wrap mt-24" style="gap:12px">
+          <p class="small muted-2">داده‌های این داشبورد نمونه است و در حافظهٔ مرورگر شما ذخیره می‌شود.</p>
+          <button class="btn btn-ghost btn-sm" type="button" data-reset-demo>بازنشانی داده‌های نمایشی</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/photos.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/pages/dashboard.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کریستال‌وین | طراحی و تولید در و پنجره دوجداره</title>
+  <meta name="description" content="کریستال‌وین، تولیدکننده تخصصی در و پنجره دوجداره UPVC و آلومینیومی. استعلام آنلاین قیمت با وارد کردن ابعاد و انتخاب سیستم." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Vazirmatn Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --brand:#0ea5b7;
+      --brand-2:#2563eb;
+      --brand-3:#06b6d4;
+      --ink:#0b1f33;
+    }
+    *{ font-family:'Vazirmatn', sans-serif; }
+    html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+    body{ overflow-x:hidden; background:#f6f9fc; color:#0b1f33; }
+
+    /* ===== Scrollbar ===== */
+    ::-webkit-scrollbar{ width:11px; height:11px; }
+    ::-webkit-scrollbar-track{ background:#e8eef5; }
+    ::-webkit-scrollbar-thumb{ background:linear-gradient(var(--brand),var(--brand-2)); border-radius:99px; border:2px solid #e8eef5; }
+
+    /* ===== Glass ===== */
+    .glass{ background:rgba(255,255,255,.65); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,.6); }
+    .glass-dark{ background:rgba(13,28,48,.55); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.12); }
+
+    /* ===== Gradient text ===== */
+    .grad-text{ background:linear-gradient(120deg,#06b6d4,#2563eb 60%,#7c3aed); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+    /* ===== Animations ===== */
+    @keyframes floaty{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-18px) } }
+    @keyframes floaty2{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(16px) } }
+    @keyframes blob{ 0%,100%{ transform:translate(0,0) scale(1) } 33%{ transform:translate(40px,-30px) scale(1.1) } 66%{ transform:translate(-30px,20px) scale(.95) } }
+    @keyframes shine{ to{ background-position:200% center } }
+    @keyframes pulseRing{ 0%{ transform:scale(.9); opacity:.7 } 70%{ transform:scale(1.6); opacity:0 } 100%{ opacity:0 } }
+    @keyframes scrollDown{ 0%{ transform:translateY(0); opacity:1 } 100%{ transform:translateY(14px); opacity:0 } }
+
+    .float{ animation:floaty 6s ease-in-out infinite; }
+    .float-2{ animation:floaty2 7s ease-in-out infinite; }
+    .blob{ animation:blob 18s ease-in-out infinite; }
+
+    /* ===== Reveal on scroll ===== */
+    .reveal{ opacity:0; transform:translateY(38px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.show{ opacity:1; transform:none; }
+    .reveal-delay-1{ transition-delay:.12s; }
+    .reveal-delay-2{ transition-delay:.24s; }
+    .reveal-delay-3{ transition-delay:.36s; }
+
+    /* ===== Shine button ===== */
+    .btn-shine{ position:relative; overflow:hidden; }
+    .btn-shine::after{ content:''; position:absolute; inset:0; background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%); background-size:200% auto; transform:translateX(-60%); }
+    .btn-shine:hover::after{ animation:shine 1s forwards; }
+
+    /* ===== System video ===== */
+    .sys-video{ transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+    .sys-card:hover .sys-video{ transform:scale(1.08); }
+    .sys-card .play-badge{ transition:all .35s ease; }
+    .sys-card:hover .play-badge{ transform:scale(1.15); }
+
+    /* ===== Range slider ===== */
+    input[type=range]{ -webkit-appearance:none; appearance:none; height:7px; border-radius:99px; background:linear-gradient(90deg,var(--brand),var(--brand-2)); outline:none; }
+    input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:24px; height:24px; border-radius:50%; background:#fff; border:3px solid var(--brand-2); cursor:pointer; box-shadow:0 4px 12px rgba(37,99,235,.4); transition:transform .15s; }
+    input[type=range]::-webkit-slider-thumb:hover{ transform:scale(1.18); }
+    input[type=range]::-moz-range-thumb{ width:22px; height:22px; border-radius:50%; background:#fff; border:3px solid var(--brand-2); cursor:pointer; }
+
+    /* ===== Inputs ===== */
+    .field{ transition:all .25s ease; }
+    .field:focus{ border-color:var(--brand-2); box-shadow:0 0 0 4px rgba(37,99,235,.12); }
+
+    /* ===== System chip (calculator) ===== */
+    .sys-chip{ transition:all .25s ease; }
+    .sys-chip.active{ border-color:var(--brand-2); background:linear-gradient(135deg,rgba(6,182,212,.12),rgba(37,99,235,.12)); box-shadow:0 8px 24px -10px rgba(37,99,235,.5); }
+    .sys-chip.active .chip-check{ opacity:1; transform:scale(1); }
+    .chip-check{ opacity:0; transform:scale(.5); transition:all .25s ease; }
+
+    .opt-chip{ transition:all .2s ease; }
+    .opt-chip.active{ border-color:var(--brand-2); background:#eff4ff; color:#1e40af; }
+
+    /* ===== Nav link underline ===== */
+    .nav-link{ position:relative; }
+    .nav-link::after{ content:''; position:absolute; bottom:-6px; right:0; width:0; height:2px; border-radius:99px; background:linear-gradient(90deg,var(--brand),var(--brand-2)); transition:width .3s ease; }
+    .nav-link:hover::after, .nav-link.active::after{ width:100%; }
+
+    /* nav color states (transparent at top over dark hero, glass on scroll) */
+    #navInner{ transition:background .4s ease, box-shadow .4s ease, border-color .4s; }
+    #navInner.scrolled{ background:rgba(255,255,255,.74); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 10px 30px -12px rgba(2,23,43,.22); border-color:rgba(255,255,255,.6); }
+    #navInner .nav-link{ color:rgba(255,255,255,.92); }
+    #navInner .nav-link:hover{ color:#fff; }
+    #navInner.scrolled .nav-link{ color:#475569; }
+    #navInner.scrolled .nav-link:hover{ color:#2563eb; }
+    .nav-name{ transition:color .3s; }
+    #navInner:not(.scrolled) .nav-name{ color:#fff; }
+    #navInner.scrolled .nav-name{ color:#0f172a; }
+    .nav-sub{ transition:color .3s; }
+    #navInner:not(.scrolled) .nav-sub{ color:rgba(255,255,255,.72); }
+    #navInner.scrolled .nav-sub{ color:#64748b; }
+
+    /* ===== Mobile menu ===== */
+    #mobileMenu{ transition:opacity .3s ease, transform .4s cubic-bezier(.2,.7,.2,1); }
+    #mobileMenu.closed{ opacity:0; transform:translateX(100%); pointer-events:none; }
+
+    .marquee-track{ animation:marquee 30s linear infinite; will-change:transform; }
+    @keyframes marquee{ from{ transform:translateX(0) } to{ transform:translateX(-50%) } }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ animation:none !important; transition:none !important; }
+      .reveal{ opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-200/60">
+
+  <!-- ============ NAV ============ -->
+  <header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div id="navInner" class="mt-3 flex items-center justify-between rounded-2xl px-4 sm:px-5 py-3 transition-all duration-300">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2.5 shrink-0">
+          <span class="relative grid place-items-center w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 shadow-lg shadow-blue-500/30">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg>
+          </span>
+          <span class="leading-tight">
+            <span class="nav-name block font-extrabold text-[1.05rem]">کریستال<span class="grad-text">وین</span></span>
+            <span class="nav-sub block text-[10px] -mt-0.5">در و پنجره دوجداره</span>
+          </span>
+        </a>
+
+        <!-- Desktop links -->
+        <ul class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <li><a href="#home" class="nav-link hover:text-blue-600">خانه</a></li>
+          <li><a href="#about" class="nav-link hover:text-blue-600">درباره ما</a></li>
+          <li><a href="#systems" class="nav-link hover:text-blue-600">سیستم‌ها</a></li>
+          <li><a href="#pricing" class="nav-link hover:text-blue-600">استعلام قیمت</a></li>
+          <li><a href="#gallery" class="nav-link hover:text-blue-600">نمونه‌کارها</a></li>
+          <li><a href="#contact" class="nav-link hover:text-blue-600">تماس</a></li>
+        </ul>
+
+        <div class="flex items-center gap-3">
+          <a href="#pricing" class="hidden sm:inline-flex btn-shine items-center gap-2 rounded-xl bg-gradient-to-l from-cyan-500 to-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            استعلام قیمت
+          </a>
+          <!-- Hamburger -->
+          <button id="burger" aria-label="منو" class="lg:hidden grid place-items-center w-11 h-11 rounded-xl glass text-slate-700">
+            <svg id="burgerIcon" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="closed fixed inset-0 z-[60] lg:hidden">
+    <div id="menuBackdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+    <aside class="absolute top-0 bottom-0 left-0 w-[82%] max-w-sm bg-white shadow-2xl p-6 flex flex-col">
+      <div class="flex items-center justify-between mb-8">
+        <span class="font-extrabold text-lg">کریستال<span class="grad-text">وین</span></span>
+        <button id="closeMenu" class="grid place-items-center w-10 h-10 rounded-xl bg-slate-100 text-slate-600">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <ul class="space-y-1 text-slate-700 font-medium">
+        <li><a href="#home" class="mob-link block rounded-xl px-4 py-3 hover:bg-cyan-50 hover:text-blue-600">خانه</a></li>
+        <li><a href="#about" class="mob-link block rounded-xl px-4 py-3 hover:bg-cyan-50 hover:text-blue-600">درباره ما</a></li>
+        <li><a href="#systems" class="mob-link block rounded-xl px-4 py-3 hover:bg-cyan-50 hover:text-blue-600">سیستم‌ها</a></li>
+        <li><a href="#pricing" class="mob-link block rounded-xl px-4 py-3 hover:bg-cyan-50 hover:text-blue-600">استعلام قیمت</a></li>
+        <li><a href="#gallery" class="mob-link block rounded-xl px-4 py-3 hover:bg-cyan-50 hover:text-blue-600">نمونه‌کارها</a></li>
+        <li><a href="#contact" class="mob-link block rounded-xl px-4 py-3 hover:bg-cyan-50 hover:text-blue-600">تماس با ما</a></li>
+      </ul>
+      <a href="#pricing" class="mob-link mt-auto text-center rounded-xl bg-gradient-to-l from-cyan-500 to-blue-600 px-5 py-3.5 font-bold text-white shadow-lg shadow-blue-500/30">دریافت استعلام آنلاین قیمت</a>
+    </aside>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+    <!-- BG -->
+    <div class="absolute inset-0 bg-slate-900">
+      <img src="assets/hero.webp" alt="پنجره دوجداره مدرن" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-l from-slate-950/90 via-slate-900/70 to-slate-900/40"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30"></div>
+    </div>
+    <!-- animated blobs -->
+    <div class="blob absolute -top-20 -right-10 w-96 h-96 rounded-full bg-cyan-500/30 blur-3xl"></div>
+    <div class="blob absolute bottom-10 left-0 w-80 h-80 rounded-full bg-blue-600/30 blur-3xl" style="animation-delay:-6s"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 w-full pt-28 pb-16">
+      <div class="max-w-2xl">
+        <span class="reveal inline-flex items-center gap-2 rounded-full glass-dark px-4 py-2 text-xs sm:text-sm text-cyan-100 mb-6">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" style="animation:pulseRing 1.8s infinite"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400"></span>
+          </span>
+          تولید مستقیم — بدون واسطه، با ضمانت ۱۰ ساله
+        </span>
+
+        <h1 class="reveal reveal-delay-1 text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.15] text-white">
+          نوری که خانه را <br class="hidden sm:block"/>
+          <span class="grad-text">زنده می‌کند</span>،
+          گرما را <span class="grad-text">حبس می‌کند</span>.
+        </h1>
+
+        <p class="reveal reveal-delay-2 mt-6 text-base sm:text-xl text-slate-200/90 leading-relaxed max-w-xl">
+          طراحی، تولید و نصب تخصصی در و پنجره دوجداره <span class="font-bold text-white">UPVC</span> و <span class="font-bold text-white">آلومینیومی</span>.
+          ابعاد را وارد کنید، سیستم را انتخاب کنید و همین حالا قیمت دقیق بگیرید.
+        </p>
+
+        <div class="reveal reveal-delay-3 mt-9 flex flex-wrap items-center gap-4">
+          <a href="#pricing" class="btn-shine inline-flex items-center gap-2 rounded-2xl bg-gradient-to-l from-cyan-400 to-blue-600 px-7 py-4 font-bold text-white shadow-xl shadow-blue-600/40 hover:scale-[1.03] transition-transform">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            استعلام آنلاین قیمت
+          </a>
+          <a href="#systems" class="inline-flex items-center gap-2 rounded-2xl glass-dark px-7 py-4 font-bold text-white hover:bg-white/10 transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/></svg>
+            مشاهده سیستم‌ها
+          </a>
+        </div>
+
+        <!-- hero stats -->
+        <div class="reveal mt-14 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg">
+          <div class="glass-dark rounded-2xl p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black grad-text" data-count="14" data-suffix="+">۰</div>
+            <div class="text-[11px] sm:text-xs text-slate-300 mt-1">سال تجربه</div>
+          </div>
+          <div class="glass-dark rounded-2xl p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black grad-text" data-count="8500" data-suffix="+">۰</div>
+            <div class="text-[11px] sm:text-xs text-slate-300 mt-1">پروژه موفق</div>
+          </div>
+          <div class="glass-dark rounded-2xl p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black grad-text" data-count="10" data-suffix=" سال">۰</div>
+            <div class="text-[11px] sm:text-xs text-slate-300 mt-1">ضمانت محصول</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll indicator -->
+    <a href="#about" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/70 hover:text-white">
+      <span class="text-[11px]">اسکرول کنید</span>
+      <span class="grid place-items-center w-9 h-14 rounded-full border-2 border-white/40">
+        <span class="w-1.5 h-3 rounded-full bg-white" style="animation:scrollDown 1.5s infinite"></span>
+      </span>
+    </a>
+  </section>
+
+  <!-- marquee partners -->
+  <div class="bg-slate-900 py-5 overflow-hidden">
+    <div class="flex marquee-track whitespace-nowrap text-slate-400 text-sm font-semibold">
+      <div class="flex items-center gap-12 px-6">
+        <span>◆ آلومینیوم دوجداره</span><span>◆ پروفیل Aluplast آلمان</span><span>◆ شیشه Low-E کم‌مصرف</span><span>◆ گواهی ISO 9001</span><span>◆ ضمانت ۱۰ ساله یراق‌آلات</span><span>◆ نصب تخصصی سراسر کشور</span>
+      </div>
+      <div class="flex items-center gap-12 px-6">
+        <span>◆ آلومینیوم دوجداره</span><span>◆ پروفیل Aluplast آلمان</span><span>◆ شیشه Low-E کم‌مصرف</span><span>◆ گواهی ISO 9001</span><span>◆ ضمانت ۱۰ ساله یراق‌آلات</span><span>◆ نصب تخصصی سراسر کشور</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="py-20 sm:py-28 relative overflow-hidden">
+    <div class="blob absolute top-20 -left-24 w-96 h-96 rounded-full bg-cyan-200/50 blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 relative">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- image -->
+        <div class="reveal relative">
+          <div class="relative rounded-[2rem] overflow-hidden shadow-2xl shadow-blue-900/20 ring-1 ring-white/60 bg-slate-200">
+            <img src="assets/about.webp" alt="نمونه قاب آلومینیومی" class="w-full h-[420px] object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
+          </div>
+          <!-- floating card -->
+          <div class="float absolute -bottom-6 -right-3 sm:right-6 glass rounded-2xl p-4 shadow-xl flex items-center gap-3 max-w-[230px]">
+            <span class="grid place-items-center w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm leading-tight">تولید داخل کارخانه</div>
+              <div class="text-xs text-slate-500 mt-0.5">کنترل کیفیت در همه مراحل</div>
+            </div>
+          </div>
+          <div class="float-2 absolute -top-5 -left-2 sm:left-4 glass rounded-2xl p-4 shadow-xl flex items-center gap-3">
+            <span class="grid place-items-center w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 text-white shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm leading-tight">صرفه‌جویی انرژی</div>
+              <div class="text-xs text-slate-500 mt-0.5">تا ۴۰٪ کاهش هدررفت گرما</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- text -->
+        <div>
+          <span class="reveal inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-sm font-bold text-blue-600 mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> درباره کریستال‌وین
+          </span>
+          <h2 class="reveal reveal-delay-1 text-3xl sm:text-5xl font-black text-slate-900 leading-tight">
+            از یک <span class="grad-text">کارگاه کوچک</span> تا برند معتمد در و پنجره دوجداره
+          </h2>
+          <p class="reveal reveal-delay-2 mt-5 text-slate-600 text-base sm:text-lg leading-loose">
+            کریستال‌وین با بیش از یک دهه فعالیت تخصصی، ترکیبی از دانش مهندسی روز و خط تولید پیشرفته را به ارمغان آورده است.
+            ما باور داریم هر پنجره، فقط یک بازشو نیست؛ بلکه تعهد ما به کیفیت، ایمنی و آرامش شماست.
+          </p>
+
+          <div class="reveal reveal-delay-3 mt-8 grid sm:grid-cols-2 gap-4">
+            <div class="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+              <span class="grid place-items-center w-10 h-10 rounded-lg bg-cyan-50 text-cyan-600 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-800 text-sm">ضمانت و گارانتی</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">۱۰ سال گارانتی پروفیل و یراق‌آلات با کارنامه فنی</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+              <span class="grid place-items-center w-10 h-10 rounded-lg bg-blue-50 text-blue-600 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/></svg>
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-800 text-sm">مشاوره و اندازه‌برداری</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">اعزام کارشناس برای اندازه‌گیری رایگان در محل</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+              <span class="grid place-items-center w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-800 text-sm">تحویل سریع</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">تولید و نصب در کوتاه‌ترین زمان ممکن</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+              <span class="grid place-items-center w-10 h-10 rounded-lg bg-violet-50 text-violet-600 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9l6-6m0 0v6m0-6h-6M9 15l-6 6m0 0v-6m0 6h6"/></svg>
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-800 text-sm">طراحی سفارشی</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">ساخت هر ابعاد و طرح متناسب با معماری شما</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SYSTEMS ============ -->
+  <section id="systems" class="py-20 sm:py-28 bg-gradient-to-b from-white to-slate-50 relative">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="reveal inline-flex items-center gap-2 rounded-full bg-cyan-50 px-4 py-1.5 text-sm font-bold text-cyan-600 mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span> سیستم‌های تولیدی
+        </span>
+        <h2 class="reveal reveal-delay-1 text-3xl sm:text-5xl font-black text-slate-900">
+          آشنایی با <span class="grad-text">سیستم‌های پنجره و درب</span>
+        </h2>
+        <p class="reveal reveal-delay-2 mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+          هر سیستم را با ویدیو و توضیح تخصصی ببینید و سپس از بخش استعلام قیمت، مدل دلخواهتان را انتخاب کنید.
+        </p>
+      </div>
+
+      <div id="systemGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing" class="py-20 sm:py-28 relative overflow-hidden bg-slate-950 text-white">
+    <div class="blob absolute -top-10 right-0 w-[28rem] h-[28rem] rounded-full bg-cyan-600/20 blur-3xl"></div>
+    <div class="blob absolute bottom-0 -left-20 w-96 h-96 rounded-full bg-blue-700/20 blur-3xl" style="animation-delay:-7s"></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 relative">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="reveal inline-flex items-center gap-2 rounded-full glass-dark px-4 py-1.5 text-sm font-bold text-cyan-300 mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> استعلام آنلاین قیمت
+        </span>
+        <h2 class="reveal reveal-delay-1 text-3xl sm:text-5xl font-black">
+          ابعاد را وارد کن، <span class="grad-text">قیمت بگیر</span>
+        </h2>
+        <p class="reveal reveal-delay-2 mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
+          در کمتر از یک دقیقه، قیمت تقریبی در یا پنجره دلخواهتان را محاسبه کنید.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-6">
+        <!-- FORM -->
+        <div class="lg:col-span-3 reveal">
+          <div class="glass-dark rounded-3xl p-6 sm:p-8">
+            <!-- Step 1: System -->
+            <div class="mb-8">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="grid place-items-center w-8 h-8 rounded-lg bg-cyan-500 text-white text-sm font-bold">۱</span>
+                <h3 class="font-bold text-lg">سیستم مورد نظر را انتخاب کنید</h3>
+              </div>
+              <div id="systemChips" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- Step 2: Dimensions -->
+            <div class="mb-8">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="grid place-items-center w-8 h-8 rounded-lg bg-cyan-500 text-white text-sm font-bold">۲</span>
+                <h3 class="font-bold text-lg">ابعاد را به سانتی‌متر وارد کنید</h3>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <label class="text-sm text-slate-300 flex items-center gap-1.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18"/><path d="M6 8l-3 4 3 4M18 8l3 4-3 4"/></svg> عرض (طول افقی)</label>
+                    <span id="wVal" class="text-sm font-bold text-cyan-300">۱۲۰ سانتی‌متر</span>
+                  </div>
+                  <input id="width" type="range" min="40" max="400" value="120" step="5" class="w-full" />
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <label class="text-sm text-slate-300 flex items-center gap-1.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M8 6l4-3 4 3M8 18l4 3 4-3"/></svg> ارتفاع</label>
+                    <span id="hVal" class="text-sm font-bold text-cyan-300">۱۶۰ سانتی‌متر</span>
+                  </div>
+                  <input id="height" type="range" min="40" max="350" value="160" step="5" class="w-full" />
+                </div>
+              </div>
+              <!-- Visual preview -->
+              <div class="mt-5 flex items-center justify-center">
+                <div class="relative rounded-lg bg-slate-800/60 ring-1 ring-white/10 p-3">
+                  <div id="previewBox" class="relative bg-gradient-to-br from-cyan-400/30 to-blue-600/30 border-2 border-cyan-400/70 rounded flex items-center justify-center" style="width:150px;height:200px;transition:width .3s,height .3s">
+                    <span class="text-xs text-cyan-100/90 font-bold text-center px-2" id="previewLabel">۱۲۰×۱۶۰</span>
+                    <span class="absolute -bottom-6 inset-x-0 text-center text-[11px] text-slate-400" id="previewArea">۱.۹۲ م²</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Glass & Profile -->
+            <div class="mb-8">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="grid place-items-center w-8 h-8 rounded-lg bg-cyan-500 text-white text-sm font-bold">۳</span>
+                <h3 class="font-bold text-lg">شیشه و پروفیل</h3>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="text-sm text-slate-300 mb-2 block">نوع شیشه دوجداره</label>
+                  <select id="glass" class="field w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white outline-none">
+                    <option value="clear">شفاف — پایه</option>
+                    <option value="reflect">رفلکس آینه‌ای</option>
+                    <option value="smoked">دودی</option>
+                    <option value="lowe">کم‌مصرف Low-E</option>
+                    <option value="secure">سکوریت ایمن</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-sm text-slate-300 mb-2 block">برند پروفیل</label>
+                  <select id="profile" class="field w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white outline-none">
+                    <option value="std">استاندارد</option>
+                    <option value="vintec" selected>وین‌تک (درجه یک)</option>
+                    <option value="aluplast">آیس آلمان (Aluplast)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: Quantity + Extras -->
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <span class="grid place-items-center w-8 h-8 rounded-lg bg-cyan-500 text-white text-sm font-bold">۴</span>
+                <h3 class="font-bold text-lg">تعداد و گزینه‌های جانبی</h3>
+              </div>
+              <div class="flex items-center gap-4 mb-4">
+                <span class="text-sm text-slate-300">تعداد (دستگاه):</span>
+                <div class="inline-flex items-center rounded-xl bg-slate-800/70 ring-1 ring-white/10 overflow-hidden">
+                  <button data-qty="-1" class="qty-btn w-10 h-10 grid place-items-center text-xl text-cyan-300 hover:bg-white/10">−</button>
+                  <input id="qty" type="number" value="1" min="1" max="999" class="w-14 bg-transparent text-center font-bold text-white outline-none" />
+                  <button data-qty="1" class="qty-btn w-10 h-10 grid place-items-center text-xl text-cyan-300 hover:bg-white/10">+</button>
+                </div>
+              </div>
+              <div id="extras" class="flex flex-wrap gap-2.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="lg:col-span-2 reveal reveal-delay-1">
+          <div class="lg:sticky lg:top-24 glass-dark rounded-3xl p-6 sm:p-8 ring-1 ring-white/10">
+            <h3 class="font-bold text-lg flex items-center gap-2 mb-1">
+              <svg class="w-5 h-5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              خلاصه استعلام
+            </h3>
+            <p class="text-xs text-slate-400 mb-6">محاسبه لحظه‌ای بر اساس انتخاب شما</p>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between items-center pb-3 border-b border-white/10">
+                <span class="text-slate-400">سیستم انتخابی</span>
+                <span id="sumSystem" class="font-bold text-white text-left">—</span>
+              </div>
+              <div class="flex justify-between items-center pb-3 border-b border-white/10">
+                <span class="text-slate-400">ابعاد</span>
+                <span id="sumDim" class="font-bold text-white">—</span>
+              </div>
+              <div class="flex justify-between items-center pb-3 border-b border-white/10">
+                <span class="text-slate-400">مساحت هر واحد</span>
+                <span id="sumArea" class="font-bold text-white">—</span>
+              </div>
+              <div class="flex justify-between items-center pb-3 border-b border-white/10">
+                <span class="text-slate-400">شیشه / پروفیل</span>
+                <span id="sumMat" class="font-bold text-white text-left text-xs">—</span>
+              </div>
+              <div class="flex justify-between items-center pb-3 border-b border-white/10">
+                <span class="text-slate-400">تعداد</span>
+                <span id="sumQty" class="font-bold text-white">۱</span>
+              </div>
+              <div id="sumExtrasWrap" class="hidden flex justify-between items-center pb-3 border-b border-white/10">
+                <span class="text-slate-400">گزینه‌های جانبی</span>
+                <span id="sumExtras" class="font-bold text-white text-left text-xs">—</span>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-2xl bg-gradient-to-l from-cyan-500/15 to-blue-600/15 ring-1 ring-cyan-400/30 p-5 text-center">
+              <div class="text-xs text-slate-300 mb-1">قیمت تخمینی کل</div>
+              <div class="flex items-end justify-center gap-1.5">
+                <span id="totalPrice" class="text-3xl sm:text-4xl font-black grad-text leading-none">۰</span>
+                <span class="text-sm text-slate-300 mb-1">تومان</span>
+              </div>
+              <div id="unitPrice" class="text-xs text-slate-400 mt-2">هر واحد: —</div>
+            </div>
+
+            <button id="orderBtn" class="btn-shine w-full mt-5 rounded-2xl bg-gradient-to-l from-cyan-400 to-blue-600 px-6 py-4 font-bold text-white shadow-xl shadow-blue-900/40 hover:scale-[1.02] transition-transform">
+              ثبت درخواست / مشاوره رایگان
+            </button>
+            <p class="text-[11px] text-slate-400 mt-3 leading-relaxed text-center">
+              * این مبلغ صرفاً تخمینی است. قیمت نهایی پس از بازدید کارشناس و اندازه‌برداری دقیق اعلام می‌شود.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="reveal inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-sm font-bold text-blue-600 mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> نمونه‌کارها
+        </span>
+        <h2 class="reveal reveal-delay-1 text-3xl sm:text-5xl font-black text-slate-900">
+          پروژه‌های <span class="grad-text">انجام‌شده</span>
+        </h2>
+      </div>
+      <div id="galleryGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / FOOTER ============ -->
+  <footer id="contact" class="bg-slate-950 text-slate-300 pt-20 pb-8 relative overflow-hidden">
+    <div class="blob absolute -top-10 left-1/3 w-96 h-96 rounded-full bg-blue-700/15 blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 relative">
+      <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+        <div>
+          <h2 class="reveal text-3xl sm:text-4xl font-black text-white leading-tight">
+            آماده‌اید فضای خانه‌تان را <span class="grad-text">دگرگون کنید؟</span>
+          </h2>
+          <p class="reveal reveal-delay-1 mt-4 text-slate-400 leading-relaxed">
+            کارشناسان ما برای مشاوره، اندازه‌برداری رایگان و ارائه پیش‌فاکتور دقیق در کنار شما هستند.
+          </p>
+          <div class="reveal reveal-delay-2 mt-7 space-y-3">
+            <a href="tel:02100000000" class="flex items-center gap-3 text-slate-200 hover:text-cyan-300 transition-colors">
+              <span class="grid place-items-center w-11 h-11 rounded-xl glass-dark text-cyan-300"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              <span><span class="block text-xs text-slate-500">تماس مستقیم</span>۰۲۱ - ۰۰۰ ۰۰ ۰۰۰</span>
+            </a>
+            <a href="https://wa.me/989000000000" class="flex items-center gap-3 text-slate-200 hover:text-cyan-300 transition-colors">
+              <span class="grid place-items-center w-11 h-11 rounded-xl glass-dark text-emerald-300"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+              <span><span class="block text-xs text-slate-500">واتساپ</span>۰۹۰۰ ۰۰۰ ۰۰۰۰</span>
+            </a>
+            <div class="flex items-center gap-3 text-slate-200">
+              <span class="grid place-items-center w-11 h-11 rounded-xl glass-dark text-blue-300"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <span><span class="block text-xs text-slate-500">دفتر مرکزی</span>تهران، خیابان ولیعصر، پلاک ۱۲۳</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- contact form -->
+        <form id="contactForm" class="reveal glass-dark rounded-3xl p-6 sm:p-8 ring-1 ring-white/10">
+          <h3 class="font-bold text-lg text-white mb-5">فرم تماس سریع</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input required type="text" placeholder="نام و نام خانوادگی" class="field w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none" />
+            <input required type="tel" placeholder="شماره تماس" class="field w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none" />
+          </div>
+          <textarea rows="3" placeholder="توضیحات شما (ابعاد، نوع پروژه و...)" class="field mt-3 w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none resize-none"></textarea>
+          <button type="submit" class="btn-shine w-full mt-4 rounded-xl bg-gradient-to-l from-cyan-400 to-blue-600 px-6 py-3.5 font-bold text-white shadow-lg shadow-blue-900/40">ارسال درخواست</button>
+          <p id="formMsg" class="hidden text-center text-sm text-emerald-300 mt-3">✓ درخواست شما با موفقیت ثبت شد. به‌زودی تماس می‌گیریم.</p>
+        </form>
+      </div>
+
+      <div class="border-t border-white/10 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+        <div class="flex items-center gap-2.5">
+          <span class="grid place-items-center w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 text-white">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg>
+          </span>
+          <span>© <span id="year"></span> کریستال‌وین — تمامی حقوق محفوظ است.</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="#" class="hover:text-cyan-300 transition-colors" aria-label="اینستاگرام"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+          <a href="#" class="hover:text-cyan-300 transition-colors" aria-label="تلگرام"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.5l-3.2 15.1c-.24 1.06-.87 1.32-1.76.82l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.03-8.16c.39-.35-.08-.54-.61-.19L6.7 13.1l-4.8-1.5c-1.04-.33-1.06-1.04.22-1.54l18.76-7.24c.87-.32 1.63.2 1.35 1.68z"/></svg></a>
+          <a href="#" class="hover:text-cyan-300 transition-colors" aria-label="لینکدین"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18.34V10.4H5.67v7.94h2.67zM7 9.34a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1zm11.34 9V14.2c0-2.32-1.24-3.4-2.9-3.4-1.34 0-1.94.74-2.27 1.26v-1.08h-2.67c.04.75 0 7.94 0 7.94h2.67v-4.43c0-.24.02-.48.09-.65.19-.48.63-.97 1.36-.97.96 0 1.35.73 1.35 1.8v4.25h2.67z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- back to top -->
+  <button id="toTop" class="fixed bottom-6 right-6 z-40 grid place-items-center w-12 h-12 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-xl shadow-blue-600/40 opacity-0 translate-y-4 pointer-events-none transition-all duration-300" aria-label="بازگشت به بالا">
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- ============ JS ============ -->
+  <script>
+  /* ============ DATA ============ */
+  const SYSTEMS = {
+    fixed:    { name:'پنجره ثابت',        price:2900000, icon:'▢',
+      video:'assets/sys-fixed.mp4',
+      poster:'assets/sys-fixed.webp',
+      desc:'پنجره بدون بازشو برای حداکثر نور و دید پانوراما. مناسب پله‌ها و نمای ساختمان.' },
+    sliding:  { name:'پنجره کشویی',        price:3800000, icon:'⇆',
+      video:'assets/sys-sliding.mp4',
+      poster:'assets/sys-sliding.webp',
+      desc:'حرکت ریلی نرم و بی‌صدا؛ ایده‌آل برای پنجره‌های بزرگ و تراس‌ها.' },
+    tiltturn: { name:'پنجره کولینگ',       price:4500000, icon:'⤢',
+      video:'assets/sys-tiltturn.mp4',
+      poster:'assets/sys-tiltturn.webp',
+      desc:'دو حالته (کج و بازشو) با یراق چندنقطه‌ای ضد سرقت. بهترین انتخاب برای اتاق خواب.' },
+    door:     { name:'درب دوجداره UPVC',   price:7200000, icon:'🚪',
+      video:'assets/sys-door.mp4',
+      poster:'assets/sys-door.webp',
+      desc:'درب ورودی و داخلی دوجداره با عایق‌بندی بالا و طراحی لوکس و مقاوم.' },
+    alu:      { name:'پنجره آلومینیومی',    price:6800000, icon:'▭',
+      video:'assets/sys-tiltturn.mp4',
+      poster:'assets/about.webp',
+      desc:'قاب آلومینیومی حرارت‌شکن با مقاومت بالا و ظاهری مدرن و مینیمال.' },
+    shutter:  { name:'کرکره برقی',         price:9500000, icon:'≡',
+      video:'assets/sys-sliding.mp4',
+      poster:'assets/sys-shutter.webp',
+      desc:'کرکره اتوماتیک برای امنیت و کنترل نور، با موتور ساکت و ریموت‌دار.' }
+  };
+  const GLASS = { clear:{name:'شفاف'}, reflect:{name:'رفلکس'}, smoked:{name:'دودی'}, lowe:{name:'Low-E'}, secure:{name:'سکوریت'} };
+  const GLASS_MULT = { clear:1.00, reflect:1.12, smoked:1.18, lowe:1.28, secure:1.35 };
+  const PROFILE = { std:{name:'استاندارد',mult:1.00}, vintec:{name:'وین‌تک',mult:1.08}, aluplast:{name:'آیس آلمان',mult:1.22} };
+  const EXTRAS = {
+    mesh:   { name:'توری ضد حشره', price:380000 },
+    lock:   { name:'قفل ضد سرقت', price:650000 },
+    handle: { name:'دستگیره طرح‌دار', price:450000 },
+    color:  { name:'رنگ طاقه‌ای', price:850000 }
+  };
+  const GALLERY = [
+    'assets/sys-sliding.webp',
+    'assets/sys-fixed.webp',
+    'assets/gallery-room.webp',
+    'assets/sys-door.webp',
+    'assets/sys-tiltturn.webp',
+    'assets/gallery-living.webp',
+    'assets/about.webp',
+    'assets/sys-shutter.webp'
+  ];
+
+  /* ============ HELPERS ============ */
+  const fa = n => Math.round(n).toLocaleString('fa-IR');
+  const faDigit = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const $ = s => document.querySelector(s);
+
+  /* ============ BUILD SYSTEM CARDS ============ */
+  const grid = $('#systemGrid');
+  Object.entries(SYSTEMS).forEach(([key, s], i)=>{
+    const card = document.createElement('div');
+    card.className = 'sys-card reveal group relative rounded-3xl overflow-hidden bg-white shadow-sm ring-1 ring-slate-100 hover:shadow-2xl hover:shadow-blue-200/60 transition-all duration-500';
+    card.style.transitionDelay = (i%3)*0.1+'s';
+    card.innerHTML = `
+      <div class="relative h-56 overflow-hidden bg-slate-800">
+        <video class="sys-video w-full h-full object-cover" muted loop playsinline preload="none" poster="${s.poster}">
+          <source src="${s.video}" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>
+        <span class="play-badge absolute top-4 left-4 grid place-items-center w-12 h-12 rounded-full glass-dark text-white">
+          <svg class="w-5 h-5 mr-px" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </span>
+        <div class="absolute bottom-4 right-4 left-4 flex items-end justify-between">
+          <h3 class="text-lg font-black text-white">${s.name}</h3>
+          <span class="text-xs glass-dark px-3 py-1 rounded-full text-cyan-200">از ${fa(s.price)} / متر²</span>
+        </div>
+      </div>
+      <div class="p-5">
+        <p class="text-sm text-slate-600 leading-relaxed min-h-[64px]">${s.desc}</p>
+        <a href="#pricing" data-sys="${key}" class="sys-link mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:gap-2.5 transition-all">
+          انتخاب و استعلام قیمت
+          <svg class="w-4 h-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>`;
+    grid.appendChild(card);
+
+    // hover play
+    const v = card.querySelector('video');
+    card.addEventListener('mouseenter', ()=> v.play().catch(()=>{}));
+    card.addEventListener('mouseleave', ()=> { v.pause(); });
+    card.addEventListener('click', e=>{
+      if(e.target.closest('.sys-link')) return;
+      if(v.paused){ v.play().catch(()=>{}); } else { v.pause(); }
+    });
+    // quick select
+    card.querySelector('.sys-link').addEventListener('click', ()=>{ state.system=key; renderChips(); calc(); });
+  });
+
+  /* ============ BUILD CALCULATOR CHIPS ============ */
+  const chipsBox = $('#systemChips');
+  function renderChips(){
+    chipsBox.innerHTML='';
+    Object.entries(SYSTEMS).forEach(([key,s])=>{
+      const active = state.system===key;
+      const b=document.createElement('button');
+      b.className=`sys-chip relative text-right rounded-2xl border ${active?'active border-blue-500':'border-white/15 bg-slate-800/50'} px-4 py-3 hover:border-cyan-400/60`;
+      b.innerHTML=`
+        <span class="chip-check absolute top-2 left-2 grid place-items-center w-5 h-5 rounded-full bg-blue-600 text-white text-[11px]">✓</span>
+        <span class="block text-2xl mb-1">${s.icon}</span>
+        <span class="block text-sm font-bold text-white leading-tight">${s.name}</span>
+        <span class="block text-[11px] text-cyan-300 mt-1">${fa(s.price)} ت/م²</span>`;
+      b.onclick=()=>{ state.system=key; renderChips(); calc(); };
+      chipsBox.appendChild(b);
+    });
+  }
+
+  /* ============ BUILD EXTRAS ============ */
+  const exBox=$('#extras');
+  Object.entries(EXTRAS).forEach(([key,e])=>{
+    const b=document.createElement('button');
+    b.className='opt-chip rounded-full border border-white/20 bg-slate-800/50 px-4 py-2 text-sm text-slate-200 hover:border-cyan-400/60';
+    b.dataset.key=key;
+    b.innerHTML=`${e.name} <span class="text-[11px] text-cyan-300">+${fa(e.price)}</span>`;
+    b.onclick=()=>{ state.extras[key]=!state.extras[key]; b.classList.toggle('active', state.extras[key]); calc(); };
+    exBox.appendChild(b);
+  });
+
+  /* ============ BUILD GALLERY ============ */
+  const galGrid=$('#galleryGrid');
+  GALLERY.forEach((src,i)=>{
+    const a=document.createElement('a');
+    a.href=src; a.target='_blank';
+    a.className='reveal group relative block rounded-2xl overflow-hidden ring-1 ring-slate-100 hover:ring-cyan-300 transition-all bg-slate-100';
+    a.style.transitionDelay=(i%4)*0.08+'s';
+    a.innerHTML=`<img loading="lazy" src="${src}" alt="نمونه کار ${i+1}" class="w-full h-44 sm:h-56 object-cover transition-transform duration-700 group-hover:scale-110"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+        <span class="text-white text-sm font-bold">پروژه شماره ${faDigit(i+1)}</span>
+      </div>`;
+    galGrid.appendChild(a);
+  });
+
+  /* ============ STATE + CALC ============ */
+  const state = { system:'tiltturn', glass:'clear', profile:'vintec', extras:{} };
+  let lastTotal = 0;
+
+  function tween(el, from, to, dur=600){
+    const start=performance.now();
+    function step(now){
+      const t=Math.min(1,(now-start)/dur);
+      const e=1-Math.pow(1-t,3);
+      el.textContent = fa(from+(to-from)*e);
+      if(t<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function calc(){
+    const width=+(document.getElementById('width').value), height=+(document.getElementById('height').value);
+    const area=(width*height)/10000;
+    const sys=SYSTEMS[state.system];
+    const gMult=GLASS_MULT[state.glass];
+    const pMult=PROFILE[state.profile].mult;
+
+    let extrasUnit=0; const exNames=[];
+    Object.entries(state.extras).forEach(([k,on])=>{ if(on){ extrasUnit+=EXTRAS[k].price; exNames.push(EXTRAS[k].name); } });
+
+    const baseUnit = area*sys.price*gMult*pMult;
+    const unitTotal = baseUnit + extrasUnit;
+    const qty=Math.max(1,+$('input#qty').value||1);
+    const grand = unitTotal*qty;
+
+    // summary
+    $('#sumSystem').textContent = sys.name;
+    $('#sumDim').textContent = `${faDigit(width)} × ${faDigit(height)} سانتی‌متر`;
+    $('#sumArea').textContent = area.toFixed(2).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+' متر²';
+    $('#sumMat').textContent = `${GLASS[state.glass].name} · ${PROFILE[state.profile].name}`;
+    $('#sumQty').textContent = fa(qty);
+    if(exNames.length){
+      $('#sumExtrasWrap').classList.remove('hidden'); $('#sumExtrasWrap').classList.add('flex');
+      $('#sumExtras').textContent = exNames.join('، ');
+    } else {
+      $('#sumExtrasWrap').classList.add('hidden'); $('#sumExtrasWrap').classList.remove('flex');
+    }
+    $('#unitPrice').textContent = `هر واحد: ${fa(unitTotal)} تومان`;
+
+    tween($('#totalPrice'), lastTotal, grand);
+    lastTotal = grand;
+  }
+
+  /* ============ INPUT BINDINGS ============ */
+  document.getElementById('width').addEventListener('input', e=>{
+    const val=e.target.value;
+    $('#wVal').textContent=faDigit(val)+' سانتی‌متر';
+    updatePreview();
+    calc();
+  });
+  $('#height').addEventListener('input', e=>{
+    const val=e.target.value;
+    $('#hVal').textContent=faDigit(val)+' سانتی‌متر';
+    updatePreview();
+    calc();
+  });
+  function updatePreview(){
+    const w=+(document.getElementById('width').value), h=+(document.getElementById('height').value);
+    const maxW=210, maxH=235;
+    const scale=Math.min(maxW/400, maxH/350); // px per cm, keeps aspect ratio
+    const pw=Math.max(70, Math.min(maxW, w*scale));
+    const ph=Math.max(70, Math.min(maxH, h*scale));
+    const box=$('#previewBox');
+    box.style.width=pw+'px'; box.style.height=ph+'px';
+    $('#previewLabel').textContent=`${faDigit(w)}×${faDigit(h)}`;
+    $('#previewArea').textContent=(w*h/10000).toFixed(2).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+' م²';
+  }
+  $('#glass').addEventListener('change', e=>{ state.glass=e.target.value; calc(); });
+  $('#profile').addEventListener('change', e=>{ state.profile=e.target.value; calc(); });
+  $('input#qty').addEventListener('input', calc);
+  document.querySelectorAll('.qty-btn').forEach(b=>b.addEventListener('click', ()=>{
+    const inp=$('input#qty'); let v=(+inp.value||1)+(+b.dataset.qty); if(v<1)v=1; inp.value=v; calc();
+  }));
+  $('#orderBtn').addEventListener('click', ()=>{
+    const txt=`بفرمایید، درخواست استعلام من:\nسیستم: ${SYSTEMS[state.system].name}\nقیمت تخمینی: ${fa(lastTotal)} تومان`;
+    window.open('https://wa.me/989000000000?text='+encodeURIComponent(txt),'_blank');
+  });
+
+  /* ============ NAV ============ */
+  const nav=$('#nav'), navInner=$('#navInner');
+  window.addEventListener('scroll', ()=>{
+    if(window.scrollY>30){ navInner.classList.add('scrolled'); }
+    else { navInner.classList.remove('scrolled'); }
+    // back to top
+    const tt=$('#toTop');
+    if(window.scrollY>500){ tt.classList.remove('opacity-0','translate-y-4','pointer-events-none'); }
+    else { tt.classList.add('opacity-0','translate-y-4','pointer-events-none'); }
+    // active link
+    const pos=window.scrollY+120;
+    document.querySelectorAll('section[id]').forEach(sec=>{
+      const link=document.querySelector(`.nav-link[href="#${sec.id}"]`);
+      if(!link) return;
+      if(pos>=sec.offsetTop && pos<sec.offsetTop+sec.offsetHeight) link.classList.add('active');
+      else link.classList.remove('active');
+    });
+  });
+  $('#toTop').addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  /* ============ MOBILE MENU ============ */
+  const menu=$('#mobileMenu');
+  const openMenu=()=>menu.classList.remove('closed');
+  const closeMenu=()=>menu.classList.add('closed');
+  $('#burger').addEventListener('click', openMenu);
+  $('#closeMenu').addEventListener('click', closeMenu);
+  $('#menuBackdrop').addEventListener('click', closeMenu);
+  document.querySelectorAll('.mob-link').forEach(l=>l.addEventListener('click', closeMenu));
+
+  /* ============ REVEAL ============ */
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('show'); io.unobserve(en.target); } });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* ============ COUNTERS ============ */
+  const countIO=new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        const el=en.target; const target=+el.dataset.count; const suf=el.dataset.suffix||'';
+        let cur=0; const step=target/60;
+        const tick=()=>{ cur+=step; if(cur>=target){ el.textContent=fa(target)+suf; }
+          else { el.textContent=fa(cur)+suf; requestAnimationFrame(tick); } };
+        tick(); countIO.unobserve(el);
+      }
+    });
+  },{threshold:0.5});
+  document.querySelectorAll('[data-count]').forEach(el=>countIO.observe(el));
+
+  /* ============ CONTACT FORM ============ */
+  $('#contactForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    $('#formMsg').classList.remove('hidden');
+    e.target.querySelectorAll('input,textarea').forEach(i=>i.value='');
+    setTimeout(()=>$('#formMsg').classList.add('hidden'),5000);
+  });
+
+  $('#year').textContent=fa(new Date().getFullYear());
+
+  /* ============ IMAGE FALLBACK (local assets) ============ */
+  // اگر فایل محلی هنوز دانلود نشده باشد، تصویر شکسته پنهان و بک‌گراند نشان داده می‌شود
+  document.addEventListener('error', function(e){
+    var el = e.target;
+    if(el && el.tagName === 'IMG'){ el.style.opacity = '0'; }
+  }, true);
+
+  /* ============ INIT ============ */
+  renderChips();
+  updatePreview();
+  calc();
+  </script>
+</body>
+</html>

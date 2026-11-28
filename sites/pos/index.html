@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>سلام‌پاس | تجهیزات فروشگاهی</title>
+<meta name="description" content="صندوق لمسی، فیش‌پرینتر، بارکدخوان و نرم‌افزار فروش با نصب و گارانتی."/>
+<style>
+@font-face{font-family:Vazirmatn;src:url("assets/fonts/Vazirmatn-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("assets/fonts/Vazirmatn-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+:root{--navy:#1a2744;--gold:#e8a317;--bg:#f4f6f9;--ink:#152033;--muted:#5c6b7d;--line:#e2e8ef}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(100% - 32px,1100px);margin-inline:auto}
+.nav{position:sticky;top:0;z-index:40;background:rgba(244,246,249,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-weight:800;color:var(--navy)}.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:16px;font-size:.9rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:.7rem 1.15rem;font:inherit;font-weight:800;cursor:pointer}
+.btn-n{background:var(--navy);color:#fff}
+.btn-g{background:var(--gold);color:#1a1204}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff}
+.menu,.cartb{border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:10px;font:inherit;cursor:pointer;position:relative}
+.cartb b{position:absolute;top:-6px;left:-6px;background:var(--gold);min-width:18px;height:18px;border-radius:9px;font-size:.7rem;display:grid;place-items:center}
+.menu{display:none}
+
+.hero{position:relative;margin:20px auto 0;min-height:440px;border-radius:20px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#1a2744f2 6%,#1a2744a8 50%,#1a274422)}
+.hero-in{position:relative;z-index:1;max-width:36rem;padding:48px 36px;color:#fff}
+.caps{font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--gold)}
+h1{font-size:clamp(1.55rem,3.4vw,2.4rem);line-height:1.3;margin:10px 0 12px;font-weight:800}
+.hero p{color:#d8deea}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:18px auto 0}
+.stats div{background:#fff;padding:16px}
+.stats b{display:block;color:var(--navy);font-size:1.1rem}
+.stats span{font-size:.8rem;color:var(--muted)}
+
+.sec{padding:64px 0}
+.band{background:#eef2f6}
+h2{font-size:1.4rem;color:var(--navy);font-weight:800}
+.kicker{color:var(--muted);margin:6px 0 22px;max-width:50ch}
+.grid3,.grid2{display:grid;gap:16px}
+.grid3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img,.cat img{width:100%;height:168px;object-fit:cover}
+.cat{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer}
+.pad{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column;gap:8px}
+.pad h3{font-size:1.02rem}
+.lead{color:var(--muted);font-size:.92rem}
+.price{font-weight:800;color:var(--navy)}
+.old{text-decoration:line-through;color:#9aa8b8;font-size:.82rem;margin-left:6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.split img{width:100%;height:340px;object-fit:cover;border-radius:18px}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filter button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.filter button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.step img{width:100%;height:118px;object-fit:cover}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+summary{cursor:pointer;font-weight:800}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+label{display:block;font-size:.8rem;font-weight:800;margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;background:#fafbfc}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aside{background:var(--navy);color:#d7e0ec;border-radius:18px;overflow:hidden}
+.aside img{height:170px;width:100%;object-fit:cover}
+.aside .pad a{color:var(--gold);font-weight:800}
+footer{background:var(--navy);color:#9aacbf;padding:36px 0}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:18px}
+.foot b{color:#fff;display:block;margin-bottom:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;opacity:0;z-index:60;font-weight:800;transition:.25s}
+.toast.on{opacity:1}
+.drawer{position:fixed;inset:0;background:#0006;z-index:70;display:none;justify-content:flex-start}
+.drawer.on{display:flex}
+.panel{width:min(380px,92vw);background:#fff;height:100%;padding:20px;overflow:auto}
+.item{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.item img{width:72px;height:56px;object-fit:cover;border-radius:8px}
+@media(max-width:900px){
+  .stats,.grid3,.split,.faq,.contact,.foot,.row,.steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .hero-in{padding:28px 20px}
+  .nav-links{display:none;position:absolute;top:64px;inset-inline:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;flex-direction:column}
+  .nav-links.open{display:flex}
+  .menu{display:inline-flex}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">سلام<span>پاس</span></a>
+    <nav class="nav-links" id="links">
+      <a href="#shop">فروشگاه</a>
+      <a href="#install">نصب</a>
+      <a href="#about">گارانتی</a>
+      <a href="#faq">پرسش</a>
+      <a href="#contact">مشاوره</a>
+    </nav>
+    <div>
+      <button class="cartb" type="button" onclick="openCart()">سبد <b id="cnt">۰</b></button>
+      <button class="menu" type="button" onclick="links.classList.toggle('open')">منو</button>
+    </div>
+  </div>
+</header>
+
+<section class="wrap hero" id="top">
+  <img src="assets/images/pos-hero.webp" alt="صندوق فروشگاهی در فروشگاه" width="1100" height="734"/>
+  <div class="hero-in">
+    <div class="caps">RETAIL HARDWARE</div>
+    <h1>صندوق لمسی، پرینتر و بارکدخوان؛ نصب همان روز در فروشگاه.</h1>
+    <p>سلام‌پاس تجهیزات POS را با آموزش صندوق‌دار و گارانتی تعویض قطعه می‌فروشد؛ نه جعبه مهروموم‌شده بدون پشتیبانی.</p>
+    <div class="hero-actions">
+      <a class="btn btn-g" href="#shop">کاتالوگ تجهیزات</a>
+      <a class="btn btn-ghost" href="#contact">درخواست دمو</a>
+    </div>
+  </div>
+</section>
+<div class="wrap stats">
+  <div><b>+۱۰ سال</b><span>تجهیز خرده‌فروشی</span></div>
+  <div><b>نصب تهران</b><span>همان روز کاری</span></div>
+  <div><b>۳ سال</b><span>گارانتی سخت‌افزار</span></div>
+  <div><b>۲۴/۷</b><span>پشتیبانی صندوق</span></div>
+</div>
+
+<section class="sec" id="cats">
+  <div class="wrap">
+    <h2>دسته‌ها</h2>
+    <p class="kicker">هر دسته عکس واقعی دستگاه است.</p>
+    <div class="grid3">
+      <article class="cat" onclick="flt('pos')"><img src="assets/images/pos-term.webp" alt="صندوق لمسی"/><div class="pad"><h3>صندوق لمسی</h3><p class="lead">۱۵ اینچ آل‌این‌وان</p></div></article>
+      <article class="cat" onclick="flt('print')"><img src="assets/images/pos-print.webp" alt="فیش پرینتر"/><div class="pad"><h3>فیش‌پرینتر</h3><p class="lead">حرارتی ۸۰ میل</p></div></article>
+      <article class="cat" onclick="flt('scan')"><img src="assets/images/pos-scan.webp" alt="بارکدخوان"/><div class="pad"><h3>بارکدخوان</h3><p class="lead">سیمی و بی‌سیم</p></div></article>
+      <article class="cat" onclick="flt('soft')"><img src="assets/images/pos-soft.webp" alt="نرم‌افزار فروش"/><div class="pad"><h3>نرم‌افزار فروش</h3><p class="lead">انبار و فاکتور</p></div></article>
+      <article class="cat" onclick="flt('acc')"><img src="assets/images/pos-drawer.webp" alt="کشو پول"/><div class="pad"><h3>کشو و لوازم</h3><p class="lead">کشو، پایه، کابل</p></div></article>
+      <article class="cat" onclick="flt('acc')"><img src="assets/images/pos-label.webp" alt="لیبل پرینتر"/><div class="pad"><h3>لیبل‌زن</h3><p class="lead">رول بارکد قفسه</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="shop">
+  <div class="wrap">
+    <h2>فروشگاه تجهیزات</h2>
+    <p class="kicker">قیمت دمو است. فیلتر بزنید یا به سبد اضافه کنید.</p>
+    <div class="filter" id="fltbar">
+      <button class="on" type="button" data-g="">همه</button>
+      <button type="button" data-g="pos">صندوق</button>
+      <button type="button" data-g="print">پرینتر</button>
+      <button type="button" data-g="scan">بارکد</button>
+      <button type="button" data-g="soft">نرم‌افزار</button>
+      <button type="button" data-g="acc">لوازم</button>
+    </div>
+    <div class="grid3" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec" id="install">
+  <div class="wrap">
+    <h2>نصب در فروشگاه</h2>
+    <p class="kicker">چهار مرحله تا اولین فاکتور.</p>
+    <div class="steps">
+      <article class="step"><img src="assets/images/pos-store.webp" alt="بررسی فروشگاه" loading="lazy"/><div class="pad"><h3>۱. بازدید</h3><p class="lead">جای صندوق و برق و شبکه.</p></div></article>
+      <article class="step"><img src="assets/images/pos-term.webp" alt="نصب دستگاه" loading="lazy"/><div class="pad"><h3>۲. نصب سخت‌افزار</h3><p class="lead">صندوق، پرینتر، کشو.</p></div></article>
+      <article class="step"><img src="assets/images/pos-soft.webp" alt="آموزش نرم‌افزار" loading="lazy"/><div class="pad"><h3>۳. آموزش</h3><p class="lead">صندوق‌دار و انباردار.</p></div></article>
+      <article class="step"><img src="assets/images/pos-ship.webp" alt="پشتیبانی ارسال" loading="lazy"/><div class="pad"><h3>۴. پشتیبانی</h3><p class="lead">قطعه یدکی از انبار تهران.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="about">
+  <div class="wrap split">
+    <img src="assets/images/pos-store.webp" alt="لاین صندوق سوپرمارکت" width="1100" height="734"/>
+    <div>
+      <div class="caps">گارانتی و سرویس</div>
+      <h2>تعویض برد در محل؛ نه ارسال دوهفته‌ای به گارانتی کارخانه.</h2>
+      <p class="kicker">انبار قطعه در تهران. برای شهرستان، پرینتر جایگزین امانت تا تعمیر.</p>
+      <p class="lead">قرارداد نگهداری ماهانه برای زنجیره‌ها: بازدید، رول حرارتی و به‌روزرسانی نرم‌افزار.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="faq">
+  <h2>پرسش خریدار فروشگاه</h2>
+  <div class="faq" style="margin-top:16px">
+    <details open><summary>نرم‌افزار جدا فروخته می‌شود؟</summary><p class="lead">بله. می‌توانید فقط سخت‌افزار بخرید یا پکیج کامل با لایسنس.</p></details>
+    <details><summary>کارتخوان متصل می‌شود؟</summary><p class="lead">پوز بانکی جدا است؛ کابل و درایور روی صندوق نصب می‌شود.</p></details>
+    <details><summary>ارسال شهرستان؟</summary><p class="lead">پس‌کرایه بیمه؛ نصب از راه دور یا اعزام تکنسین با هماهنگی.</p></details>
+    <details><summary>حداقل سفارش؟</summary><p class="lead">یک صندوق. زنجیره بالای پنج شعبه تخفیف پکیج.</p></details>
+  </div>
+</section>
+
+<section class="sec band" id="contact">
+  <div class="wrap contact">
+    <form onsubmit="return send(event)">
+      <h2>درخواست دمو و پیش‌فاکتور</h2>
+      <p class="kicker">تا پایان ساعت کاری با شما تماس گرفته می‌شود.</p>
+      <div class="row">
+        <div><label>نام فروشگاه *</label><input name="co" required></div>
+        <div><label>موبایل *</label><input name="ph" required dir="ltr"></div>
+      </div>
+      <div class="row">
+        <div>
+          <label>نیاز</label>
+          <select>
+            <option>پکیج کامل صندوق</option>
+            <option>فقط پرینتر / بارکد</option>
+            <option>نرم‌افزار و آموزش</option>
+            <option>سرویس و گارانتی</option>
+          </select>
+        </div>
+        <div><label>تعداد شعبه</label><select><option>۱</option><option>۲ تا ۵</option><option>بیش از ۵</option></select></div>
+      </div>
+      <label>توضیح</label>
+      <textarea rows="3" placeholder="سوپر، پوشاک، رستوران..."></textarea>
+      <button class="btn btn-n" type="submit" style="margin-top:14px">ارسال درخواست</button>
+    </form>
+    <aside class="aside">
+      <img src="assets/images/pos-ship.webp" alt="انبار تجهیزات سلام‌پاس"/>
+      <div class="pad">
+        <h3>دفتر و انبار</h3>
+        <p class="lead" style="color:#c5d0de" id="addr">تهران، ولیعصر، نرسیده به پارک‌وی، پلاک ۲۱۰</p>
+        <p><a href="tel:02191009000" dir="ltr">۰۲۱-۹۱۰۰۹۰۰۰</a></p>
+        <button class="btn btn-g" type="button" onclick="copyAddr()">کپی آدرس</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>سلام‌پاس</b>تجهیزات فروشگاهی از ۱۳۹۴. این صفحه دمو است.</div>
+    <div><b>کالا</b>صندوق · پرینتر · بارکد · نرم‌افزار · کشو</div>
+    <div><b>تماس</b><span dir="ltr">۰۲۱-۹۱۰۰۹۰۰۰</span><br/>© ۱۴۰۵</div>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="panel">
+    <h2>سبد خرید</h2>
+    <div id="cartlist"></div>
+    <p style="margin:12px 0;font-weight:800" id="sum"></p>
+    <button class="btn btn-n" type="button" onclick="checkout()">ثبت سفارش دمو</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="sp.cart.v1";
+const ITEMS=[
+  {id:1,g:"pos",name:"صندوق لمسی ۱۵ اینچ",spec:"آل‌این‌وان · SSD",price:24225000,old:28500000,img:"assets/images/pos-term.webp"},
+  {id:2,g:"print",name:"فیش‌پرینتر حرارتی ۸۰",spec:"اتوکاتر · USB/LAN",price:8900000,img:"assets/images/pos-print.webp"},
+  {id:3,g:"scan",name:"بارکدخوان بی‌سیم",spec:"گهواره شارژ",price:5200000,old:6500000,img:"assets/images/pos-scan.webp"},
+  {id:4,g:"soft",name:"لایسنس نرم‌افزار فروش",spec:"انبار + فاکتور",price:3800000,img:"assets/images/pos-soft.webp"},
+  {id:5,g:"acc",name:"کشو پول فلزی",spec:"۵ خانه اسکناس",price:2100000,img:"assets/images/pos-drawer.webp"},
+  {id:6,g:"acc",name:"لیبل‌پرینتر رومیزی",spec:"رول ۳۰×۴۰",price:6400000,img:"assets/images/pos-label.webp"}
+];
+let G="", cart=JSON.parse(localStorage.getItem(KEY)||"[]");
+const fa=n=>n.toString().replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const money=n=>fa(n.toLocaleString("en-US"))+" تومان";
+function render(){
+  const list=ITEMS.filter(p=>!G||p.g===G);
+  grid.innerHTML=list.map(p=>`
+    <article class="card">
+      <img src="${p.img}" alt="${p.name}" loading="lazy" width="1100" height="734"/>
+      <div class="pad">
+        <p class="lead">${p.spec}</p>
+        <h3>${p.name}</h3>
+        <p class="price">${money(p.price)}${p.old?`<span class="old">${money(p.old)}</span>`:""}</p>
+        <button class="btn btn-n" type="button" onclick="add(${p.id})">افزودن به سبد</button>
+      </div>
+    </article>`).join("");
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(cart));cnt.textContent=fa(cart.reduce((s,i)=>s+i.q,0));}
+function add(id){
+  const p=ITEMS.find(x=>x.id===id); const f=cart.find(x=>x.id===id);
+  if(f)f.q++; else cart.push({id,q:1,name:p.name,price:p.price,img:p.img});
+  save(); toast(p.name+" به سبد اضافه شد");
+}
+function flt(g){
+  G=g; location.hash="#shop";
+  document.querySelectorAll("#fltbar button").forEach(x=>x.classList.toggle("on",x.dataset.g===g||(g===""&&x.dataset.g==="")));
+  render();
+}
+document.querySelectorAll("#fltbar button").forEach(b=>b.onclick=()=>flt(b.dataset.g));
+function openCart(){
+  cartlist.innerHTML=cart.length?cart.map((i,n)=>`
+    <div class="item"><img src="${i.img}" alt=""/><div><b>${i.name}</b><p class="lead">${fa(i.q)} × ${money(i.price)}</p></div>
+    <button class="btn" type="button" onclick="cart.splice(${n},1);save();openCart()">حذف</button></div>`).join("")
+    :"<p class='lead'>سبد خالی است.</p>";
+  sum.textContent="جمع: "+money(cart.reduce((s,i)=>s+i.price*i.q,0));
+  drawer.classList.add("on");
+}
+function checkout(){if(!cart.length)return toast("سبد خالی است");cart=[];save();drawer.classList.remove("on");toast("سفارش دمو ثبت شد")}
+function send(e){e.preventDefault();e.target.reset();toast("درخواست ثبت شد");return false}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2400)}
+function copyAddr(){navigator.clipboard.writeText(addr.textContent).then(()=>toast("آدرس کپی شد"))}
+save(); render();
+</script>
+</body>
+</html>

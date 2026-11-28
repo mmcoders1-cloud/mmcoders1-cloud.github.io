@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جدول پخش هفتگی | سینما‌هاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07060c; --card:#12101c; --line:rgba(240,192,80,.18);
+  --gold:#f0c040; --gold2:#ffe9a3; --muted:#b8b0c8; --red:#ff4d6d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Vazirmatn,Tahoma,sans-serif;
+  background:var(--bg); color:#fff; min-height:100vh; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(900px 420px at 80% -10%, rgba(240,192,64,.18), transparent 55%),
+    radial-gradient(700px 380px at 0% 100%, rgba(255,77,109,.12), transparent 50%);
+  animation:hue 14s ease-in-out infinite alternate;
+}
+@keyframes hue{to{filter:hue-rotate(18deg)}}
+.noise{
+  position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap{position:relative;z-index:2;width:min(100% - 32px, 1320px);margin:0 auto}
+
+/* header */
+.top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 0; gap:12px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em}
+.brand i{
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--gold),#c48912); color:#1a1204;
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.live{
+  display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:var(--gold);
+  border:1px solid var(--line);padding:6px 12px;border-radius:999px;
+}
+.live b{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.35}}
+
+/* hero */
+.hero{position:relative;border-radius:28px;overflow:hidden;min-height:340px;margin-bottom:28px;isolation:isolate}
+.hero-bg{
+  position:absolute;inset:-8%;
+  background:url("assets/images/film-hero-week.webp") center/cover no-repeat;
+  animation:ken 18s ease-in-out infinite alternate;
+  transform:scale(1.08);
+}
+@keyframes ken{to{transform:scale(1.18) translate(-2%,2%)}}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(7,6,12,.92) 8%,rgba(7,6,12,.35) 55%,rgba(7,6,12,.7));
+}
+.hero-copy{position:relative;z-index:2;padding:48px 40px 40px;max-width:640px}
+.caps{color:var(--gold);letter-spacing:.28em;font-size:.72rem;font-weight:800}
+.hero h1{
+  font-family:"Playfair Display",serif;font-size:clamp(2rem,5vw,3.4rem);
+  line-height:1.15;margin:.4rem 0 12px;
+  background:linear-gradient(120deg,#fff,var(--gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:in .9s ease both;
+}
+.hero p{color:var(--muted);max-width:42ch;animation:in .9s .15s ease both}
+@keyframes in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-stats{display:flex;gap:22px;margin-top:22px;animation:in .9s .3s ease both}
+.hero-stats strong{display:block;font-size:1.4rem;color:var(--gold)}
+.hero-stats span{font-size:.78rem;color:var(--muted)}
+
+/* tonight ticker */
+.tonight{
+  display:flex;gap:14px;overflow:auto;padding-bottom:10px;margin:0 0 28px;
+  scroll-snap-type:x mandatory;
+}
+.tonight::-webkit-scrollbar{height:4px}
+.tonight::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
+.spot{
+  flex:0 0 280px;scroll-snap-align:start;position:relative;height:150px;
+  border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  animation:floatY 5s ease-in-out infinite;
+}
+.spot:nth-child(2){animation-delay:.6s}
+.spot:nth-child(3){animation-delay:1.2s}
+@keyframes floatY{50%{transform:translateY(-6px)}}
+.spot img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.spot:hover img{transform:scale(1.1)}
+.spot .ov{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:12px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));
+}
+.spot small{color:var(--gold);font-size:.7rem;font-weight:800}
+.spot b{font-size:.92rem}
+
+/* week board */
+.section-h{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px;gap:12px}
+.section-h h2{font-size:1.45rem}
+.week{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:10px;
+}
+.day-col{
+  background:rgba(18,16,28,.72);border:1px solid var(--line);border-radius:18px;
+  padding:10px 8px 12px;min-height:100%;
+  animation:rise .7s ease both;
+}
+.day-col:nth-child(1){animation-delay:.05s}
+.day-col:nth-child(2){animation-delay:.1s}
+.day-col:nth-child(3){animation-delay:.15s}
+.day-col:nth-child(4){animation-delay:.2s}
+.day-col:nth-child(5){animation-delay:.25s}
+.day-col:nth-child(6){animation-delay:.3s}
+.day-col:nth-child(7){animation-delay:.35s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.day-col.is-today{
+  border-color:var(--gold);
+  box-shadow:0 0 0 1px rgba(240,192,64,.25), 0 18px 40px rgba(240,192,64,.12);
+  animation:glow 2.8s ease-in-out infinite, rise .7s ease both;
+}
+@keyframes glow{50%{box-shadow:0 0 0 1px rgba(240,192,64,.5), 0 18px 50px rgba(240,192,64,.28)}}
+.day-name{
+  text-align:center;font-size:.82rem;font-weight:800;padding:8px 4px 12px;color:var(--muted)
+}
+.is-today .day-name{color:#1a1204;background:linear-gradient(135deg,var(--gold),#c48912);border-radius:999px;margin-bottom:8px}
+
+/* poster card */
+.card{
+  display:block;text-decoration:none;color:inherit;margin-bottom:10px;
+  border-radius:14px;overflow:hidden;position:relative;
+  transform-style:preserve-3d;transition:transform .35s, box-shadow .35s;
+}
+.card:hover{transform:translateY(-6px) rotateX(4deg);box-shadow:0 18px 30px rgba(0,0,0,.45)}
+.poster{aspect-ratio:3/4;position:relative;overflow:hidden;background:#1a1624}
+.poster img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.card:hover .poster img{transform:scale(1.08)}
+.shine{
+  position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);
+  transform:translateX(-120%);
+}
+.card:hover .shine{animation:shine .9s ease}
+@keyframes shine{to{transform:translateX(120%)}}
+.play{
+  position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:.3s;
+  background:rgba(0,0,0,.28);
+}
+.card:hover .play{opacity:1}
+.play span{
+  width:42px;height:42px;border-radius:50%;background:var(--gold);color:#1a1204;
+  display:grid;place-items:center;font-size:16px;transform:scale(.8);transition:.3s
+}
+.card:hover .play span{transform:scale(1)}
+.meta{padding:8px 8px 4px}
+.meta h3{font-size:.78rem;line-height:1.45;min-height:2.2em}
+.meta p{font-size:.7rem;color:var(--muted)}
+.meta p span{color:var(--gold);font-weight:800}
+.badge{
+  position:absolute;top:8px;right:8px;z-index:2;font-size:.62rem;font-weight:800;
+  padding:3px 7px;border-radius:999px
+}
+.badge-new{background:var(--red)}
+.badge-update{background:#16a34a}
+.badge-end{background:#4b4458}
+
+.days-nav{display:none;gap:8px;overflow:auto;padding-bottom:10px;margin-bottom:12px}
+.day-btn{
+  flex:0 0 auto;border:1px solid var(--line);background:#12101c;color:var(--muted);
+  border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit
+}
+.day-btn.active{background:linear-gradient(135deg,var(--gold),#c48912);color:#1a1204;border-color:transparent;font-weight:800}
+
+@media (max-width:1100px){
+  .week{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:800px){
+  .hero-copy{padding:28px 20px}
+  .days-nav{display:flex}
+  .week{grid-template-columns:1fr}
+  .day-col{display:none}
+  .day-col.is-open{display:block}
+}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><i>▶</i> سینما‌هاب</div>
+    <div class="live"><b></b> پخش زنده جدول هفته</div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-copy">
+      <div class="caps">WEEKLY SCHEDULE</div>
+      <h1>امشب چه سریالی می‌آید؟</h1>
+      <p>جدول پخش هفتگی با پوستر واقعی، قسمت و وضعیت زیرنویس. ستون امروز مشخص شده و کارت‌ها با حرکت زنده می‌شوند.</p>
+      <div class="hero-stats">
+        <div><strong id="statShows">۰</strong><span>عنوان این هفته</span></div>
+        <div><strong id="statToday">۰</strong><span>ویژه امروز</span></div>
+        <div><strong>۷</strong><span>روز پخش</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-h">
+    <div>
+      <div class="caps">TONIGHT</div>
+      <h2>منتخب همین حالا</h2>
+    </div>
+  </div>
+  <div class="tonight" id="tonight"></div>
+
+  <div class="section-h">
+    <div>
+      <div class="caps">BOARD</div>
+      <h2>جدول هفتگی</h2>
+    </div>
+  </div>
+  <div class="days-nav" id="daysNav"></div>
+  <div class="week" id="week"></div>
+</div>
+
+<script>
+const IMG = "assets/images/";
+const seriesData = {
+  0: [
+    { name: "حرفه‌ای‌های پنجاه‌ساله", ep: 11, sub: 11, badge: "update", img: "film-p-pros.webp", time: "۲۱:۰۰" },
+    { name: "دستورالعمل عشق", ep: 42, sub: 42, badge: "update", img: "film-p-love.webp", time: "۲۱:۴۵" },
+    { name: "دشمن سلطنتی من", ep: "آخر", sub: "آخر", badge: "end", img: "film-p-royal.webp", time: "۲۲:۳۰" },
+    { name: "برنامه نوپینگ بروز", ep: 534, sub: 534, badge: "", img: "film-p-variety.webp", time: "۲۳:۱۵" },
+    { name: "وقت‌گذرانی با یو", ep: 332, sub: 220, badge: "", img: "film-p-talk.webp", time: "۰۰:۰۰" }
+  ],
+  1: [
+    { name: "سایه در باران", ep: 5, sub: 5, badge: "new", img: "film-p-crime.webp", time: "۲۱:۰۰" },
+    { name: "پشت‌بام غروب", ep: 12, sub: 10, badge: "", img: "film-p-campus.webp", time: "۲۲:۰۰" },
+    { name: "زن قرمزپوش", ep: 7, sub: 7, badge: "update", img: "film-p-mystery.webp", time: "۲۳:۰۰" }
+  ],
+  2: [
+    { name: "قصر یخی", ep: 8, sub: 8, badge: "update", img: "film-p-ice.webp", time: "۲۱:۰۰" },
+    { name: "پزشک ماه", ep: 14, sub: 14, badge: "", img: "film-p-doctor.webp", time: "۲۲:۱۵" }
+  ],
+  3: [
+    { name: "پرونده نیمه‌شب", ep: 20, sub: 18, badge: "", img: "film-p-crime.webp", time: "۲۱:۳۰" },
+    { name: "دستورالعمل عشق", ep: 43, sub: 42, badge: "update", img: "film-p-love.webp", time: "۲۲:۳۰" }
+  ],
+  4: [
+    { name: "تازه‌کار دوباره متولد شد", ep: 8, sub: 8, badge: "", img: "film-p-rebirth.webp", time: "۲۱:۰۰" },
+    { name: "نونا؛ زنی از یک من", ep: 5, sub: 5, badge: "", img: "film-p-nuna.webp", time: "۲۲:۰۰" },
+    { name: "حرفه‌ای‌های پنجاه‌ساله", ep: 12, sub: 11, badge: "update", img: "film-p-pros.webp", time: "۲۳:۰۰" }
+  ],
+  5: [
+    { name: "سفر با جانگ‌دو‌باری ۳", ep: 9, sub: "—", badge: "", img: "film-p-travel.webp", time: "۲۱:۰۰" },
+    { name: "قصر یخی", ep: 9, sub: 8, badge: "update", img: "film-p-ice.webp", time: "۲۲:۴۰" }
+  ],
+  6: [
+    { name: "مامور کیم دوباره فعال شد", ep: 1, sub: "—", badge: "new", img: "film-p-agent.webp", time: "۲۱:۰۰" },
+    { name: "شنبه شگفت‌انگیز", ep: 411, sub: 402, badge: "", img: "film-p-saturday.webp", time: "۲۲:۳۰" },
+    { name: "وقت‌گذرانی با یو", ep: 333, sub: 220, badge: "", img: "film-p-talk.webp", time: "۲۳:۴۵" }
+  ]
+};
+const dayNames = ["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
+function todayIdx(){
+  const map = {6:0,0:1,1:2,2:3,3:4,4:5,5:6};
+  return map[new Date().getDay()];
+}
+function badge(t){
+  if(!t) return "";
+  const l = {new:"جدید", update:"آپدیت", end:"پایان"};
+  return `<span class="badge badge-${t}">${l[t]}</span>`;
+}
+function card(s){
+  return `<a class="card" href="#">
+    <div class="poster">
+      ${badge(s.badge)}
+      <img src="${IMG+s.img}" alt="${s.name}">
+      <div class="shine"></div>
+      <div class="play"><span>▶</span></div>
+    </div>
+    <div class="meta">
+      <h3>${s.name}</h3>
+      <p>${s.time} · قسمت <span>${s.ep}</span> · زیرنویس <span>${s.sub}</span></p>
+    </div>
+  </a>`;
+}
+
+const today = todayIdx();
+const week = document.getElementById("week");
+const nav = document.getElementById("daysNav");
+const tonight = document.getElementById("tonight");
+let total = 0;
+
+dayNames.forEach((day,i)=>{
+  const list = seriesData[i] || [];
+  total += list.length;
+  const col = document.createElement("div");
+  col.className = "day-col" + (i===today ? " is-today is-open" : "");
+  col.dataset.idx = i;
+  col.innerHTML = `<div class="day-name">${i===today ? day + " · امروز" : day}</div>` + list.map(card).join("");
+  week.appendChild(col);
+
+  const btn = document.createElement("button");
+  btn.className = "day-btn" + (i===today ? " active" : "");
+  btn.textContent = i===today ? day + " ✓" : day;
+  btn.onclick = ()=>{
+    document.querySelectorAll(".day-btn").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".day-col").forEach(c=>c.classList.remove("is-open"));
+    btn.classList.add("active");
+    document.querySelector(`.day-col[data-idx="${i}"]`).classList.add("is-open");
+  };
+  nav.appendChild(btn);
+});
+
+(seriesData[today] || []).forEach((s,i)=>{
+  const el = document.createElement("article");
+  el.className = "spot";
+  el.innerHTML = `<img src="${IMG+s.img}" alt="${s.name}"><div class="ov"><small>${s.time} · امروز</small><b>${s.name}</b></div>`;
+  tonight.appendChild(el);
+});
+
+document.getElementById("statShows").textContent = total.toLocaleString("fa-IR");
+document.getElementById("statToday").textContent = (seriesData[today]||[]).length.toLocaleString("fa-IR");
+
+document.querySelectorAll(".card").forEach((el)=>{
+  el.addEventListener("mousemove",(e)=>{
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    el.style.transform = `translateY(-8px) rotateY(${x*10}deg) rotateX(${-y*8}deg)`;
+  });
+  el.addEventListener("mouseleave",()=>{ el.style.transform = ""; });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>گیربکس‌کلاچ | قطعات انتقال قدرت</title>
+<meta name="description" content="فروش کیت کلاچ، دیسک و صفحه، بلبرینگ، فلایویل و روغن گیربکس با تطبیق مدل خودرو."/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0e1012;--card:#171a1d;--line:#2a2e33;--txt:#ececec;--muted:#9aa3ab;--red:#d21f26;--red2:#ff5a52}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(100% - 32px, 1140px);margin-inline:auto}
+.nav{position:sticky;top:0;z-index:50;background:rgba(14,16,18,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.logo{font-weight:800}.logo span{color:var(--red2)}
+.nav-links{display:flex;gap:16px;color:var(--muted);font-size:.88rem}
+.nav-links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:.7rem 1.1rem;font:inherit;font-weight:800;cursor:pointer}
+.btn-red{background:var(--red);color:#fff}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.cart-btn,.menu{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
+.cart-btn b{color:var(--red2)}
+.menu{display:none}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:42px 0 20px}
+.caps{color:var(--red2);font-size:.72rem;font-weight:800;letter-spacing:.16em}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.28;margin:10px 0 14px;font-weight:800}
+.lead{color:var(--muted)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stats b{display:block}
+.stats span{font-size:.75rem;color:var(--muted)}
+.hero-art{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/11;background:#000}
+.hero-art img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;bottom:14px;right:14px;background:rgba(14,16,18,.88);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.8rem}
+
+.finder{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.finder h2{font-size:1.05rem;margin-bottom:12px}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:6px}
+select,input,textarea{width:100%;background:#101315;border:1px solid var(--line);color:#fff;border-radius:10px;padding:10px;font:inherit}
+.sec{padding:62px 0}
+h2{font-size:1.4rem}
+.kicker{color:var(--muted);margin:6px 0 20px}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:right;color:inherit}
+.cat:hover,.cat.on{border-color:var(--red)}
+.cat small{color:var(--muted)}
+.toolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:200px;object-fit:cover;background:#111;cursor:pointer}
+.pad{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font-size:.72rem;color:var(--red2);font-weight:800}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
+.out{opacity:.55}
+.features,.steps,.faq,.brands{display:grid;gap:12px}
+.features{grid-template-columns:repeat(3,1fr)}
+.steps{grid-template-columns:repeat(4,1fr)}
+.faq{grid-template-columns:1fr 1fr}
+.brands{grid-template-columns:repeat(6,1fr);margin-top:18px}
+.feat,.step,details,.brand{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.feat p,.step p{color:var(--muted);font-size:.9rem}
+.brand{text-align:center;font-weight:800;color:var(--muted)}
+.blog{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px}
+.blog article{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.blog img{width:100%;height:180px;object-fit:cover}
+details summary{cursor:pointer;font-weight:800}
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.aside{background:#1b0f10;border:1px solid #3a1c1e;border-radius:16px;padding:20px}
+.aside a{color:var(--red2);font-weight:800}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.88rem}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:16px}
+.foot b{color:#fff;display:block;margin-bottom:6px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;z-index:80;font-weight:800}
+.toast.on{opacity:1}
+.empty{grid-column:1/-1;color:var(--muted);padding:28px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:none}
+.overlay.on{display:block}
+.drawer,.modal{position:fixed;z-index:70;background:#14171a;border:1px solid var(--line)}
+.drawer{top:0;bottom:0;left:0;width:min(100%,380px);padding:18px;overflow:auto;transform:translateX(-110%);transition:.25s}
+.drawer.on{transform:none}
+.modal{top:50%;left:50%;transform:translate(-50%,-50%);width:min(92vw,640px);border-radius:16px;display:none;overflow:hidden}
+.modal.on{display:grid;grid-template-columns:1fr 1fr}
+.modal img{height:100%;object-fit:cover;min-height:280px}
+.modal .pad{padding:18px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.qty{display:flex;gap:8px;align-items:center}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#101315;color:#fff;cursor:pointer}
+@media(max-width:900px){
+  .hero,.grid6,.cats,.grid,.features,.steps,.faq,.blog,.contact,.foot,.brands,.modal.on{grid-template-columns:1fr}
+  .grid6{grid-template-columns:1fr 1fr}
+  .nav-links{display:none;position:absolute;top:66px;right:12px;left:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;flex-direction:column}
+  .nav-links.open{display:flex}
+  .menu{display:inline-flex}
+  .modal img{min-height:180px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">گیربکس<span>کلاچ</span></a>
+    <nav class="nav-links" id="links">
+      <a href="#finder">جستجو</a>
+      <a href="#shop">فروشگاه</a>
+      <a href="#how">خرید</a>
+      <a href="#guide">آموزش</a>
+      <a href="#faq">پرسش‌ها</a>
+      <a href="#contact">مشاوره</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="cart-btn" type="button" onclick="openCart()">سبد <b id="cartN">۰</b></button>
+      <a class="btn btn-red" href="#contact">مشاوره</a>
+      <button class="menu" type="button" onclick="links.classList.toggle('open')">منو</button>
+    </div>
+  </div>
+</header>
+
+<section class="wrap hero" id="top">
+  <div>
+    <div class="caps">POWERTRAIN PARTS</div>
+    <h1>قطعه درست، برای همان خودرو؛ نه نزدیک‌ترین گزینه انبار.</h1>
+    <p class="lead">کیت کلاچ، دیسک و صفحه، بلبرینگ، فلایویل و روغن گیربکس. تطبیق با مدل، ضمانت ۱۲ ماه و ارسال همان‌روز تهران.</p>
+    <div class="hero-actions">
+      <a class="btn btn-red" href="#finder">پیدا کردن قطعه</a>
+      <a class="btn btn-ghost" href="#shop">کاتالوگ</a>
+    </div>
+    <div class="stats">
+      <div><b>+۴۸۰۰</b><span>سفارش تحویل‌شده</span></div>
+      <div><b>۱۲ ماه</b><span>گارانتی نصب‌نشده</span></div>
+      <div><b>تا ۱۴</b><span>ارسال تهران همان‌روز</span></div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="assets/images/car-hero.webp" alt="کیت کلاچ روی میز کارگاه" width="960" height="640"/>
+    <div class="badge">انبار شوش · موجودی لحظه‌ای</div>
+  </div>
+</section>
+
+<section class="wrap" id="finder" style="padding:8px 0 0">
+  <form class="finder" onsubmit="return applyFilter(event)">
+    <h2>جستجوی مهندسی قطعه</h2>
+    <div class="grid6">
+      <div><label>جستجو</label><input id="fQ" placeholder="کیت، ۲۰۶، SKF..."></div>
+      <div><label>برند</label>
+        <select id="fBrand" onchange="syncModels()">
+          <option value="">همه</option>
+          <option>پژو</option><option>رنو</option><option>ایران‌خودرو</option><option>سایپا</option>
+        </select>
+      </div>
+      <div><label>مدل</label><select id="fModel"><option value="">همه</option></select></div>
+      <div><label>نوع</label>
+        <select id="fType">
+          <option value="">همه</option>
+          <option>کیت</option><option>دیسک</option><option>بلبرینگ</option><option>فلایویل</option><option>روغن</option>
+        </select>
+      </div>
+      <div><label>وضعیت</label>
+        <select id="fStock"><option value="">همه</option><option value="1">فقط موجود</option></select>
+      </div>
+      <div style="display:flex;align-items:end"><button class="btn btn-red" type="submit" style="width:100%">اعمال</button></div>
+    </div>
+  </form>
+</section>
+
+<section class="sec wrap" id="cats">
+  <h2>دسته‌ها</h2>
+  <p class="kicker">یک دسته را انتخاب کنید؛ کاتالوگ پایین فیلتر می‌شود.</p>
+  <div class="cats" id="catBtns"></div>
+</section>
+
+<section class="sec wrap" id="shop" style="padding-top:0">
+  <div class="toolbar">
+    <div>
+      <h2>کاتالوگ</h2>
+      <p class="kicker" id="count" style="margin:4px 0 0"></p>
+    </div>
+    <div style="min-width:180px">
+      <label>مرتب‌سازی</label>
+      <select id="fSort" onchange="render()">
+        <option value="pop">پرفروش</option>
+        <option value="cheap">ارزان‌تر</option>
+        <option value="exp">گران‌تر</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="sec" id="how" style="background:#121518;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <h2>خرید در چهار قدم</h2>
+    <p class="kicker">قبل از نصب، تطبیق مدل را چک می‌کنیم.</p>
+    <div class="steps">
+      <div class="step"><b>۱</b><h3>مدل خودرو</h3><p>برند، تیپ و سال را در جستجو بزنید.</p></div>
+      <div class="step"><b>۲</b><h3>تأیید قطعه</h3><p>کارت محصول سازگاری و کد فنی را نشان می‌دهد.</p></div>
+      <div class="step"><b>۳</b><h3>سبد و ارسال</h3><p>تهران پیک؛ شهرستان پست پیشتاز با بیمه.</p></div>
+      <div class="step"><b>۴</b><h3>گارانتی</h3><p>۱۲ ماه اگر پلمپ باز نشده باشد.</p></div>
+    </div>
+    <div class="brands">
+      <div class="brand">VALEO</div><div class="brand">LuK</div><div class="brand">SKF</div>
+      <div class="brand">عظام</div><div class="brand">ایساکو</div><div class="brand">سایپایدک</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="guide">
+  <h2>راهنمای کارگاه</h2>
+  <p class="kicker">قبل از تعویض، این سه نکته را بخوانید.</p>
+  <div class="blog">
+    <article>
+      <img src="assets/images/car-blog1.webp" alt="دیسک کلاچ فرسوده"/>
+      <div class="pad"><div class="tag">آموزشی</div><h3>دیسک کی تمام می‌شود؟</h3><p class="lead">لرزش حرکت اول، بوی سوختگی و افت شتاب. ادامه رانندگی فلایویل را هم می‌سوزاند.</p></div>
+    </article>
+    <article>
+      <img src="assets/images/car-blog2.webp" alt="روغن گیربکس"/>
+      <div class="pad"><div class="tag">نگهداری</div><h3>روغن را با کیلومتر عوض کنید</h3><p class="lead">اتومات حدود ۶۰ هزار؛ دستی ۴۰ هزار. رنگ قهوه‌ای تیره یعنی تعویض فوری.</p></div>
+    </article>
+    <article>
+      <img src="assets/images/car-p4.webp" alt="فلایویل"/>
+      <div class="pad"><div class="tag">فنی</div><h3>فلایویل دو‌جرم را ارزان نخرید</h3><p class="lead">لرزش دور آرام بعد از کیت نو، معمولاً از فلایویل خسته است نه از صفحه.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="sec wrap" id="faq">
+  <h2>پرسش‌های پرتکرار</h2>
+  <p class="kicker">قبل از تماس، این‌ها را بخوانید.</p>
+  <div class="faq">
+    <details open><summary>اگر قطعه به ماشین نخورد؟</summary><p class="lead">قبل از نصب و با پلمپ سالم، تعویض رایگان تا ۷ روز.</p></details>
+    <details><summary>گارانتی شامل نصب اشتباه است؟</summary><p class="lead">خیر؛ سوختگی ناشی از تنظیم غلط پدال شامل گارانتی نیست.</p></details>
+    <details><summary>ارسال شهرستان؟</summary><p class="lead">پیشتاز با بیمه؛ بالای ۸ میلیون ارسال رایگان.</p></details>
+    <details><summary>روغن را با کیت می‌فرستید؟</summary><p class="lead">فقط اگر در سبد جدا اضافه کنید؛ کیت کلاچ روغن ندارد.</p></details>
+  </div>
+</section>
+
+<section class="sec" id="contact" style="background:#121518;border-top:1px solid var(--line)">
+  <div class="wrap contact">
+    <form class="finder" onsubmit="return ask(event)">
+      <h2>مشاوره فنی</h2>
+      <p class="kicker">مدل دقیق یا شماره شاسی را بفرستید.</p>
+      <div class="grid6" style="grid-template-columns:1fr 1fr">
+        <div><label>نام *</label><input name="name" required></div>
+        <div><label>موبایل *</label><input name="phone" required dir="ltr"></div>
+        <div><label>خودرو</label><input name="car" placeholder="۲۰۶ تیپ ۵ ۱۳۹۸"></div>
+        <div><label>شاسی (اختیاری)</label><input name="vin" dir="ltr"></div>
+      </div>
+      <label style="margin-top:10px">توضیح</label>
+      <textarea name="note" rows="3" placeholder="لرزش پدال، تعویض کیت، روغن ATF"></textarea>
+      <button class="btn btn-red" type="submit" style="margin-top:12px">ارسال درخواست</button>
+    </form>
+    <aside class="aside">
+      <h3>انبار مرکزی</h3>
+      <p class="lead">تهران، شوش، پلاک ۴۱۲<br/>شنبه تا پنجشنبه ۹–۱۸</p>
+      <p style="margin-top:12px"><a href="tel:02133550000" dir="ltr">۰۲۱-۳۳۵۵۰۰۰۰</a></p>
+      <p>واتساپ فنی: <span dir="ltr">۰۹۱۲ ۱۲۳ ۴۵۶۷</span></p>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>گیربکس‌کلاچ</b>تأمین قطعات انتقال قدرت از ۱۳۸۹. این صفحه دمو است.</div>
+    <div><b>فروشگاه</b>کیت · دیسک · بلبرینگ · روغن</div>
+    <div><b>خدمات</b>تطبیق مدل · گارانتی · ارسال</div>
+    <div><b>تماس</b><span dir="ltr">۰۲۱-۳۳۵۵۰۰۰۰</span><br/>© ۱۴۰۵</div>
+  </div>
+</footer>
+
+<div class="overlay" id="ov" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer">
+  <div class="toolbar"><h2>سبد</h2><button class="btn btn-ghost" type="button" onclick="closeAll()">بستن</button></div>
+  <div id="cartList"></div>
+  <p id="cartSum" style="margin:12px 0;font-weight:800"></p>
+  <form id="chk" onsubmit="return checkout(event)" style="display:none">
+    <label>نام</label><input name="n" required>
+    <label>موبایل</label><input name="p" required dir="ltr">
+    <label>شهر</label><input name="c" value="تهران">
+    <button class="btn btn-red" type="submit" style="margin-top:12px;width:100%">ثبت سفارش دمو</button>
+  </form>
+</aside>
+<div class="modal" id="modal"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const MODELS = {"":["همه"],"پژو":["۲۰۶","۲۰۷","۴۰۵","پارس"],"رنو":["ال۹۰"],"ایران‌خودرو":["سمند","دنا"],"سایپا":["پراید","تیبا"]};
+const ITEMS = [
+  {id:1,sku:"GC-206-K5",name:"کیت کلاچ پژو ۲۰۶ تیپ ۵",brand:"پژو",model:"۲۰۶",type:"کیت",price:4850000,stock:1,pop:10,img:"assets/images/car-p6.webp",fit:"۲۰۶ تیپ ۵ / TU5",note:"صفحه + دیسک + بلبرینگ. گارانتی ۱۲ ماه پلمپ."},
+  {id:2,sku:"GC-405-D",name:"دیسک و صفحه پژو ۴۰۵",brand:"پژو",model:"۴۰۵",type:"دیسک",price:3200000,stock:1,pop:8,img:"assets/images/car-p2.webp",fit:"۴۰۵ / پارس XU7",note:"صفحه پری‌دمپر؛ مناسب تاکسی با تعویض به‌موقع روغن."},
+  {id:3,sku:"GC-EF7-B",name:"بلبرینگ کلاچ سمند EF7",brand:"ایران‌خودرو",model:"سمند",type:"بلبرینگ",price:850000,stock:1,pop:7,img:"assets/images/car-p3.webp",fit:"سمند EF7 / دنا",note:"بلبرینگ رهایی. صدای جیغ پدال را معمولاً رفع می‌کند."},
+  {id:4,sku:"GC-L90-K",name:"کیت کلاچ ال۹۰",brand:"رنو",model:"ال۹۰",type:"کیت",price:6100000,stock:0,pop:6,img:"assets/images/car-p1.webp",fit:"تندر ۹۰ / ساندرو",note:"موجودی هفته بعد. پیش‌سفارش از مشاوره."},
+  {id:5,sku:"GC-206-FW",name:"فلایویل دوجرم پژو ۲۰۶",brand:"پژو",model:"۲۰۶",type:"فلایویل",price:9100000,stock:1,pop:5,img:"assets/images/car-p4.webp",fit:"۲۰۶ TU5",note:"اگر بعد از کیت نو لرزش ماند، این قطعه را چک کنید."},
+  {id:6,sku:"GC-MT-OIL",name:"روغن گیربکس دستی ۱ لیتر",brand:"ایران‌خودرو",model:"سمند",type:"روغن",price:420000,stock:1,pop:9,img:"assets/images/car-p5.webp",fit:"اکثر گیربکس دستی داخلی",note:"۷۵W-90. برای اتومات استفاده نشود."},
+  {id:7,sku:"GC-207-K",name:"کیت کلاچ پژو ۲۰۷",brand:"پژو",model:"۲۰۷",type:"کیت",price:5150000,stock:1,pop:7,img:"assets/images/car-p1.webp",fit:"۲۰۷ TU5",note:"کیت کامل با بلبرینگ."},
+  {id:8,sku:"GC-PARS-D",name:"دیسک و صفحه پارس",brand:"پژو",model:"پارس",type:"دیسک",price:3350000,stock:1,pop:6,img:"assets/images/car-p2.webp",fit:"پارس سال / ELX",note:"صفحه تقویت‌شده برای کارکرد شهری."},
+  {id:9,sku:"GC-PRIDE-K",name:"کیت کلاچ پراید",brand:"سایپا",model:"پراید",type:"کیت",price:1980000,stock:1,pop:11,img:"assets/images/car-p6.webp",fit:"پراید ۱۳۱ / ۱۳۲",note:"کیت اقتصادی با گارانتی ۶ ماه."},
+  {id:10,sku:"GC-TIBA-B",name:"بلبرینگ تیبا",brand:"سایپا",model:"تیبا",type:"بلبرینگ",price:640000,stock:1,pop:4,img:"assets/images/car-p3.webp",fit:"تیبا / ساینا",note:"رهایی کلاچ سایپا."},
+  {id:11,sku:"GC-DENA-K",name:"کیت کلاچ دنا",brand:"ایران‌خودرو",model:"دنا",type:"کیت",price:5450000,stock:1,pop:5,img:"assets/images/car-p6.webp",fit:"دنا / دنا پلاس EF7",note:"مناسب توربو نیست؛ برای تنفس طبیعی."},
+  {id:12,sku:"GC-ATF",name:"روغن ATF گیربکس اتومات",brand:"پژو",model:"۲۰۶",type:"روغن",price:890000,stock:1,pop:3,img:"assets/images/car-p5.webp",fit:"گیربکس اتومات آل۴",note:"۱ لیتر. ظرفیت کامل معمولاً ۴ لیتر است."}
+];
+const KEY="gc.cart.v1";
+let cart = JSON.parse(localStorage.getItem(KEY)||"[]");
+const toman = n => (n||0).toLocaleString("fa-IR")+" تومان";
+function save(){localStorage.setItem(KEY,JSON.stringify(cart)); cartN.textContent = cart.reduce((s,i)=>s+i.q,0).toLocaleString("fa-IR")}
+function syncModels(){
+  const b=fBrand.value;
+  const opts = b ? MODELS[b] : ["۲۰۶","۲۰۷","۴۰۵","پارس","ال۹۰","سمند","دنا","پراید","تیبا"];
+  fModel.innerHTML = `<option value="">همه</option>` + opts.map(m=>`<option>${m}</option>`).join("");
+}
+function filtered(){
+  const q=fQ.value.trim(), b=fBrand.value, m=fModel.value, t=fType.value, s=fStock.value;
+  let list = ITEMS.filter(p =>
+    (!q || (p.name+p.sku+p.model+p.brand).includes(q)) &&
+    (!b || p.brand===b) && (!m || p.model===m) && (!t || p.type===t) && (!s || p.stock)
+  );
+  if(fSort.value==="cheap") list.sort((a,c)=>a.price-c.price);
+  else if(fSort.value==="exp") list.sort((a,c)=>c.price-a.price);
+  else list.sort((a,c)=>c.pop-a.pop);
+  return list;
+}
+function render(){
+  const list=filtered();
+  count.textContent = list.length + " قطعه";
+  grid.innerHTML = list.length ? list.map(p => `
+    <article class="card ${p.stock?"":"out"}">
+      <img src="${p.img}" alt="${p.name}" onclick="openP(${p.id})"/>
+      <div class="pad">
+        <div class="tag">${p.stock?"موجود":"ناموجود"} · ${p.brand} ${p.model}</div>
+        <h3>${p.name}</h3>
+        <p class="lead" style="font-size:.85rem">${p.sku} · ${p.fit}</p>
+        <div class="price">
+          <b>${p.stock?toman(p.price):"تماس بگیرید"}</b>
+          ${p.stock
+            ? `<span><button class="btn btn-ghost" type="button" onclick="openP(${p.id})">جزئیات</button>
+               <button class="btn btn-red" type="button" onclick="add(${p.id})">سبد</button></span>`
+            : `<button class="btn btn-ghost" type="button" disabled>تمام</button>`}
+        </div>
+      </div>
+    </article>`).join("") : `<div class="empty">با این فیلتر قطعه‌ای نیست.</div>`;
+}
+function applyFilter(e){e.preventDefault();render();shop.scrollIntoView({behavior:"smooth"});return false}
+function quick(t){
+  fType.value=t; fBrand.value=""; fQ.value=""; fStock.value=""; syncModels();
+  document.querySelectorAll(".cat").forEach(c=>c.classList.toggle("on",c.dataset.t===t));
+  render(); shop.scrollIntoView({behavior:"smooth"});
+}
+function add(id){
+  const p=ITEMS.find(x=>x.id===id); if(!p||!p.stock) return;
+  const row=cart.find(x=>x.id===id);
+  if(row) row.q++; else cart.push({id,q:1});
+  save(); toast(p.name+" به سبد اضافه شد"); renderCart();
+}
+function setQ(id,d){
+  const row=cart.find(x=>x.id===id); if(!row) return;
+  row.q+=d; if(row.q<1) cart=cart.filter(x=>x.id!==id);
+  save(); renderCart();
+}
+function renderCart(){
+  if(!cart.length){
+    cartList.innerHTML='<p class="lead">سبد خالی است.</p>'; cartSum.textContent=""; chk.style.display="none"; return;
+  }
+  chk.style.display="block";
+  let sum=0;
+  cartList.innerHTML=cart.map(r=>{
+    const p=ITEMS.find(x=>x.id===r.id); sum+=p.price*r.q;
+    return `<div class="row"><div>${p.name}<br/><small class="lead">${toman(p.price)}</small></div>
+      <div class="qty"><button type="button" onclick="setQ(${p.id},-1)">−</button>${r.q}<button type="button" onclick="setQ(${p.id},1)">+</button></div></div>`;
+  }).join("");
+  cartSum.textContent="جمع: "+toman(sum)+(sum>=8000000?" · ارسال رایگان":"");
+}
+function openCart(){renderCart(); ov.classList.add("on"); drawer.classList.add("on")}
+function openP(id){
+  const p=ITEMS.find(x=>x.id===id);
+  modal.innerHTML=`<img src="${p.img}" alt="${p.name}"/><div class="pad">
+    <div class="tag">${p.sku}</div><h2>${p.name}</h2>
+    <p class="lead">سازگار: ${p.fit}</p><p>${p.note}</p>
+    <p style="font-weight:800;margin:10px 0">${p.stock?toman(p.price):"ناموجود"}</p>
+    <div class="price">
+      ${p.stock?`<button class="btn btn-red" type="button" onclick="add(${p.id});closeAll()">افزودن به سبد</button>`:""}
+      <button class="btn btn-ghost" type="button" onclick="closeAll()">بستن</button>
+    </div></div>`;
+  ov.classList.add("on"); modal.classList.add("on");
+}
+function closeAll(){ov.classList.remove("on");drawer.classList.remove("on");modal.classList.remove("on")}
+function checkout(e){
+  e.preventDefault();
+  const code="GC-"+Math.floor(100000+Math.random()*900000);
+  cart=[]; save(); renderCart(); closeAll();
+  toast("سفارش دمو ثبت شد. کد پیگیری "+code);
+  return false;
+}
+function ask(e){e.preventDefault(); e.target.reset(); toast("درخواست مشاوره ثبت شد."); return false}
+function toast(msg){const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),2400)}
+catBtns.innerHTML=[["کیت","کیت کلاچ","مجموعه کامل"],["دیسک","دیسک و صفحه","سواری"],["بلبرینگ","بلبرینگ","رهایی"],["فلایویل","فلایویل","دوجرم"],["روغن","روغن گیربکس","دستی و ATF"]]
+  .map(([t,a,b])=>`<button class="cat" data-t="${t}" type="button" onclick="quick('${t}')"><strong>${a}</strong><br/><small>${b}</small></button>`).join("");
+syncModels(); save(); render();
+</script>
+</body>
+</html>

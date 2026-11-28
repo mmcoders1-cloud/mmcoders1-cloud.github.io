@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسویه حساب | نشر باران</title>
+  <meta name="description" content="تکمیل اطلاعات ارسال و تسویه حساب سفارش در نشر باران.">
+  <link rel="icon" type="image/webp" href="images/favicon.webp?v=20260806w">
+  <link rel="stylesheet" href="css/style.css?v=20260806w">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="نشر باران">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </span>
+        <span class="logo-text">
+          <span class="name">نشر باران</span>
+          <span class="tag">کتاب، اندیشه، هنر</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="منوی اصلی">
+        <a href="index.html">خانه</a>
+        <a href="books.html">کتاب‌ها</a>
+        <a href="authors.html">نویسندگان</a>
+        <a href="blog.html">وبلاگ</a>
+        <a href="about.html">درباره ما</a>
+        <a href="contact.html">تماس</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="books.html" class="icon-btn" aria-label="جستجو">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </a>
+        <a href="#cart" class="icon-btn" aria-label="سبد خرید" data-cart-open>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge">۰</span>
+        </a>
+        <button class="menu-toggle" aria-label="منو" aria-expanded="false">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+          <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسیر">
+          <a href="index.html">خانه</a>
+          <span class="sep">/</span>
+          <span>تسویه حساب</span>
+        </nav>
+        <h1>تسویه حساب</h1>
+        <p>اطلاعات ارسال را وارد کنید تا به درگاه پرداخت آزمایشی بروید.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="checkout-steps">
+          <div class="checkout-step done"><span class="num">۱</span> سبد خرید</div>
+          <span class="checkout-step-sep"></span>
+          <div class="checkout-step active"><span class="num">۲</span> اطلاعات ارسال</div>
+          <span class="checkout-step-sep"></span>
+          <div class="checkout-step"><span class="num">۳</span> پرداخت</div>
+        </div>
+
+        <div class="checkout-layout">
+          <form class="checkout-card" data-checkout-form>
+            <h2>اطلاعات گیرنده</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">نام و نام خانوادگی *</label>
+                <input type="text" id="name" name="name" placeholder="مثلاً سارا احمدی" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">شماره موبایل *</label>
+                <input type="tel" id="phone" name="phone" placeholder="۰۹۱۲۱۲۳۴۵۶۷" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">شهر *</label>
+                <input type="text" id="city" name="city" placeholder="تهران" required>
+              </div>
+              <div class="form-group">
+                <label for="postal">کد پستی</label>
+                <input type="text" id="postal" name="postal" placeholder="۱۲۳۴۵۶۷۸۹۰">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="address">نشانی کامل *</label>
+              <textarea id="address" name="address" rows="3" placeholder="خیابان، کوچه، پلاک، واحد" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="note">توضیحات سفارش (اختیاری)</label>
+              <textarea id="note" name="note" rows="2" placeholder="ساعت هماهنگی، یادداشت برای پیک و..."></textarea>
+            </div>
+
+            <h2 style="margin-top:1.5rem;">روش ارسال</h2>
+            <div class="shipping-options">
+              <label class="shipping-option">
+                <input type="radio" name="shipping" value="tipax" checked>
+                <div>
+                  <strong>پست پیشتاز / تیپاکس</strong>
+                  <span>۲ تا ۴ روز کاری · مناسب سراسر کشور</span>
+                </div>
+              </label>
+              <label class="shipping-option">
+                <input type="radio" name="shipping" value="express">
+                <div>
+                  <strong>ارسال سریع تهران</strong>
+                  <span>تحویل همان روز یا روز بعد در محدوده تهران</span>
+                </div>
+              </label>
+              <label class="shipping-option">
+                <input type="radio" name="shipping" value="pickup">
+                <div>
+                  <strong>تحویل حضوری از دفتر نشر</strong>
+                  <span>ولیعصر، کوچه باران، پلاک ۱۲ · رایگان</span>
+                </div>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">ادامه به پرداخت</button>
+          </form>
+
+          <aside class="summary-card" data-checkout-summary>
+            <h2>خلاصه سفارش <span data-order-count style="font-size:var(--fs-sm);color:var(--ink-mute);font-weight:500;"></span></h2>
+            <div data-order-items></div>
+            <div class="summary-totals">
+              <div class="row"><span>جمع جزء</span><strong data-order-subtotal>—</strong></div>
+              <div class="row"><span>هزینه ارسال</span><strong data-order-shipping>—</strong></div>
+              <div class="row total"><span>مبلغ نهایی</span><strong data-order-total>—</strong></div>
+            </div>
+            <p class="cart-shipping-hint" data-order-shipping-hint style="margin-top:0.75rem;"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© <span data-current-year>۱۴۰۳</span> نشر باران. تمام حقوق محفوظ است.</p>
+        <p>پرداخت این دمو آزمایشی است و مبلغ واقعی کسر نمی‌شود.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20260806w"></script>
+</body>
+</html>

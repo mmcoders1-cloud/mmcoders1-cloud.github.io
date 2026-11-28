@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لاگ فعالیت‌ها | سامانه مدیریت طلافرو</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="adm">
+  <div id="adm-side-root"></div>
+  <main class="adm-main">
+    <div class="adm-top">
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="icon-btn adm-burger" id="adm-burger" style="display:none" title="منو"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <h1 id="adm-title">—</h1>
+      </div>
+      <div class="who"><span>مدیر سیستم — آخرین ورود: امروز ۱۶:۱۰</span><div class="avatar">م</div></div>
+    </div>
+
+    <div class="filter-line">
+      <select class="inp" id="a-f">
+        <option value="">همه انواع فعالیت</option>
+        <option>ورود به سامانه</option>
+        <option>قیمت‌گذاری</option>
+        <option>انبار</option>
+        <option>فروش و سفارش</option>
+        <option>گردش کار</option>
+      </select>
+      <input class="inp" id="a-q" type="search" placeholder="جستجو در شرح فعالیت…" style="flex:1;min-width:200px">
+    </div>
+
+    <div class="box">
+      <h3>Audit Log — ثبت کامل تغییرات</h3>
+      <span class="sub">هر عملیات کاربران (ایجاد، ویرایش، حذف، ورود) با کاربر، زمان و IP ثبت می‌شود. فعالیت‌های شما در سایر بخش‌ها هم به همین لاگ اضافه می‌شود.</span>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>زمان</th><th>کاربر</th><th>نوع فعالیت</th><th>شرح</th><th>IP</th></tr></thead><tbody id="a-body"></tbody></table></div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+initAdmin('log', 'لاگ فعالیت‌ها (Audit Log)');
+var LOGS = [
+  { t: 'امروز ۱۶:۱۰', u: 'مدیر سیستم', a: 'ورود به سامانه', e: 'ورود موفق با رمز پویا', c: 'ورود به سامانه' },
+  { t: 'امروز ۱۵:۴۲', u: 'ق. شعبه مرکزی', a: 'انبار', e: 'ثبت خروج النگوی هفت‌خط — ۲۲٫۴ گرم (فروش)', c: 'انبار' },
+  { t: 'امروز ۱۵:۳۸', u: 'سایت (مشتری)', a: 'فروش و سفارش', e: 'ثبت سفارش TF-14050915 — ۶۳,۵۰۰,۰۰۰ تومان', c: 'فروش و سفارش' },
+  { t: 'امروز ۱۴:۳۰', u: 'مدیر فروش', a: 'قیمت‌گذاری', e: 'به‌روزرسانی نرخ روز ۱۸ عیار → ۹,۶۶۰,۰۰۰ تومان', c: 'قیمت‌گذاری' },
+  { t: 'امروز ۱۴:۰۵', u: 'مدیر انبار', a: 'انبار', e: 'ثبت ورود ۵ سکه امامی — ۴۰٫۶ گرم (خرید)', c: 'انبار' },
+  { t: 'امروز ۱۱:۳۰', u: 'کارگاه ساخت', a: 'انبار', e: 'ورود گردنبند فیلیگران پیرار — ۱۲٫۳ گرم', c: 'انبار' },
+  { t: 'دیروز ۱۸:۲۰', u: 'مدیر انبار', a: 'گردش کار', e: 'ثبت درخواست انتقال موجودی به شعبه ۲', c: 'گردش کار' },
+  { t: 'دیروز ۱۷:۴۴', u: 'پشتیبان سامانه', a: 'گردش کار', e: 'تأیید مرحله ۲ درخواست انتقال موجودی', c: 'گردش کار' },
+  { t: 'دیروز ۱۰:۱۵', u: 'مدیر سیستم', a: 'ورود به سامانه', e: 'ورود موفق — شعبه مرکزی', c: 'ورود به سامانه' },
+  { t: 'دیروز ۰۹:۵۰', u: 'سایت (مشتری)', a: 'فروش و سفارش', e: 'پرداخت موفق سفارش TF-14050913 — ۱۲۸,۵۰۰,۰۰۰ تومان', c: 'فروش و سفارش' }
+];
+function cls(a) {
+  if (a === 'ورود به سامانه') return 's-new';
+  if (a === 'قیمت‌گذاری') return 's-run';
+  if (a === 'انبار') return 's-ok';
+  if (a === 'گردش کار') return 's-run';
+  return 's-new';
+}
+function renderA(q, f) {
+  var extra = [];
+  try { extra = JSON.parse(localStorage.getItem('tf_audit') || '[]'); } catch (e) { }
+  var all = extra.map(function (x) {
+    var cat = 'قیمت‌گذاری';
+    if (x.a.indexOf('انبار') > -1) cat = 'انبار';
+    else if (x.a.indexOf('تأیید') > -1 || x.a.indexOf('رد') > -1 || x.a.indexOf('اجرا') > -1) cat = 'گردش کار';
+    else if (x.a.indexOf('سوابق') > -1 || x.a.indexOf('پیام') > -1) cat = 'فروش و سفارش';
+    return { t: x.t, u: x.u, a: cat, e: x.a + ' — ' + x.e, c: cat };
+  }).concat(LOGS);
+  document.getElementById('a-body').innerHTML = all
+    .filter(function (l) { return (!q || (l.e + l.u).indexOf(q) > -1) && (!f || l.c === f); })
+    .map(function (l) {
+      return '<tr><td class="num mut">' + l.t + '</td><td><b>' + l.u + '</b></td>' +
+        '<td><span class="st-pill ' + cls(l.c) + '">' + l.a + '</span></td>' +
+        '<td class="mut">' + l.e + '</td><td class="num mut">' + (l.ip || '—') + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="mut" style="text-align:center;padding:24px">رکوردی با این فیلترها یافت نشد.</td></tr>';
+}
+renderA('', '');
+document.getElementById('a-f').addEventListener('change', function () { renderA(document.getElementById('a-q').value.trim(), this.value); });
+document.getElementById('a-q').addEventListener('input', function () { renderA(this.value.trim(), document.getElementById('a-f').value); });
+</script>
+</body>
+</html>

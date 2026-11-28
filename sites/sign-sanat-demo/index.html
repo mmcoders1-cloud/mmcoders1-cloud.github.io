@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ساین صنعت | طراح و تولیدکننده تابلوهای راهنما و علائم ایمنی</title>
+<meta name="description" content="دموی بازطراحی وب‌سایت دوزبانه شرکت ساین صنعت">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e2a47'/%3E%3Cpath d='M8 12h12l-4-4m8 12H12l4 4' stroke='%23f5a623' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="site-header" id="siteHeader">
+  <div class="topbar">
+    <div class="container topbar-in">
+      <div class="topbar-contacts">
+        <a href="tel:02122399433" dir="ltr" class="topbar-item">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" fill="currentColor"/></svg>
+          <span>021-22399433</span></a>
+        <a href="mailto:info@signsanat.com" class="topbar-item">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="currentColor"/></svg>
+          <span>info@signsanat.com</span></a>
+      </div>
+      <button class="lang-toggle" id="langToggle" aria-label="Language">
+        <span class="lang-fa">EN</span><span class="sep"></span><span class="lang-en">فا</span>
+      </button>
+    </div>
+  </div>
+  <div class="navbar">
+    <div class="container nav-in">
+      <a href="#/home" class="brand" data-nav="home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="9" class="bm-bg"/>
+          <path d="M10 15h16l-5-5m9 15H14l5 5" class="bm-arrow"/>
+        </svg>
+        <span class="brand-txt">
+          <strong data-i18n="brand">ساین صنعت</strong>
+          <small data-i18n="brandSub">Sign Sanat Co.</small>
+        </span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="#/home" data-nav="home" data-i18n="navHome">خانه</a>
+        <a href="#/about" data-nav="about" data-i18n="navAbout">درباره ما</a>
+        <a href="#/services" data-nav="services" data-i18n="navServices">خدمات</a>
+        <a href="#/products" data-nav="products" data-i18n="navProducts">محصولات</a>
+        <a href="#/projects" data-nav="projects" data-i18n="navProjects">پروژه‌ها</a>
+        <a href="#/contact" data-nav="contact" data-i18n="navContact">تماس با ما</a>
+        <a href="#/contact?tab=consult" class="btn btn-amber btn-sm nav-cta" data-i18n="navCta">درخواست مشاوره</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ================= HOME ================= -->
+<section class="page" id="page-home">
+  <div class="hero">
+    <img src="assets/img/hero.jpg" alt="" class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="container hero-in">
+      <span class="kicker light" data-i18n="heroKicker">بیش از یک دهه تجربه در صنعت تابلوهای راهنما</span>
+      <h1 data-i18n="heroTitle">طراح و تولیدکننده تابلوهای راهنمای داخل و خارج ساختمان و علائم ایمنی</h1>
+      <p class="hero-sub" data-i18n="heroSub">از مشاوره و طراحی اختصاصی تا تولید، نصب و پشتیبانی؛ همراه پروژه‌های ملی در بیمارستان‌ها، فرودگاه‌ها و مراکز تجاری و اداری</p>
+      <div class="hero-actions">
+        <a href="#/contact?tab=consult" class="btn btn-amber" data-i18n="heroCta1">درخواست مشاوره رایگان</a>
+        <a href="#/projects" class="btn btn-ghost" data-i18n="heroCta2">مشاهده پروژه‌ها</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-band">
+    <div class="container stats-grid">
+      <div class="stat"><b class="num" data-count="10" data-suffix="+">۰</b><span data-i18n="stat1">سال تجربه</span></div>
+      <div class="stat"><b class="num" data-count="35" data-suffix="">۰</b><span data-i18n="stat2">پروژه شاخص</span></div>
+      <div class="stat"><b class="num" data-count="30" data-suffix="+">۰</b><span data-i18n="stat3">محصول تولیدی</span></div>
+      <div class="stat"><b class="num" data-count="7" data-suffix="">۰</b><span data-i18n="stat4">صنعت هدف</span></div>
+    </div>
+  </div>
+
+  <!-- Product categories -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="prodKick">دسته‌بندی محصولات</span>
+        <h2 data-i18n="prodTitle">هر آنچه برای راهنمایی و ایمنی ساختمان نیاز دارید</h2>
+      </div>
+      <div class="grid grid-3" id="homeProducts"></div>
+      <div class="center"><a href="#/products" class="btn btn-outline" data-i18n="prodMore">مشاهده همه محصولات</a></div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="section section-tinted">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="indKick">صنایع هدف</span>
+        <h2 data-i18n="indTitle">حضور در صنایع حساس و پروژه‌های ملی</h2>
+      </div>
+      <div class="industries" id="industries"></div>
+    </div>
+  </section>
+
+  <!-- Featured projects -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="featKick">نمونه‌کارها</span>
+        <h2 data-i18n="featTitle">پروژه‌های شاخص اجرا شده</h2>
+      </div>
+      <div class="grid grid-3" id="homeProjects"></div>
+      <div class="center"><a href="#/projects" class="btn btn-outline" data-i18n="featMore">همه پروژه‌ها</a></div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="section section-dark">
+    <div class="container why-grid">
+      <div class="why-img"><img src="assets/img/about-factory.jpg" alt="" loading="lazy"></div>
+      <div class="why-txt">
+        <span class="kicker light" data-i18n="whyKick">چرا ساین صنعت؟</span>
+        <h2 data-i18n="whyTitle">از ایده تا نصب، زیر یک سقف</h2>
+        <ul class="checklist" id="whyList"></ul>
+        <a href="#/about" class="btn btn-amber" data-i18n="whyBtn">بیشتر درباره ما</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="newsKick">مقالات و اخبار</span>
+        <h2 data-i18n="newsTitle">آخرین مطالب و رویدادها</h2>
+      </div>
+      <div class="grid grid-3" id="newsGrid"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-tinted">
+    <div class="container container-narrow">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="faqKick">پرسش‌های متداول</span>
+        <h2 data-i18n="faqTitle">پاسخ سریع به پرسش‌های شما</h2>
+      </div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="container cta-in">
+      <div>
+        <h2 data-i18n="ctaTitle">پروژه بعدی شما را با هم شروع کنیم</h2>
+        <p data-i18n="ctaSub">کارشناسان ما در کمتر از یک روز کاری با شما تماس می‌گیرند</p>
+      </div>
+      <a href="#/contact" class="btn btn-amber btn-lg" data-i18n="ctaBtn">درخواست مشاوره</a>
+    </div>
+  </section>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" id="page-about" hidden>
+  <div class="page-hero">
+    <div class="container">
+      <span class="kicker light" data-i18n="aboutKick">درباره ما</span>
+      <h1 data-i18n="aboutTitle">ساین صنعت؛ باور به ساختِ درست</h1>
+      <p class="page-hero-sub" data-i18n="aboutLead">شرکت ساین صنعت با بیش از یک دهه تجربه، طراح و تولیدکننده تابلوهای راهنمای داخل و خارج ساختمان و علائم ایمنی است؛ با دستگاه‌های پیشرفته، تیم فنی متخصص و رزومه‌ای از پروژه‌های ملی.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container about-grid">
+      <div class="about-txt">
+        <h2 data-i18n="aboutStoryTitle">داستان ما</h2>
+        <p data-i18n="aboutP1">ساین صنعت فعالیت خود را با هدف بومی‌سازی تولید تابلوهای راهنما و علائم ایمنی با کیفیت جهانی آغاز کرد. امروز با کارگاه تولیدی مجهز به دستگاه‌های CNC، لیزر و چاپ دیجیتال، امکان اجرای کامل پروژه‌های ویفایندینگ را از مرحله طراحی نقشه‌ها تا نصب نهایی در اختیار دارد.</p>
+        <p data-i18n="aboutP2">تیم طراحی ما متناسب با هویت بصری هر مجموعه، سیستم جامع علائم را طراحی می‌کند و تابلوهای ایمنی بر اساس استانداردهای بین‌المللی و با نمادهای دارای مفهوم یکسان تولید می‌شوند. نتیجه این نگاه، اعتماد مجموعه‌های حساسی چون بیمارستان‌ها، فرودگاه‌ها و مراکز نفت و گاز است.</p>
+        <ul class="checklist" id="aboutList"></ul>
+      </div>
+      <div class="about-img">
+        <img src="assets/img/about-factory.jpg" alt="" loading="lazy">
+        <div class="about-badge"><b>10+</b><span data-i18n="aboutBadge">سال تجربه</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-tinted">
+    <div class="container">
+      <div class="sec-head"><span class="kicker" data-i18n="valKick">ارزش‌ها</span><h2 data-i18n="valTitle">سه اصل که به آن پایبندیم</h2></div>
+      <div class="grid grid-3" id="valuesGrid"></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="kicker" data-i18n="certKick">استاندارد و کیفیت</span><h2 data-i18n="certTitle">تولید مطابق استانداردهای بین‌المللی</h2></div>
+      <p class="lead center-text" data-i18n="certText">تابلوهای ایمنی ساین صنعت بر اساس استاندارد بین‌المللی علائم ایمنی و با نمادهای گرافیکی دارای مفهوم یکسان تولید می‌شوند؛ تا پیام ایمنی برای همه مخاطبان، فارغ از زبان، به‌یک‌شکل منتقل شود.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="page" id="page-services" hidden>
+  <div class="page-hero">
+    <div class="container">
+      <span class="kicker light" data-i18n="srvKick">خدمات</span>
+      <h1 data-i18n="srvTitle">خدمات جامع تابلو و ويفایندینگ</h1>
+      <p class="page-hero-sub" data-i18n="srvLead">یک تیم، تمام مراحل: مشاوره، طراحی، تولید، نصب و پشتیبانی</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3" id="servicesGrid"></div>
+    </div>
+  </section>
+  <section class="section section-dark">
+    <div class="container consult-grid">
+      <div class="why-txt">
+        <h2 data-i18n="consultTitle">درخواست مشاوره رایگان</h2>
+        <p data-i18n="consultSub">فرم را تکمیل کنید تا کارشناسان ما برای بررسی نیاز پروژه شما تماس بگیرند.</p>
+        <form class="form" id="consultForm">
+          <div class="form-row">
+            <input type="text" required data-i18n-ph="fName" placeholder="نام و نام خانوادگی">
+            <input type="tel" required data-i18n-ph="fPhone" placeholder="شماره تماس">
+          </div>
+          <select required id="consultType">
+            <option value="" data-i18n="fTypePick">نوع درخواست را انتخاب کنید</option>
+            <option data-i18n="fType1">سیستم ويفایندینگ و تابلوهای راهنما</option>
+            <option data-i18n="fType2">تابلوهای ایمنی</option>
+            <option data-i18n="fType3">تابلوهای LED و تبلیغاتی</option>
+          </select>
+          <textarea rows="3" data-i18n-ph="fMsg" placeholder="توضیح کوتاه درباره پروژه"></textarea>
+          <button type="submit" class="btn btn-amber" data-i18n="fSend">ارسال درخواست</button>
+        </form>
+      </div>
+      <div class="why-img"><img src="assets/img/p-interior.jpg" alt="" loading="lazy"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="page" id="page-products" hidden>
+  <div class="page-hero">
+    <div class="container">
+      <span class="kicker light" data-i18n="pKick">محصولات</span>
+      <h1 data-i18n="pTitle">کاتالوگ محصولات ساین صنعت</h1>
+      <p class="page-hero-sub" data-i18n="pLead">فیلتر بر اساس دسته‌بندی و مشاهده جزئیات هر محصول</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="chips" id="productFilters"></div>
+      <div class="grid grid-3" id="productsGrid"></div>
+    </div>
+  </section>
+  <section class="section section-tinted">
+    <div class="container">
+      <div class="sec-head"><span class="kicker" data-i18n="catKick">کاتالوگ‌ها</span><h2 data-i18n="catTitle">دانلود کاتالوگ‌ها و مستندات</h2></div>
+      <div class="grid grid-4" id="catalogsGrid"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="page" id="page-projects" hidden>
+  <div class="page-hero">
+    <div class="container">
+      <span class="kicker light" data-i18n="prKick">نمونه‌کارها</span>
+      <h1 data-i18n="prTitle">پروژه‌های اجرا شده</h1>
+      <p class="page-hero-sub" data-i18n="prLead">امکان فیلتر پروژه‌ها بر اساس صنعت — هر پروژه صفحه اختصاصی خود را دارد</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="chips" id="projectFilters"></div>
+      <div class="grid grid-3" id="projectsGrid"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" id="page-contact" hidden>
+  <div class="page-hero">
+    <div class="container">
+      <span class="kicker light" data-i18n="cKick">تماس با ما</span>
+      <h1 data-i18n="cTitle">در ارتباط باشیم</h1>
+      <p class="page-hero-sub" data-i18n="cLead">تیم فروش و پشتیبانی ساین صنعت پاسخگوی شماست</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-cards" id="contactCards"></div>
+      <div class="form-card">
+        <div class="form-tabs" id="formTabs">
+          <button class="ftab active" data-tab="contact" data-i18n="tabContact">تماس با ما</button>
+          <button class="ftab" data-tab="consult" data-i18n="tabConsult">درخواست مشاوره</button>
+          <button class="ftab" data-tab="demo" data-i18n="tabDemo">درخواست دموی محصول</button>
+        </div>
+        <form class="form" id="mainForm">
+          <div class="form-row">
+            <input type="text" required data-i18n-ph="fName" placeholder="نام و نام خانوادگی">
+            <input type="tel" required data-i18n-ph="fPhone" placeholder="شماره تماس">
+          </div>
+          <input type="email" data-i18n-ph="fEmail" placeholder="ایمیل (اختیاری)">
+          <input type="text" id="demoProduct" data-i18n-ph="fProduct" placeholder="محصول مورد نظر (برای دمو)" hidden>
+          <select id="formTopic">
+            <option data-i18n="fTopic1">استعلام قیمت</option>
+            <option data-i18n="fTopic2">مشاوره پروژه</option>
+            <option data-i18n="fTopic3">پشتیبانی پس از فروش</option>
+          </select>
+          <textarea rows="4" required data-i18n-ph="fMsg" placeholder="متن پیام"></textarea>
+          <button type="submit" class="btn btn-amber" data-i18n="fSend">ارسال درخواست</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="section section-tinted">
+    <div class="container">
+      <div class="sec-head"><span class="kicker" data-i18n="addrKick">نشانی</span><h2 data-i18n="addrTitle">دفتر مرکزی و کارگاه تولید</h2></div>
+      <div class="grid grid-2" id="addrCards"></div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#/home" class="brand brand-footer">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="9" class="bm-bg2"/>
+          <path d="M10 15h16l-5-5m9 15H14l5 5" class="bm-arrow2"/>
+        </svg>
+        <span class="brand-txt"><strong data-i18n="brand">ساین صنعت</strong><small data-i18n="brandSub">Sign Sanat Co.</small></span>
+      </a>
+      <p data-i18n="footerAbout">طراح و تولیدکننده تابلوهای راهنمای داخل و خارج ساختمان و علائم ایمنی، مطابق استانداردهای بین‌المللی</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="fQuick">دسترسی سریع</h4>
+      <a href="#/about" data-i18n="navAbout">درباره ما</a>
+      <a href="#/services" data-i18n="navServices">خدمات</a>
+      <a href="#/products" data-i18n="navProducts">محصولات</a>
+      <a href="#/projects" data-i18n="navProjects">پروژه‌ها</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="fCats">دسته‌بندی محصولات</h4>
+      <a href="#/products?cat=led" data-i18n="catLed">تابلوهای LED</a>
+      <a href="#/products?cat=interior" data-i18n="catInterior">تابلوهای داخل ساختمان</a>
+      <a href="#/products?cat=exterior" data-i18n="catExterior">تابلوهای خارج ساختمان</a>
+      <a href="#/products?cat=safety" data-i18n="catSafety">تابلوهای ایمنی</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="fContact">اطلاعات تماس</h4>
+      <a href="tel:02122399433" dir="ltr" class="ltr">021-22399433</a>
+      <a href="tel:09125165157" dir="ltr" class="ltr">0912-5165157</a>
+      <a href="mailto:info@signsanat.com" class="ltr">info@signsanat.com</a>
+      <span data-i18n="fAddr">تهران، خیابان ولیعصر، روبه‌روی پارک ملت، نبش کوچه انصاری، برج اداری ملت، طبقه ۳، واحد ۸</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span data-i18n="copy">© ۱۴۰۴ ساین صنعت — تمامی حقوق محفوظ است.</span>
+      <span class="demo-note" data-i18n="demoNote">این صفحه یک پیش‌نمایش طراحی (دمو) است.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پرداخت سفارش | غرفه‌آرا</title>
+  <meta name="description" content="پرداخت امن سفارش‌های طراحی غرفه از طریق درگاه‌های بانکی — نسخه نمایشی.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero" style="padding-bottom:26px">
+      <div class="container">
+        <span class="crumbs"><a href="index.html">خانه</a> / پرداخت سفارش</span>
+        <h1 class="h1">پرداخت <span class="text-gradient">امن سفارش</span></h1>
+        <p class="lead">مبلغ سفارش به‌صورت امانی نزد غرفه‌آرا نگه‌داری می‌شود و پس از تحویل رضایت‌بخش، تسویه انجام می‌گردد.</p>
+      </div>
+    </section>
+
+    <section class="section-sm" style="padding-top:0">
+      <div class="container checkout-layout">
+        <!-- ستون اصلی: درگاه و کارت -->
+        <div class="wizard-main" id="payArea">
+          <div class="pane-title"><span class="pt-ico" data-ico-card></span><div><h3>انتخاب درگاه پرداخت</h3><span>نسخه نمایشی — هیچ تراکنش واقعی انجام نمی‌شود</span></div></div>
+          <div class="gateway-list" id="gatewayList">
+            <div class="gateway selected" data-gw="زرین‌پال">
+              <span class="g-logo" style="background:rgba(251,191,36,.14);color:var(--amber)">Z</span>
+              <div><b>درگاه زرین‌پال</b><span>سریع‌ترین روش — کارت‌های شتاب</span></div>
+              <span class="g-check"><span data-ico-check></span></span>
+            </div>
+            <div class="gateway" data-gw="آیدی‌پی">
+              <span class="g-logo" style="background:rgba(34,211,238,.12);color:var(--cyan)">ID</span>
+              <div><b>درگاه آیدی‌پی</b><span>پرداخت با تمام کارت‌های عضو شتاب</span></div>
+              <span class="g-check"><span data-ico-check></span></span>
+            </div>
+            <div class="gateway" data-gw="بانک ملت">
+              <span class="g-logo" style="background:rgba(251,113,133,.12);color:var(--rose)">م</span>
+              <div><b>درگاه مستقیم بانک ملت</b><span>اتصال مستقیم به درگاه بانکی</span></div>
+              <span class="g-check"><span data-ico-check></span></span>
+            </div>
+          </div>
+
+          <div class="pane-title mt-2"><span class="pt-ico" data-ico-card2></span><div><h3>اطلاعات کارت بانکی</h3><span>در دمو می‌توانید از کارت آزمایشی ۶۲۱۹-۸۶۱۰-۱۲۳۴-۵۶۷۸ استفاده کنید</span></div></div>
+          <div class="card-visual">
+            <div class="chip-emv"></div>
+            <div class="c-num" id="cvNum">---- ---- ---- ----</div>
+            <div class="c-row">
+              <div>نام دارنده<b>کاربر غرفه‌آرا</b></div>
+              <div>انقضا<b id="cvExp">--/--</b></div>
+              <div>CVV2<b id="cvCvv">---</b></div>
+            </div>
+          </div>
+          <form id="payForm" novalidate>
+            <div class="field">
+              <label>شماره کارت ۱۶ رقمی <i class="req">*</i></label>
+              <input class="input" id="cardNum" dir="ltr" style="text-align:center;letter-spacing:3px;font-weight:700" placeholder="6219 8610 1234 5678" inputmode="numeric" maxlength="19" required>
+              <span class="err-msg">شماره کارت معتبر ۱۶ رقمی وارد کنید</span>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>CVV2 <i class="req">*</i></label>
+                <input class="input" id="cardCvv" dir="ltr" style="text-align:center" placeholder="۱۲۳" inputmode="numeric" maxlength="4" required>
+                <span class="err-msg">CVV2 را وارد کنید</span>
+              </div>
+              <div class="field">
+                <label>تاریخ انقضا (ماه/سال) <i class="req">*</i></label>
+                <input class="input" id="cardExp" dir="ltr" style="text-align:center" placeholder="08/07" maxlength="5" required>
+                <span class="err-msg">قالب صحیح: 08/07</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>رمز پویا (OTP) <i class="req">*</i></label>
+              <div class="flex" style="gap:10px">
+                <input class="input" id="cardOtp" dir="ltr" style="text-align:center;flex:1" placeholder="------" inputmode="numeric" maxlength="6" required>
+                <button class="btn btn-ghost" type="button" id="sendOtp">ارسال رمز پویا</button>
+              </div>
+              <span class="err-msg">رمز پویا را وارد کنید (در دمو: ۱۲۳۴۵۶)</span>
+            </div>
+            <button class="btn btn-amber btn-block btn-lg mt-2" id="payBtn" type="submit">پرداخت سفارش</button>
+            <p class="muted small center mt-2">با پرداخت، <a href="#" class="text-gradient" style="font-weight:700">شرایط بازگشت وجه و ضمانت تحویل</a> را می‌پذیرید.</p>
+          </form>
+        </div>
+
+        <!-- ستون کنار: خلاصه سفارش -->
+        <aside class="wiz-summary" id="paySummary">
+          <h3 class="h3" style="font-size:1.05rem;margin-bottom:6px">خلاصه سفارش</h3>
+          <p class="small muted" style="margin-bottom:12px">مشخصات سفارشی که در حال پرداخت آن هستید.</p>
+          <div id="summaryRows"></div>
+          <div class="total">
+            <span>مبلغ قابل پرداخت</span>
+            <b id="payTotal">—</b>
+          </div>
+          <ul class="check-list" style="margin-top:16px">
+            <li><span data-ico-check></span> اتصال امن SSL و رمزنگاری کامل</li>
+            <li><span data-ico-check></span> صدور فاوری و کد پیگیری بلافاصله</li>
+            <li><span data-ico-check></span> پیامک اطلاع‌رسانی پس از پرداخت</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- رسید موفقیت -->
+      <div class="container" id="successArea" style="display:none">
+        <div class="receipt pay-success-anim" style="max-width:560px;margin:0 auto">
+          <span class="r-ico" data-ico-success></span>
+          <h2 class="h2" style="font-size:1.4rem">پرداخت با موفقیت انجام شد</h2>
+          <p class="muted" id="successMsg">سفارش شما ثبت شد و وارد صف اجرا گردید. رسید و کد پیگیری در کارتابل شما ذخیره شد و پیامک اطلاع‌رسانی ارسال گردید.</p>
+          <div class="r-code">کد پیگیری پرداخت: <b id="traceCode">—</b></div>
+          <div class="r-code">کد سفارش: <b id="orderCode">—</b></div>
+          <div class="r-code">مبلغ پرداخت‌شده: <b id="paidAmount">—</b></div>
+          <div class="flex mt-2" style="justify-content:center;flex-wrap:wrap">
+            <a class="btn btn-primary" href="dashboard.html">مشاهده در کارتابل</a>
+            <a class="btn btn-ghost" href="index.html">بازگشت به خانه</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>تماس با ساراتی | SARATI</title>
+  <meta name="description" content="فرم تماس، خبرنامه و آدرس بوتیک مرکزی ساراتی."/>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+  <div class="gold-line" id="gold-line"></div>
+  <div class="loader" id="loader"><div class="loader-inner"><span class="loader-brand">SARATI</span><div class="loader-bar"><span></span></div></div></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="لوگوی ساراتی"/><span class="brand">SARATI</span></a>
+      <nav class="nav-desktop" aria-label="منوی اصلی">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="collections.html">کالکشن‌ها</a>
+        <a href="products.html">محصولات</a>
+        <a href="about.html">درباره ما</a>
+        <a class="is-active" href="contact.html">تماس با ما</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="search-open" type="button" aria-label="جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg></button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav"><a href="index.html">صفحه اصلی</a><a href="collections.html">کالکشن‌ها</a><a href="products.html">محصولات</a><a href="about.html">درباره ما</a><a href="contact.html">تماس</a></nav>
+  <div class="search-panel" id="search-panel"><div class="search-box"><input id="search-input" type="search" placeholder="جستجو..."/><div class="search-results" id="search-results"></div></div></div>
+
+  <main>
+    <section class="section">
+      <div class="container contact-wrap">
+        <div class="reveal">
+          <span class="caps muted">ارتباط</span>
+          <h1 style="font-size:36px;margin:8px 0 12px">با ساراتی در تماس باشید</h1>
+          <p class="muted">مشاوره اختصاصی، سفارش ویژه یا رزرو بازدید از بوتیک.</p>
+          <form data-contact>
+            <div class="field"><input id="name" type="text" required placeholder=" "/><label for="name">نام و نام خانوادگی</label></div>
+            <div class="field"><input id="email" type="email" required placeholder=" "/><label for="email">ایمیل</label></div>
+            <div class="field"><input id="phone" type="tel" placeholder=" "/><label for="phone">شماره تماس</label></div>
+            <div class="field"><textarea id="message" rows="4" required placeholder=" "></textarea><label for="message">پیام شما</label></div>
+            <button class="btn btn-dark" type="submit">ارسال پیام</button>
+          </form>
+        </div>
+        <div class="map reveal delay-1" style="background-image:url('assets/images/map.webp')">
+          <div class="map-card">
+            <h3>بوتیک مرکزی ساراتی</h3>
+            <ul>
+              <li>تهران، خیابان فرشته، مجتمع سام سنتر، طبقه اول، واحد ۱۲</li>
+              <li dir="ltr">+98 21 2233 4455</li>
+              <li>شنبه تا پنجشنبه: ۱۰ صبح تا ۱۰ شب</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h5 class="caps">خبرنامه</h5>
+        <form data-newsletter><div class="news"><input type="email" required placeholder="ایمیل"/><button class="icon-btn" type="submit" aria-label="ارسال">←</button></div></form>
+      </div>
+    </div>
+    <div class="container copy">© ۲۰۲۶ ساراتی</div>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

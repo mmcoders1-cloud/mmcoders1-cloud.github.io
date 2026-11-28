@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سفارش ترسیم نقشه اجرایی | غرفه‌آرا</title>
+  <meta name="description" content="از میان طرح‌هایی که قبلاً در غرفه‌آرا سفارش داده‌اید، طرح موردنظر را انتخاب کنید و ترسیم نقشه اجرایی را ثبت نمایید.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero" style="padding-bottom:34px">
+      <div class="container">
+        <span class="crumbs"><a href="index.html">خانه</a> / <a href="services.html#map">خدمات</a> / سفارش نقشه اجرایی</span>
+        <h1 class="h1">سفارش ترسیم <span class="text-gradient">نقشه اجرایی</span></h1>
+        <p class="lead">فقط طرح‌هایی که قبلاً در غرفه‌آرا طراحی شده‌اند قابل انتخاب هستند؛ چون لایه‌های فایل اصلی نزد ماست و نقشه دقیق‌تر و سریع‌تر آماده می‌شود.</p>
+      </div>
+    </section>
+
+    <section class="section-sm" style="padding-top:0">
+      <div class="container wizard">
+        <div class="wizard-main">
+          <div class="pane-title"><span class="pt-ico" data-ico-ruler></span><div><h3>طرح خود را انتخاب کنید</h3><span>از میان سفارش‌های طراحی کارتابل شما</span></div></div>
+          <div id="mapOrders"><div class="loading-box"><div class="spinner"></div><p>در حال بارگذاری طرح‌های شما…</p></div></div>
+
+          <div class="mt-3">
+            <div class="pane-title"><span class="pt-ico" data-ico-layers></span><div><h3>سطح جزئیات نقشه</h3><span>هرچه کامل‌تر، آماده‌تر برای ساخت</span></div></div>
+            <div class="chip-checks" id="mapLevel">
+              <label class="chip-check"><input type="radio" name="lvl" value="base" checked><span>پلان و نماها — پایه</span></label>
+              <label class="chip-check"><input type="radio" name="lvl" value="full"><span>پایه + دیتیل فلزی‌کاری و برق (پیشنهادی)</span></label>
+            </div>
+            <p class="muted small mt-2">نسخه کامل شامل دیتیل اتصالات، لیست متریال (BOM) و نقشه برق است و مطابق استاندارد تأیید دبیرخانه نمایشگاه ترسیم می‌شود.</p>
+          </div>
+        </div>
+
+        <aside class="wiz-summary">
+          <h3 class="h3" style="font-size:1.05rem;margin-bottom:6px">خلاصه سفارش نقشه</h3>
+          <p class="small muted" style="margin-bottom:12px">قیمت بر اساس متراژ طرح انتخابی محاسبه می‌شود.</p>
+          <div class="sum-row"><span>نوع سفارش</span><b>ترسیم نقشه اجرایی</b></div>
+          <div class="sum-row"><span>طرح انتخابی</span><b id="msOrder">—</b></div>
+          <div class="sum-row"><span>متراژ طرح</span><b id="msArea">—</b></div>
+          <div class="sum-row"><span>نرخ هر متر مربع</span><b id="msPer">—</b></div>
+          <div class="sum-row"><span>سطح جزئیات</span><b id="msLevel">پایه</b></div>
+          <div class="total">
+            <span>مبلغ قابل پرداخت</span>
+            <b id="msTotal">—</b>
+          </div>
+          <ul class="check-list" style="margin-top:16px">
+            <li><span data-ico-check></span> تحویل فایل‌های DWG + PDF</li>
+            <li><span data-ico-check></span> پشتیبانی تا تأیید دبیرخانه سالن</li>
+            <li><span data-ico-check></span> اطلاع‌رسانی پیامکی آماده‌شدن</li>
+          </ul>
+          <button class="btn btn-amber btn-block btn-lg mt-2" id="mapSubmit">ثبت سفارش و پرداخت</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/ordermap.js"></script>
+</body>
+</html>

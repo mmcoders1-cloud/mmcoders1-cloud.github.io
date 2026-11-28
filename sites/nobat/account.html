@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نوبت‌های من - نوبـت</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+</head>
+<body data-page="account">
+<div id="site-header"></div>
+<main>
+<div class="page-hero">
+    <div class="container">
+        <div class="breadcrumb"><a href="index.html">خانه</a><span class="sep">/</span><span>نوبت‌های من</span></div>
+        <h1>سلام <span id="account-name"></span> 👋</h1>
+        <p class="text-muted">نوبت‌های رزرو شده شما را اینجا ببینید</p>
+    </div>
+</div>
+<section class="section-sm">
+    <div class="container">
+        <div class="grid grid-3 mb-6">
+            <div class="stat-card"><div class="icon" style="background:var(--grad-primary)"></div><div><div class="num" id="stat-total">۰</div><div class="label">کل رزروها</div></div></div>
+            <div class="stat-card"><div class="icon" style="background:linear-gradient(135deg,#10B981,#34D399)"></div><div><div class="num" id="stat-up">۰</div><div class="label">نوبت‌های پیش رو</div></div></div>
+            <div class="stat-card"><div class="icon" style="background:linear-gradient(135deg,#F59E0B,#FBBF24)"></div><div><div class="num" id="stat-done">۰</div><div class="label">تکمیل شده</div></div></div>
+        </div>
+        <div id="account-list"></div>
+    </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/chrome.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

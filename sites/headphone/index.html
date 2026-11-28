@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>آواز | هدفون بی‌سیم Aero Pro — صدای واقعی، در هر لحظه</title>
+<meta name="description" content="هدفون بی‌سیم آواز Aero Pro با حذف نویز فعال، باتری ۴۰ ساعته و صدای فراگیر. خرید با گارانتی ۲ ساله و ارسال رایگان." />
+<meta name="theme-color" content="#4f46e5" />
+<link rel="preload" as="image" href="assets/images/hero-product.webp" />
+<style>
+@font-face{font-family:Vazirmatn;src:url("assets/fonts/Vazirmatn-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("assets/fonts/Vazirmatn-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("assets/fonts/Vazirmatn-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("assets/fonts/Vazirmatn-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+/* ===== Reset & Base ===== */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --brand:#4f46e5; --brand2:#7c3aed; --brand3:#db2777;
+  --ink:#0f172a; --slate:#64748b; --line:#e2e8f0;
+  --bg:#ffffff; --soft:#f8fafc; --sand:#f1f5f9;
+  --green:#10b981; --amber:#f59e0b; --rose:#ef4444;
+  --radius:20px;
+  --shadow:0 18px 40px -24px rgba(49,46,129,.5);
+  --maxw:1200px;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:'Vazirmatn',Tahoma,'Segoe UI',system-ui,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.7;
+  overflow-x:clip; direction:rtl;
+}
+img{display:block;max-width:100%;height:auto}
+svg{display:block;flex-shrink:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+ul,ol{list-style:none}
+::selection{background:#c7d2fe;color:#1e1b4b}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:#f1f5f9}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:9px;border:3px solid #f1f5f9}
+::-webkit-scrollbar-thumb:hover{background:#94a3b8}
+
+.container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.center{text-align:center}
+.muted{color:var(--slate)}
+.eyebrow{color:var(--brand);font-weight:700;font-size:.92rem}
+.grad-text{background:linear-gradient(100deg,var(--brand),var(--brand2) 55%,var(--brand3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.b{font-weight:700}
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:.95rem;padding:13px 24px;border-radius:14px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;line-height:1}
+.btn svg{width:20px;height:20px}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 14px 26px -12px rgba(79,70,229,.7)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 30px -12px rgba(79,70,229,.8)}
+.btn-outline{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-outline:hover{background:var(--soft);transform:translateY(-2px)}
+.btn-dark{background:#0f172a;color:#fff}
+.btn-dark:hover{background:#1e293b;transform:translateY(-2px)}
+.btn-block{display:flex;width:100%}
+.btn-lg{padding:16px 30px;font-size:1.02rem}
+.btn-shine{position:relative;overflow:hidden}
+.btn-shine::before{content:"";position:absolute;top:0;right:-130%;width:55%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:right .6s ease}
+.btn-shine:hover::before{right:140%}
+
+/* ===== Pill / Badge ===== */
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #e0e7ff;color:#4338ca;font-weight:600;font-size:.86rem;padding:7px 15px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--brand);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.tag{background:#ffe4e6;color:#be123c;font-weight:700;font-size:.82rem;padding:4px 10px;border-radius:8px}
+.stars{color:var(--amber);letter-spacing:1px;font-size:1rem}
+
+/* ===== Announcement ===== */
+.announce{background:linear-gradient(100deg,var(--brand),var(--brand2),var(--brand3));color:#fff;font-size:.85rem}
+.announce .container{display:flex;align-items:center;justify-content:center;gap:8px;padding-top:9px;padding-bottom:9px;text-align:center;font-weight:500}
+
+/* ===== Header ===== */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:box-shadow .3s,border-color .3s}
+.header.scrolled{box-shadow:0 6px 24px -14px rgba(15,23,42,.25);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:800}
+.logo .mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 8px 18px -8px rgba(79,70,229,.6)}
+.logo .mark svg{width:24px;height:24px}
+.menu{display:none;align-items:center;gap:32px;font-weight:500;color:var(--slate)}
+.menu a{position:relative;padding:4px 0;transition:color .2s}
+.menu a:hover{color:var(--ink)}
+.menu a::after{content:"";position:absolute;right:0;bottom:-4px;height:2px;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .3s}
+.menu a:hover::after{width:100%}
+.actions{display:flex;align-items:center;gap:10px}
+.icon-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sand);color:#334155;transition:background .2s}
+.icon-btn:hover{background:#e2e8f0}
+.icon-btn svg{width:20px;height:20px}
+.icon-btn .cart-n{display:none;position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;padding:0 5px;place-items:center;font-size:11px;font-weight:700;color:#fff;background:var(--rose);border-radius:99px}
+.icon-btn{position:relative}
+.header .btn-primary{padding:11px 20px;font-size:.9rem}
+.desktop-only{display:none}
+.menu-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sand)}
+.menu-btn svg{width:24px;height:24px;color:#334155}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:11px 14px;border-radius:10px;font-weight:500;color:#334155}
+.mobile-menu a:hover{background:var(--soft)}
+.mobile-menu a.btn{display:flex;color:#fff;background:linear-gradient(120deg,var(--brand),var(--brand2));border-radius:14px;padding:13px 24px;font-weight:700;justify-content:center}
+.mobile-menu a.btn:hover{background:linear-gradient(120deg,var(--brand2),var(--brand3))}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden}
+.blob{position:absolute;inset:0;z-index:0;filter:blur(60px);opacity:.6;pointer-events:none;
+  background:radial-gradient(40% 45% at 72% 28%,#c7d2fe 0%,transparent 70%),
+             radial-gradient(38% 42% at 28% 72%,#f5d0fe 0%,transparent 70%),
+             radial-gradient(46% 46% at 55% 55%,#ddd6fe 0%,transparent 70%)}
+.hero .container{position:relative;z-index:2;padding-top:46px;padding-bottom:60px}
+.hero-grid{display:grid;gap:40px;align-items:center}
+.hero h1{font-size:2.3rem;font-weight:900;line-height:1.2;letter-spacing:-.5px;margin-top:18px}
+.hero .lead{font-size:1.06rem;color:var(--slate);line-height:2;margin-top:18px;max-width:560px}
+.price-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.price-now{font-size:2rem;font-weight:900}
+.price-old{color:#94a3b8;text-decoration:line-through;font-size:1.1rem}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.trust-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px;font-size:.9rem;color:var(--slate)}
+.trust-row .stars{font-size:1rem}
+
+/* hero visual */
+.hero-visual{position:relative;margin:0 auto;max-width:460px}
+.ring-deco{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.ring-deco div{width:90%;aspect-ratio:1;border-radius:50%;border:2px dashed #c7d2fe;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-visual .main-img{position:relative;z-index:2;width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 35px 50px rgba(79,70,229,.32));transition:opacity .3s}
+.glass{background:rgba(255,255,255,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow);border-radius:16px;padding:12px;display:flex;align-items:center;gap:12px}
+.float-a{position:absolute;top:18px;left:-6px;z-index:5;animation:floaty 5s ease-in-out infinite}
+.float-b{position:absolute;bottom:30px;right:-6px;z-index:5;animation:floaty 6s ease-in-out infinite .8s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.glass .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;flex-shrink:0}
+.glass .ico.indigo{background:#e0e7ff;color:#4338ca}
+.glass .ico.green{background:#d1fae5;color:#059669}
+.glass .ico svg{width:20px;height:20px}
+.glass p.t{font-size:.86rem;font-weight:700;line-height:1.3}
+.glass p.s{font-size:.74rem;color:var(--slate);line-height:1.3}
+
+/* ===== Marquee ===== */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft);padding:16px 0;overflow:hidden}
+.marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite;gap:40px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee .set{display:flex;align-items:center;gap:40px;padding:0 20px;flex-shrink:0;font-weight:600;color:var(--slate);font-size:.9rem}
+.marquee .set span.sep{color:#c7d2fe}
+
+/* ===== Section heads ===== */
+.section{padding:80px 0}
+.section.soft{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section.dark{background:#0f172a;color:#fff;position:relative;overflow:hidden}
+.head{max-width:680px;margin:0 auto 50px;text-align:center}
+.head h2{font-size:2rem;font-weight:900;letter-spacing:-.5px;margin-top:8px;line-height:1.3}
+.head p{color:var(--slate);margin-top:14px;line-height:2}
+.section.dark .head p{color:#cbd5e1}
+
+/* ===== Grid ===== */
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:minmax(0,1fr)}
+.g3{grid-template-columns:minmax(0,1fr)}
+.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ===== Cards ===== */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 2px 10px rgba(15,23,42,.03);transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(49,46,129,.35);border-color:#e0e7ff}
+.card .ic{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;transition:.3s}
+.card .ic svg{width:28px;height:28px}
+.card h3{font-size:1.15rem;font-weight:800;margin-top:18px}
+.card p{color:var(--slate);font-size:.92rem;line-height:2;margin-top:8px}
+.ic.indigo{background:#eef2ff;color:#4338ca}.card:hover .ic.indigo{background:var(--brand);color:#fff}
+.ic.green{background:#d1fae5;color:#059669}.card:hover .ic.green{background:var(--green);color:#fff}
+.ic.sky{background:#e0f2fe;color:#0284c7}.card:hover .ic.sky{background:#0284c7;color:#fff}
+.ic.fuchsia{background:#fae8ff;color:#c026d3}.card:hover .ic.fuchsia{background:#c026d3;color:#fff}
+
+/* ===== Variants ===== */
+.variant{display:block;text-align:center;background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:18px;transition:border-color .25s,transform .25s;position:relative}
+.variant.active{border-color:var(--brand)}
+.variant.active::after{content:"";position:absolute;inset:-2px;border-radius:var(--radius);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--brand);pointer-events:none}
+.variant .v-img{aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--soft)}
+.variant .v-img img{width:100%;height:100%;object-fit:contain;transition:transform .5s}
+.variant:hover .v-img img{transform:scale(1.06)}
+.variant p{font-weight:700;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.swatch{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.12)}
+
+/* ===== Experience ===== */
+.exp-grid{display:grid;gap:28px;align-items:center}
+.exp-photo{order:1}
+.exp-copy{order:2}
+.exp-img-wrap{position:relative;max-width:520px;margin:0 auto}
+.exp-img-wrap .glow{position:absolute;inset:-12px;background:linear-gradient(120deg,#c7d2fe,#f5d0fe);border-radius:32px;filter:blur(24px);opacity:.45}
+.exp-img-wrap img{position:relative;border-radius:24px;width:100%;object-fit:cover;aspect-ratio:4/5;max-height:560px;box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+.exp-title{font-size:1.85rem;font-weight:900;letter-spacing:-.5px;line-height:1.35;margin-top:8px}
+.exp-list{margin-top:22px;display:grid;gap:10px}
+.exp-list li{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px
+}
+.ck{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;min-width:22px;max-width:22px;max-height:22px;
+  border-radius:50%;background:#d1fae5;color:#047857;
+  flex-shrink:0;margin-top:2px;overflow:hidden;line-height:1;font-size:12px;font-weight:800
+}
+.ck::before{content:"✓";font-size:11px;line-height:1}
+.ck svg{display:none}
+
+/* ===== Specs ===== */
+.specs-grid{display:grid;gap:40px;align-items:center}
+.specs-table{margin-top:30px;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+.specs-table .row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.specs-table .row:last-child{border-bottom:none}
+.specs-table .row .k{color:#94a3b8}
+.specs-table .row .v{font-weight:600;text-align:left}
+.specs-grid img{border-radius:24px;width:100%;object-fit:cover;aspect-ratio:1;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.dark .glow-a,.dark .glow-b{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.glow-a{width:340px;height:340px;background:rgba(79,70,229,.25);top:-90px;right:-90px}
+.glow-b{width:340px;height:340px;background:rgba(219,39,119,.22);bottom:-90px;left:-90px}
+
+/* ===== Stats ===== */
+.stats .grid{gap:24px;text-align:center}
+.stat .num{font-size:2.6rem;font-weight:900}
+.stat .label{color:var(--slate);font-weight:600;margin-top:8px}
+
+/* ===== Offer ===== */
+.offer-card{position:relative;overflow:hidden;border-radius:32px;background:linear-gradient(135deg,var(--brand),var(--brand2),var(--brand3));color:#fff;box-shadow:0 40px 70px -30px rgba(79,70,229,.6)}
+.offer-card .glow{position:absolute;border-radius:50%;background:rgba(255,255,255,.1);filter:blur(40px);pointer-events:none}
+.offer-card .g1{width:280px;height:280px;top:-80px;left:-80px}
+.offer-card .g2{width:280px;height:280px;bottom:-90px;right:-40px}
+.offer-inner{position:relative;padding:40px;display:grid;gap:32px;align-items:center}
+.offer-box{background:#fff;color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 24px 40px -20px rgba(0,0,0,.4)}
+.offer-box .o-price{font-size:2rem;font-weight:900}
+.offer-box ul{margin-top:18px;display:grid;gap:10px;color:var(--slate);font-size:.9rem}
+.offer-box li{display:flex;align-items:center;gap:8px}
+.countdown{display:flex;gap:10px;margin-top:24px}
+.cd-box{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:12px;padding:9px 12px;text-align:center;min-width:58px}
+.cd-box .n{font-size:1.5rem;font-weight:900;line-height:1.2}
+.cd-box .l{font-size:.7rem;opacity:.85}
+
+/* ===== Reviews ===== */
+figure.rev{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+.rev blockquote{color:#334155;line-height:2;font-size:.95rem}
+.rev figcaption{display:flex;align-items:center;gap:12px;margin-top:22px}
+.rev figcaption img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.rev figcaption .nm{font-weight:700;font-size:.9rem}
+.rev figcaption .sub{font-size:.78rem;color:#94a3b8}
+
+/* ===== FAQ ===== */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.faq-q{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;font-weight:700;text-align:right}
+.faq-q .ic{width:20px;height:20px;color:var(--brand);transition:transform .3s;flex-shrink:0}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-body p{padding:0 20px 18px;color:var(--slate);line-height:2}
+
+/* ===== CTA ===== */
+.cta-card{position:relative;overflow:hidden;border-radius:32px;background:#0f172a;color:#fff;padding:60px 30px;text-align:center}
+.cta-card .grad{position:absolute;inset:0;opacity:.32;background:linear-gradient(120deg,var(--brand),transparent,var(--brand3))}
+.cta-card .inner{position:relative}
+
+/* ===== Footer ===== */
+.footer{background:#020617;color:#94a3b8;padding-top:60px;padding-bottom:30px}
+.footer .grid{gap:36px}
+.f-brand{display:flex;align-items:center;gap:10px}
+.f-brand .mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+.f-about{margin-top:16px;font-size:.88rem;max-width:340px;line-height:2}
+.socials{display:flex;gap:10px;margin-top:18px}
+.socials a{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);transition:background .2s}
+.socials a:hover{background:var(--brand)}
+.socials svg{width:16px;height:16px;color:#fff}
+.f-cols{grid-template-columns:1fr}
+.footer h4{color:#fff;font-weight:800;margin-bottom:16px}
+.footer ul li{margin-bottom:11px;font-size:.88rem}
+.footer ul li a:hover{color:#fff}
+.trust-badges{display:flex;flex-wrap:wrap;gap:10px}
+.trust-badges div{display:grid;place-items:center;text-align:center;font-size:.62rem;color:#94a3b8;width:80px;height:80px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:6px;line-height:1.3}
+.f-bottom{margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.78rem}
+
+/* ===== Floating UI ===== */
+.to-top{position:fixed;bottom:22px;left:22px;z-index:40;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;box-shadow:0 12px 24px -8px rgba(79,70,229,.6);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:#4338ca}
+.to-top svg{width:20px;height:20px}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast .box{display:flex;align-items:center;gap:10px;background:#0f172a;color:#fff;padding:12px 20px;border-radius:14px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);font-size:.9rem;font-weight:500}
+.toast .ok{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--green)}
+.toast .ok svg{width:14px;height:14px}
+
+/* ===== Cart Drawer ===== */
+.overlay{position:fixed;inset:0;z-index:70;display:none}
+.overlay.open{display:block}
+.overlay .bg{position:absolute;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(3px)}
+.drawer{position:absolute;top:0;left:0;height:100%;width:88%;max-width:380px;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);display:flex;flex-direction:column}
+.drawer-h{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid var(--line)}
+.drawer-h h3{font-size:1.15rem;font-weight:800}
+.drawer-h .close{display:grid;place-items:center;width:36px;height:36px;border-radius:10px}
+.drawer-h .close:hover{background:var(--soft)}
+.drawer-h .close svg{width:20px;height:20px}
+.drawer-body{flex:1;overflow:auto;padding:20px}
+.cart-row{display:flex;gap:12px;align-items:center}
+.cart-row img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--soft)}
+.qty{display:flex;align-items:center;gap:10px;margin-top:10px}
+.qty button{width:28px;height:28px;border-radius:8px;background:var(--sand);font-weight:800;font-size:1rem}
+.qty button:hover{background:#e2e8f0}
+.qty span{width:24px;text-align:center;font-weight:800}
+.drawer-f{padding:20px;border-top:1px solid var(--line)}
+.drawer-f .total{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.drawer-f .total .t{font-weight:800;font-size:1.15rem}
+
+/* ===== Reveal animation ===== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+/* ===== Responsive ===== */
+@media(min-width:768px){
+  .hero h1{font-size:3.4rem}
+  .menu{display:flex}
+  .desktop-only{display:inline-flex}
+  .menu-btn{display:none}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+  .exp-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px}
+  .exp-copy{order:1}
+  .exp-photo{order:2}
+  .head h2{font-size:2.4rem}
+  .offer-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:48px}
+  .stats .grid{gap:24px}
+  .f-cols{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr)}
+}
+@media(min-width:1024px){
+  .hero .container{padding-top:76px;padding-bottom:90px}
+  .section{padding:110px 0}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .exp-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px}
+  .exp-copy{order:1}
+  .exp-photo{order:2}
+  .exp-title{font-size:2.15rem}
+  .specs-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero h1{font-size:3.8rem}
+}
+@media(max-width:480px){
+  .hero h1{font-size:2rem}
+  .price-now{font-size:1.7rem}
+  .float-a,.float-b{display:none}
+  .hero .lead{font-size:1rem}
+}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<!-- Announcement -->
+<div class="announce">
+  <div class="container">
+    <span>🔥</span>
+    <span>تخفیف ویژه: ۱۷٪ روی <b>Aero Pro</b> + ارسال رایگان به سراسر کشور — فقط تا پایان هفته</span>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="nav">
+      <a href="#" class="logo">
+        <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-7 3 14 3-9 2 4h6"/></svg></span>
+        <span>آواز</span>
+      </a>
+      <nav class="menu">
+        <a href="#features">مزایا</a>
+        <a href="#variants">محصول</a>
+        <a href="#specs">مشخصات</a>
+        <a href="#reviews">نظرات</a>
+        <a href="#faq">سوالات</a>
+      </nav>
+      <div class="actions">
+        <button class="icon-btn" onclick="openCart()" aria-label="سبد خرید">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="cart-n" id="cartCount">۰</span>
+        </button>
+        <a href="#offer" class="btn btn-primary btn-shine desktop-only">خرید محصول</a>
+        <button class="menu-btn" id="menuBtn" aria-label="منو">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="container" style="padding:14px 20px">
+      <a href="#features" class="mob">مزایا</a>
+      <a href="#variants" class="mob">محصول</a>
+      <a href="#specs" class="mob">مشخصات</a>
+      <a href="#reviews" class="mob">نظرات</a>
+      <a href="#faq" class="mob">سوالات متداول</a>
+      <a href="#offer" class="btn btn-primary btn-block mob" style="margin-top:8px">خرید محصول</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="blob"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="reveal">
+        <span class="pill"><span class="dot"></span> نسل جدید صدا</span>
+        <h1>صدای واقعی،<br><span class="grad-text">در هر لحظه</span></h1>
+        <p class="lead">هدفون بی‌سیم <b class="b">آواز Aero Pro</b> با فناوری حذف نویز فعال، باتری ۴۰ ساعته و صدای فراگیر سه‌بعدی، تجربه‌ای فراتر از انتظار برایت رقم می‌زند.</p>
+        <div class="price-row">
+          <span class="price-now" id="heroPrice">۲٬۸۹۰٬۰۰۰</span>
+          <span class="muted" style="font-size:1.05rem">تومان</span>
+          <span class="price-old">۳٬۴۹۰٬۰۰۰</span>
+          <span class="tag">۱۷٪ تخفیف</span>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-primary btn-lg btn-shine" onclick="addToCart()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+            افزودن به سبد خرید
+          </button>
+          <a href="#variants" class="btn btn-outline btn-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--brand)"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            مشاهده دمو
+          </a>
+        </div>
+        <div class="trust-row">
+          <span class="stars">★★★★★</span>
+          <span><b>۴.۹</b> از ۵ — ۲٬۵۰۰+ مشتری راضی</span>
+        </div>
+      </div>
+
+      <div class="reveal d2">
+        <div class="hero-visual">
+          <div class="ring-deco"><div></div></div>
+          <img id="heroImg" class="main-img" src="assets/images/hero-product.webp" alt="هدفون بی‌سیم آواز Aero Pro" width="1600" height="1600" />
+          <div class="glass float-a">
+            <span class="ico indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <div><p class="t">حذف نویز فعال</p><p class="s">صدای محیط خاموش</p></div>
+          </div>
+          <div class="glass float-b">
+            <span class="ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><rect x="4" y="9" width="9" height="6" rx="1" fill="currentColor" stroke="none"/></svg></span>
+            <div><p class="t">۴۰ ساعت پخش</p><p class="s" style="color:#059669;font-weight:700">۱۰۰٪ شارژ</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<section class="marquee">
+  <div class="marquee-track" id="marquee"></div>
+</section>
+
+<!-- Features -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">چرا Aero Pro؟</span>
+      <h2>مزایایی که متفاوت می‌کند</h2>
+      <p>هر جزئیات برای یک تجربه شنیداری بی‌نقص طراحی شده؛ از حذف نویز هوشمند تا باتری ماندگار.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal d1"><span class="ic indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>حذف نویز فعال</h3><p>صدای محیط را هوشمندانه فیلتر کن و فقط در دنیای موسیقی خودت غرق شو.</p></div>
+      <div class="card reveal d2"><span class="ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></span><h3>باتری ۴۰ ساعته</h3><p>با یک بار شارژ کامل، تا دو روز پخش بی‌وقفه داشته باش. شارژ سریع: ۱۰ دقیقه = ۵ ساعت.</p></div>
+      <div class="card reveal d3"><span class="ic sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span><h3>بلوتوث ۵.۳</h3><p>اتصال پایدار، سریع و کم‌مصرف با امکان اتصال هم‌زمان به دو دستگاه.</p></div>
+      <div class="card reveal d4"><span class="ic fuchsia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 18 0"/><path d="M6 12a6 6 0 0 1 12 0"/><circle cx="12" cy="12" r="2"/></svg></span><h3>صدای فراگیر</h3><p>حس حضور در استودیو با صدای سه‌بعدی غنی و درایور ۴۰ میلی‌متری.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Variants -->
+<section class="section soft" id="variants">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">رنگ‌بندی</span>
+      <h2>در سه رنگ شیک</h2>
+      <p>روی هر رنگ بزن تا مدل آن را ببینی. هر سه رنگ با همان کیفیت و گارانتی.</p>
+    </div>
+    <div class="grid g3" style="max-width:900px;margin:0 auto">
+      <button class="variant active reveal d1" data-variant="white">
+        <div class="v-img"><img src="assets/images/hero-product.webp" alt="رنگ سفید" /></div>
+        <p>سفید برفی <span class="swatch" style="background:#e5e7eb"></span></p>
+      </button>
+      <button class="variant reveal d2" data-variant="black">
+        <div class="v-img"><img src="assets/images/variant-black.webp" alt="رنگ مشکی" /></div>
+        <p>مشکی مات <span class="swatch" style="background:#0f172a"></span></p>
+      </button>
+      <button class="variant reveal d3" data-variant="blue">
+        <div class="v-img"><img src="assets/images/variant-blue.webp" alt="رنگ آبی" /></div>
+        <p>آبی یخی <span class="swatch" style="background:#7dd3fc"></span></p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="section">
+  <div class="container">
+    <div class="exp-grid">
+      <div class="exp-copy reveal">
+        <span class="eyebrow">تجربه</span>
+        <h2 class="exp-title">موسیقی را نه فقط بشنو،<br><span class="grad-text">که حس کن</span></h2>
+        <p class="muted" style="margin-top:16px;line-height:2">از طراحی ارگونومیک تا گوش‌ی‌های پروتئینی، همه‌چیز برای راحتی طولانی‌مدت طراحی شده است.</p>
+        <ul class="exp-list">
+          <li><span class="ck" aria-hidden="true"></span><span><b>درایور ۴۰ میلی‌متری</b> برای بیس عمیق و جزئیات شفاف</span></li>
+          <li><span class="ck" aria-hidden="true"></span><span><b>گوش‌ی پروتئینی</b> نرم برای استفاده چندساعته بدون خستگی</span></li>
+          <li><span class="ck" aria-hidden="true"></span><span><b>وزن سبک ۲۳۰ گرمی</b> و طراحی تاشوی همراه</span></li>
+          <li><span class="ck" aria-hidden="true"></span><span><b>مقاومت IPX4</b> در برابر تعریق و رطوبت</span></li>
+        </ul>
+        <a href="#offer" class="btn btn-dark btn-lg btn-shine" style="margin-top:26px">همین حالا سفارش بده</a>
+      </div>
+      <div class="exp-photo reveal d2">
+        <div class="exp-img-wrap">
+          <div class="glow"></div>
+          <img src="assets/images/experience.webp" alt="تجربه موسیقی با هدفون آواز" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Specs -->
+<section class="section dark" id="specs">
+  <div class="glow-a"></div><div class="glow-b"></div>
+  <div class="container" style="position:relative">
+    <div class="specs-grid">
+      <div class="reveal">
+        <img src="assets/images/detail.webp" alt="جزئیات هدفون آواز Aero Pro" />
+      </div>
+      <div class="reveal d2">
+        <span class="eyebrow" style="color:#a5b4fc">مشخصات فنی</span>
+        <h2 style="font-size:2rem;font-weight:900;margin-top:8px">جزئیات فنی کامل</h2>
+        <p style="color:#cbd5e1;margin-top:14px;line-height:2">همه آنچه باید بدانی، شفاف و دقیق.</p>
+        <div class="specs-table">
+          <div class="row"><span class="k">نوع</span><span class="v">روی‌گوشی (Over-Ear)</span></div>
+          <div class="row"><span class="k">درایور</span><span class="v">۴۰ میلی‌متری دینامیک</span></div>
+          <div class="row"><span class="k">ماندگاری باتری</span><span class="v">تا ۴۰ ساعت</span></div>
+          <div class="row"><span class="k">شارژ سریع</span><span class="v">۱۰ دقیقه = ۵ ساعت</span></div>
+          <div class="row"><span class="k">اتصال</span><span class="v">بلوتوث ۵.۳ — AAC/SBC</span></div>
+          <div class="row"><span class="k">وزن</span><span class="v">۲۳۰ گرم</span></div>
+          <div class="row"><span class="k">مقاومت</span><span class="v">IPX4</span></div>
+          <div class="row"><span class="k">گارانتی</span><span class="v" style="color:#34d399">۲۴ ماه</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="section stats">
+  <div class="container">
+    <div class="grid g4">
+      <div class="stat reveal d1"><div class="num grad-text">۱۰٬۰۰۰+</div><div class="label">فروش موفق</div></div>
+      <div class="stat reveal d2"><div class="num grad-text">۴.۹</div><div class="label">امتیاز مشتریان</div></div>
+      <div class="stat reveal d3"><div class="num grad-text">۲٬۵۰۰+</div><div class="label">نظر مثبت</div></div>
+      <div class="stat reveal d4"><div class="num grad-text">۴۰h</div><div class="label">پخش بی‌وقفه</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Offer -->
+<section class="section soft" id="offer">
+  <div class="container" style="max-width:960px">
+    <div class="offer-card reveal">
+      <div class="glow g1"></div><div class="glow g2"></div>
+      <div class="offer-inner">
+        <div>
+          <span class="pill" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.25)">⚡ پیشنهاد ویژه پایان هفته</span>
+          <h2 style="font-size:1.9rem;font-weight:900;line-height:1.4;margin-top:16px">همین امروز با ۱۷٪ تخفیف بخر</h2>
+          <p style="color:rgba(255,255,255,.88);line-height:2;margin-top:12px">به‌علاوه ارسال رایگان و ۷ روز ضمانت بازگشت وجه. فرصت محدود است!</p>
+          <div class="countdown">
+            <div class="cd-box"><div class="n" id="cd-d">--</div><div class="l">روز</div></div>
+            <div class="cd-box"><div class="n" id="cd-h">--</div><div class="l">ساعت</div></div>
+            <div class="cd-box"><div class="n" id="cd-m">--</div><div class="l">دقیقه</div></div>
+            <div class="cd-box"><div class="n" id="cd-s">--</div><div class="l">ثانیه</div></div>
+          </div>
+        </div>
+        <div class="offer-box">
+          <div style="display:flex;align-items:flex-end;gap:8px"><span class="o-price">۲٬۸۹۰٬۰۰۰</span><span class="muted" style="margin-bottom:4px">تومان</span></div>
+          <div style="margin-top:4px;display:flex;align-items:center;gap:8px;font-size:.86rem"><span style="color:#94a3b8;text-decoration:line-through">۳٬۴۹۰٬۰۰۰</span><span class="tag">۱۷٪ تخفیف</span></div>
+          <ul>
+            <li><span class="ck" aria-hidden="true"></span> ارسال رایگان</li>
+            <li><span class="ck" aria-hidden="true"></span> ۷ روز ضمانت بازگشت</li>
+            <li><span class="ck" aria-hidden="true"></span> گارانتی ۲۴ ماهه</li>
+          </ul>
+          <button class="btn btn-primary btn-block btn-shine" style="margin-top:20px" onclick="addToCart()">افزودن به سبد خرید</button>
+          <p style="margin-top:12px;text-align:center;font-size:.78rem;color:#94a3b8">🔥 فقط ۱۲ عدد با این قیمت باقی مانده</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">نظرات مشتریان</span>
+      <h2>آنچه دیگران می‌گویند</h2>
+      <div style="margin-top:14px;color:var(--slate)"><span class="stars">★★★★★</span> &nbsp;<b>۴.۹</b> از ۵ — بر اساس ۲٬۵۰۰+ نظر</div>
+    </div>
+    <div class="grid g3">
+      <figure class="rev reveal d1">
+        <div class="stars" style="margin-bottom:14px">★★★★★</div>
+        <blockquote>«کیفیت صداش فوق‌العاده‌ست و حذف نویزش واقعاً کار می‌کنه. تو مترو فقط موسیقی رو می‌شنوم!»</blockquote>
+        <figcaption><img src="assets/images/avatar-1.webp" alt="امیر رضایی" /><div><div class="nm">امیر رضایی</div><div class="sub">خرید تأییدشده</div></div></figcaption>
+      </figure>
+      <figure class="rev reveal d2">
+        <div class="stars" style="margin-bottom:14px">★★★★★</div>
+        <blockquote>«باتری‌اش عالیه، تقریباً دو روز شارژ نکردم. صدای بیسش هم خیلی قوی و تمیزه.»</blockquote>
+        <figcaption><img src="assets/images/avatar-2.webp" alt="نگار محمدی" /><div><div class="nm">نگار محمدی</div><div class="sub">خرید تأییدشده</div></div></figcaption>
+      </figure>
+      <figure class="rev reveal d3">
+        <div class="stars" style="margin-bottom:14px">★★★★★</div>
+        <blockquote>«طرحش خوش‌دست و سبکه و کاملاً ارزشش رو داره. ارسال هم سریع رسید. ممنون از آواز.»</blockquote>
+        <figcaption><img src="assets/images/avatar-3.webp" alt="سینا احمدی" /><div><div class="nm">سینا احمدی</div><div class="sub">خرید تأییدشده</div></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section soft" id="faq">
+  <div class="container" style="max-width:760px">
+    <div class="head reveal">
+      <span class="eyebrow">سوالات متداول</span>
+      <h2>پاسخ پرسش‌های شما</h2>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="faq-item reveal"><button class="faq-q"><span>آیا محصول گارانتی دارد؟</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-body"><p>بله، هر هدفون Aero Pro دارای ۲۴ ماه گارانتی اصالت و سلامت کالا است.</p></div></div>
+      <div class="faq-item reveal d1"><button class="faq-q"><span>ارسال چقدر طول می‌کشد؟</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-body"><p>در تهران همان روز ارسال می‌شود و در سایر شهرها بین ۱ تا ۳ روز کاری به دستتان می‌رسد.</p></div></div>
+      <div class="faq-item reveal d2"><button class="faq-q"><span>آیا امکان بازگشت کالا وجود دارد؟</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-body"><p>بله، تا ۷ روز پس از دریافت می‌توانید در صورت عدم رضایت، کالا را بازگردانید و مبلغ را دریافت کنید.</p></div></div>
+      <div class="faq-item reveal d3"><button class="faq-q"><span>با چه دستگاه‌هایی سازگار است؟</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-body"><p>با تمام دستگاه‌های دارای بلوتوث شامل گوشی اندروید، آیفون، لپ‌تاپ و تبلت سازگار است.</p></div></div>
+      <div class="faq-item reveal d4"><button class="faq-q"><span>آیا می‌توانم اقساطی خرید کنم؟</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-body"><p>بله، خرید اقساطی تا ۱۲ ماه بدون پیش‌پرداخت از طریق درگاه بانکی فراهم است.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="section">
+  <div class="container" style="max-width:920px">
+    <div class="cta-card reveal">
+      <div class="grad"></div>
+      <div class="inner">
+        <h2 style="font-size:2rem;font-weight:900">آماده‌ای صدای واقعی را تجربه کنی؟</h2>
+        <p style="color:#cbd5e1;margin:16px auto 0;max-width:560px;line-height:2">همین حالا سفارش بده و از ۱۷٪ تخفیف ویژه، ارسال رایگان و گارانتی ۲۴ ماهه بهره‌مند شو.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px">
+          <a href="#offer" class="btn btn-primary btn-lg btn-shine">خرید الآن</a>
+          <a href="tel:02100000000" class="btn btn-lg" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            مشاوره تلفنی
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="grid f-cols">
+      <div>
+        <a href="#" class="f-brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-7 3 14 3-9 2 4h6"/></svg></span><span style="font-size:1.3rem;font-weight:800;color:#fff">آواز</span></a>
+        <p class="f-about">فروشگاه تخصصی محصولات صوتی با تمرکز بر کیفیت، اصالت و تجربه‌ای متفاوت از شنیدن.</p>
+        <div class="socials">
+          <a href="#" aria-label="اینستاگرام"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.17.05 1.97.24 2.43.4.6.24 1.04.52 1.5.98.46.46.74.9.98 1.5.16.46.35 1.26.4 2.43.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.05 1.17-.24 1.97-.4 2.43a4 4 0 0 1-.98 1.5 4 4 0 0 1-1.5.98c-.46.16-1.26.35-2.43.4-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.17-.05-1.97-.24-2.43-.4a4 4 0 0 1-1.5-.98 4 4 0 0 1-.98-1.5c-.16-.46-.35-1.26-.4-2.43C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.17.24-1.97.4-2.43.24-.6.52-1.04.98-1.5.46-.46.9-.74 1.5-.98.46-.16 1.26-.35 2.43-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.86A4.94 4.94 0 1 0 12 17a4.94 4.94 0 0 0 0-9.94zm0 8.14A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zm6.3-8.35a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg></a>
+          <a href="#" aria-label="تلگرام"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M21.94 4.5 18.6 20.2c-.25 1.1-.9 1.38-1.83.86l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1 .5l.36-5.13L17.9 6.2c.41-.36-.09-.57-.64-.2L6.2 12.94l-4.97-1.55c-1.08-.34-1.1-1.08.23-1.6L20.55 2.96c.9-.33 1.69.2 1.39 1.54z"/></svg></a>
+          <a href="#" aria-label="واتساپ"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.06L2 22l5.07-1.33A10 10 0 1 0 12 2zm4.5 11.03c-.25-.13-1.46-.72-1.69-.8-.22-.08-.39-.13-.55.13-.16.25-.63.8-.77.96-.14.16-.28.18-.53.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.28.37-.43.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.13-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.04 0 1.2.87 2.36 1 2.52.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.46-.6 1.66-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>فروشگاه</h4><ul><li><a href="#variants">هدفون</a></li><li><a href="#">اسپیکر</a></li><li><a href="#">اکسسوری</a></li><li><a href="#offer">تخفیف‌ها</a></li></ul></div>
+      <div><h4>پشتیبانی</h4><ul><li><a href="#faq">سوالات متداول</a></li><li><a href="#">گارانتی</a></li><li><a href="#">بازگشت کالا</a></li><li><a href="tel:02100000000">تماس با ما</a></li></ul></div>
+      <div><h4>نمادهای اعتماد</h4><div class="trust-badges"><div>نماد اعتماد الکترونیکی</div><div>ساماندهی</div></div></div>
+    </div>
+    <div class="f-bottom">
+      <span>© ۱۴۰۳ آواز — تمامی حقوق محفوظ است.</span>
+      <span>طراحی و توسعه برای دمو نمایشی</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="to-top" id="toTop" aria-label="بازگشت به بالا">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <div class="box">
+    <span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+    <span id="toastMsg">به سبد خرید اضافه شد</span>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div class="overlay" id="cartOverlay">
+  <div class="bg" onclick="closeCart()"></div>
+  <aside class="drawer">
+    <div class="drawer-h">
+      <h3>سبد خرید</h3>
+      <button class="close" onclick="closeCart()" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <div class="cart-row">
+        <img id="cartImg" src="assets/images/hero-product.webp" alt="" />
+        <div style="flex:1">
+          <p style="font-weight:700;font-size:.92rem">هدفون آواز Aero Pro</p>
+          <p class="muted" style="font-size:.78rem">رنگ: <span id="cartColor">سفید برفی</span></p>
+          <div class="qty">
+            <button onclick="changeQty(-1)">−</button>
+            <span id="qty">۱</span>
+            <button onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+        <span style="font-weight:700;font-size:.9rem">۲٬۸۹۰٬۰۰۰</span>
+      </div>
+    </div>
+    <div class="drawer-f">
+      <div class="total"><span class="muted">مجموع</span><span class="t" id="cartTotal">۲٬۸۹۰٬۰۰۰ تومان</span></div>
+      <button class="btn btn-primary btn-block btn-shine">تکمیل خرید</button>
+    </div>
+  </aside>
+</div>
+
+<script>
+/* ===== Persian numbers ===== */
+var toFa = function(s){ return String(s).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];}); };
+
+/* ===== Marquee build ===== */
+var marqueeItems = ['🚚 ارسال رایگان به سراسر کشور','↩️ ۷ روز ضمانت بازگشت وجه','🛡️ گارانتی اصالت و سلامت ۲ ساله','📞 پشتیبانی ۲۴ ساعته','💳 خرید اقساطی تا ۱۲ ماه'];
+var mq = document.getElementById('marquee');
+var setHtml = '';
+for(var rep=0; rep<2; rep++){
+  setHtml += '<div class="set">';
+  for(var i=0;i<marqueeItems.length;i++){ setHtml += '<span>'+marqueeItems[i]+'</span><span class="sep">●</span>'; }
+  setHtml += '</div>';
+}
+mq.innerHTML = setHtml;
+
+/* ===== Header scroll + back to top ===== */
+var header=document.getElementById('header'), toTop=document.getElementById('toTop');
+window.addEventListener('scroll',function(){
+  if(window.scrollY>10){header.classList.add('scrolled');}else{header.classList.remove('scrolled');}
+  if(window.scrollY>500){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+});
+toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+/* ===== Mobile menu ===== */
+var menuBtn=document.getElementById('menuBtn'), mobileMenu=document.getElementById('mobileMenu');
+menuBtn.addEventListener('click',function(){mobileMenu.classList.toggle('open');});
+Array.prototype.forEach.call(document.querySelectorAll('.mob'),function(l){l.addEventListener('click',function(){mobileMenu.classList.remove('open');});});
+
+/* ===== Variants ===== */
+var VARIANTS={
+  white:{local:'assets/images/hero-product.webp',name:'سفید برفی'},
+  black:{local:'assets/images/variant-black.webp',name:'مشکی مات'},
+  blue :{local:'assets/images/variant-blue.webp',name:'آبی یخی'}
+};
+var heroImg=document.getElementById('heroImg'), cartColor=document.getElementById('cartColor'), cartImg=document.getElementById('cartImg');
+Array.prototype.forEach.call(document.querySelectorAll('.variant'),function(btn){
+  btn.addEventListener('click',function(){
+    var d=VARIANTS[btn.getAttribute('data-variant')];
+    heroImg.src=d.local;
+    if(cartImg) cartImg.src=d.local;
+    cartColor.textContent=d.name;
+    Array.prototype.forEach.call(document.querySelectorAll('.variant'),function(b){b.classList.toggle('active',b===btn);});
+  });
+});
+
+/* ===== Cart ===== */
+var cartCount=0, qty=1, UNIT=2890000;
+var cartCountEl=document.getElementById('cartCount'), qtyEl=document.getElementById('qty'), cartTotalEl=document.getElementById('cartTotal');
+function fmt(n){return toFa(n.toLocaleString('en-US'));}
+function updateCart(){
+  cartCountEl.textContent=toFa(String(cartCount));
+  cartCountEl.style.display = cartCount===0 ? 'none':'grid';
+  qtyEl.textContent=toFa(String(qty));
+  cartTotalEl.textContent=fmt(UNIT*qty)+' تومان';
+}
+function addToCart(){cartCount+=1;updateCart();showToast('به سبد خرید اضافه شد ✓');}
+function changeQty(x){qty=Math.max(1,qty+x);updateCart();showToast(toFa(String(qty))+' عدد در سبد');}
+var cartOverlay=document.getElementById('cartOverlay');
+function openCart(){cartOverlay.classList.add('open');document.body.style.overflow='hidden';}
+function closeCart(){cartOverlay.classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCart();});
+
+/* ===== Toast ===== */
+var toast=document.getElementById('toast'), toastMsg=document.getElementById('toastMsg'), toastTimer;
+function showToast(msg){
+  toastMsg.textContent=msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+}
+
+/* ===== Countdown ===== */
+var target=Date.now()+(1000*60*60*52)+(1000*60*23);
+var cdD=document.getElementById('cd-d'),cdH=document.getElementById('cd-h'),cdM=document.getElementById('cd-m'),cdS=document.getElementById('cd-s');
+function pad(n){return String(n).padStart(2,'0');}
+function tick(){
+  var diff=Math.max(0,target-Date.now());
+  var d=Math.floor(diff/86400000);diff-=d*86400000;
+  var h=Math.floor(diff/3600000);diff-=h*3600000;
+  var m=Math.floor(diff/60000);diff-=m*60000;
+  var s=Math.floor(diff/1000);
+  cdD.textContent=toFa(pad(d));cdH.textContent=toFa(pad(h));cdM.textContent=toFa(pad(m));cdS.textContent=toFa(pad(s));
+}
+tick();setInterval(tick,1000);
+
+/* ===== FAQ ===== */
+Array.prototype.forEach.call(document.querySelectorAll('.faq-item'),function(item){
+  var q=item.querySelector('.faq-q'), body=item.querySelector('.faq-body'), ic=item.querySelector('.ic');
+  q.addEventListener('click',function(){
+    var open=body.style.maxHeight && body.style.maxHeight!=='0px';
+    Array.prototype.forEach.call(document.querySelectorAll('.faq-item'),function(i2){
+      i2.querySelector('.faq-body').style.maxHeight='0px';
+      i2.querySelector('.ic').style.transform='rotate(0deg)';
+    });
+    if(!open){body.style.maxHeight=body.scrollHeight+'px';ic.style.transform='rotate(180deg)';}
+  });
+});
+
+/* ===== Reveal on scroll ===== */
+var io=new IntersectionObserver(function(entries){
+  Array.prototype.forEach.call(entries,function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:0.12});
+Array.prototype.forEach.call(document.querySelectorAll('.reveal'),function(el){io.observe(el);});
+
+updateCart();
+</script>
+</body>
+</html>

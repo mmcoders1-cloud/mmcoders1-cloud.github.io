@@ -1,0 +1,366 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="فروشگاه آنلاین قطعات یدکی موتور سیکلت - انواع قطعات اصلی، با کیفیت و ضمانت">
+    <title>موتور یدک | فروشگاه قطعات یدکی موتور سیکلت</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#dc2626', 'primary-dark': '#b91c1c', dark: '#0f172a' },
+                    fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span><i class="fas fa-phone-alt ml-1"></i> ۰۲۱-۱۲۳۴۵۶۷۸</span>
+                <span class="hidden sm:inline"><i class="fas fa-envelope ml-1"></i> info@motoryadak.ir</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="checkout.html" class="text-xs">پیگیری سفارش</a>
+                <span class="text-slate-600">|</span>
+                <a href="contact.html" class="text-xs">پشتیبانی</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4 gap-4">
+                <a href="index.html" class="flex items-center gap-2 shrink-0">
+                    <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white">
+                        <i class="fas fa-motorcycle text-xl"></i>
+                    </div>
+                    <span class="logo-text">موتور<span>یدک</span></span>
+                </a>
+                <div class="hidden md:flex flex-1 max-w-xl mx-4">
+                    <div class="relative w-full">
+                        <input type="text" placeholder="جستجوی قطعه، برند یا مدل موتور..." class="search-box pl-10">
+                        <button class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-primary" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="contact.html" class="icon-btn hidden sm:flex" title="حساب کاربری"><i class="fas fa-user"></i></a>
+                    <a href="shop.html" class="icon-btn hidden sm:flex" title="علاقه‌مندی‌ها">
+                        <i class="fas fa-heart"></i>
+                        <span class="cart-badge js-wish-badge" id="wishBadge" style="display:none">۰</span>
+                    </a>
+                    <a href="cart.html" class="icon-btn" title="سبد خرید">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartBadge" style="display:none">۰</span>
+                    </a>
+                    <button id="mobileMenuBtn" class="icon-btn lg:hidden"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+            <div class="hidden lg:flex items-center gap-2 pb-3 border-t border-slate-100 pt-3">
+                <a href="index.html" class="nav-link active">صفحه اصلی</a>
+                <a href="shop.html" class="nav-link">فروشگاه</a>
+                <a href="shop.html?cat=engine" class="nav-link">قطعات موتور</a>
+                <a href="shop.html?cat=brake" class="nav-link">سیستم ترمز</a>
+                <a href="shop.html?cat=electric" class="nav-link">برق و باتری</a>
+                <a href="shop.html?cat=body" class="nav-link">بدنه و تزئین</a>
+                <a href="shop.html?cat=tire" class="nav-link">لاستیک و رینگ</a>
+                <a href="about.html" class="nav-link">درباره ما</a>
+                <a href="contact.html" class="nav-link">تماس با ما</a>
+                <a href="shop.html" class="nav-link mr-auto text-primary"><i class="fas fa-fire ml-1"></i> تخفیف‌های ویژه</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu">
+        <div class="flex items-center justify-between p-4 border-b">
+            <span class="logo-text">موتور<span>یدک</span></span>
+            <button id="closeMenuBtn" class="icon-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="p-4 border-b">
+            <div class="relative">
+                <input type="text" placeholder="جستجو..." class="search-box pl-10">
+                <button class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" type="button"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html" class="mobile-nav-link active"><i class="fas fa-home w-5 text-center"></i> صفحه اصلی</a>
+            <a href="shop.html" class="mobile-nav-link"><i class="fas fa-store w-5 text-center"></i> فروشگاه</a>
+            <a href="shop.html?cat=engine" class="mobile-nav-link"><i class="fas fa-cogs w-5 text-center"></i> قطعات موتور</a>
+            <a href="shop.html?cat=brake" class="mobile-nav-link"><i class="fas fa-tools w-5 text-center"></i> سیستم ترمز</a>
+            <a href="shop.html?cat=electric" class="mobile-nav-link"><i class="fas fa-bolt w-5 text-center"></i> برق و باتری</a>
+            <a href="cart.html" class="mobile-nav-link"><i class="fas fa-shopping-cart w-5 text-center"></i> سبد خرید</a>
+            <a href="about.html" class="mobile-nav-link"><i class="fas fa-info-circle w-5 text-center"></i> درباره ما</a>
+            <a href="contact.html" class="mobile-nav-link"><i class="fas fa-headset w-5 text-center"></i> تماس با ما</a>
+        </nav>
+    </aside>
+
+    <section class="hero-section">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-8 items-center">
+                <div>
+                    <span class="inline-block bg-primary/20 text-red-100 px-4 py-2 rounded-full text-sm mb-4 backdrop-blur">
+                        <i class="fas fa-bolt ml-1"></i> ارسال رایگان برای سفارش‌های بالای ۵۰۰ هزار تومان
+                    </span>
+                    <h1 class="hero-title">
+                        قطعات یدکی موتور سیکلت
+                        <span>با کیفیت اصلی و ضمانت</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        مرکز تخصصی فروش انواع قطعات یدکی موتور سیکلت‌های هوندا، یاماها، سوزوکی، کاواساکی و برندهای ایرانی. خرید مطمئن با ضمانت اصالت کالا.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="shop.html" class="btn-primary"><i class="fas fa-store"></i> مشاهده محصولات</a>
+                        <a href="about.html" class="btn-outline"><i class="fas fa-info-circle"></i> درباره ما</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item"><div class="stat-num">+۵۰۰۰</div><div class="stat-label">قطعه یدکی</div></div>
+                        <div class="stat-item"><div class="stat-num">+۱۵۰۰۰</div><div class="stat-label">مشتری راضی</div></div>
+                        <div class="stat-item"><div class="stat-num">+۱۰</div><div class="stat-label">سال تجربه</div></div>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="images/hero.webp" alt="موتور سیکلت" class="hero-image" loading="eager">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+                    <h3 class="feature-title">ارسال سریع</h3>
+                    <p class="feature-desc">ارسال به سراسر کشور در کمترین زمان ممکن</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="feature-title">ضمانت اصالت</h3>
+                    <p class="feature-desc">تمامی قطعات اصل و با ضمانت بازگشت</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h3 class="feature-title">پشتیبانی ۲۴/۷</h3>
+                    <p class="feature-desc">مشاوره تخصصی و پشتیبانی در تمام ساعات</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-credit-card"></i></div>
+                    <h3 class="feature-title">پرداخت امن</h3>
+                    <p class="feature-desc">پرداخت آنلاین و در محل با امنیت کامل</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-section">
+        <div class="container mx-auto px-4">
+            <div class="section-header">
+                <h2 class="section-title">دسته‌بندی <span>محصولات</span></h2>
+                <p class="section-subtitle">قطعات مورد نیاز موتور سیکلت خود را پیدا کنید</p>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="shop.html?cat=engine" class="category-card fade-in">
+                    <img src="images/categories/engine.webp" alt="قطعات موتور">
+                    <div class="category-arrow"><i class="fas fa-arrow-left"></i></div>
+                    <div class="category-content"><h3 class="category-title">قطعات موتور</h3><div class="category-count"><i class="fas fa-circle text-[8px]"></i> ۱۲۴۰ محصول</div></div>
+                </a>
+                <a href="shop.html?cat=brake" class="category-card fade-in">
+                    <img src="images/categories/brake.webp" alt="سیستم ترمز">
+                    <div class="category-arrow"><i class="fas fa-arrow-left"></i></div>
+                    <div class="category-content"><h3 class="category-title">سیستم ترمز</h3><div class="category-count"><i class="fas fa-circle text-[8px]"></i> ۸۵۰ محصول</div></div>
+                </a>
+                <a href="shop.html?cat=electric" class="category-card fade-in">
+                    <img src="images/categories/electric.webp" alt="برق و باتری">
+                    <div class="category-arrow"><i class="fas fa-arrow-left"></i></div>
+                    <div class="category-content"><h3 class="category-title">برق و باتری</h3><div class="category-count"><i class="fas fa-circle text-[8px]"></i> ۶۲۰ محصول</div></div>
+                </a>
+                <a href="shop.html?cat=body" class="category-card fade-in">
+                    <img src="images/categories/body.webp" alt="بدنه و تزئین">
+                    <div class="category-arrow"><i class="fas fa-arrow-left"></i></div>
+                    <div class="category-content"><h3 class="category-title">بدنه و تزئین</h3><div class="category-count"><i class="fas fa-circle text-[8px]"></i> ۹۴۰ محصول</div></div>
+                </a>
+                <a href="shop.html?cat=tire" class="category-card fade-in">
+                    <img src="images/categories/tire.webp" alt="لاستیک و رینگ">
+                    <div class="category-arrow"><i class="fas fa-arrow-left"></i></div>
+                    <div class="category-content"><h3 class="category-title">لاستیک و رینگ</h3><div class="category-count"><i class="fas fa-circle text-[8px]"></i> ۴۱۰ محصول</div></div>
+                </a>
+                <a href="shop.html?cat=exhaust" class="category-card fade-in">
+                    <img src="images/categories/exhaust.webp" alt="سیستم اگزوز">
+                    <div class="category-arrow"><i class="fas fa-arrow-left"></i></div>
+                    <div class="category-content"><h3 class="category-title">سیستم اگزوز</h3><div class="category-count"><i class="fas fa-circle text-[8px]"></i> ۳۲۰ محصول</div></div>
+                </a>
+                <a href="shop.html?cat=oil" class="category-card fade-in">
+                    <img src="images/categories/oil.webp" alt="روغن و فیلتر">
+                    <div class="category-arrow"><i class="fas fa-arrow-left"></i></div>
+                    <div class="category-content"><h3 class="category-title">روغن و فیلتر</h3><div class="category-count"><i class="fas fa-circle text-[8px]"></i> ۲۸۰ محصول</div></div>
+                </a>
+                <a href="shop.html?cat=accessories" class="category-card fade-in">
+                    <img src="images/categories/accessories.webp" alt="لوازم جانبی">
+                    <div class="category-arrow"><i class="fas fa-arrow-left"></i></div>
+                    <div class="category-content"><h3 class="category-title">لوازم جانبی</h3><div class="category-count"><i class="fas fa-circle text-[8px]"></i> ۶۷۰ محصول</div></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="promo-banner">
+                <div class="promo-content grid md:grid-cols-2 gap-6 items-center">
+                    <div>
+                        <span class="promo-label"><i class="fas fa-fire ml-1"></i> جشنواره ویژه</span>
+                        <h3 class="promo-title">تا ۴۰٪ تخفیف روی قطعات اصل موتور سیکلت</h3>
+                        <p class="promo-desc">کد تخفیف دمو: <strong>YADAK20</strong> برای ۲۰٪ تخفیف اضافی در سبد خرید</p>
+                        <a href="shop.html" class="btn-white"><i class="fas fa-shopping-bag"></i> خرید کنید</a>
+                    </div>
+                    <div class="hidden md:block text-center">
+                        <img src="images/promo.webp" alt="تخفیف ویژه" class="max-w-xs mx-auto rounded-2xl shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="container mx-auto px-4">
+            <div class="section-header">
+                <h2 class="section-title">محصولات <span>ویژه</span></h2>
+                <p class="section-subtitle">بهترین قطعات یدکی با کیفیت بالا و قیمت رقابتی</p>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="featuredProducts"></div>
+            <div class="text-center mt-10">
+                <a href="shop.html" class="btn-primary inline-flex">مشاهده همه محصولات <i class="fas fa-arrow-left"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="brands-section">
+        <div class="container mx-auto px-4">
+            <div class="section-header mb-8"><h2 class="section-title">برندهای <span>معتبر</span></h2></div>
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
+                <div class="brand-item">HONDA</div>
+                <div class="brand-item">YAMAHA</div>
+                <div class="brand-item">SUZUKI</div>
+                <div class="brand-item">KAWASAKI</div>
+                <div class="brand-item">NGK</div>
+                <div class="brand-item">PIRELLI</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <div class="container mx-auto px-4">
+            <div class="section-header">
+                <h2 class="section-title">نظر <span>مشتریان</span></h2>
+                <p class="section-subtitle">رضایت مشتریان، بزرگ‌ترین سرمایه ماست</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">"</div>
+                    <div class="rating-stars mb-3">★★★★★</div>
+                    <p class="testimonial-text">خرید بسیار خوبی داشتم. قطعه اصل بود و ارسال هم سریع انجام شد.</p>
+                    <div class="testimonial-author">
+                        <img src="images/avatars/1.webp" alt="کاربر" class="author-avatar">
+                        <div><div class="author-name">علی محمدی</div><div class="author-role">خریدار قطعات موتور</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">"</div>
+                    <div class="rating-stars mb-3">★★★★★</div>
+                    <p class="testimonial-text">قیمت‌ها منصفانه و تنوع محصولات عالی. برای سوزوکی‌ام به راحتی قطعه پیدا کردم.</p>
+                    <div class="testimonial-author">
+                        <img src="images/avatars/2.webp" alt="کاربر" class="author-avatar">
+                        <div><div class="author-name">مریم حسینی</div><div class="author-role">خریدار لنت ترمز</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">"</div>
+                    <div class="rating-stars mb-3">★★★★☆</div>
+                    <p class="testimonial-text">بسته‌بندی عالی و محصول دقیقاً مطابق توضیحات. یکی از بهترین فروشگاه‌ها.</p>
+                    <div class="testimonial-author">
+                        <img src="images/avatars/3.webp" alt="کاربر" class="author-avatar">
+                        <div><div class="author-name">رضا کریمی</div><div class="author-role">خریدار باتری موتور</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter-section">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl md:text-3xl font-bold mb-3">عضویت در خبرنامه</h2>
+                <p class="text-slate-300 mb-6">از تخفیف‌های ویژه و جدیدترین محصولات باخبر شوید</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="ایمیل شما" class="newsletter-input" required>
+                    <button type="submit" class="btn-primary whitespace-nowrap"><i class="fas fa-paper-plane"></i> عضویت</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 py-12">
+                <div class="footer-widget">
+                    <h4>درباره موتور یدک</h4>
+                    <p class="text-sm leading-7 mb-4">موتور یدک با بیش از ۱۰ سال سابقه، تخصصی‌ترین فروشگاه آنلاین قطعات یدکی موتور سیکلت در ایران است.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-widget">
+                    <h4>دسترسی سریع</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-angle-left"></i> صفحه اصلی</a></li>
+                        <li><a href="shop.html"><i class="fas fa-angle-left"></i> فروشگاه</a></li>
+                        <li><a href="about.html"><i class="fas fa-angle-left"></i> درباره ما</a></li>
+                        <li><a href="contact.html"><i class="fas fa-angle-left"></i> تماس با ما</a></li>
+                        <li><a href="cart.html"><i class="fas fa-angle-left"></i> سبد خرید</a></li>
+                    </ul>
+                </div>
+                <div class="footer-widget">
+                    <h4>خدمات مشتریان</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html"><i class="fas fa-angle-left"></i> راهنمای خرید</a></li>
+                        <li><a href="contact.html"><i class="fas fa-angle-left"></i> نحوه ارسال</a></li>
+                        <li><a href="contact.html"><i class="fas fa-angle-left"></i> ضمانت بازگشت</a></li>
+                        <li><a href="contact.html"><i class="fas fa-angle-left"></i> سوالات متداول</a></li>
+                    </ul>
+                </div>
+                <div class="footer-widget">
+                    <h4>تماس با ما</h4>
+                    <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>تهران، خیابان آزادی، پاساژ موتور، پلاک ۱۲۳</span></div>
+                    <div class="footer-contact-item"><i class="fas fa-phone"></i><span>۰۲۱-۱۲۳۴۵۶۷۸</span></div>
+                    <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@motoryadak.ir</span></div>
+                </div>
+            </div>
+            <div class="footer-bottom flex flex-col md:flex-row justify-between items-center gap-3">
+                <p>© ۱۴۰۴ تمامی حقوق برای موتور یدک محفوظ است.</p>
+                <div class="flex items-center gap-2">
+                    <img src="images/namad.svg" alt="نماد اعتماد" class="rounded">
+                    <img src="images/samandehi.svg" alt="ساماندهی" class="rounded">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTop" class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

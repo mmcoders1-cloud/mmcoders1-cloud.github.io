@@ -1,0 +1,30 @@
+# Cache control for Persian bookstore demo
+# Forces browsers to revalidate assets after updates
+
+<IfModule mod_headers.c>
+  # HTML: always revalidate
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # CSS / JS: short cache (version query still preferred)
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+
+  # Images: 1 day instead of 7 days
+  <FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|ico|woff2|woff)$">
+    Header set Cache-Control "public, max-age=86400, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Ensure WebP is served with correct MIME type
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# UTF-8
+AddDefaultCharset UTF-8

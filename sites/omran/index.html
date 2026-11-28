@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>عمران‌سازه | طراحی، نظارت و اجرای سازه</title>
+<meta name="description" content="عمران‌سازه؛ طراحی سازه، نظارت مقیم، اجرا و ژئوتکنیک با برنامه شفاف کارگاه."/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#1a2332; --muted:#6b7280; --line:#e6e4dc;
+  --paper:#f6f4ee; --white:#fffcf7; --navy:#1e3a5f; --copper:#c2782a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(100% - 32px, 1100px);margin-inline:auto}
+
+.nav{position:sticky;top:0;z-index:40;background:rgba(246,244,238,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-weight:800;letter-spacing:-.02em}
+.nav-links{display:flex;gap:16px;font-size:.88rem;color:var(--muted)}
+.nav-links a:hover{color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:.75rem 1.2rem;font:inherit;font-weight:800;cursor:pointer}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-copper{background:var(--copper);color:#fff}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.menu{display:none;background:none;border:1px solid var(--line);padding:6px 10px;border-radius:10px}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:48px 0 20px}
+.caps{color:var(--copper);font-size:.72rem;font-weight:800;letter-spacing:.18em}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.28;margin:10px 0 14px;font-weight:800}
+.lead{color:var(--muted)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.stats div{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stats b{display:block;font-size:1.2rem}
+.stats span{font-size:.78rem;color:var(--muted)}
+
+.site{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#1a2332;aspect-ratio:16/11}
+.site img{width:100%;height:100%;object-fit:cover}
+.site::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(26,35,50,.35));pointer-events:none}
+.progress-chip{position:absolute;bottom:12px;right:12px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.78rem;min-width:160px;z-index:2}
+.bar{height:5px;background:#eceae3;border-radius:99px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:85%;background:var(--copper)}
+
+.sec{padding:68px 0}
+h2{font-size:1.5rem;margin-bottom:8px}
+.kicker{color:var(--muted);margin-bottom:22px;max-width:46ch}
+.grid4,.grid3,.proj,.team,.faq{display:grid;gap:14px}
+.grid4{grid-template-columns:repeat(4,1fr)}
+.grid3,.proj,.team{grid-template-columns:repeat(3,1fr)}
+.faq{grid-template-columns:1fr 1fr}
+.card,.proj article,.team article,.faq details,.quote{background:var(--white);border:1px solid var(--line);border-radius:16px}
+.card{padding:20px}
+.card h3,.proj h3,.team h3{font-size:1.02rem;margin:8px 0 6px}
+.card p,.proj p,.team p,.faq p{color:var(--muted);font-size:.92rem}
+.n{font-size:.75rem;font-weight:800;color:var(--copper)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.split img{width:100%;height:340px;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+.steps{display:grid;gap:12px}
+.steps li{list-style:none;display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start}
+.steps b{width:42px;height:42px;border-radius:12px;background:#efe8dc;color:var(--navy);display:grid;place-items:center}
+
+.proj article{overflow:hidden}
+.proj img{width:100%;height:168px;object-fit:cover}
+.proj .pad{padding:14px 16px 16px}
+.meta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:8px}
+.pbar{height:6px;background:#eceae3;border-radius:99px;overflow:hidden;margin-top:10px}
+.pbar i{display:block;height:100%;background:var(--navy);width:0;transition:width 1.4s ease}
+
+.team img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #efe8dc}
+.team article{padding:18px}
+.quote{padding:20px}
+.quote p{font-size:1rem}
+.quote small{color:var(--muted)}
+
+.faq details{padding:14px 18px}
+.faq summary{cursor:pointer;font-weight:800;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+form{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px}
+label{display:block;font-size:.82rem;font-weight:700;margin:10px 0 6px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;background:var(--paper)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aside{background:var(--navy);color:#e8eef6;border-radius:18px;padding:24px}
+.aside h3{margin-bottom:10px}
+.aside p,.aside li{color:#c5d0dc;font-size:.92rem}
+.aside ul{margin:12px 0 18px;padding-inline-start:18px}
+.aside a{color:#fff;font-weight:800}
+
+footer{border-top:1px solid var(--line);padding:36px 0 28px;color:var(--muted);font-size:.88rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px}
+.foot b{display:block;color:var(--ink);margin-bottom:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;opacity:0;transition:.3s;z-index:50}
+.toast.on{opacity:1}
+
+@media(max-width:900px){
+  .hero,.grid4,.grid3,.proj,.team,.faq,.split,.contact,.foot,.row{grid-template-columns:1fr}
+  .nav-links{display:none;position:absolute;top:64px;right:12px;left:12px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px;flex-direction:column}
+  .nav-links.open{display:flex}
+  .menu{display:inline-flex}
+  .site{max-height:340px}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">عمران‌سازه</a>
+    <nav class="nav-links" id="links">
+      <a href="#services">خدمات</a>
+      <a href="#about">درباره</a>
+      <a href="#projects">پروژه‌ها</a>
+      <a href="#team">تیم</a>
+      <a href="#faq">پرسش‌ها</a>
+      <a href="#contact">مشاوره</a>
+    </nav>
+    <div>
+      <a class="btn btn-navy" href="#contact">شروع پروژه</a>
+      <button class="menu" type="button" onclick="document.getElementById('links').classList.toggle('open')">منو</button>
+    </div>
+  </div>
+</header>
+
+<section class="wrap hero" id="top">
+  <div>
+    <div class="caps">CIVIL ENGINEERING</div>
+    <h1>ساختمان را طبقه به طبقه، دقیق و طبق برنامه می‌سازیم.</h1>
+    <p class="lead">عمران‌سازه از طراحی سازه تا تحویل کارگاه کنار کارفرماست: زمان‌بندی شفاف، ایمنی روزانه و گزارش پیشرفت هفتگی.</p>
+    <div class="hero-actions">
+      <a class="btn btn-copper" href="#contact">درخواست مشاوره</a>
+      <a class="btn btn-ghost" href="#projects">پروژه‌های جاری</a>
+    </div>
+    <div class="stats">
+      <div><b>۱۸ سال</b><span>فعالیت مهندسی</span></div>
+      <div><b>+۱۴۰</b><span>پروژه تحویل‌شده</span></div>
+      <div><b>۹۶٪</b><span>تحویل در برنامه</span></div>
+    </div>
+  </div>
+  <div class="site">
+    <img src="hero.webp" alt="کارگاه ساختمانی عمران‌سازه" width="720" height="406"/>
+    <div class="progress-chip">نگین خلیج فارس · بندرعباس<div class="bar"><i></i></div></div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <h2>خدمات</h2>
+    <p class="kicker">چهار خط تخصصی؛ یک تیم مقیم در کارگاه.</p>
+    <div class="grid4">
+      <article class="card"><div class="n">۰۱</div><h3>طراحی سازه</h3><p>مدل‌سازی، بارگذاری و کنترل طبق آیین‌نامه روز؛ خروجی قابل اجرا برای کارگاه.</p></article>
+      <article class="card"><div class="n">۰۲</div><h3>نظارت مقیم</h3><p>مهندس مقیم، چک‌لیست روزانه و گزارش عکس‌دار برای کارفرما و مشاور.</p></article>
+      <article class="card"><div class="n">۰۳</div><h3>اجرا</h3><p>اسکلت، سقف، نما و نازک‌کاری با پیمانکاران تأییدشده و کنترل کیفیت مرحله‌ای.</p></article>
+      <article class="card"><div class="n">۰۴</div><h3>ژئوتکنیک</h3><p>گمانه‌زنی، بهسازی بستر و طراحی پی مطابق آزمایش خاک پروژه.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about" style="background:#efece4">
+  <div class="wrap split">
+    <img src="assets/images/omran-about.webp" alt="بازدید مهندسان از نقشه کارگاه" width="960" height="640"/>
+    <div>
+      <div class="caps">فرآیند</div>
+      <h2>از جلسه اول تا کلید تحویل</h2>
+      <p class="kicker">هر فاز خروجی مکتوب دارد؛ کارفرما می‌داند هفته بعد چه می‌شود.</p>
+      <ol class="steps">
+        <li><b>۱</b><div><strong>بازدید و برداشت</strong><p class="lead">نقشه، خاک و محدودیت سایت در ۴۸ ساعت جمع می‌شود.</p></div></li>
+        <li><b>۲</b><div><strong>طراحی و برآورد</strong><p class="lead">گزینه‌های سازه، زمان و هزینه در یک دفترچه مقایسه.</p></div></li>
+        <li><b>۳</b><div><strong>اجرا و کنترل</strong><p class="lead">برنامه هفتگی کارگاه و جلسه پیشرفت با کارفرما.</p></div></li>
+        <li><b>۴</b><div><strong>تحویل مستند</strong><p class="lead">نقشه‌های چون‌ساخت، تست‌ها و ضمانت دوره‌ای.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="wrap">
+    <h2>پروژه‌های در حال ساخت</h2>
+    <p class="kicker">درصد پیشرفت با اسکرول روی کارت‌ها پر می‌شود.</p>
+    <div class="proj" id="proj">
+      <article data-p="85">
+        <img src="assets/images/omran-p1.webp" alt="برج نگین خلیج فارس" width="960" height="640"/>
+        <div class="pad">
+          <h3>نگین خلیج فارس</h3>
+          <p>برج مسکونی ۲۸ طبقه · بندرعباس</p>
+          <div class="pbar"><i></i></div>
+          <div class="meta"><span>اسکلت و نما</span><small>۸۵٪</small></div>
+        </div>
+      </article>
+      <article data-p="62">
+        <img src="assets/images/omran-p2.webp" alt="پردیس دانش اصفهان" width="960" height="640"/>
+        <div class="pad">
+          <h3>پردیس دانش</h3>
+          <p>مجموعه آموزشی · اصفهان</p>
+          <div class="pbar"><i></i></div>
+          <div class="meta"><span>سقف و تأسیسات</span><small>۶۲٪</small></div>
+        </div>
+      </article>
+      <article data-p="41">
+        <img src="assets/images/omran-p3.webp" alt="انبار هوشمند افق" width="960" height="640"/>
+        <div class="pad">
+          <h3>انبار هوشمند افق</h3>
+          <p>سوله صنعتی · ساوه</p>
+          <div class="pbar"><i></i></div>
+          <div class="meta"><span>اسکلت فلزی</span><small>۴۱٪</small></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="team" style="background:#efece4">
+  <div class="wrap">
+    <h2>تیم مقیم</h2>
+    <p class="kicker">سه نقش ثابت روی هر پروژه بالای پنج میلیارد.</p>
+    <div class="team">
+      <article>
+        <h3>مهندس لیلا مرادی</h3>
+        <p>مدیر طراحی سازه · ۱۸ سال تجربه برج و پل</p>
+      </article>
+      <article>
+        <h3>مهندس رضا کیانی</h3>
+        <p>مدیر کارگاه · ایمنی و برنامه زمان‌بندی</p>
+      </article>
+      <article>
+        <h3>مهندس سارا نعمتی</h3>
+        <p>کنترل کیفیت و مستندسازی تحویل</p>
+      </article>
+    </div>
+    <div class="grid3" style="margin-top:14px">
+      <blockquote class="quote"><p>«گزارش هفتگی‌شان همان چیزی بود که بانک برای ترانش بعدی خواست.»</p><small>کارفرمای نگین خلیج فارس</small></blockquote>
+      <blockquote class="quote"><p>«تأخیر اسکلت را قبل از وقوع اعلام کردند؛ برنامه را دو هفته جابه‌جا کردیم.»</p><small>پردیس دانش</small></blockquote>
+      <blockquote class="quote"><p>«مهندس مقیم هر روز در سایت بود؛ نه فقط در جلسه ماهانه.»</p><small>انبار افق</small></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <h2>پرسش‌های پرتکرار</h2>
+    <p class="kicker">قبل از قرارداد، همین‌ها را شفاف می‌کنیم.</p>
+    <div class="faq">
+      <details open><summary>مدت طراحی چقدر است؟</summary><p>سازه متعارف چهار تا شش هفته؛ پروژه‌های خاص با مدل سه‌بعدی جدا برآورد می‌شود.</p></details>
+      <details><summary>هزینه نظارت چطور محاسبه می‌شود؟</summary><p>درصد متراژ زیربنا به‌اضافه حق‌الزحمه مقیم تمام‌وقت، در قرارداد جدا نوشته می‌شود.</p></details>
+      <details><summary>آیا اجرا را خودتان انجام می‌دهید؟</summary><p>بله؛ اسکلت و نازک‌کاری با پیمانکاران تأییدشده و کنترل کیفیت عمران‌سازه.</p></details>
+      <details><summary>گزارش کارفرما چه شکلی است؟</summary><p>هر شنبه: درصد پیشرفت، عکس، ریسک هفته بعد و درخواست تصمیم.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact" style="background:#efece4">
+  <div class="wrap contact">
+    <form id="form">
+      <h2>مشاوره و ثبت پروژه</h2>
+      <p class="kicker">تا دو ساعت کاری تماس می‌گیریم.</p>
+      <div class="row">
+        <div><label>نام *</label><input name="name" required></div>
+        <div><label>موبایل *</label><input name="phone" required dir="ltr" inputmode="tel"></div>
+      </div>
+      <div class="row">
+        <div>
+          <label>نوع خدمت</label>
+          <select name="kind">
+            <option>طراحی سازه</option>
+            <option>نظارت</option>
+            <option>اجرا</option>
+            <option>ژئوتکنیک</option>
+            <option>بسته کامل</option>
+          </select>
+        </div>
+        <div>
+          <label>متراژ تقریبی</label>
+          <select name="area">
+            <option>زیر ۱۰۰۰ متر</option>
+            <option>۱۰۰۰ تا ۵۰۰۰</option>
+            <option>بالای ۵۰۰۰</option>
+          </select>
+        </div>
+      </div>
+      <label>شهر و توضیح کوتاه</label>
+      <textarea name="note" rows="3" placeholder="مثلاً اسکلت بتنی، زمین شیب‌دار، زمان تحویل ۱۴۰۵"></textarea>
+      <button class="btn btn-navy" type="submit" style="margin-top:14px">ارسال درخواست</button>
+    </form>
+    <aside class="aside">
+      <h3>دفتر تهران</h3>
+      <p>سعادت‌آباد، بلوار دریا، پلاک ۲۴، طبقه ۳</p>
+      <ul>
+        <li>شنبه تا چهارشنبه ۹–۱۷</li>
+        <li>پنجشنبه ۹–۱۳</li>
+        <li>پایه نظام مهندسی و ایمنی کارگاه</li>
+      </ul>
+      <p><a href="tel:02188000000" dir="ltr">۰۲۱-۸۸۰۰۰۰۰۰</a></p>
+      <p><a href="mailto:hello@omransazeh.ir">hello@omransazeh.ir</a></p>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>عمران‌سازه</b>طراحی، نظارت و اجرای سازه از ۱۳۸۷. این صفحه یک دموی ارائه است.</div>
+    <div><b>خدمات</b>طراحی · نظارت · اجرا · ژئوتکنیک</div>
+    <div><b>تماس</b>تهران · ۰۲۱-۸۸۰۰۰۰۰۰<br/>© ۱۴۰۵</div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+const io = new IntersectionObserver((ents)=>{
+  ents.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.querySelectorAll("article").forEach(a=>{
+      const bar = a.querySelector(".pbar i");
+      if(bar) bar.style.width = a.dataset.p + "%";
+    });
+  });
+},{threshold:.35});
+io.observe(document.getElementById("proj"));
+document.getElementById("form").onsubmit = e=>{
+  e.preventDefault();
+  const t=document.getElementById("toast");
+  t.textContent="درخواست ثبت شد. به‌زودی تماس می‌گیریم.";
+  t.classList.add("on");
+  e.target.reset();
+  setTimeout(()=>t.classList.remove("on"),2400);
+};
+</script>
+</body>
+</html>

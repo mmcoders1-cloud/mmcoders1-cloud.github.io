@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه | موتور یدک</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#dc2626', 'primary-dark': '#b91c1c', dark: '#0f172a' },
+                    fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span><i class="fas fa-phone-alt ml-1"></i> ۰۲۱-۱۲۳۴۵۶۷۸</span>
+                <span class="hidden sm:inline"><i class="fas fa-envelope ml-1"></i> info@motoryadak.ir</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="checkout.html" class="text-xs">پیگیری سفارش</a>
+                <span class="text-slate-600">|</span>
+                <a href="contact.html" class="text-xs">پشتیبانی</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4 gap-4">
+                <a href="index.html" class="flex items-center gap-2 shrink-0">
+                    <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white"><i class="fas fa-motorcycle text-xl"></i></div>
+                    <span class="logo-text">موتور<span>یدک</span></span>
+                </a>
+                <div class="hidden md:flex flex-1 max-w-xl mx-4">
+                    <div class="relative w-full">
+                        <input type="text" placeholder="جستجوی قطعه، برند یا مدل موتور..." class="search-box pl-10">
+                        <button class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-primary" type="button"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="cart.html" class="icon-btn"><i class="fas fa-shopping-cart"></i><span class="cart-badge" id="cartBadge" style="display:none">۰</span></a>
+                    <button id="mobileMenuBtn" class="icon-btn lg:hidden"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+            <div class="hidden lg:flex items-center gap-2 pb-3 border-t border-slate-100 pt-3">
+                <a href="index.html" class="nav-link">صفحه اصلی</a>
+                <a href="shop.html" class="nav-link active">فروشگاه</a>
+                <a href="shop.html?cat=engine" class="nav-link">قطعات موتور</a>
+                <a href="shop.html?cat=brake" class="nav-link">سیستم ترمز</a>
+                <a href="shop.html?cat=electric" class="nav-link">برق و باتری</a>
+                <a href="about.html" class="nav-link">درباره ما</a>
+                <a href="contact.html" class="nav-link">تماس با ما</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu">
+        <div class="flex items-center justify-between p-4 border-b">
+            <span class="logo-text">موتور<span>یدک</span></span>
+            <button id="closeMenuBtn" class="icon-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <nav>
+            <a href="index.html" class="mobile-nav-link"><i class="fas fa-home w-5 text-center"></i> صفحه اصلی</a>
+            <a href="shop.html" class="mobile-nav-link active"><i class="fas fa-store w-5 text-center"></i> فروشگاه</a>
+            <a href="cart.html" class="mobile-nav-link"><i class="fas fa-shopping-cart w-5 text-center"></i> سبد خرید</a>
+            <a href="about.html" class="mobile-nav-link"><i class="fas fa-info-circle w-5 text-center"></i> درباره ما</a>
+            <a href="contact.html" class="mobile-nav-link"><i class="fas fa-headset w-5 text-center"></i> تماس با ما</a>
+        </nav>
+    </aside>
+
+    <section class="shop-hero">
+        <div class="container mx-auto px-4">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">فروشگاه قطعات یدکی موتور سیکلت</h1>
+            <div class="breadcrumb">
+                <a href="index.html">خانه</a>
+                <i class="fas fa-angle-left"></i>
+                <span class="text-white">فروشگاه</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-8 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-4 gap-6">
+                <aside class="lg:col-span-1">
+                    <div class="filter-sidebar lg:sticky lg:top-24">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-lg">فیلترها</h3>
+                            <button type="button" id="clearFilters" class="text-sm text-primary hover:underline">حذف همه</button>
+                        </div>
+
+                        <div class="filter-group">
+                            <div class="filter-title">دسته‌بندی</div>
+                            <label class="filter-option"><input type="checkbox" class="filter-cat" value="engine"><span>قطعات موتور</span></label>
+                            <label class="filter-option"><input type="checkbox" class="filter-cat" value="brake"><span>سیستم ترمز</span></label>
+                            <label class="filter-option"><input type="checkbox" class="filter-cat" value="electric"><span>برق و باتری</span></label>
+                            <label class="filter-option"><input type="checkbox" class="filter-cat" value="body"><span>بدنه و تزئین</span></label>
+                            <label class="filter-option"><input type="checkbox" class="filter-cat" value="tire"><span>لاستیک و رینگ</span></label>
+                            <label class="filter-option"><input type="checkbox" class="filter-cat" value="oil"><span>روغن و فیلتر</span></label>
+                            <label class="filter-option"><input type="checkbox" class="filter-cat" value="exhaust"><span>سیستم اگزوز</span></label>
+                            <label class="filter-option"><input type="checkbox" class="filter-cat" value="accessories"><span>لوازم جانبی</span></label>
+                        </div>
+
+                        <div class="filter-group">
+                            <div class="filter-title">برند موتور</div>
+                            <label class="filter-option"><input type="checkbox" class="filter-brand" value="هوندا"><span>هوندا</span></label>
+                            <label class="filter-option"><input type="checkbox" class="filter-brand" value="یاماها"><span>یاماها</span></label>
+                            <label class="filter-option"><input type="checkbox" class="filter-brand" value="سوزوکی"><span>سوزوکی</span></label>
+                            <label class="filter-option"><input type="checkbox" class="filter-brand" value="کاواساکی"><span>کاواساکی</span></label>
+                            <label class="filter-option"><input type="checkbox" class="filter-brand" value="ایرانی"><span>ایرانی</span></label>
+                        </div>
+
+                        <div class="filter-group">
+                            <div class="filter-title">محدوده قیمت</div>
+                            <input type="range" min="0" max="2000000" value="2000000" step="50000" class="price-range" id="priceRange">
+                            <div class="flex justify-between text-sm text-slate-600 mt-2">
+                                <span>۰ تومان</span>
+                                <span id="priceDisplay" class="font-bold text-primary">۲,۰۰۰,۰۰۰ تومان</span>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <div class="filter-title">برند قطعه</div>
+                            <label class="filter-option"><input type="checkbox" class="filter-part" value="NGK"><span>NGK</span></label>
+                            <label class="filter-option"><input type="checkbox" class="filter-part" value="Pirelli"><span>Pirelli</span></label>
+                            <label class="filter-option"><input type="checkbox" class="filter-part" value="Bosch"><span>Bosch</span></label>
+                            <label class="filter-option"><input type="checkbox" class="filter-part" value="Brembo"><span>Brembo</span></label>
+                        </div>
+
+                        <div class="filter-group">
+                            <div class="filter-title">موجودی</div>
+                            <label class="filter-option"><input type="checkbox" id="filterStock"><span>فقط کالاهای موجود</span></label>
+                            <label class="filter-option"><input type="checkbox" id="filterSale"><span>تخفیف‌دار</span></label>
+                        </div>
+
+                        <button type="button" id="applyFilters" class="btn-primary w-full justify-center mt-4">
+                            <i class="fas fa-filter"></i> اعمال فیلتر
+                        </button>
+                    </div>
+                </aside>
+
+                <div class="lg:col-span-3">
+                    <div class="bg-white rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3 border border-slate-200">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm text-slate-600">نتیجه:</span>
+                            <span class="font-bold" id="shopCount">۰ محصول</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm text-slate-600">مرتب‌سازی:</span>
+                            <select class="border-2 border-slate-200 rounded-lg px-3 py-1.5 text-sm focus:border-primary outline-none" id="sortSelect">
+                                <option value="popular">محبوب‌ترین</option>
+                                <option value="newest">جدیدترین</option>
+                                <option value="cheap">ارزان‌ترین</option>
+                                <option value="expensive">گران‌ترین</option>
+                                <option value="bestseller">پرفروش‌ترین</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-4" id="shopProducts"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 py-12">
+                <div class="footer-widget">
+                    <h4>درباره موتور یدک</h4>
+                    <p class="text-sm leading-7 mb-4">تخصصی‌ترین فروشگاه آنلاین قطعات یدکی موتور سیکلت.</p>
+                </div>
+                <div class="footer-widget">
+                    <h4>دسترسی سریع</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-angle-left"></i> صفحه اصلی</a></li>
+                        <li><a href="shop.html"><i class="fas fa-angle-left"></i> فروشگاه</a></li>
+                        <li><a href="cart.html"><i class="fas fa-angle-left"></i> سبد خرید</a></li>
+                    </ul>
+                </div>
+                <div class="footer-widget">
+                    <h4>خدمات</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html"><i class="fas fa-angle-left"></i> تماس با ما</a></li>
+                        <li><a href="about.html"><i class="fas fa-angle-left"></i> درباره ما</a></li>
+                    </ul>
+                </div>
+                <div class="footer-widget">
+                    <h4>تماس</h4>
+                    <div class="footer-contact-item"><i class="fas fa-phone"></i><span>۰۲۱-۱۲۳۴۵۶۷۸</span></div>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>© ۱۴۰۴ موتور یدک</p></div>
+        </div>
+    </footer>
+
+    <button id="scrollTop" class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

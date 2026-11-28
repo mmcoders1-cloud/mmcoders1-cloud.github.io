@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نمای کلی | سامانه مدیریت طلافرو</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="adm">
+  <div id="adm-side-root"></div>
+  <main class="adm-main">
+    <div class="adm-top">
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="icon-btn adm-burger" id="adm-burger" style="display:none" title="منو"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <h1 id="adm-title">—</h1>
+      </div>
+      <div class="who"><span>مدیر سیستم — آخرین ورود: امروز ۱۶:۱۰</span><div class="avatar">م</div></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><small>فروش امروز</small><b class="num">۲۱۰,۴۰۰,۰۰۰ <span class="small mut">تومان</span></b><span class="d" style="color:var(--ok)">▲ ۱۴٪ نسبت به دیروز</span></div>
+      <div class="kpi"><small>سفارش‌های جدید</small><b class="num">۷</b><span class="d mut">۳ سفارش در انتظار تأیید</span></div>
+      <div class="kpi"><small>موجودی انبار (طلای خالص)</small><b class="num">۱,۸۴۰ گرم</b><span class="d" style="color:#d9b961">۲ قلم کم‌موجود</span></div>
+      <div class="kpi"><small>سود خالص ماه جاری</small><b class="num">۱۸۶,۲۰۰,۰۰۰ <span class="small mut">تومان</span></b><span class="d" style="color:var(--ok)">▲ ۹٪ نسبت به ماه قبل</span></div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="box">
+        <h3>روند فروش ۱۴ روز اخیر</h3>
+        <span class="sub">مبلغ فروش شعبه مرکزی و فروشگاه آنلاین (میلیون تومان)</span>
+        <canvas class="chart" id="sales-chart"></canvas>
+      </div>
+      <div class="box">
+        <h3>هشدارهای عملیاتی</h3>
+        <span class="sub">اقلام نیازمند اقدام فوری</span>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+          <div style="display:flex;gap:10px;align-items:center"><span class="st-pill s-bad">کم‌موجودی</span><span>النگوی هفت‌خط — ۳ جفت باقی‌مانده</span></div>
+          <div style="display:flex;gap:10px;align-items:center"><span class="st-pill s-run">در انتظار تأیید</span><span>درخواست انتقال موجودی به شعبه ۲</span></div>
+          <div style="display:flex;gap:10px;align-items:center"><span class="st-pill s-new">قیمت روز</span><span>نرخ ۱۸ عیار هنوز در انتظار تأیید مدیر</span></div>
+          <div style="display:flex;gap:10px;align-items:center"><span class="st-pill s-ok">آماده ارسال</span><span>۵ بسته پلمپ‌شده در انتظار پست</span></div>
+        </div>
+        <a class="btn btn-o btn-sm" href="workflow.html" style="margin-top:18px;width:100%">مدیریت گردش کار</a>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>آخرین سفارش‌ها</h3>
+      <span class="sub">۵ سفارش آخر ثبت‌شده در سایت و شعب</span>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>کد سفارش</th><th>مشتری</th><th>کالاها</th><th>مبلغ</th><th>وضعیت</th><th>منبع</th></tr></thead><tbody>
+        <tr><td class="num gold">TF-14050915</td><td>سارا محمدی</td><td class="num">۲</td><td class="num">۶۳,۵۰۰,۰۰۰</td><td><span class="st-pill s-new">ثبت‌شده</span></td><td class="mut">سایت</td></tr>
+        <tr><td class="num gold">TF-14050914</td><td>علی کاظمی</td><td class="num">۱</td><td class="num">۱۱۰,۰۰۰,۰۰۰</td><td><span class="st-pill s-run">در حال آماده‌سازی</span></td><td class="mut">سایت</td></tr>
+        <tr><td class="num gold">TF-14050913</td><td>مریم اسدی</td><td class="num">۳</td><td class="num">۱۲۸,۵۰۰,۰۰۰</td><td><span class="st-pill s-ok">تحویل شده</span></td><td class="mut">شعبه مرکزی</td></tr>
+        <tr><td class="num gold">TF-14050912</td><td>رضا نوری</td><td class="num">۱</td><td class="num">۳۵,۵۰۰,۰۰۰</td><td><span class="st-pill s-run">ارسال شده</span></td><td class="mut">سایت</td></tr>
+        <tr><td class="num gold">TF-14050911</td><td>خانم گلی</td><td class="num">۲</td><td class="num">۹۴,۱۰۰,۰۰۰</td><td><span class="st-pill s-ok">تحویل شده</span></td><td class="mut">شعبه ۲</td></tr>
+      </tbody></table></div>
+      <a class="btn btn-o btn-sm" href="customers.html" style="margin-top:14px">مدیریت مشتریان و سوابق</a>
+    </div>
+  </main>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+  initAdmin('dash', 'نمای کلی سامانه');
+  tfLine('sales-chart',
+    [42, 68, 55, 90, 120, 85, 140, 110, 95, 160, 132, 178, 150, 210],
+    ['۰۱', '۰۲', '۰۳', '۰۴', '۰۵', '۰۶', '۰۷', '۰۸', '۰۹', '۱۰', '۱۱', '۱۲', '۱۳', '۱۴']);
+</script>
+</body>
+</html>

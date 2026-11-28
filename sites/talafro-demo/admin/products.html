@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محصولات و قیمت‌گذاری | سامانه مدیریت طلافرو</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="adm">
+  <div id="adm-side-root"></div>
+  <main class="adm-main">
+    <div class="adm-top">
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="icon-btn adm-burger" id="adm-burger" style="display:none" title="منو"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <h1 id="adm-title">—</h1>
+      </div>
+      <div class="who"><span>مدیر سیستم — آخرین ورود: امروز ۱۶:۱۰</span><div class="avatar">م</div></div>
+    </div>
+
+    <div class="filter-line">
+      <input class="inp" id="p-q" type="search" placeholder="جستجو در محصولات…" style="flex:1;min-width:200px">
+      <button class="btn" id="p-add">+ افزودن محصول جدید</button>
+    </div>
+
+    <div class="tbl-wrap"><table class="tbl" id="p-tbl"><thead>
+      <tr><th>کالا</th><th>دسته</th><th>عیار</th><th>وزن (گرم)</th><th>اجرت (ت/گرم)</th><th>قیمت فعلی سایت</th><th>عملیات</th></tr>
+    </thead><tbody id="p-body"></tbody></table></div>
+    <p class="tbl-note">با تغییر «اجرت» یا نرخ روز، قیمت سایت به‌صورت خودکار و لحظه‌ای به‌روزرسانی می‌شود؛ در این دمو، ثبت فقط نمایشی است.</p>
+  </main>
+</div>
+
+<!-- مودال قیمت‌گذاری -->
+<div class="ov-modal" id="pm">
+  <div class="modal">
+    <button class="x" id="pm-x">×</button>
+    <h3>قیمت‌گذاری <span class="gold" id="pm-name">—</span></h3>
+    <p class="small mut num" style="margin-bottom:16px">نرخ روز ۱۸ عیار: ۹,۶۶۰,۰۰۰ تومان · ۲۱ عیار: ۱۱,۲۷۰,۰۰۰ تومان</p>
+    <div class="f-grid" style="grid-template-columns:1fr">
+      <div><label class="f-label">اجرت ساخت (تومان بر گرم)</label><input class="inp num" id="pm-wage" type="number" step="10000"></div>
+      <div><label class="f-label">ضریب سود فروشنده (٪)</label><input class="inp num" id="pm-profit" type="number" value="7"></div>
+    </div>
+    <div class="pl total" style="margin-top:14px"><span>قیمت جدید واحد</span><b class="num" id="pm-total">—</b></div>
+    <button class="btn" id="pm-ok" style="width:100%;margin-top:16px">ثبت و اعمال در سایت</button>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+initAdmin('prd', 'محصولات و قیمت‌گذاری');
+var current = null;
+function rows(q) {
+  var T = window.TALAFRO;
+  document.getElementById('p-body').innerHTML = T.products
+    .filter(function (p) { return !q || p.name.indexOf(q) > -1; })
+    .map(function (p) {
+      return '<tr>' +
+        '<td><b>' + p.name + '</b><br><span class="small mut num">' + p.id.toUpperCase() + '</span></td>' +
+        '<td>' + p.cat + '</td><td class="num">' + fa(p.karat) + '</td>' +
+        '<td class="num">' + fa(p.weight) + '</td><td class="num">' + (p.wage ? fa(p.wage) : '—') + '</td>' +
+        '<td class="num gold"><b>' + faMoney(window.tfUnitPrice(p)) + '</b></td>' +
+        '<td><div class="actions"><button class="mini-btn" data-edit="' + p.id + '">قیمت‌گذاری</button>' +
+        '<a class="mini-btn" href="../product.html?id=' + p.id + '" target="_blank">مشاهده</a></div></td></tr>';
+    }).join('');
+}
+rows('');
+document.getElementById('p-q').addEventListener('input', function () { rows(this.value.trim()); });
+document.getElementById('p-add').addEventListener('click', function () {
+  toast('در نسخه نهایی، فرم کامل افزودن کالا با آپلود تصویر و شناسنامه باز می‌شود.');
+  tfLog('ایجاد', 'محصول جدید (پیش‌نویس)');
+});
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-edit]');
+  if (!b) return;
+  current = window.TALAFRO.products.find(function (p) { return p.id === b.dataset.edit; });
+  document.getElementById('pm-name').textContent = '«' + current.name + '»';
+  document.getElementById('pm-wage').value = current.wage || 0;
+  document.getElementById('pm-profit').value = 7;
+  pmTotal();
+  document.getElementById('pm').classList.add('show');
+});
+function pmTotal() {
+  if (!current) return;
+  var w = parseFloat(document.getElementById('pm-wage').value || '0');
+  var pr = parseFloat(document.getElementById('pm-profit').value || '0') / 100;
+  var base = window.TALAFRO.market['gram' + current.karat] * current.weight;
+  var wage = w * current.weight;
+  var profit = base * pr;
+  var vat = (wage + profit) * window.TALAFRO.vatRate;
+  document.getElementById('pm-total').textContent = faMoney(base + wage + profit + vat);
+}
+['pm-wage', 'pm-profit'].forEach(function (i) {
+  document.getElementById(i).addEventListener('input', pmTotal);
+});
+document.getElementById('pm-x').addEventListener('click', function () { document.getElementById('pm').classList.remove('show'); });
+document.getElementById('pm').addEventListener('click', function (e) { if (e.target.id === 'pm') e.target.classList.remove('show'); });
+document.getElementById('pm-ok').addEventListener('click', function () {
+  document.getElementById('pm').classList.remove('show');
+  toast('قیمت «' + current.name + '» ثبت شد و در سایت به‌روزرسانی می‌شود.', 'ok');
+  tfLog('قیمت‌گذاری', '«' + current.name + '» — اجرت جدید: ' + fa(document.getElementById('pm-wage').value) + ' ت/گرم');
+});
+</script>
+</body>
+</html>

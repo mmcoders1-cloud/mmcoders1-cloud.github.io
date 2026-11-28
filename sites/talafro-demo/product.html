@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محصول | طلافرو</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="crumb"><div class="wrap"><a href="index.html">خانه</a><i>◀</i><a href="shop.html">فروشگاه</a><i>◀</i><span id="crumb-name">محصول</span></div></div>
+
+<section class="sec" style="padding-top:40px">
+  <div class="wrap" id="pd-root"></div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">موتور محاسبه</div>
+        <h2 class="h-sec">ماشین‌حساب قیمت طلا</h2>
+      </div>
+      <p>وزن دلخواه و عیار را انتخاب کنید تا قیمت پایه، اجرت متعارف، سود فروشنده و مالیات به‌صورت تفکیک‌شده محاسبه شود — همان فرمولی که فاکتور رسمی با آن صادر می‌شود.</p>
+    </div>
+    <div class="calc-box" style="max-width:760px">
+      <div class="calc-row">
+        <div><label class="f-label">وزن (گرم)</label><input class="inp num" id="cw" type="number" min="0.1" step="0.1" value="5"></div>
+        <div><label class="f-label">عیار</label>
+          <select class="inp" id="ck">
+            <option value="18">۱۸ عیار</option>
+            <option value="21">۲۱ عیار</option>
+            <option value="24">۲۴ عیار</option>
+          </select>
+        </div>
+        <div><label class="f-label">اجرت فروشنده (تومان بر گرم)</label><input class="inp num" id="cg" type="number" min="0" step="10000" value="350000"></div>
+      </div>
+      <div class="price-lines">
+        <div class="pl"><span>قیمت پایه طلا</span><b class="num" id="c-base">—</b></div>
+        <div class="pl"><span>اجرت ساخت</span><b class="num" id="c-wage">—</b></div>
+        <div class="pl"><span>سود فروشنده (۷٪)</span><b class="num" id="c-profit">—</b></div>
+        <div class="pl"><span>مالیات بر ارزش افزوده (۹٪)</span><b class="num" id="c-vat">—</b></div>
+        <div class="pl total"><span>مبلغ قابل پرداخت</span><b class="num" id="c-total">—</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">پیشنهاد ما</div><h2 class="h-sec">محصولات مشابه</h2></div></div>
+    <div class="grid-p" id="related"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>

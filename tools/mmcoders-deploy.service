@@ -1,0 +1,12 @@
+[Unit]
+Description=MM Coders auto-deploy (watch public_html and rsync it over SSH)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/bash %h/Desktop/MMcoders/public_html/tools/watch-deploy.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

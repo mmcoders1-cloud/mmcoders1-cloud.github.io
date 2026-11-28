@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ثبت موفق سفارش | نشر باران</title>
+  <meta name="description" content="سفارش شما با موفقیت ثبت شد.">
+  <link rel="icon" type="image/webp" href="images/favicon.webp?v=20260806w">
+  <link rel="stylesheet" href="css/style.css?v=20260806w">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="نشر باران">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </span>
+        <span class="logo-text">
+          <span class="name">نشر باران</span>
+          <span class="tag">کتاب، اندیشه، هنر</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="منوی اصلی">
+        <a href="index.html">خانه</a>
+        <a href="books.html">کتاب‌ها</a>
+        <a href="authors.html">نویسندگان</a>
+        <a href="blog.html">وبلاگ</a>
+        <a href="about.html">درباره ما</a>
+        <a href="contact.html">تماس</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="books.html" class="icon-btn" aria-label="جستجو">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </a>
+        <a href="#cart" class="icon-btn" aria-label="سبد خرید" data-cart-open>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge">۰</span>
+        </a>
+        <button class="menu-toggle" aria-label="منو" aria-expanded="false">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+          <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="success-wrap" data-order-success>
+          <div class="success-box">
+            <div class="success-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h1>سفارش شما ثبت شد</h1>
+            <p>پرداخت آزمایشی با موفقیت انجام شد. جزئیات سفارش برای نمایش به کارفرما آماده است.</p>
+
+            <div class="success-order-id">
+              <span>کد پیگیری:</span>
+              <strong data-order-id>—</strong>
+            </div>
+
+            <div class="success-details">
+              <div class="success-details-grid">
+                <div class="success-detail-item">
+                  <span class="label">گیرنده</span>
+                  <span class="value" data-order-name>—</span>
+                </div>
+                <div class="success-detail-item">
+                  <span class="label">موبایل</span>
+                  <span class="value" data-order-phone>—</span>
+                </div>
+                <div class="success-detail-item">
+                  <span class="label">نشانی</span>
+                  <span class="value" data-order-address>—</span>
+                </div>
+                <div class="success-detail-item">
+                  <span class="label">ارسال</span>
+                  <span class="value" data-order-shipping>—</span>
+                </div>
+                <div class="success-detail-item" style="grid-column:1/-1;">
+                  <span class="label">مبلغ پرداخت‌شده</span>
+                  <span class="value" data-order-total style="color:var(--leather);font-size:var(--fs-lg);">—</span>
+                </div>
+              </div>
+
+              <h3 style="margin-bottom:0.75rem;font-size:var(--fs-md);">کتاب‌های سفارش</h3>
+              <ul class="success-items" data-order-items></ul>
+
+              <div class="success-actions">
+                <a href="books.html" class="btn btn-primary">ادامه خرید</a>
+                <a href="index.html" class="btn btn-outline">بازگشت به خانه</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© <span data-current-year>۱۴۰۳</span> نشر باران. تمام حقوق محفوظ است.</p>
+        <p>این صفحه بخشی از دموی خرید آنلاین است.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20260806w"></script>
+</body>
+</html>

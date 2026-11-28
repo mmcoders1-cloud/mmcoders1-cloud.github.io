@@ -1,0 +1,37 @@
+# پیانو گالری - تنظیمات ساده Apache
+# این فایل عمداً ساده نگه داشته شده تا با همه هاست‌ها سازگار باشد
+
+# جلوگیری از لیست شدن دایرکتوری‌ها
+Options -Indexes
+
+# تعیین فایل پیش‌فرض
+DirectoryIndex index.php
+
+# فشرده‌سازی (اختیاری)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json
+</IfModule>
+
+# کش مرورگر (اختیاری)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType video/mp4 "access plus 1 month"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType text/html "access plus 1 day"
+</IfModule>
+
+# جلوگیری از دسترسی به فایل‌های حساس
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<FilesMatch "\.(md|log|txt)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

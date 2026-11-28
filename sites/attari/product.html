@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جزئیات محصول | عطارخانه</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <button class="icon-btn menu-toggle" data-menu-toggle aria-label="منو"><img src="assets/icons/menu.svg" alt=""></button>
+      <a class="logo" href="index.html">عطارخانه</a>
+      <nav class="nav">
+        <a href="category.html">عطاری</a>
+        <a href="category.html">خشکبار</a>
+        <a href="category.html">خوراکی</a>
+        <a href="category.html">ادویه‌جات</a>
+      </nav>
+      <div class="header-actions">
+        <a class="phone-chip" href="tel:02191001234"><img src="assets/icons/whatsapp.svg" alt="">۰۲۱-۹۱۰۰۱۲۳۴</a>
+        <button class="icon-btn" data-search-toggle aria-label="جستجو"><img src="assets/icons/search.svg" alt=""></button>
+        <a class="icon-btn" href="cart.html" aria-label="سبد خرید"><img src="assets/icons/cart.svg" alt=""><span class="badge" data-cart-badge>۰</span></a>
+      </div>
+    </div>
+    <div class="container nav-mobile">
+      <a href="category.html">عطاری</a>
+      <a href="category.html">خشکبار</a>
+      <a href="category.html">خوراکی</a>
+      <a href="category.html">ادویه‌جات</a>
+    </div>
+    <div class="search-panel">
+      <form class="container" data-search-form>
+        <input type="search" placeholder="جستجوی محصول">
+        <button class="btn btn-brand" type="submit">جستجو</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container section" style="padding-top:1.5rem" data-product-page>
+    <div class="product-detail">
+      <div>
+        <div class="gallery-main">
+          <img data-p-img src="assets/img/cashew.webp" alt="محصول">
+        </div>
+        <div class="thumbs">
+          <button class="active" data-thumb><img src="assets/img/cashew.webp" alt=""></button>
+          <button data-thumb><img src="assets/img/gallery-1.webp" alt=""></button>
+          <button data-thumb><img src="assets/img/gallery-2.webp" alt=""></button>
+        </div>
+      </div>
+      <div>
+        <span class="stock">موجود در انبار</span>
+        <h1 data-p-name>بادام هندی درجه یک</h1>
+        <p class="price" data-p-price></p>
+        <p class="muted">وزن / بسته‌بندی را انتخاب کنید:</p>
+        <div class="weights">
+          <button data-weight="250 گرم">۲۵۰ گرم</button>
+          <button class="active" data-weight="500 گرم">۵۰۰ گرم</button>
+          <button data-weight="1 کیلو">۱ کیلو</button>
+        </div>
+        <div class="qty-row">
+          <div class="qty">
+            <button type="button" data-qty-minus>−</button>
+            <input data-qty-val value="1" readonly>
+            <button type="button" data-qty-plus>+</button>
+          </div>
+          <button class="btn btn-accent" data-p-add>افزودن به سبد</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="active" data-tab="tab-desc">توضیحات</button>
+      <button data-tab="tab-spec">مشخصات</button>
+      <button data-tab="tab-rev">نظرات</button>
+    </div>
+    <div id="tab-desc" class="tab-panel active">
+      <p>این محصول از همان موجودی فروشگاه حضوری عطارخانه تأمین می‌شود. بدون افزودنی غیرضروری، بسته‌بندی بهداشتی و مناسب نگهداری در خانه.</p>
+    </div>
+    <div id="tab-spec" class="tab-panel">
+      <p>مبدأ: ایران / بسته‌بندی: وکیوم / نگهداری: جای خشک و خنک.</p>
+    </div>
+    <div id="tab-rev" class="tab-panel">
+      <p>★★★★★ «کیفیت عالی، تازه رسید.» — مشتری دمو</p>
+    </div>
+
+    <section class="section" style="margin-top:2.5rem">
+      <h2>محصولات مرتبط</h2>
+      <div class="product-grid" id="related-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container copyright">© ۱۴۰۴ عطارخانه — دمو</div>
+  </footer>
+
+  <div class="modal" id="quick-modal">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="icon-btn modal-close" data-modal-close><img src="assets/icons/close.svg" alt=""></button>
+      <img data-q-img src="assets/img/cashew.webp" alt="">
+      <h3 data-q-name></h3>
+      <p class="price" data-q-price></p>
+      <button class="btn btn-accent btn-block" data-q-add data-add>افزودن به سبد</button>
+    </div>
+  </div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

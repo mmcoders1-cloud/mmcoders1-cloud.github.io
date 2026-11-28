@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تماس با ما | طلافرو</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="crumb"><div class="wrap"><a href="index.html">خانه</a><i>◀</i><span>تماس با ما</span></div></div>
+<div class="page-title"><div class="wrap"><h1>تماس با طلافرو</h1><p>پاسخگویی تلفنی شنبه تا پنجشنبه ۱۰ تا ۲۰؛ پیام‌های آنلاین حداکثر تا یک روز کاری پاسخ داده می‌شوند.</p></div></div>
+
+<section class="sec" style="padding-top:36px">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-cell"><h3>نشانی گالری مرکزی</h3><p>تهران، خیابان ولیعصر، بالاتر از پارک‌سویی، پلاک ۱۲۴، گالری طلافرو<br>شنبه تا پنجشنبه — ۱۰ تا ۲۰</p></div>
+      <div class="contact-cell"><h3>شماره‌های تماس</h3><p class="num">تلفن ثابت: ۰۲۱ - ۸۸۷۷ ۶۶۵۵<br>همراه و واتس‌اپ: ۰۹۱۲ ۳۴۵ ۶۷۸۹<br>فکس: ۰۲۱ - ۸۸۷۷ ۶۶۵۶</p></div>
+      <div class="contact-cell"><h3>پشتیبانی سفارش‌ها</h3><p>برای پیگیری سفارش، وارد پنل مشتری شوید یا کد رهگیری را برای ما ارسال کنید.<br><a href="panel/orders.html" style="margin-top:8px;display:inline-block">پنل پیگیری سفارش ←</a></p></div>
+    </div>
+
+    <div class="co-layout">
+      <div class="form-card" style="margin-bottom:0">
+        <h3>فرم ارسال پیام</h3>
+        <div class="f-grid">
+          <div><label class="f-label">نام و نام خانوادگی *</label><input class="inp" id="c-name" type="text"></div>
+          <div><label class="f-label">شماره تماس *</label><input class="inp num" id="c-phone" type="tel" style="direction:ltr;text-align:right"></div>
+          <div class="full"><label class="f-label">موضوع *</label>
+            <select class="inp" id="c-subj"><option>استعلام قیمت</option><option>پیگیری سفارش</option><option>ساخت سفارشی (محصول اختصاصی)</option><option>همکاری و عمده‌فروشی</option><option>سایر موارد</option></select>
+          </div>
+          <div class="full"><label class="f-label">متن پیام *</label><textarea class="inp" id="c-msg" rows="4"></textarea></div>
+        </div>
+        <button class="btn" id="c-send" style="margin-top:16px">ارسال پیام</button>
+        <p class="small mut2" style="margin-top:10px">در این دمو، پیام فقط به‌صورت نمایشی ثبت می‌شود و جایی ارسال نمی‌گردد.</p>
+      </div>
+      <div class="map-box">
+        <svg viewBox="0 0 420 330" role="img" aria-label="نقشه نمایشی موقعیت گالری">
+          <rect width="420" height="330" fill="#12100a"/>
+          <g stroke="#241d12" stroke-width="10"><path d="M0 90 H420"/><path d="M0 210 H420"/><path d="M130 0 V330"/><path d="M300 0 V330"/></g>
+          <g stroke="#1a150c" stroke-width="4"><path d="M0 150 H420"/><path d="M215 0 V330"/><path d="M60 0 V330"/><path d="M360 0 V330"/></g>
+          <rect x="145" y="100" width="70" height="42" fill="#1c1710" stroke="#2c2415"/>
+          <rect x="230" y="225" width="55" height="40" fill="#1c1710" stroke="#2c2415"/>
+          <rect x="70" y="230" width="45" height="50" fill="#1c1710" stroke="#2c2415"/>
+          <rect x="315" y="100" width="60" height="46" fill="#1c1710" stroke="#2c2415"/>
+          <circle cx="215" cy="150" r="26" fill="rgba(212,175,55,.12)"/>
+          <circle cx="215" cy="150" r="9" fill="#c9a45c"/>
+          <text x="215" y="192" text-anchor="middle" fill="#e2c68a" font-size="13" font-family="Vazirmatn">گالری طلافرو — ولیعصر، پلاک ۱۲۴</text>
+          <text x="215" y="212" text-anchor="middle" fill="#6f665a" font-size="10" font-family="Vazirmatn">نقشه نمایشی دمو</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.getElementById('c-send').addEventListener('click', function () {
+  var f = ['c-name', 'c-phone', 'c-subj', 'c-msg'].map(function (i) { return document.getElementById(i); });
+  for (var i = 0; i < f.length; i++) {
+    if (!f[i].value.trim()) { f[i].style.borderColor = 'var(--bad)'; f[i].focus(); toast('لطفاً فیلدهای ستاره‌دار را کامل کنید.', 'bad'); return; }
+    f[i].style.borderColor = '';
+  }
+  toast('پیام شما ثبت شد (نمایشی). کارشناسان ما تماس می‌گیرند.', 'ok');
+  f.forEach(function (x) { x.value = ''; });
+});
+</script>
+</body>
+</html>

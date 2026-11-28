@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سفارش‌های من | پنل مشتری طلافرو</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="1">
+<div id="site-header"></div>
+
+<div class="crumb"><div class="wrap"><a href="../index.html">خانه</a><i>◀</i><span>پنل مشتری / سفارش‌ها</span></div></div>
+
+<div class="panel-wrap">
+  <div class="panel-head">
+    <h1>سفارش‌های من</h1>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span class="small mut">خوش آمدید، <b class="gold" id="who-name">—</b></span>
+      <button class="btn btn-ghost btn-sm" id="logout">خروج</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <a class="on" href="orders.html">سفارش‌ها</a>
+    <a href="../cart.html">سبد خرید</a>
+    <a href="../contact.html">پشتیبانی</a>
+    <a href="../shop.html">فروشگاه</a>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-cell"><small>سفارش‌های فعال</small><b class="num" id="st-active">—</b></div>
+    <div class="info-cell"><small>تحویل‌شده</small><b class="num" id="st-done">—</b></div>
+    <div class="info-cell"><small>مجموع خریدها</small><b class="num" id="st-sum">—</b></div>
+    <div class="info-cell"><small>وضعیت باشگاه مشتریان</small><b class="gold">عضو طلایی — ۲٪ بازخرید کمتر</b></div>
+  </div>
+
+  <div id="orders-list"></div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/panel.js"></script>
+<script>
+  window.renderOrders('orders-list');
+</script>
+</body>
+</html>

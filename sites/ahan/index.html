@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه استعلام قیمت و صدور پیش‌فاکتور آنلاین</title>
+    <link rel="preload" href="assets/images/hero.webp" as="image" type="image/webp">
+    <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="assets/js/tailwind.js"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-steel-50: #f4f6f8;
+            --color-steel-100: #e4e9ef;
+            --color-steel-200: #c8d2de;
+            --color-steel-300: #a0b0c4;
+            --color-steel-400: #7489a3;
+            --color-steel-500: #556b85;
+            --color-steel-600: #43556d;
+            --color-steel-700: #374558;
+            --color-steel-800: #2f3a4a;
+            --color-steel-900: #2a323f;
+            --color-steel-950: #1a1f28;
+            --color-copper-400: #d4a574;
+            --color-copper-500: #c4894a;
+            --color-copper-600: #a86b35;
+            --color-copper-700: #8a552c;
+            --font-persian: 'Vazirmatn', 'YekanBakh', 'Segoe UI', Tahoma, sans-serif;
+            --shadow-panel: 0 8px 40px -8px rgba(26, 31, 40, 0.18);
+            --shadow-card: 0 2px 16px -4px rgba(26, 31, 40, 0.1);
+        }
+    </style>
+    <style>
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('assets/fonts/Vazirmatn-Medium.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('assets/fonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+            font-weight: 800;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+        * {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+        }
+
+        h1 { font-weight: 800; letter-spacing: -0.02em; }
+
+        .hero-banner { position: relative; height: 14rem; overflow: hidden; }
+        @media (min-width: 640px) { .hero-banner { height: 17rem; } }
+        .hero-photo {
+            width: 100%; height: 100%; object-fit: cover;
+            transform: scale(1.08);
+            animation: kenburns 22s ease-in-out infinite alternate;
+        }
+        .hero-veil {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(26,31,40,.15) 0%, rgba(26,31,40,.55) 100%);
+            pointer-events: none;
+        }
+        .hero-caption {
+            position: absolute; inset-inline: 0; bottom: 0;
+            padding: 1.25rem 1.5rem;
+            color: #fff;
+        }
+        @keyframes kenburns { to { transform: scale(1.16) translate3d(0,-2%,0); } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .anim-in { animation: fadeUp .55s ease both; }
+        .product-card { transition: transform .2s ease, box-shadow .2s ease; }
+        .product-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -12px rgba(26,31,40,.22); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-photo, .anim-in { animation: none !important; }
+            .hero-photo { transform: none; }
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse 80% 50% at 100% 0%, rgba(196, 137, 74, 0.08), transparent 50%),
+                radial-gradient(ellipse 60% 40% at 0% 100%, rgba(85, 107, 133, 0.1), transparent 50%),
+                linear-gradient(160deg, #f4f6f8 0%, #e8edf3 40%, #f0f2f5 100%);
+            min-height: 100vh;
+        }
+
+        .steel-mesh {
+            background-image:
+                linear-gradient(rgba(47, 58, 74, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(47, 58, 74, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .invoice-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .invoice-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .invoice-scroll::-webkit-scrollbar-thumb {
+            background: #a0b0c4;
+            border-radius: 4px;
+        }
+
+        [x-cloak] { display: none !important; }
+
+        .add-btn:active {
+            transform: scale(0.96);
+        }
+
+
+        .doc-sheet {
+            position: relative;
+            background: #fffef9;
+            border: 1px solid #c8d2de;
+            box-shadow: 0 1px 0 #fff inset, 0 18px 40px -18px rgba(26,31,40,.22);
+        }
+        .doc-sheet::before {
+            content: '';
+            position: absolute; inset: 6px;
+            border: 1px solid rgba(196,137,74,.35);
+            pointer-events: none;
+            border-radius: 10px;
+        }
+        .inv-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+        .inv-table th {
+            background: #2f3a4a;
+            color: #f4f6f8;
+            font-weight: 600;
+            padding: 7px 6px;
+            text-align: right;
+        }
+        .inv-table td {
+            border-bottom: 1px solid #e4e9ef;
+            padding: 7px 6px;
+            vertical-align: middle;
+        }
+        .inv-table tbody tr:nth-child(even) { background: #f7f5f0; }
+        .qty-n { width: 2.1rem; text-align: center; font-weight: 700; font-size: 12px; background: transparent; border: 0; }
+
+        @media screen {
+            .print-only { display: none !important; }
+        }
+        @media print {
+            @page { size: A4; margin: 12mm; }
+            html, body { background: #fff !important; }
+            body > *:not(#print-quote) { display: none !important; }
+            #print-quote {
+                display: block !important;
+                color: #1a1f28;
+                font-family: Vazirmatn, Tahoma, sans-serif;
+            }
+            #print-quote .pq-wrap { border: 2px solid #2f3a4a; padding: 0; }
+            #print-quote .pq-head {
+                display: flex; justify-content: space-between; align-items: flex-start;
+                padding: 14px 18px; border-bottom: 4px solid #c4894a; background: #f8f6f1;
+            }
+            #print-quote .pq-brand { font-size: 18px; font-weight: 800; margin: 0 0 4px; }
+            #print-quote .pq-meta { font-size: 11px; color: #43556d; line-height: 1.7; }
+            #print-quote .pq-badge {
+                text-align: center; border: 2px solid #2f3a4a; padding: 8px 16px; min-width: 160px;
+            }
+            #print-quote .pq-badge strong { display: block; font-size: 16px; }
+            #print-quote .pq-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 1px solid #c8d2de; }
+            #print-quote .pq-box { padding: 12px 16px; font-size: 12px; line-height: 1.8; }
+            #print-quote .pq-box + .pq-box { border-right: 1px solid #c8d2de; }
+            #print-quote .pq-box h3 { margin: 0 0 6px; font-size: 11px; color: #c4894a; }
+            #print-quote table { width: 100%; border-collapse: collapse; }
+            #print-quote th, #print-quote td { border: 1px solid #2f3a4a; padding: 7px 8px; font-size: 11px; }
+            #print-quote th { background: #2f3a4a; color: #fff; }
+            #print-quote tfoot td { background: #f8f6f1; font-weight: 700; }
+            #print-quote .pq-total { font-size: 14px; background: #2f3a4a !important; color: #fff !important; }
+            #print-quote .pq-notes { padding: 12px 16px; font-size: 11px; color: #43556d; line-height: 1.8; }
+            #print-quote .pq-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 28px 16px 18px; }
+            #print-quote .pq-sign div { text-align: center; font-size: 12px; border-top: 1px solid #a0b0c4; padding-top: 8px; }
+        }
+        .header-shine {
+            background: linear-gradient(105deg, #1a1f28 0%, #2f3a4a 45%, #374558 70%, #2a323f 100%);
+        }
+    </style>
+</head>
+<body class="steel-mesh text-steel-900 antialiased" x-data="invoiceApp()" x-cloak>
+    <div class="hero-banner">
+        <img src="assets/images/hero.webp" width="1600" height="1066" alt="انبار میلگرد و تیرآهن" class="hero-photo" decoding="async">
+        <div class="hero-veil"></div>
+        <div class="hero-caption max-w-7xl mx-auto">
+            <p class="text-xs sm:text-sm text-white/80">انبار آماده ارسال · میلگرد، تیرآهن و ورق</p>
+            <p class="text-base sm:text-lg font-bold">قیمت روز آهن‌آلات، بدون تماس تلفنی</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header-shine sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-4">
+            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-copper-500/20 border border-copper-400/30 flex items-center justify-center anim-in">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="w-8 h-8" fill="none">
+                    <rect x="6" y="14" width="36" height="24" rx="2" stroke="#d4a574" stroke-width="2.5"/>
+                    <path d="M6 22h36" stroke="#d4a574" stroke-width="2"/>
+                    <path d="M14 14V10a2 2 0 012-2h16a2 2 0 012 2v4" stroke="#d4a574" stroke-width="2.5"/>
+                    <circle cx="16" cy="30" r="2.5" fill="#c4894a"/>
+                    <circle cx="24" cy="30" r="2.5" fill="#c4894a"/>
+                    <circle cx="32" cy="30" r="2.5" fill="#c4894a"/>
+                    <path d="M10 38l4 4h20l4-4" stroke="#d4a574" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="anim-in" style="animation-delay:.08s">
+                <h1 class="text-lg sm:text-xl md:text-2xl font-bold text-white tracking-tight leading-snug">
+                    سامانه استعلام قیمت و صدور پیش‌فاکتور آنلاین
+                </h1>
+                <p class="text-steel-300 text-xs sm:text-sm mt-0.5">قیمت‌های روز آهن‌آلات · صدور آنی پیش‌فاکتور</p>
+            </div>
+            <div class="mr-auto hidden sm:flex items-center gap-2 text-xs text-steel-300 bg-white/5 rounded-lg px-3 py-2 border border-white/10">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                به‌روزرسانی امروز
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 lg:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8 items-start">
+
+            <!-- Right: Product List (appears first in RTL = right side) -->
+            <section class="lg:col-span-3 space-y-5 order-2 lg:order-1">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                    <div>
+                        <h2 class="text-xl font-bold text-steel-800">فهرست محصولات</h2>
+                        <p class="text-sm text-steel-500 mt-1">اندازه، مشخصات فنی و قیمت پایه را بررسی کنید</p>
+                    </div>
+                    <div class="relative">
+                        <input
+                            type="search"
+                            x-model="search"
+                            placeholder="جستجوی محصول..."
+                            class="w-48 sm:w-56 rounded-xl border border-steel-200 bg-white/80 backdrop-blur px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-copper-500/40 focus:border-copper-500 transition shadow-sm"
+                        >
+                    </div>
+                </div>
+
+                <template x-for="product in filteredProducts" :key="product.id">
+                    <article class="product-card bg-white/90 backdrop-blur rounded-2xl shadow-card border border-steel-100 overflow-hidden anim-in">
+                        <div class="px-5 py-4 border-b border-steel-100 flex items-start justify-between gap-3 bg-gradient-to-l from-steel-50/80 to-transparent">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-lg font-bold text-steel-800" x-text="product.name"></h3>
+                                    <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-steel-100 text-steel-600" x-text="product.category"></span>
+                                </div>
+                                <p class="text-sm text-steel-500 mt-1" x-text="product.description"></p>
+                            </div>
+                            <span class="text-xs text-steel-400 whitespace-nowrap bg-steel-50 px-2 py-1 rounded-md" x-text="'واحد: ' + product.unit"></span>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="text-steel-500 text-xs border-b border-steel-100">
+                                        <th class="text-right font-medium px-5 py-3">اندازه</th>
+                                        <th class="text-right font-medium px-3 py-3">مدل / مبدا</th>
+                                        <th class="text-right font-medium px-3 py-3">قیمت پایه</th>
+                                        <th class="text-center font-medium px-4 py-3 w-36">عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template x-for="(variant, vIndex) in product.variants" :key="product.id + '-' + vIndex">
+                                        <tr class="border-b border-steel-50 last:border-0 hover:bg-copper-500/[0.04] transition-colors">
+                                            <td class="px-5 py-3.5 font-semibold text-steel-800 whitespace-nowrap" x-text="variant.size"></td>
+                                            <td class="px-3 py-3.5 text-steel-600" x-text="variant.model"></td>
+                                            <td class="px-3 py-3.5 whitespace-nowrap">
+                                                <span class="font-bold text-copper-700" x-text="formatPrice(variant.price)"></span>
+                                                <span class="text-xs text-steel-400 mr-1">تومان</span>
+                                            </td>
+                                            <td class="px-4 py-3 text-center">
+                                                <button
+                                                    type="button"
+                                                    @click="addToInvoice(product, variant, vIndex)"
+                                                    class="add-btn inline-flex items-center gap-1.5 rounded-lg bg-steel-800 hover:bg-steel-950 text-white text-xs font-medium px-3 py-2 transition-all duration-200 hover:shadow-md"
+                                                >
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                                                    </svg>
+                                                    افزودن به فاکتور
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+                </template>
+
+                <div x-show="filteredProducts.length === 0" class="text-center py-16 text-steel-400">
+                    <p class="text-lg">محصولی یافت نشد</p>
+                    <p class="text-sm mt-1">عبارت جستجو را تغییر دهید</p>
+                </div>
+            </section>
+
+            <!-- Left: Invoice Panel (sticky) -->
+            <aside class="lg:col-span-2 order-1 lg:order-2 lg:sticky lg:top-24">
+                <div class="doc-sheet relative rounded-xl overflow-hidden flex flex-col max-h-[calc(100vh-7rem)]">
+                    <div class="px-4 pt-4 pb-3 border-b-4 border-copper-500 bg-[#f8f6f1] flex gap-3 items-start">
+                        <div class="w-11 h-11 rounded-md bg-steel-800 text-copper-400 flex items-center justify-center shrink-0 border border-copper-500/40">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="w-7 h-7" fill="none">
+                                <rect x="6" y="14" width="36" height="24" rx="2" stroke="currentColor" stroke-width="2.5"/>
+                                <path d="M6 22h36" stroke="currentColor" stroke-width="2"/>
+                                <path d="M14 14V10a2 2 0 012-2h16a2 2 0 012 2v4" stroke="currentColor" stroke-width="2.5"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[10px] text-copper-700 font-medium tracking-wide">بازرگانی آهن و فولاد</p>
+                            <h2 class="font-extrabold text-steel-900 text-[15px] leading-tight">آهان</h2>
+                            <p class="text-[10px] text-steel-500 mt-0.5 leading-relaxed">تهران، شادآباد، بازار آهن · ۰۲۱-۶۶۸۸۰۰۰۰</p>
+                        </div>
+                        <div class="text-center border-2 border-steel-800 px-2.5 py-1.5 min-w-[6.5rem] bg-white">
+                            <p class="text-[9px] text-steel-500">پیش‌فاکتور</p>
+                            <p class="text-xs font-extrabold text-steel-900" x-text="quoteNo"></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-0 text-[10px] border-b border-steel-200 bg-white">
+                        <div class="px-3 py-2 border-l border-steel-100">
+                            <span class="text-steel-400 block">تاریخ صدور</span>
+                            <span class="font-bold" x-text="quoteDate"></span>
+                        </div>
+                        <div class="px-3 py-2 border-l border-steel-100">
+                            <span class="text-steel-400 block">اعتبار قیمت</span>
+                            <span class="font-bold" x-text="validUntil"></span>
+                        </div>
+                        <div class="px-3 py-2">
+                            <span class="text-steel-400 block">تعداد قلم</span>
+                            <span class="font-bold"><span x-text="items.length"></span> ردیف</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 text-[11px] border-b border-steel-200">
+                        <div class="px-3 py-2.5 bg-white">
+                            <p class="text-[9px] font-bold text-copper-700 mb-1">فروشنده</p>
+                            <p class="font-semibold text-steel-800">بازرگانی آهان</p>
+                            <p class="text-[10px] text-steel-500">شناسه ملی ۱۴۰۰۸۱۲۳۴۵۶</p>
+                        </div>
+                        <div class="px-3 py-2.5 bg-[#fbfaf6] border-r border-steel-100 space-y-1.5">
+                            <p class="text-[9px] font-bold text-copper-700">خریدار</p>
+                            <input type="text" x-model="customerName" placeholder="نام شخص / شرکت"
+                                class="w-full bg-transparent border-b border-dashed border-steel-300 pb-0.5 text-[11px] font-semibold focus:outline-none focus:border-copper-500">
+                            <input type="text" x-model="customerPhone" placeholder="تلفن"
+                                class="w-full bg-transparent border-b border-dashed border-steel-300 pb-0.5 text-[11px] focus:outline-none focus:border-copper-500">
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto invoice-scroll min-h-[200px] bg-white">
+                        <div x-show="items.length === 0" class="px-3 py-8 text-center text-steel-400">
+                            <p class="text-xs font-semibold text-steel-600">هنوز ردیفی ثبت نشده</p>
+                            <p class="text-[11px] mt-1">از فهرست سمت راست، کالا را به پیش‌فاکتور اضافه کنید</p>
+                        </div>
+
+                        <table x-show="items.length > 0" class="inv-table">
+                            <thead>
+                                <tr>
+                                    <th class="w-7">#</th>
+                                    <th>شرح کالا</th>
+                                    <th class="w-12">مقدار</th>
+                                    <th>مبلغ</th>
+                                    <th class="w-7"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template x-for="(item, index) in items" :key="item.key">
+                                    <tr>
+                                        <td class="text-steel-400" x-text="index + 1"></td>
+                                        <td>
+                                            <p class="font-bold text-steel-800" x-text="item.name"></p>
+                                            <p class="text-[10px] text-steel-500" x-text="item.size + ' — ' + item.model"></p>
+                                            <p class="text-[10px] text-copper-700 mt-0.5">
+                                                فی: <span x-text="formatPrice(item.price)"></span>
+                                                <span class="text-steel-400"> / </span>
+                                                <span x-text="item.unit"></span>
+                                            </p>
+                                        </td>
+                                        <td>
+                                            <div class="flex items-center justify-center gap-0.5">
+                                                <button type="button" @click="decreaseQty(index)" class="w-5 h-5 text-steel-500 hover:text-steel-900">−</button>
+                                                <input type="number" min="1" x-model.number="item.qty" @change="normalizeQty(index)" class="qty-n">
+                                                <button type="button" @click="increaseQty(index)" class="w-5 h-5 text-steel-500 hover:text-steel-900">+</button>
+                                            </div>
+                                        </td>
+                                        <td class="font-bold whitespace-nowrap" x-text="formatPrice(item.price * item.qty)"></td>
+                                        <td>
+                                            <button type="button" @click="removeItem(index)" class="text-steel-300 hover:text-red-500 text-sm leading-none" title="حذف">×</button>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="border-t-2 border-steel-800 bg-[#f8f6f1] px-4 py-3">
+                        <div class="flex justify-between text-[11px] text-steel-600 mb-1">
+                            <span>جمع کل قبل از مالیات</span>
+                            <span class="font-semibold tabular-nums"><span x-text="formatPrice(subtotal)"></span> تومان</span>
+                        </div>
+                        <div class="flex justify-between text-[11px] text-steel-600 mb-2">
+                            <span>مالیات بر ارزش افزوده ۹٪</span>
+                            <span class="font-semibold tabular-nums" x-text="formatPrice(vat)"></span>
+                        </div>
+                        <div class="flex justify-between items-center bg-steel-800 text-white px-3 py-2.5 rounded-sm">
+                            <span class="text-xs font-bold">قابل پرداخت</span>
+                            <span>
+                                <span class="text-base font-extrabold tabular-nums text-copper-400" x-text="formatPrice(total)"></span>
+                                <span class="text-[10px] text-steel-300 mr-1">تومان</span>
+                            </span>
+                        </div>
+                        <p class="text-[9px] text-steel-500 mt-2 leading-relaxed">قیمت‌ها نمونهٔ نمایشی است. اعتبار تا پایان روز کاری بعد. تحویل درب انبار شادآباد.</p>
+                        <div class="flex gap-2 mt-3">
+                            <button type="button" x-show="items.length > 0" @click="clearInvoice()" class="text-[11px] text-steel-500 hover:text-red-600 px-2">پاک کردن سند</button>
+                            <button
+                                type="button"
+                                @click="generatePdf()"
+                                :disabled="items.length === 0 || generating"
+                                :class="items.length === 0 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-copper-600'"
+                                class="flex-1 rounded-sm bg-copper-500 text-white font-bold py-2.5 text-xs transition"
+                            >
+                                <span x-show="!generating">چاپ پیش‌فاکتور رسمی</span>
+                                <span x-show="generating">آماده‌سازی…</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-steel-400">
+        <p>قیمت‌ها به‌صورت نمونه و جهت نمایش سامانه می‌باشند · تمامی محاسبات شامل ۹٪ مالیات بر ارزش افزوده</p>
+    </footer>
+
+    <!-- Toast -->
+    <div
+        x-show="toast"
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 translate-y-4"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        class="fixed bottom-6 left-6 z-[60] bg-steel-900 text-white text-sm px-5 py-3 rounded-xl shadow-lg flex items-center gap-2"
+        style="display: none;"
+    >
+        <span class="text-emerald-400">✓</span>
+        <span x-text="toast"></span>
+    </div>
+
+
+    <div id="print-quote" class="print-only" dir="rtl"></div>
+    <script src="assets/js/data.js"></script>
+    <script>
+        const PRODUCTS = window.AHAN_PRODUCTS;
+
+        function invoiceApp() {
+            return {
+                products: PRODUCTS,
+                items: [],
+                search: '',
+                customerName: '',
+                customerPhone: '',
+                toast: '',
+                generating: false,
+                quoteNo: '',
+                quoteDate: '',
+                validUntil: '',
+                _toastTimer: null,
+
+                init() {
+                    const now = new Date();
+                    const y = now.getFullYear().toString().slice(-2);
+                    const n = String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
+                    this.quoteNo = 'AH-' + y + n + '-' + String(now.getHours()).padStart(2, '0') + String(now.getMinutes()).padStart(2, '0');
+                    this.quoteDate = now.toLocaleDateString('fa-IR');
+                    const until = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+                    this.validUntil = until.toLocaleDateString('fa-IR');
+                },
+
+                get filteredProducts() {
+                    const q = this.search.trim().toLowerCase();
+                    if (!q) return this.products;
+                    return this.products.filter(p =>
+                        p.name.includes(this.search.trim()) ||
+                        p.category.includes(this.search.trim()) ||
+                        p.description.includes(this.search.trim()) ||
+                        p.variants.some(v => v.size.includes(this.search.trim()) || v.model.includes(this.search.trim()))
+                    );
+                },
+
+                get subtotal() {
+                    return this.items.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                },
+
+                get vat() {
+                    return Math.round(this.subtotal * 0.09);
+                },
+
+                get total() {
+                    return this.subtotal + this.vat;
+                },
+
+                formatPrice(num) {
+                    return Number(num || 0).toLocaleString('fa-IR');
+                },
+
+                showToast(msg) {
+                    this.toast = msg;
+                    clearTimeout(this._toastTimer);
+                    this._toastTimer = setTimeout(() => { this.toast = ''; }, 2200);
+                },
+
+                addToInvoice(product, variant, vIndex) {
+                    const key = product.id + '-' + vIndex;
+                    const existing = this.items.find(i => i.key === key);
+                    if (existing) {
+                        existing.qty += 1;
+                        existing.justAdded = true;
+                        setTimeout(() => { existing.justAdded = false; }, 700);
+                        this.showToast('تعداد «' + product.name + '» افزایش یافت');
+                        return;
+                    }
+                    this.items.unshift({
+                        key,
+                        productId: product.id,
+                        name: product.name,
+                        category: product.category,
+                        unit: product.unit,
+                        size: variant.size,
+                        model: variant.model,
+                        price: variant.price,
+                        qty: 1,
+                        justAdded: true,
+                    });
+                    setTimeout(() => {
+                        const item = this.items.find(i => i.key === key);
+                        if (item) item.justAdded = false;
+                    }, 700);
+                    this.showToast('«' + product.name + '» به فاکتور اضافه شد');
+                },
+
+                increaseQty(index) {
+                    this.items[index].qty += 1;
+                },
+
+                decreaseQty(index) {
+                    if (this.items[index].qty > 1) {
+                        this.items[index].qty -= 1;
+                    } else {
+                        this.removeItem(index);
+                    }
+                },
+
+                normalizeQty(index) {
+                    let q = parseInt(this.items[index].qty, 10);
+                    if (isNaN(q) || q < 1) q = 1;
+                    this.items[index].qty = q;
+                },
+
+                removeItem(index) {
+                    const name = this.items[index].name;
+                    this.items.splice(index, 1);
+                    this.showToast('«' + name + '» حذف شد');
+                },
+
+                clearInvoice() {
+                    this.items = [];
+                    this.showToast('فاکتور پاک شد');
+                },
+
+                escapeHtml(s) {
+                    return String(s).replace(/[&<>"']/g, (c) => ({
+                        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+                    }[c]));
+                },
+
+                generatePdf() {
+                    if (this.items.length === 0) return;
+                    this.generating = true;
+                    try {
+                        const buyer = this.escapeHtml(this.customerName.trim() || 'خریدار محترم');
+                        const phone = this.escapeHtml(this.customerPhone.trim() || '—');
+                        const f = (n) => this.formatPrice(n);
+                        const rows = this.items.map((it, idx) =>
+                            '<tr><td>' + (idx + 1) + '</td><td>' + this.escapeHtml(it.name) + '<br><small>' + this.escapeHtml(it.size + ' — ' + it.model) + '</small></td><td>' + this.escapeHtml(it.unit) + '</td><td>' + it.qty + '</td><td>' + f(it.price) + '</td><td>' + f(it.price * it.qty) + '</td></tr>'
+                        ).join('');
+                        document.getElementById('print-quote').innerHTML =
+                            '<div class="pq-wrap">' +
+                            '<div class="pq-head">' +
+                            '<div><p class="pq-brand">بازرگانی آهن و فولاد آهان</p>' +
+                            '<div class="pq-meta">تأمین‌کننده مقاطع فولادی، ورق، میلگرد، تیرآهن و پروفیل<br>' +
+                            'تهران، شادآباد، بازار آهن، فاز ۲، پلاک ۱۴۸<br>' +
+                            'تلفن: ۰۲۱-۶۶۸۸۰۰۰۰ &nbsp;|&nbsp; شناسه ملی: ۱۴۰۰۸۱۲۳۴۵۶<br>' +
+                            'کد اقتصادی: ۴۱۱۱۱۱۱۱۱۱۱۱</div></div>' +
+                            '<div class="pq-badge"><span>پیش‌فاکتور فروش</span><strong>' + this.quoteNo + '</strong>' +
+                            '<span style="font-size:11px">تاریخ ' + this.quoteDate + '</span></div></div>' +
+                            '<div class="pq-parties">' +
+                            '<div class="pq-box"><h3>فروشنده</h3>بازرگانی آهن و فولاد آهان<br>آدرس: شادآباد، بازار آهن<br>تلفن: ۰۲۱-۶۶۸۸۰۰۰۰</div>' +
+                            '<div class="pq-box"><h3>خریدار</h3>' + buyer + '<br>تلفن: ' + phone + '</div></div>' +
+                            '<table><thead><tr><th>ردیف</th><th>شرح کالا و مشخصات</th><th>واحد</th><th>مقدار</th><th>فی (تومان)</th><th>مبلغ (تومان)</th></tr></thead><tbody>' + rows + '</tbody>' +
+                            '<tfoot><tr><td colspan="5">جمع کل قبل از مالیات</td><td>' + f(this.subtotal) + '</td></tr>' +
+                            '<tr><td colspan="5">مالیات بر ارزش افزوده ۹٪</td><td>' + f(this.vat) + '</td></tr>' +
+                            '<tr><td colspan="5" class="pq-total">مبلغ قابل پرداخت</td><td class="pq-total">' + f(this.total) + '</td></tr></tfoot></table>' +
+                            '<div class="pq-notes">شرایط: این سند پیش‌فاکتور است و تا تاریخ ' + this.validUntil + ' معتبر می‌باشد. قیمت‌ها نمونهٔ نمایشی سامانه است. وزن نهایی بر اساس باسکول انبار محاسبه می‌شود. تحویل درب انبار فروشنده. پرداخت نقدی یا حواله به حساب شرکت.</div>' +
+                            '<div class="pq-sign"><div>مهر و امضای خریدار</div><div>مهر و امضای فروشنده</div></div>' +
+                            '</div>';
+                        window.print();
+                        this.showToast('پیش‌فاکتور برای چاپ آماده شد');
+                    } catch (e) {
+                        this.showToast('خطا در صدور پیش‌فاکتور');
+                        console.error(e);
+                    } finally {
+                        this.generating = false;
+                    }
+                },
+            };
+        }
+    </script>
+    <script defer src="assets/js/alpine.min.js"></script>
+</body>
+</html>

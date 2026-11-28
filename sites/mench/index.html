@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071c35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="منچرز">
+  <meta name="description" content="منچرز ایرانی؛ بازی آنلاین منچ با رقابت، چت، رویداد، رده‌بندی و گروه">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/app-icon-192.webp">
+  <link rel="apple-touch-icon" href="assets/app-icon-192.webp">
+  <title>منچرز ایرانی</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="online.css">
+</head>
+<body>
+  <div class="page-pattern" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <main id="app">
+    <!-- Authentication -->
+    <section id="authScreen" class="auth-screen hidden" aria-labelledby="authTitle">
+      <div class="auth-ornament" aria-hidden="true"></div>
+      <div class="auth-brand">
+        <div class="auth-rosette">✦</div>
+        <p>رقابت آنلاین به سبک ایرانی</p>
+        <h1 id="authTitle">منچرز ایرانی</h1>
+        <span>بازی کن، گفتگو کن، قهرمان شو</span>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login">ورود</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">ساخت حساب</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label>نام کاربری<input name="username" autocomplete="username" placeholder="مثلاً arman_78" required></label>
+          <label>رمز عبور<input name="password" type="password" autocomplete="current-password" placeholder="حداقل ۶ نویسه" required></label>
+          <button type="submit" class="primary-button">ورود به منچرز</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <label>نام نمایشی<input name="displayName" maxlength="24" placeholder="نامی که دیگران می‌بینند" required></label>
+          <label>نام کاربری<input name="username" pattern="[A-Za-z0-9_]{3,20}" placeholder="حروف انگلیسی و عدد" required></label>
+          <label>رمز عبور<input name="password" type="password" minlength="6" placeholder="حداقل ۶ نویسه" required></label>
+          <button type="submit" class="primary-button">ساخت حساب رایگان</button>
+        </form>
+
+        <div class="auth-divider"><span>یا</span></div>
+        <button id="guestLoginButton" class="guest-button" type="button">ورود سریع به‌عنوان مهمان</button>
+        <button id="offlineFallbackButton" class="auth-offline-button" type="button">بازی آفلاین روی همین دستگاه</button>
+        <p id="authError" class="form-error" role="alert"></p>
+      </div>
+      <p class="auth-footnote"><i></i> بازی آفلاین روی همین دستگاه — امتیازها در مرورگر ذخیره می‌شوند</p>
+    </section>
+
+    <!-- Online mobile hub -->
+    <section id="hubScreen" class="hub-screen hidden" aria-label="خانه منچرز">
+      <header class="hub-header">
+        <button id="openProfileButton" class="hub-profile" type="button" aria-label="پروفایل و شخصی‌سازی">
+          <span id="hubAvatar" class="hub-avatar">م</span>
+          <span><small>خوش آمدی</small><strong id="hubUserName">منچرز</strong></span>
+        </button>
+        <div class="hub-wallet"><span aria-hidden="true">◆</span><b id="hubCoins">۰</b></div>
+        <button id="hubInboxButton" class="hub-icon-button" type="button" aria-label="دعوت‌های بازی">
+          <span aria-hidden="true">✉</span><i id="inviteBadge" class="notice-badge hidden">۰</i>
+        </button>
+      </header>
+
+      <div class="hub-scroll" id="hubScroll">
+        <section class="hub-page active" data-hub-page="home">
+          <div class="hero-banner">
+            <div><span class="live-chip"><i></i> رقابت آنلاین</span><h2>وقت یک دست منچ هیجان‌انگیزه!</h2><p>با بازیکنان سراسر ایران هم‌بازی شو.</p></div>
+            <button type="button" class="hero-play" data-quick-play>بازی سریع <b>←</b></button>
+          </div>
+
+          <div id="proProgress" class="pro-progress"></div>
+
+          <div class="hub-section-title"><div><span>میزهای بازی</span><small>میز مناسب خودت را انتخاب کن</small></div><button type="button" data-go-page="play">همه</button></div>
+          <div id="homeTables" class="table-carousel"></div>
+
+          <div class="online-feature-strip">
+            <span><b>●</b> بازی زنده</span><span><b>✦</b> رویداد هفتگی</span><span><b>♣</b> رقابت گروهی</span>
+          </div>
+        </section>
+
+        <section class="hub-page" data-hub-page="events">
+          <div class="page-heading"><span class="page-symbol">✦</span><div><h2>رویدادهای هفتگی</h2><p>شرکت کن و جایزه‌های ویژه ببر</p></div></div>
+          <div id="eventsList" class="events-list"></div>
+        </section>
+
+        <section class="hub-page" data-hub-page="play">
+          <div class="page-heading"><span class="page-symbol">◇</span><div><h2>انتخاب میز</h2><p>رقابت عمومی، لوکس یا دوستانه</p></div></div>
+          <button id="openInviteButton" class="invite-hero" type="button"><span>＋</span><div><strong>دعوت به بازی دوستانه</strong><small>دوستت را با نام کاربری پیدا کن</small></div><b>←</b></button>
+          <div id="playTables" class="all-tables"></div>
+          <button id="localModeButton" class="local-mode-button" type="button"><span>⌁</span><div><strong>بازی آفلاین محلی</strong><small>۲ تا ۴ نفر روی همین دستگاه</small></div></button>
+        </section>
+
+        <section class="hub-page" data-hub-page="ranking">
+          <div class="page-heading"><span class="page-symbol">♛</span><div><h2>رده‌بندی منچرزها</h2><p>به صدر جدول ایران برس</p></div></div>
+          <div class="ranking-tabs"><button class="active" type="button" data-ranking="weekly">هفتگی</button><button type="button" data-ranking="global">کلی</button></div>
+          <div id="rankingPodium" class="ranking-podium"></div>
+          <div id="rankingList" class="ranking-list"></div>
+        </section>
+
+        <section class="hub-page" data-hub-page="groups">
+          <div class="page-heading"><span class="page-symbol">♣</span><div><h2>گروه‌های منچرز</h2><p>تیم بساز و با گروه‌های دیگر رقابت کن</p></div></div>
+          <div id="myGroupCard"></div>
+          <div class="hub-section-title"><div><span>گروه‌های برتر</span><small>رده‌بندی قدرت گروهی</small></div><button id="createGroupButton" type="button">ساخت گروه</button></div>
+          <div id="groupsList" class="groups-list"></div>
+        </section>
+      </div>
+
+      <nav class="bottom-nav" aria-label="ناوبری اصلی">
+        <button class="active" type="button" data-nav="home"><span>⌂</span><small>خانه</small></button>
+        <button type="button" data-nav="events"><span>✦</span><small>رویداد</small></button>
+        <button class="nav-play" type="button" data-nav="play"><span>◇</span><small>بازی</small></button>
+        <button type="button" data-nav="ranking"><span>♛</span><small>رتبه</small></button>
+        <button type="button" data-nav="groups"><span>♣</span><small>گروه</small></button>
+      </nav>
+    </section>
+
+    <!-- Local start menu -->
+    <section id="startScreen" class="start-screen hidden" aria-labelledby="gameTitle">
+      <div class="start-card ornamental-card">
+        <button id="localBackButton" class="local-back-button hidden" type="button" aria-label="بازگشت به خانه آنلاین">→</button>
+        <div class="corner corner-tl" aria-hidden="true"></div>
+        <div class="corner corner-tr" aria-hidden="true"></div>
+        <div class="corner corner-bl" aria-hidden="true"></div>
+        <div class="corner corner-br" aria-hidden="true"></div>
+
+        <div class="brand-rosette" aria-hidden="true">
+          <svg viewBox="0 0 100 100" role="img">
+            <defs>
+              <linearGradient id="goldGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff0a6"/>
+                <stop offset=".45" stop-color="#d6a83d"/>
+                <stop offset="1" stop-color="#9b681f"/>
+              </linearGradient>
+            </defs>
+            <path d="M50 4 61 28 86 14 72 39 96 50 72 61 86 86 61 72 50 96 39 72 14 86 28 61 4 50 28 39 14 14 39 28Z" fill="none" stroke="url(#goldGradient)" stroke-width="3"/>
+            <path d="M50 17 60 40 83 50 60 60 50 83 40 60 17 50 40 40Z" fill="#1bb8ad" stroke="#f1c65d" stroke-width="2"/>
+            <circle cx="50" cy="50" r="11" fill="#a92364" stroke="#ffe39a" stroke-width="3"/>
+          </svg>
+        </div>
+
+        <div class="title-lockup">
+          <p class="eyebrow">یک دورهمی به سبک ایرانی</p>
+          <h1 id="gameTitle">منچِ ایرانی</h1>
+          <p class="start-subtitle">چهار رنگ، یک تاس و کلی هیجان</p>
+        </div>
+
+        <div class="gold-divider" aria-hidden="true"><span>◆</span></div>
+
+        <div class="setup-block">
+          <h2>چند نفر بازی می‌کنید؟</h2>
+          <div class="player-count" role="radiogroup" aria-label="تعداد بازیکنان">
+            <button class="count-option selected" type="button" data-count="2" role="radio" aria-checked="true">
+              <strong>۲</strong><span>نفره</span>
+            </button>
+            <button class="count-option" type="button" data-count="3" role="radio" aria-checked="false">
+              <strong>۳</strong><span>نفره</span>
+            </button>
+            <button class="count-option" type="button" data-count="4" role="radio" aria-checked="false">
+              <strong>۴</strong><span>نفره</span>
+            </button>
+          </div>
+          <div id="colorPreview" class="color-preview" aria-live="polite"></div>
+        </div>
+
+        <div class="feature-row" aria-label="ویژگی‌های بازی">
+          <span><i class="mini-star">✦</i> آفلاین</span>
+          <span><i class="mini-star">✦</i> نوبتی</span>
+          <span><i class="mini-star">✦</i> قوانین ایرانی</span>
+        </div>
+
+        <button id="startButton" class="primary-button start-button" type="button">
+          <span>شروع بازی</span>
+          <span class="button-arrow" aria-hidden="true">←</span>
+        </button>
+        <button class="text-button open-rules" type="button">قوانین را مرور می‌کنم</button>
+      </div>
+      <p class="offline-note">بدون نیاز به اینترنت • همه‌چیز روی همین دستگاه</p>
+    </section>
+
+    <!-- Game -->
+    <section id="gameScreen" class="game-screen hidden" aria-label="بازی منچ ایرانی">
+      <header class="game-header">
+        <div class="compact-brand">
+          <div class="compact-mark" aria-hidden="true">◆</div>
+          <div><strong>منچ ایرانی</strong><small>دورهمی رنگارنگ</small></div>
+          <span id="onlineGameBadge" class="online-game-badge hidden"><i></i> آنلاین</span>
+        </div>
+        <div class="header-actions">
+          <button id="chatButton" class="icon-button chat-header-button hidden" type="button" aria-label="گفتگوی بازی" title="گفتگو">
+            <span aria-hidden="true">◌</span><i id="chatBadge" class="notice-badge hidden">۰</i>
+          </button>
+          <button id="soundButton" class="icon-button" type="button" aria-label="قطع صدا" title="صدا">
+            <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m17 9 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <button class="icon-button open-rules" type="button" aria-label="راهنمای بازی" title="راهنما">
+            <span class="question-icon">؟</span>
+          </button>
+          <button id="restartButton" class="icon-button" type="button" aria-label="شروع دوباره" title="شروع دوباره">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.35 5.65" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="game-layout">
+        <section class="board-area" aria-label="تخته بازی">
+          <div class="board-shell">
+            <div class="frame-gem gem-1" aria-hidden="true"></div>
+            <div class="frame-gem gem-2" aria-hidden="true"></div>
+            <div class="frame-gem gem-3" aria-hidden="true"></div>
+            <div class="frame-gem gem-4" aria-hidden="true"></div>
+
+            <div id="board" class="ludo-board" role="grid" aria-label="تخته استاندارد منچ با چهار رنگ">
+              <div class="board-underlay" aria-hidden="true">
+                <div class="yard yard-red"><div class="yard-pattern"></div><span class="yard-name">قرمز</span></div>
+                <div class="yard yard-green"><div class="yard-pattern"></div><span class="yard-name">سبز</span></div>
+                <div class="yard yard-yellow"><div class="yard-pattern"></div><span class="yard-name">زرد</span></div>
+                <div class="yard yard-blue"><div class="yard-pattern"></div><span class="yard-name">آبی</span></div>
+                <div class="center-home">
+                  <i class="center-triangle center-red"></i>
+                  <i class="center-triangle center-green"></i>
+                  <i class="center-triangle center-yellow"></i>
+                  <i class="center-triangle center-blue"></i>
+                  <span class="center-rosette">✦</span>
+                </div>
+              </div>
+              <div id="cellLayer" class="cell-layer" aria-hidden="true"></div>
+              <div id="tokenLayer" class="token-layer"></div>
+              <div id="effectLayer" class="effect-layer" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="safe-legend"><span class="legend-star">✦</span> خانه‌های نشان‌دار امن هستند</div>
+        </section>
+
+        <aside class="game-sidebar">
+          <section class="turn-card panel-card" aria-live="polite">
+            <div class="turn-heading">
+              <div>
+                <span class="section-kicker">اکنون</span>
+                <h2 id="turnTitle">نوبت قرمز</h2>
+              </div>
+              <span id="turnBadge" class="turn-badge red">قرمز</span>
+            </div>
+
+            <div class="dice-stage">
+              <button id="diceButton" class="dice" type="button" aria-label="پرتاب تاس">
+                <span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span>
+                <span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span>
+                <span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span>
+              </button>
+              <div class="dice-copy">
+                <p id="statusMessage">تاس را بینداز!</p>
+                <div class="six-streak" title="شش‌های پیاپی">
+                  <span>شش‌های پیاپی</span>
+                  <i></i><i></i><i></i>
+                </div>
+              </div>
+            </div>
+
+            <button id="rollButton" class="primary-button roll-button" type="button">
+              <span>پرتاب تاس</span><span class="roll-symbol" aria-hidden="true">◇</span>
+            </button>
+            <p id="actionHint" class="action-hint">برای آغاز نوبت، تاس را لمس کن</p>
+          </section>
+
+          <section class="players-panel panel-card">
+            <div class="panel-title-row"><h3>بازیکن‌ها</h3><span id="playerCountLabel">۲ نفره</span></div>
+            <div id="playerList" class="player-list"></div>
+          </section>
+
+          <section class="event-panel panel-card">
+            <div class="panel-title-row"><h3>رویدادهای بازی</h3><span class="live-dot">زنده</span></div>
+            <div id="eventLog" class="event-log" aria-live="polite"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rules modal -->
+  <div id="rulesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="modal-card rules-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="بستن">×</button>
+      <div class="modal-rosette" aria-hidden="true">✦</div>
+      <span class="section-kicker">راهنمای کوتاه</span>
+      <h2 id="rulesTitle">قواعد منچ ایرانی</h2>
+      <div class="rules-grid">
+        <div class="rule-item"><b>۶</b><p><strong>خروج از خانه</strong><span>هر مهره فقط با عدد شش وارد مسیر می‌شود.</span></p></div>
+        <div class="rule-item"><b>↻</b><p><strong>جایزه‌ی شش</strong><span>با شش دوباره تاس می‌اندازی؛ ششِ سوم نوبت را می‌سوزاند.</span></p></div>
+        <div class="rule-item"><b>✦</b><p><strong>خانه‌ی امن</strong><span>روی خانه‌های نشان‌دار، هیچ مهره‌ای کشته نمی‌شود.</span></p></div>
+        <div class="rule-item"><b>×</b><p><strong>زدن حریف</strong><span>با فرود دقیق، حریف را به خانه برگردان و یک تاس جایزه بگیر.</span></p></div>
+        <div class="rule-item"><b>◈</b><p><strong>ورود دقیق</strong><span>برای رسیدن به پایان، عدد تاس نباید از فاصله‌ی باقی‌مانده بیشتر باشد.</span></p></div>
+        <div class="rule-item"><b>۴</b><p><strong>پیروزی</strong><span>نخستین بازیکنی که هر چهار مهره را به پایان برساند، برنده است.</span></p></div>
+      </div>
+      <button class="primary-button modal-ok" type="button" data-close-modal>فهمیدم، بزن بریم!</button>
+    </div>
+  </div>
+
+  <!-- Restart confirmation -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card confirm-card">
+      <div class="modal-rosette warning" aria-hidden="true">↻</div>
+      <h2 id="confirmTitle">بازی از نو شروع شود؟</h2>
+      <p>پیشرفت این دور پاک می‌شود و به منوی انتخاب بازیکن برمی‌گردی.</p>
+      <div class="confirm-actions">
+        <button id="confirmRestart" class="danger-button" type="button">بله، از نو</button>
+        <button class="secondary-button" type="button" data-close-modal>ادامه‌ی بازی</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winner modal -->
+  <div id="winnerModal" class="modal-backdrop hidden winner-backdrop" role="dialog" aria-modal="true" aria-labelledby="winnerTitle">
+    <div class="modal-card winner-card">
+      <div class="winner-crown" aria-hidden="true">✦</div>
+      <span class="section-kicker">چه بازی خوبی!</span>
+      <h2 id="winnerTitle">قرمز برنده شد!</h2>
+      <p id="winnerText">هر چهار مهره به خانه‌ی پایانی رسیدند.</p>
+      <div class="winner-actions">
+        <button id="playAgainButton" class="primary-button" type="button">یک دست دیگر</button>
+        <button id="winnerMenuButton" class="secondary-button" type="button">بازگشت به منو</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Online matchmaking -->
+  <div id="matchModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="matchTitle">
+    <div class="modal-card match-card">
+      <button id="cancelMatchButton" class="modal-close" type="button" aria-label="لغو جستجو">×</button>
+      <div class="match-radar"><i></i><i></i><span>◇</span></div>
+      <span class="section-kicker">جستجوی زنده</span>
+      <h2 id="matchTitle">در حال پیدا کردن رقیب…</h2>
+      <p id="matchSubtitle">منچرزهای آنلاین بررسی می‌شوند</p>
+      <div id="matchPlayers" class="match-players"></div>
+      <button id="fillBotsButton" class="secondary-button bot-fill-button" type="button">شروع فوری با رقیب آزمایشی</button>
+    </div>
+  </div>
+
+  <!-- In-game chat drawer -->
+  <div id="chatDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+    <section class="chat-drawer">
+      <header><div><span class="chat-live-dot"></span><h2 id="chatTitle">گفتگوی بازی</h2></div><button id="closeChatButton" type="button" aria-label="بستن">×</button></header>
+      <div id="quickChats" class="quick-chats"></div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="180" autocomplete="off" placeholder="پیام بنویس…"><button type="submit">←</button></form>
+      <p id="chatRestriction" class="chat-restriction"></p>
+    </section>
+  </div>
+
+  <!-- Profile and cosmetic customization -->
+  <div id="profileModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <div class="modal-card profile-card">
+      <button class="modal-close" type="button" data-online-close aria-label="بستن">×</button>
+      <div id="profileSummary" class="profile-summary"></div>
+      <div class="profile-tabs"><button class="active" type="button" data-item-type="token">مهره‌ها</button><button type="button" data-item-type="dice">تاس‌ها</button></div>
+      <div id="itemsList" class="items-list"></div>
+      <button id="installAppButton" class="install-app-button hidden" type="button"><span>↓</span> نصب منچرز روی موبایل</button>
+      <button id="logoutButton" class="logout-button" type="button">خروج از حساب</button>
+    </div>
+  </div>
+
+  <!-- Friendly invitation -->
+  <div id="inviteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="inviteTitle">
+    <div class="modal-card invite-card">
+      <button class="modal-close" type="button" data-online-close aria-label="بستن">×</button>
+      <span class="section-kicker">بازی از راه دور</span><h2 id="inviteTitle">دعوت از یک دوست</h2>
+      <div id="incomingInvites" class="incoming-invites"></div>
+      <form id="userSearchForm" class="user-search-form"><input id="userSearchInput" minlength="2" placeholder="نام کاربری یا نام بازیکن"><button type="submit">جستجو</button></form>
+      <div id="userSearchResults" class="user-search-results"><p>برای پیدا کردن دوستت، حداقل دو حرف بنویس.</p></div>
+    </div>
+  </div>
+
+  <!-- Create a group -->
+  <div id="groupModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="groupModalTitle">
+    <div class="modal-card group-modal-card">
+      <button class="modal-close" type="button" data-online-close aria-label="بستن">×</button>
+      <span class="section-kicker">قدرت در کنار هم</span><h2 id="groupModalTitle">ساخت گروه جدید</h2>
+      <form id="createGroupForm" class="stacked-form">
+        <label>نام گروه<input name="name" maxlength="24" placeholder="مثلاً قهرمانان البرز" required></label>
+        <label>نشان کوتاه<input name="tag" maxlength="5" pattern="[A-Za-z0-9]{2,5}" placeholder="ALB" required></label>
+        <button class="primary-button" type="submit">ساخت گروه</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Inbox -->
+  <div id="inboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="inboxTitle">
+    <div class="modal-card inbox-card">
+      <button class="modal-close" type="button" data-online-close aria-label="بستن">×</button>
+      <span class="section-kicker">دعوت‌ها</span><h2 id="inboxTitle">صندوق بازی دوستانه</h2>
+      <div id="inboxList" class="incoming-invites"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="celebration" class="celebration" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+  <script src="mock-api.js"></script>
+  <script src="online.js"></script>
+</body>
+</html>

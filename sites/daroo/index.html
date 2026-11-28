@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>دارو یاب | داروخانه‌های نزدیک</title>
+    <meta name="description" content="جستجوی داروخانه نزدیک، شبانه‌روزی، بیمه و داروی بدون نسخه."/>
+    <link rel="stylesheet" href="assets/vendor/neshan/leaflet.css" />
+    <link rel="stylesheet" href="assets/css/app.css" />
+    <script>
+        window.DARO_CONFIG = {
+            basePath: '',
+            appName: 'سامانه جامع داروخانه‌ها'
+        };
+    </script>
+</head>
+<body class="daro-app">
+<img src="assets/images/dr-hero.webp" alt="داروخانه" width="1100" height="620" class="app-hero">
+
+<header class="app-header">
+    <div class="header-inner">
+        <div class="header-brand">
+            <h1 class="app-title">دارو یاب</h1>
+        </div>
+        <div class="view-tabs desktop-only">
+            <button class="tab active" data-view="user">جستجو</button>
+            <button class="tab" data-view="meds">داروها</button>
+            <button class="tab" data-view="admin">مدیریت</button>
+        </div>
+        <div class="header-actions">
+            <button id="btn-my-location" class="icon-btn" type="button">موقعیت من</button>
+            <span id="admin-badge" class="admin-badge hidden">مدیر</span>
+        </div>
+    </div>
+    <div class="view-tabs mobile-only">
+        <button class="tab active" data-view="user">جستجو</button>
+        <button class="tab" data-view="meds">داروها</button>
+        <button class="tab" data-view="admin">مدیریت</button>
+    </div>
+</header>
+
+<div id="mobile-overlay" class="mobile-overlay"></div>
+
+<div id="view-user" class="view-panel">
+    <div class="user-layout">
+        <aside class="search-panel">
+            <div class="search-toolbar">
+                <div class="search-input-wrap">
+                    <input id="search-input" type="search" placeholder="نام داروخانه یا منطقه..." autocomplete="off" />
+                    <button id="search-locate" class="locate-btn" type="button">نزدیک من</button>
+                </div>
+                <div class="radius-control">
+                    <div class="radius-label">
+                        <span>محدوده جستجو (کیلومتر)</span>
+                        <span id="radius-val">۱۵ کیلومتر</span>
+                    </div>
+                    <input id="radius-slider" type="range" min="1" max="50" step="1" value="15" />
+                    <p id="radius-count" class="radius-count">در حال بارگذاری...</p>
+                </div>
+                <div id="filter-chips" class="filter-chips"></div>
+            </div>
+            <div id="pharmacy-list" class="pharmacy-list custom-scrollbar">
+                <div class="loading-state">در حال بارگذاری...</div>
+            </div>
+        </aside>
+        <section class="map-panel">
+            <div id="map" class="map-container"></div>
+            <div class="map-fallback hidden" id="map-fallback">
+                <p>نقشه آفلاین با فهرست و فیلتر داروخانه‌ها در دسترس است.</p>
+            </div>
+            <button id="btn-search-area" class="search-area-btn" type="button">جستجو در این محدوده نقشه</button>
+        </section>
+    </div>
+</div>
+
+<div id="view-meds" class="view-panel hidden">
+    <div class="meds-wrap">
+        <h2>جستجوی داروی بدون نسخه</h2>
+        <p class="meds-lead">این فهرست دمو است. موجودی واقعی را از داروخانه بپرسید.</p>
+        <input id="med-q" type="search" placeholder="نام دارو..." />
+        <div id="med-list" class="med-list"></div>
+    </div>
+</div>
+
+<div id="sheet" class="sheet" hidden>
+    <div class="sheet-card">
+        <button type="button" class="sheet-close" id="sheet-close">بستن</button>
+        <div id="sheet-body"></div>
+    </div>
+</div>
+
+<div id="view-admin" class="view-panel hidden">
+    <div id="admin-login" class="admin-login">
+        <div class="login-card">
+            <h2>ورود مدیر سیستم</h2>
+            <p>فقط ادمین می‌تواند داروخانه‌ها را ثبت و ویرایش کند.</p>
+            <form id="login-form" class="login-form">
+                <input id="login-username" type="text" placeholder="نام کاربری" required />
+                <input id="login-password" type="password" placeholder="رمز عبور" required />
+                <button type="submit">ورود</button>
+            </form>
+            <p class="login-hint" style="margin-top:.75rem;font-size:.85rem;opacity:.75">دمو: admin / admin123</p>
+            <p id="login-error" class="login-error hidden"></p>
+        </div>
+    </div>
+
+    <div id="admin-panel" class="admin-panel hidden">
+        <div class="admin-stats" id="admin-stats"></div>
+        <div class="admin-grid">
+            <section class="admin-form-section">
+                <div class="section-head">
+                    <h3 id="form-title">افزودن داروخانه جدید</h3>
+                </div>
+                <form id="pharmacy-form" class="pharmacy-form">
+                    <input type="hidden" id="pharmacy-id" />
+                    <div class="form-row">
+                        <div><label>نام داروخانه *</label><input id="input-name" required /></div>
+                        <div><label>شماره تماس</label><input id="input-phone" dir="ltr" /></div>
+                    </div>
+                    <div><label>آدرس *</label><textarea id="input-address" rows="2" required></textarea></div>
+                    <div class="form-row">
+                        <div><label>منطقه</label><input id="input-district" /></div>
+                        <div><label>دسته‌بندی</label><select id="input-category"></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div><label>عرض جغرافیایی *</label><input id="input-lat" type="number" step="any" required dir="ltr" /></div>
+                        <div><label>طول جغرافیایی *</label><input id="input-lng" type="number" step="any" required dir="ltr" /></div>
+                    </div>
+                    <div class="form-row">
+                        <div><label>ساعت پایان کار</label><input id="input-open-until" value="22:00" dir="ltr" /></div>
+                        <div class="checkbox-group">
+                            <label><input id="check-open" type="checkbox" checked /> باز است</label>
+                            <label><input id="check-247" type="checkbox" /> شبانه‌روزی</label>
+                            <label><input id="check-insurance" type="checkbox" /> بیمه</label>
+                            <label><input id="check-equipment" type="checkbox" /> تجهیزات</label>
+                            <label><input id="check-verified" type="checkbox" /> تأییدشده</label>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">ذخیره</button>
+                        <button type="button" id="btn-cancel-edit" class="btn-secondary">انصراف</button>
+                        <button type="button" id="btn-logout" class="btn-danger">خروج</button>
+                    </div>
+                </form>
+            </section>
+            <section class="admin-list-section">
+                <div class="section-head">
+                    <h3>لیست داروخانه‌ها</h3>
+                </div>
+                <div id="admin-pharmacy-list" class="admin-list custom-scrollbar"></div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<footer class="app-footer">
+    <p>© ۱۴۰۵ دارو یاب — نقشه آفلاین دمو روی OpenStreetMap · ورود مدیر: admin / admin123</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="assets/vendor/neshan/leaflet.js"></script>
+<script src="assets/js/seed.js"></script>
+<script src="assets/js/mock-api.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سفارش طراحی آنلاین و سریع غرفه نمایشگاهی | غرفه‌آرا</title>
+  <meta name="description" content="سفارش آنلاین طراحی غرفه نمایشگاهی: انتخاب سبک و پالت رنگ، آپلود پلان و لوگو، محاسبه قیمت بر اساس متراژ و پرداخت امن.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero" style="padding-bottom:34px">
+      <div class="container">
+        <span class="crumbs"><a href="index.html">خانه</a> / <a href="services.html#design">خدمات</a> / سفارش طراحی آنلاین</span>
+        <h1 class="h1">سفارش طراحی <span class="text-gradient">آنلاین و سریع</span></h1>
+        <p class="lead">در ۵ قدم ساده، بریف کامل بدهید و قیمت قطعی را قبل از پرداخت ببینید. اولین رندر ظرف ۴۸ تا ۷۲ ساعت.</p>
+      </div>
+    </section>
+
+    <section class="section-sm" style="padding-top:0">
+      <div class="container wizard">
+        <!-- ============ ستون اصلی ویزارد ============ -->
+        <div class="wizard-main">
+          <div class="wiz-progress" id="wizProgress">
+            <div class="wiz-step active" data-step-dot="1"><span class="dot">۱</span><span>توضیحات طرح</span></div>
+            <span class="wiz-line"></span>
+            <div class="wiz-step" data-step-dot="2"><span class="dot">۲</span><span>سبک طراحی</span></div>
+            <span class="wiz-line"></span>
+            <div class="wiz-step" data-step-dot="3"><span class="dot">۳</span><span>پالت رنگ</span></div>
+            <span class="wiz-line"></span>
+            <div class="wiz-step" data-step-dot="4"><span class="dot">۴</span><span>آپلود فایل‌ها</span></div>
+            <span class="wiz-line"></span>
+            <div class="wiz-step" data-step-dot="5"><span class="dot">۵</span><span>قیمت و پرداخت</span></div>
+          </div>
+
+          <!-- گام ۱ -->
+          <div class="wiz-pane active" data-step-pane="1">
+            <div class="pane-title"><span class="pt-ico" data-ico-pen></span><div><h3>توضیحات طرح و درخواست‌ها</h3><span>هرچه دقیق‌تر بنویسید، رندر اول دقیق‌تر می‌شود</span></div></div>
+            <div class="field">
+              <label>عنوان پروژه <i class="req">*</i></label>
+              <input class="input" id="odTitle" placeholder="مثال: غرفه شرکت پارس‌تک برای ایران هلث ۱۴۰۵" required>
+              <span class="err-msg">عنوان پروژه را وارد کنید</span>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>نام نمایشگاه <i class="req">*</i></label>
+                <input class="input" id="odExpo" placeholder="مثال: نمایشگاه بین‌المللی تجهیزات پزشکی" required>
+                <span class="err-msg">نام نمایشگاه را وارد کنید</span>
+              </div>
+              <div class="field">
+                <label>صنعت برند</label>
+                <select class="select" id="odIndustry">
+                  <option>فناوری و IT</option><option>پزشکی و دارویی</option><option>غذا و نوشیدنی</option>
+                  <option>آرایشی و بهداشتی</option><option>ساختمان و مصالح</option><option>خودرو و یراق</option>
+                  <option>مد و پوشاک</option><option>خدماتی و مالی</option><option>سایر</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>توضیحات طرح و درخواست‌های خاص شما <i class="req">*</i></label>
+              <textarea class="textarea" id="odDesc" placeholder="مثال: دو دیوار گرافیک بزرگ، کانتر با میز مشاوره، فضای نشستن برای ۶ نفر، مانیتور بزرگ برای ویدیوی محصول، اولویت با نمای اصلی رو به راهرو اصلی سالن…" required></textarea>
+              <span class="err-msg">حداقل چند جمله درباره طرح بنویسید</span>
+              <span class="hint">می‌توانید ابعاد ویترین‌ها، تعداد میزها، حس موردنظر (لوکس/صمیمی/تکنولوژیک) و هر نکته اجرایی را هم بنویسید.</span>
+            </div>
+            <div class="wiz-nav">
+              <span></span>
+              <button class="btn btn-primary" data-next>مرحله بعد: سبک طراحی</button>
+            </div>
+          </div>
+
+          <!-- گام ۲ -->
+          <div class="wiz-pane" data-step-pane="2">
+            <div class="pane-title"><span class="pt-ico" data-ico-sparkles></span><div><h3>نوع و سبک طراحی</h3><span>چند گزینه قابل انتخاب است؛ برای ترکیب سبک‌ها</span></div></div>
+            <div class="field">
+              <label>سبک طراحی</label>
+              <div class="chip-checks" id="odStyles"></div>
+            </div>
+            <div class="field">
+              <label>خروجی موردنیاز</label>
+              <div class="chip-checks" id="odTypes"></div>
+              <span class="hint">در هر صورت، خروجی نهایی شامل فایل‌های آماده ارائه به سازنده و دبیرخانه است.</span>
+            </div>
+            <div class="wiz-nav">
+              <button class="btn btn-ghost" data-prev>بازگشت</button>
+              <button class="btn btn-primary" data-next>مرحله بعد: پالت رنگ</button>
+            </div>
+          </div>
+
+          <!-- گام ۳ -->
+          <div class="wiz-pane" data-step-pane="3">
+            <div class="pane-title"><span class="pt-ico" data-ico-palette></span><div><h3>انتخاب رنگ از پالت</h3><span>یا رنگ‌های اختصاصی برند خود را وارد کنید</span></div></div>
+            <div class="field">
+              <label>پالت‌های پیشنهادی طراحان</label>
+              <div class="palette-grid" id="odPalettes"></div>
+            </div>
+            <div class="field">
+              <label>یا رنگ‌های سفارشی برند</label>
+              <div class="custom-colors">
+                <div><input type="color" class="color-input" id="cPrimary" value="#8B5CF6"><div class="c-label">رنگ اصلی</div></div>
+                <div><input type="color" class="color-input" id="cSecondary" value="#22D3EE"><div class="c-label">رنگ مکمل</div></div>
+                <div><input type="color" class="color-input" id="cBase" value="#0B1020"><div class="c-label">رنگ بدنه</div></div>
+                <p class="muted small" style="max-width:300px">اگر کد رنگ سازمانی دارید (مثل پانتون یا HEX هویت بصری)، همین‌جا تنظیم کنید؛ در غیر این صورت پالت انتخابی بالا مبناست.</p>
+              </div>
+            </div>
+            <div class="wiz-nav">
+              <button class="btn btn-ghost" data-prev>بازگشت</button>
+              <button class="btn btn-primary" data-next>مرحله بعد: آپلود فایل‌ها</button>
+            </div>
+          </div>
+
+          <!-- گام ۴ -->
+          <div class="wiz-pane" data-step-pane="4">
+            <div class="pane-title"><span class="pt-ico" data-ico-upload></span><div><h3>آپلود پلان غرفه و لوگو</h3><span>در صورت نداشتن پلان، ابعاد را در توضیحات نوشته‌اید</span></div></div>
+            <div class="field-row">
+              <div class="field">
+                <label>پلان غرفه (DWG / PDF / تصویر)</label>
+                <div class="upload-zone" id="upPlan">
+                  <span class="u-ico" data-ico-upload></span>
+                  <b>پلان یا موقعیت غرفه را بکشید و رها کنید</b>
+                  <span>حداکثر ۲۵ مگابایت — فرمت‌های DWG، PDF، JPG، PNG</span>
+                  <input type="file" id="filePlan" accept=".dwg,.dxf,.pdf,.jpg,.jpeg,.png">
+                </div>
+                <div class="file-list" id="listPlan"></div>
+              </div>
+              <div class="field">
+                <label>لوگو و هویت بصری (اختیاری)</label>
+                <div class="upload-zone" id="upLogo">
+                  <span class="u-ico" data-ico-package></span>
+                  <b>لوگو یا فایل هویت بصری را بکشید و رها کنید</b>
+                  <span>حداکثر ۱۵ مگابایت — فرمت‌های AI، SVG، PNG، PDF</span>
+                  <input type="file" id="fileLogo" accept=".ai,.svg,.png,.pdf,.eps">
+                </div>
+                <div class="file-list" id="listLogo"></div>
+              </div>
+            </div>
+            <div class="tip-box" style="display:flex;gap:14px;background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.3);border-radius:14px;padding:16px 18px">
+              <span style="color:var(--green);flex:none" data-ico-info></span>
+              <p class="small muted">فایل‌های آپلودی فقط برای تیم طراحی شما قابل مشاهده است و پس از پایان پروژه آرشیو می‌شود. اگر لوگو ندارید، بنویسید تا پیشنهاد مینیمال بدهیم.</p>
+            </div>
+            <div class="wiz-nav">
+              <button class="btn btn-ghost" data-prev>بازگشت</button>
+              <button class="btn btn-primary" data-next>مرحله آخر: قیمت و پرداخت</button>
+            </div>
+          </div>
+
+          <!-- گام ۵ -->
+          <div class="wiz-pane" data-step-pane="5" id="pricing">
+            <div class="pane-title"><span class="pt-ico" data-ico-wallet></span><div><h3>تعیین قیمت بر اساس متراژ</h3><span>متراژ غرفه را تنظیم کنید؛ قیمت زنده به‌روز می‌شود</span></div></div>
+            <div class="field">
+              <label>متراژ غرفه (متر مربع) <i class="req">*</i></label>
+              <div class="area-input">
+                <input type="range" id="areaRange" min="6" max="300" value="36" step="2" aria-label="متراژ غرفه">
+                <div class="a-val"><span id="areaVal">۳۶</span> <small>متر مربع</small></div>
+              </div>
+            </div>
+            <div class="field">
+              <label>افزودنی‌های اختیاری</label>
+              <div class="chip-checks" id="odAddons"></div>
+            </div>
+            <div class="field">
+              <label>یادداشت نهایی برای طراح</label>
+              <input class="input" id="odNote" placeholder="اختیاری — مثال: تحویل به ایمیل شخصی هم داده شود">
+            </div>
+            <div class="wiz-nav">
+              <button class="btn btn-ghost" data-prev>بازگشت</button>
+              <button class="btn btn-amber btn-lg" id="odSubmit">ثبت سفارش و پرداخت</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ خلاصه قیمت (چسبان) ============ -->
+        <aside class="wiz-summary">
+          <h3 class="h3" style="font-size:1.05rem;margin-bottom:6px">خلاصه سفارش شما</h3>
+          <p class="small muted" style="margin-bottom:12px">قیمت با تغییر هر گزینه به‌صورت زنده محاسبه می‌شود.</p>
+          <div class="sum-row"><span>نوع سفارش</span><b>طراحی غرفه نمایشگاهی</b></div>
+          <div class="sum-row"><span>سبک انتخابی</span><b id="sumStyle">—</b></div>
+          <div class="sum-row"><span>پالت رنگ</span><b id="sumPalette">—</b></div>
+          <div class="sum-row"><span>فایل‌های آپلودی</span><b id="sumFiles">۰ فایل</b></div>
+          <div class="sum-row"><span>نرخ هر متر مربع</span><b id="sumPer">—</b></div>
+          <div class="sum-row"><span>افزودنی‌ها</span><b id="sumAddons">—</b></div>
+          <div class="total">
+            <span>مبلغ قابل پرداخت</span>
+            <b id="sumTotal">—</b>
+          </div>
+          <ul class="check-list" style="margin-top:16px">
+            <li><span data-ico-check></span> پرداخت امن از درگاه بانکی</li>
+            <li><span data-ico-check></span> ضمانت بازگشت وجه تا تأیید نسخه نهایی</li>
+            <li><span data-ico-check></span> اطلاع‌رسانی پیامکی مراحل سفارش</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/order.js"></script>
+</body>
+</html>

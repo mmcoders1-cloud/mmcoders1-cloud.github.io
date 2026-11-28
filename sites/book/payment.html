@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پرداخت آزمایشی | نشر باران</title>
+  <meta name="description" content="درگاه پرداخت آزمایشی نشر باران برای تست خرید.">
+  <link rel="icon" type="image/webp" href="images/favicon.webp?v=20260806w">
+  <link rel="stylesheet" href="css/style.css?v=20260806w">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="نشر باران">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </span>
+        <span class="logo-text">
+          <span class="name">نشر باران</span>
+          <span class="tag">کتاب، اندیشه، هنر</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="منوی اصلی">
+        <a href="index.html">خانه</a>
+        <a href="books.html">کتاب‌ها</a>
+        <a href="authors.html">نویسندگان</a>
+        <a href="blog.html">وبلاگ</a>
+        <a href="about.html">درباره ما</a>
+        <a href="contact.html">تماس</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="books.html" class="icon-btn" aria-label="جستجو">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </a>
+        <a href="#cart" class="icon-btn" aria-label="سبد خرید" data-cart-open>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge">۰</span>
+        </a>
+        <button class="menu-toggle" aria-label="منو" aria-expanded="false">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+          <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسیر">
+          <a href="index.html">خانه</a>
+          <span class="sep">/</span>
+          <a href="checkout.html">تسویه حساب</a>
+          <span class="sep">/</span>
+          <span>پرداخت</span>
+        </nav>
+        <h1>پرداخت امن</h1>
+        <p>این یک درگاه آزمایشی است؛ هیچ مبلغ واقعی از کارت کسر نمی‌شود.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="checkout-steps">
+          <div class="checkout-step done"><span class="num">۱</span> سبد خرید</div>
+          <span class="checkout-step-sep"></span>
+          <div class="checkout-step done"><span class="num">۲</span> اطلاعات ارسال</div>
+          <span class="checkout-step-sep"></span>
+          <div class="checkout-step active"><span class="num">۳</span> پرداخت</div>
+        </div>
+
+        <div class="checkout-layout">
+          <form class="checkout-card" data-payment-form>
+            <h2>جزئیات پرداخت</h2>
+
+            <div class="payment-customer" data-payment-customer></div>
+
+            <div class="pay-methods">
+              <label class="pay-method">
+                <input type="radio" name="method" value="card" checked>
+                کارت بانکی
+              </label>
+              <label class="pay-method">
+                <input type="radio" name="method" value="wallet">
+                کیف پول آزمایشی
+              </label>
+            </div>
+
+            <div class="card-preview" data-card-preview>
+              <div class="card-preview-top">
+                <div class="card-chip"></div>
+                <div class="card-preview-brand">BANK DEMO</div>
+              </div>
+              <div class="card-preview-number" data-card-number>•••• •••• •••• ••••</div>
+              <div class="card-preview-bottom">
+                <div>
+                  <span>دارنده کارت</span>
+                  <strong data-card-name>دارنده کارت</strong>
+                </div>
+                <div>
+                  <span>انقضا</span>
+                  <strong data-card-expiry>۰۰ / ۰۰</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-pay-hint">
+              <span>برای تست سریع، کارت نمونه را پر کنید.</span>
+              <button type="button" class="btn btn-sm btn-outline" data-fill-demo-card>پر کردن کارت آزمایشی</button>
+            </div>
+
+            <div class="form-group">
+              <label for="card">شماره کارت</label>
+              <input type="text" id="card" name="card" inputmode="numeric" placeholder="۶۰۳۷ - ۹۹۱۸ - ۱۲۳۴ - ۵۶۷۸" autocomplete="cc-number">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="expiry">تاریخ انقضا</label>
+                <input type="text" id="expiry" name="expiry" inputmode="numeric" placeholder="۱۲ / ۰۸" autocomplete="cc-exp">
+              </div>
+              <div class="form-group">
+                <label for="cvv">CVV2</label>
+                <input type="text" id="cvv" name="cvv" inputmode="numeric" placeholder="۱۲۳" autocomplete="cc-csc">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">پرداخت و ثبت سفارش</button>
+            <a href="checkout.html" class="btn btn-ghost btn-block" style="margin-top:0.5rem;">بازگشت به اطلاعات ارسال</a>
+          </form>
+
+          <aside class="summary-card" data-checkout-summary>
+            <h2>مبلغ قابل پرداخت</h2>
+            <div data-order-items></div>
+            <div class="summary-totals">
+              <div class="row"><span>جمع جزء</span><strong data-order-subtotal>—</strong></div>
+              <div class="row"><span>هزینه ارسال</span><strong data-order-shipping>—</strong></div>
+              <div class="row total"><span>مبلغ نهایی</span><strong data-order-total>—</strong></div>
+            </div>
+            <p class="cart-shipping-hint" data-order-shipping-hint style="margin-top:0.75rem;"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© <span data-current-year>۱۴۰۳</span> نشر باران. تمام حقوق محفوظ است.</p>
+        <p>درگاه نمایشی — مناسب ارائه به کارفرما</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20260806w"></script>
+</body>
+</html>

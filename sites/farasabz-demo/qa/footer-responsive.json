@@ -1,0 +1,34 @@
+[
+  {
+    "client": 305,
+    "clipped": [],
+    "columns": "125.5px 125.5px",
+    "scroll": 305,
+    "smallLinks": [],
+    "width": 320
+  },
+  {
+    "client": 375,
+    "clipped": [],
+    "columns": "160.5px 160.5px",
+    "scroll": 375,
+    "smallLinks": [],
+    "width": 390
+  },
+  {
+    "client": 753,
+    "clipped": [],
+    "columns": "340.469px 309.531px",
+    "scroll": 753,
+    "smallLinks": [],
+    "width": 768
+  },
+  {
+    "client": 1265,
+    "clipped": [],
+    "columns": "293.453px 191.375px 242.422px 331.75px",
+    "scroll": 1265,
+    "smallLinks": [],
+    "width": 1280
+  }
+]

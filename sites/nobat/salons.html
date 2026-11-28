@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لیست سالن‌ها - نوبـت</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+</head>
+<body data-page="salons">
+<div id="site-header"></div>
+<main>
+<div class="page-hero">
+    <div class="container">
+        <div class="breadcrumb"><a href="index.html">خانه</a><span class="sep">/</span><span>سالن‌ها</span></div>
+        <h1>سالن‌های زیبایی</h1>
+        <p class="text-muted" id="salons-count">در حال بارگذاری...</p>
+    </div>
+</div>
+<section class="section-sm">
+    <div class="container">
+        <form id="filterForm" data-autosubmit="1" method="get" action="salons.html" class="filter-bar">
+            <div class="field-group"><label>جستجو</label><input type="text" name="q" class="input" placeholder="نام سالن، شهر، منطقه..."></div>
+            <div class="field-group"><label>شهر</label><select name="city" class="select"><option value="">همه</option></select></div>
+            <div class="field-group"><label>نوع خدمات</label><select name="category" class="select"><option value="">همه</option></select></div>
+            <div class="field-group"><label>حداقل امتیاز</label>
+                <select name="min_rating" class="select">
+                    <option value="">همه</option>
+                    <option value="4.5">۴.۵ به بالا</option>
+                    <option value="4.7">۴.۷ به بالا</option>
+                    <option value="4.9">۴.۹ به بالا</option>
+                </select>
+            </div>
+        </form>
+        <div class="flex justify-between items-center mb-6" style="flex-wrap:wrap;gap:12px">
+            <div class="flex items-center gap-2" style="flex-wrap:wrap">
+                <span class="text-muted text-sm">مرتب‌سازی:</span>
+                <a class="pill" data-sort="rating">محبوب‌ترین</a>
+                <a class="pill" data-sort="newest">جدیدترین</a>
+                <a class="pill" data-sort="name">نام (الفبا)</a>
+            </div>
+            <div class="text-muted text-sm" id="result-count"></div>
+        </div>
+        <div class="grid grid-3" id="salons-grid"></div>
+    </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/chrome.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

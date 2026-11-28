@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هنرمندان | گالری‌خانه</title>
+<meta name="description" content="با هنرمندان گالری‌خانه آشنا شوید؛ از استادان کلاسیک تا هنرمندان مدرن، همراه با مجموعه آثار هر هنرمند.">
+<meta name="theme-color" content="#17171b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2317171b'/><text x='50' y='68' font-size='58' font-family='sans-serif' fill='white' text-anchor='middle'>گ</text></svg>">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="artists">
+<header data-header></header>
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="index.html">خانه</a><span data-icon-inline="chevronLeft"></span><span class="muted">هنرمندان</span>
+    </nav>
+    <div class="section-head">
+      <span class="eyebrow">هنرمندان</span>
+      <h1>هنرمندان گالری‌خانه</h1>
+      <p class="lead" id="artists-count">در حال بارگذاری…</p>
+    </div>
+    <div class="toolbar">
+      <div class="field" style="min-width:240px">
+        <label for="a-search">جستجوی هنرمند</label>
+        <input class="input input-sm" id="a-search" type="search" placeholder="نام، کشور یا سبک…" autocomplete="off">
+      </div>
+      <div class="field" style="min-width:180px">
+        <label for="a-sort">مرتب‌سازی</label>
+        <select class="select input-sm" id="a-sort">
+          <option value="works">بیشترین اثر</option>
+          <option value="name">الفبایی</option>
+          <option value="country">کشور</option>
+        </select>
+      </div>
+      <div class="spacer"></div>
+      <label class="switch"><input type="checkbox" id="a-photo"><span class="switch-track"></span> فقط با تصویر</label>
+    </div>
+    <div class="grid grid-4" id="artists-grid" style="gap:30px 22px"></div>
+    <div id="artists-empty" hidden>
+      <div class="empty-state"><div class="empty-ico" data-icon="search" data-icon-class="ico-lg"></div>
+      <h3>هنرمندی پیدا نشد</h3><p class="muted">عبارت دیگری را جستجو کنید.</p></div>
+    </div>
+  </div>
+</main>
+<footer data-footer></footer>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/artists.js"></script>
+</body>
+</html>

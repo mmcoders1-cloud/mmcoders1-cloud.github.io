@@ -1,0 +1,30 @@
+[
+    {
+        "id": 1,
+        "name": "همه",
+        "slug": "all",
+        "icon": "apps",
+        "sort_order": 0
+    },
+    {
+        "id": 2,
+        "name": "شبانه روزی",
+        "slug": "24h",
+        "icon": "schedule",
+        "sort_order": 1
+    },
+    {
+        "id": 3,
+        "name": "بیمه",
+        "slug": "insurance",
+        "icon": "verified_user",
+        "sort_order": 2
+    },
+    {
+        "id": 4,
+        "name": "تجهیزات پزشکی",
+        "slug": "equipment",
+        "icon": "medical_services",
+        "sort_order": 3
+    }
+]

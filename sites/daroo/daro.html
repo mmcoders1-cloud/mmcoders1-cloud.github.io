@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" name="viewport" />
+    <title>سامانه جامع داروخانه‌ها | Pharmacies Near Me</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <style>
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Variable-Font-Face.woff2') format('woff2');
+            font-display: swap;
+        }
+
+        * {
+            font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f8f9ff;
+            font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== اسکرول‌بار سفارشی ===== */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bccac2;
+            border-radius: 10px;
+        }
+
+        /* ===== پنل شیشه‌ای ===== */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+        }
+
+        /* ===== نقشه نقطه‌ای ===== */
+        .map-dotted {
+            background-image: radial-gradient(#dce4ee 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
+        }
+
+        /* ===== دکمه وضعیت (Toggle) ===== */
+        .toggle-track {
+            position: relative;
+            width: 48px;
+            height: 26px;
+            border-radius: 9999px;
+            background-color: #ba1a1a;
+            transition: background-color 0.25s ease;
+            cursor: pointer;
+            flex-shrink: 0;
+            border: 2px solid transparent;
+        }
+        .toggle-track .toggle-dot {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .toggle-input:checked+.toggle-track {
+            background-color: #006b53;
+        }
+        .toggle-input:checked+.toggle-track .toggle-dot {
+            transform: translateX(-22px);
+        }
+
+        /* ===== کارت داروخانه ===== */
+        .pharmacy-card {
+            transition: border-color 0.2s ease, box-shadow 0.25s ease;
+        }
+        .pharmacy-card.active {
+            border-color: #006b53;
+            box-shadow: 0 4px 16px rgba(0, 107, 83, 0.12);
+        }
+
+        /* ===== منوی موبایل — کاملاً اصلاح شده ===== */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100vh;
+            width: 280px;
+            max-width: 75vw;
+            background: #f8f9ff;
+            border-left: 1px solid #bccac2;
+            box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+            z-index: 60;
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 50;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .mobile-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ===== توست ===== */
+        #success-toast {
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+            transform: translateY(calc(100% + 40px));
+            opacity: 0;
+        }
+        #success-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ===== مخفی‌سازی اسکرول ===== */
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* ===== آیکون‌های متریال ===== */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .bg-primary-container {
+            background-color: #00a884;
+        }
+        .text-primary-container {
+            color: #00a884;
+        }
+        .border-primary-container {
+            border-color: #00a884;
+        }
+
+        .header-title {
+            font-size: clamp(0.9rem, 3vw, 1.5rem);
+        }
+
+        .tab-btn-mobile {
+            font-size: 0.75rem;
+            padding: 0.4rem 0.75rem;
+        }
+        @media (min-width: 480px) {
+            .tab-btn-mobile {
+                font-size: 0.875rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+
+        /* ===== آیتم‌های منو ===== */
+        .sidebar-item {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .sidebar-item:hover {
+            background-color: #e5eeff;
+            color: #006b53;
+        }
+        .sidebar-item.active {
+            background-color: #cadaff;
+            color: #006b53;
+            font-weight: 600;
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#121e1c",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-container": "#505f7f",
+                        "secondary": "#4f5e7e",
+                        "on-primary-fixed": "#002117",
+                        "on-surface-variant": "#3d4a44",
+                        "inverse-surface": "#213145",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "background": "#f8f9ff",
+                        "tertiary-container": "#8a9795",
+                        "primary-fixed-dim": "#59dcb5",
+                        "on-primary-fixed-variant": "#00513e",
+                        "on-secondary-fixed": "#091b37",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#3d4947",
+                        "on-tertiary-container": "#232f2e",
+                        "inverse-primary": "#59dcb5",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#d7e2ff",
+                        "primary-fixed": "#79f9d0",
+                        "secondary-fixed-dim": "#b7c7eb",
+                        "tertiary": "#54615f",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed-dim": "#bcc9c7",
+                        "outline": "#6c7a74",
+                        "on-primary-container": "#003427",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#d7e5e2",
+                        "on-secondary-fixed-variant": "#374765",
+                        "primary-container": "#00a884",
+                        "outline-variant": "#bccac2",
+                        "primary": "#006b53",
+                        "on-background": "#0b1c30",
+                        "surface-tint": "#006b53",
+                        "secondary-container": "#cadaff"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        sm: "0.125rem",
+                        md: "0.375rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Vazirmatn", "Be Vietnam Pro", "sans-serif"],
+                        "body-md": ["Vazirmatn", "Inter", "sans-serif"],
+                        "label-sm": ["JetBrains Mono", "monospace"],
+                        "body-lg": ["Vazirmatn", "Inter", "sans-serif"]
+                    },
+                    fontSize: {
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "display-lg-mobile": ["28px", { lineHeight: "34px", fontWeight: "700" }],
+                        "display-lg": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    HEADER
+    ============================================================ -->
+    <header class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant shrink-0 px-3 sm:px-4 md:px-6 lg:px-8 py-2 sm:py-3 md:py-4">
+        <div class="flex items-center justify-between gap-2 max-w-full">
+
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                <button id="menu-toggle" class="lg:hidden p-1.5 sm:p-2 rounded-lg hover:bg-surface-container-low transition-colors text-on-surface-variant" aria-label="باز کردن منو">
+                    <span class="material-symbols-outlined text-2xl sm:text-3xl">menu</span>
+                </button>
+                <h1 class="header-title font-bold text-primary truncate whitespace-nowrap">
+                    سامانه جامع سلامت
+                </h1>
+                <span class="hidden sm:inline text-sm font-bold text-primary whitespace-nowrap">و داروخانه‌ها</span>
+            </div>
+
+            <div class="hidden lg:flex items-center bg-surface-container-low p-0.5 rounded-full border border-outline-variant shrink-0">
+                <button id="tab-user" onclick="switchView('user')" class="px-4 py-1.5 rounded-full font-body-md text-sm font-bold transition-all bg-primary text-on-primary whitespace-nowrap">
+                    <span class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-sm">search</span>
+                        <span>جستجو</span>
+                    </span>
+                </button>
+                <button id="tab-admin" onclick="switchView('admin')" class="px-4 py-1.5 rounded-full font-body-md text-sm font-medium transition-all text-on-surface-variant hover:text-primary whitespace-nowrap">
+                    <span class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-sm">admin_panel_settings</span>
+                        <span>مدیریت</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+                <button class="material-symbols-outlined p-1.5 sm:p-2 text-on-surface-variant hover:bg-surface-container-low transition-all rounded-full active:scale-95 duration-200 text-xl sm:text-2xl" aria-label="موقعیت من">my_location</button>
+                <button class="material-symbols-outlined p-1.5 sm:p-2 text-on-surface-variant hover:bg-surface-container-low transition-all rounded-full active:scale-95 duration-200 text-xl sm:text-2xl" aria-label="حساب کاربری">account_circle</button>
+            </div>
+        </div>
+
+        <div class="lg:hidden flex items-center justify-center gap-2 mt-2 pt-1 border-t border-outline-variant/30">
+            <button id="tab-user-mobile" onclick="switchView('user')" class="tab-btn-mobile flex-1 max-w-[140px] py-1.5 rounded-full font-bold transition-all bg-primary text-on-primary text-center">
+                <span class="flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-sm">search</span>
+                    <span>جستجو</span>
+                </span>
+            </button>
+            <button id="tab-admin-mobile" onclick="switchView('admin')" class="tab-btn-mobile flex-1 max-w-[140px] py-1.5 rounded-full font-medium transition-all text-on-surface-variant hover:text-primary text-center">
+                <span class="flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-sm">admin_panel_settings</span>
+                    <span>مدیریت</span>
+                </span>
+            </button>
+        </div>
+    </header>
+
+
+    <!-- ============================================================
+    OVERLAY + MENU موبایل (درست شده)
+    ============================================================ -->
+    <div id="mobile-overlay" class="mobile-overlay"></div>
+
+    <aside id="mobile-menu" class="mobile-menu">
+        <div class="flex items-center justify-between p-4 border-b border-outline-variant shrink-0">
+            <span class="font-bold text-primary">منوی اصلی</span>
+            <button id="menu-close" class="p-1.5 rounded-lg hover:bg-surface-container-high transition-colors" aria-label="بستن منو">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto custom-scrollbar">
+            <button class="sidebar-item active flex items-center gap-3 w-full py-2.5 px-4 rounded-full transition-all duration-200">
+                <span class="material-symbols-outlined">map</span>
+                <span class="font-body-md">نمای نقشه</span>
+            </button>
+            <button class="sidebar-item flex items-center gap-3 w-full py-2.5 px-4 rounded-full transition-all duration-200 text-on-surface-variant">
+                <span class="material-symbols-outlined">schedule</span>
+                <span class="font-body-md">شبانه روزی</span>
+            </button>
+            <button class="sidebar-item flex items-center gap-3 w-full py-2.5 px-4 rounded-full transition-all duration-200 text-on-surface-variant">
+                <span class="material-symbols-outlined">verified_user</span>
+                <span class="font-body-md">بیمه</span>
+            </button>
+            <button class="sidebar-item flex items-center gap-3 w-full py-2.5 px-4 rounded-full transition-all duration-200 text-on-surface-variant">
+                <span class="material-symbols-outlined">medical_services</span>
+                <span class="font-body-md">تجهیزات پزشکی</span>
+            </button>
+            <button class="sidebar-item flex items-center gap-3 w-full py-2.5 px-4 rounded-full transition-all duration-200 text-on-surface-variant">
+                <span class="material-symbols-outlined">star</span>
+                <span class="font-body-md">داروخانه‌های برتر</span>
+            </button>
+            <button class="sidebar-item flex items-center gap-3 w-full py-2.5 px-4 rounded-full transition-all duration-200 text-on-surface-variant">
+                <span class="material-symbols-outlined">history</span>
+                <span class="font-body-md">جستجوهای اخیر</span>
+            </button>
+        </nav>
+
+        <div class="px-4 py-3 border-t border-outline-variant/50 shrink-0">
+            <p class="text-xs font-bold text-on-surface-variant mb-2">⭐ داروخانه‌های منتخب</p>
+            <div class="space-y-2">
+                <div class="flex items-center gap-3 p-2 bg-white/70 rounded-xl border border-outline-variant/50">
+                    <span class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-primary text-xs font-bold">د</span>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium truncate">دکتر کریمی</p>
+                        <p class="text-[10px] text-on-surface-variant">فاصله ۳۰۰ متر</p>
+                    </div>
+                    <span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full shrink-0">باز</span>
+                </div>
+                <div class="flex items-center gap-3 p-2 bg-white/70 rounded-xl border border-outline-variant/50">
+                    <span class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary text-xs font-bold">ن</span>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium truncate">داروخانه نیکان</p>
+                        <p class="text-[10px] text-on-surface-variant">فاصله ۷۰۰ متر</p>
+                    </div>
+                    <span class="text-[10px] bg-error-container/20 text-error px-2 py-0.5 rounded-full shrink-0">بسته</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 mt-auto border-t border-outline-variant/50 shrink-0">
+            <button class="w-full py-3 bg-error text-on-error rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+                <span class="material-symbols-outlined">call</span>
+                <span>تماس اضطراری</span>
+            </button>
+        </div>
+    </aside>
+
+
+    <!-- ============================================================
+    VIEW —  کاربری
+    ============================================================ -->
+    <div id="view-user" class="flex-1 flex overflow-hidden">
+
+        <aside class="hidden lg:flex flex-col h-full py-5 gap-1 bg-surface-container-low border-l border-outline-variant w-56 xl:w-64 shrink-0 overflow-y-auto custom-scrollbar">
+            <div class="px-5 mb-3">
+                <h2 class="font-headline-md text-on-surface text-lg">سرویس‌های نزدیک</h2>
+                <p class="text-on-surface-variant text-sm">پیدا کردن کلینیک و داروخانه</p>
+            </div>
+            <nav class="flex-1 px-2 space-y-1">
+                <button class="sidebar-item active flex items-center gap-3 w-full py-2.5 px-4 rounded-full transition-all duration-200">
+                    <span class="material-symbols-outlined">map</span>
+                    <span class="font-body-md">نمای نقشه</span>
+                </button>
+                <button class="sidebar-item flex items-center gap-3 w-full py-2.5 px-4 rounded-full transition-all duration-200 text-on-surface-variant">
+                    <span class="material-symbols-outlined">schedule</span>
+                    <span class="font-body-md">شبانه روزی</span>
+                </button>
+                <button class="sidebar-item flex items-center gap-3 w-full py-2.5 px-4 rounded-full transition-all duration-200 text-on-surface-variant">
+                    <span class="material-symbols-outlined">verified_user</span>
+                    <span class="font-body-md">بیمه</span>
+                </button>
+                <button class="sidebar-item flex items-center gap-3 w-full py-2.5 px-4 rounded-full transition-all duration-200 text-on-surface-variant">
+                    <span class="material-symbols-outlined">medical_services</span>
+                    <span class="font-body-md">تجهیزات پزشکی</span>
+                </button>
+                <button class="sidebar-item flex items-center gap-3 w-full py-2.5 px-4 rounded-full transition-all duration-200 text-on-surface-variant">
+                    <span class="material-symbols-outlined">star</span>
+                    <span class="font-body-md">داروخانه‌های برتر</span>
+                </button>
+                <button class="sidebar-item flex items-center gap-3 w-full py-2.5 px-4 rounded-full transition-all duration-200 text-on-surface-variant">
+                    <span class="material-symbols-outlined">history</span>
+                    <span class="font-body-md">جستجوهای اخیر</span>
+                </button>
+            </nav>
+            <div class="px-4 mt-2 mb-3">
+                <p class="text-xs font-bold text-on-surface-variant mb-2">⭐ داروخانه‌های منتخب</p>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-3 p-2 bg-white/70 rounded-xl border border-outline-variant/50">
+                        <span class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-primary text-xs font-bold">د</span>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium truncate">دکتر کریمی</p>
+                            <p class="text-[10px] text-on-surface-variant">فاصله ۳۰۰ متر</p>
+                        </div>
+                        <span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full shrink-0">باز</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-2 bg-white/70 rounded-xl border border-outline-variant/50">
+                        <span class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary text-xs font-bold">ن</span>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium truncate">داروخانه نیکان</p>
+                            <p class="text-[10px] text-on-surface-variant">فاصله ۷۰۰ متر</p>
+                        </div>
+                        <span class="text-[10px] bg-error-container/20 text-error px-2 py-0.5 rounded-full shrink-0">بسته</span>
+                    </div>
+                </div>
+            </div>
+            <div class="px-4 mt-auto pt-2 border-t border-outline-variant/50">
+                <button class="w-full py-3 bg-error text-on-error rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+                    <span class="material-symbols-outlined">call</span>
+                    <span>تماس اضطراری</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+
+            <section class="w-full md:w-[420px] xl:w-[460px] h-full bg-surface md:border-l border-outline-variant flex flex-col z-20 shrink-0">
+                <div class="p-3 sm:p-4 md:p-5 border-b border-outline-variant bg-surface/50 backdrop-blur-sm sticky top-0">
+                    <div class="relative mb-3 sm:mb-4">
+                        <input class="w-full h-10 sm:h-11 md:h-12 pr-10 sm:pr-12 pl-10 sm:pl-12 rounded-xl bg-surface-container border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md text-sm sm:text-base" placeholder="نام داروخانه یا منطقه..." type="text" />
+                        <span class="material-symbols-outlined absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-base sm:text-xl">search</span>
+                        <button class="material-symbols-outlined absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-primary hover:bg-primary/10 p-0.5 sm:p-1 rounded-full transition-colors text-base sm:text-xl" aria-label="موقعیت من">my_location</button>
+                    </div>
+
+                    <div class="flex flex-col gap-3 sm:gap-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs sm:text-sm font-bold text-on-surface-variant">محدوده جستجو (کیلومتر)</span>
+                            <span id="radius-val" class="font-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded text-xs sm:text-sm">۵.۰ کیلومتر</span>
+                        </div>
+                        <input id="radius-slider" class="w-full h-1.5 sm:h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary" max="20" min="1" type="range" value="5" />
+                        <div class="flex gap-1.5 sm:gap-2 overflow-x-auto pb-0.5 no-scrollbar">
+                            <button class="shrink-0 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-primary bg-primary/10 text-primary text-xs sm:text-sm font-medium">همه</button>
+                            <button class="shrink-0 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-outline-variant hover:border-primary text-on-surface-variant text-xs sm:text-sm font-medium transition-colors">شبانه روزی</button>
+                            <button class="shrink-0 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-outline-variant hover:border-primary text-on-surface-variant text-xs sm:text-sm font-medium transition-colors">بیمه</button>
+                            <button class="shrink-0 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-outline-variant hover:border-primary text-on-surface-variant text-xs sm:text-sm font-medium transition-colors">تجهیزات پزشکی</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1 overflow-y-auto custom-scrollbar p-3 sm:p-4 space-y-3 sm:space-y-4">
+                    <article class="pharmacy-card bg-white p-3 sm:p-4 rounded-xl border border-outline-variant hover:shadow-md transition-all cursor-pointer active">
+                        <div class="flex justify-between items-start mb-2 sm:mb-3">
+                            <div class="min-w-0 flex-1">
+                                <h3 class="font-headline-md text-base sm:text-lg text-on-surface transition-colors truncate">داروخانه دکتر سهرابی</h3>
+                                <p class="text-on-surface-variant text-xs sm:text-sm mt-0.5 sm:mt-1 truncate">خیابان ولیعصر، نرسیده به میدان ونک، پلاک ۱۲</p>
+                            </div>
+                            <span class="bg-primary/10 text-primary px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold shrink-0 mr-2">باز است</span>
+                        </div>
+                        <div class="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
+                            <div class="flex items-center gap-0.5 sm:gap-1 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm sm:text-base">distance</span>
+                                <span class="font-label-sm text-xs sm:text-sm">۰.۸ کیلومتر</span>
+                            </div>
+                            <div class="flex items-center gap-0.5 sm:gap-1 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm sm:text-base">schedule</span>
+                                <span class="font-label-sm text-xs sm:text-sm">تا ۲۲:۰۰</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-on-surface text-white py-1.5 sm:py-2 rounded-lg font-bold flex items-center justify-center gap-1.5 sm:gap-2 hover:bg-on-surface-variant transition-colors text-xs sm:text-sm">
+                                <span class="material-symbols-outlined text-sm sm:text-base">directions</span>
+                                <span>مسیریابی</span>
+                            </button>
+                            <button class="w-9 sm:w-11 h-9 sm:h-10 border border-outline-variant rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors" aria-label="تماس">
+                                <span class="material-symbols-outlined text-sm sm:text-base">call</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="pharmacy-card bg-white p-3 sm:p-4 rounded-xl border border-outline-variant hover:shadow-md transition-all cursor-pointer opacity-80">
+                        <div class="flex justify-between items-start mb-2 sm:mb-3">
+                            <div class="min-w-0 flex-1">
+                                <h3 class="font-headline-md text-base sm:text-lg text-on-surface truncate">داروخانه پاستور</h3>
+                                <p class="text-on-surface-variant text-xs sm:text-sm mt-0.5 sm:mt-1 truncate">بلوار میرداماد، نبش خیابان نساء</p>
+                            </div>
+                            <span class="bg-error-container text-error px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold shrink-0 mr-2">بسته است</span>
+                        </div>
+                        <div class="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
+                            <div class="flex items-center gap-0.5 sm:gap-1 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm sm:text-base">distance</span>
+                                <span class="font-label-sm text-xs sm:text-sm">۱.۵ کیلومتر</span>
+                            </div>
+                            <div class="flex items-center gap-0.5 sm:gap-1 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm sm:text-base">schedule</span>
+                                <span class="font-label-sm text-xs sm:text-sm">فردا ۸:۰۰</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-on-surface text-white py-1.5 sm:py-2 rounded-lg font-bold flex items-center justify-center gap-1.5 sm:gap-2 hover:bg-on-surface-variant transition-colors text-xs sm:text-sm">
+                                <span class="material-symbols-outlined text-sm sm:text-base">directions</span>
+                                <span>مسیریابی</span>
+                            </button>
+                            <button class="w-9 sm:w-11 h-9 sm:h-10 border border-outline-variant rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors" aria-label="تماس">
+                                <span class="material-symbols-outlined text-sm sm:text-base">call</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="pharmacy-card bg-surface-container p-3 sm:p-4 rounded-xl border-2 border-primary hover:shadow-lg transition-all cursor-pointer active">
+                        <div class="flex justify-between items-start mb-2 sm:mb-3">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 sm:gap-2">
+                                    <h3 class="font-headline-md text-base sm:text-lg text-on-surface truncate">داروخانه شبانه‌روزی مرکزی میلاد</h3>
+                                    <span class="material-symbols-outlined text-primary text-sm sm:text-base shrink-0" style="font-variation-settings:'FILL'1;">verified</span>
+                                </div>
+                                <p class="text-on-surface-variant text-xs sm:text-sm mt-0.5 sm:mt-1 truncate">تهران، خیابان ولیعصر، بالاتر از میدان ونک</p>
+                            </div>
+                            <span class="bg-primary/20 text-primary px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold shrink-0 mr-2">۲۴/۷ باز</span>
+                        </div>
+                        <div class="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
+                            <div class="flex items-center gap-0.5 sm:gap-1 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm sm:text-base">distance</span>
+                                <span class="font-label-sm text-xs sm:text-sm">۲.۲ کیلومتر</span>
+                            </div>
+                            <div class="flex items-center gap-0.5 sm:gap-1 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm sm:text-base">medical_services</span>
+                                <span class="font-label-sm text-xs sm:text-sm">تجهیزات کامل</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-primary text-white py-1.5 sm:py-2 rounded-lg font-bold flex items-center justify-center gap-1.5 sm:gap-2 hover:brightness-110 transition-all text-xs sm:text-sm">
+                                <span class="material-symbols-outlined text-sm sm:text-base">directions</span>
+                                <span>مسیریابی</span>
+                            </button>
+                            <button class="w-9 sm:w-11 h-9 sm:h-10 border border-primary text-primary rounded-lg flex items-center justify-center hover:bg-primary/5 transition-colors" aria-label="تماس">
+                                <span class="material-symbols-outlined text-sm sm:text-base">call</span>
+                            </button>
+                        </div>
+                    </article>
+                    <div class="h-1 sm:h-2"></div>
+                </div>
+            </section>
+
+            <section class="flex-1 relative map-dotted overflow-hidden bg-surface-container-highest" style="min-height:200px; height:40vh; max-height:60vh; md:min-height:auto; md:height:auto;">
+                <div class="absolute inset-0 z-0">
+                    <div class="w-full h-full bg-[#f0f4f8] flex items-center justify-center relative">
+                        <div class="absolute w-[65%] sm:w-[70%] h-[65%] sm:h-[70%] border border-dashed border-outline-variant rounded-full opacity-40 animate-pulse"></div>
+                        <div class="absolute top-[25%] sm:top-[28%] right-[35%] sm:right-[38%] text-primary animate-bounce">
+                            <span class="material-symbols-outlined text-3xl sm:text-4xl" style="font-variation-settings:'FILL'1;">location_on</span>
+                            <span class="absolute -top-5 sm:-top-6 right-0 bg-white shadow px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-xs text-on-surface font-bold whitespace-nowrap">دکتر سهرابی</span>
+                        </div>
+                        <div class="absolute bottom-[35%] sm:bottom-[38%] left-[25%] sm:left-[28%] text-primary scale-105 sm:scale-110 filter drop-shadow-xl">
+                            <span class="material-symbols-outlined text-4xl sm:text-5xl" style="font-variation-settings:'FILL'1;">location_on</span>
+                            <span class="absolute -top-5 sm:-top-6 right-0 bg-primary text-white shadow px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-xs font-bold whitespace-nowrap">مرکزی میلاد</span>
+                        </div>
+                        <p class="text-on-surface-variant/30 sm:text-on-surface-variant/40 text-xs sm:text-sm font-body-md z-10 px-2 text-center">نمای شبیه‌سازی‌شده نقشه</p>
+                    </div>
+                </div>
+
+                <div class="absolute top-3 sm:top-4 left-3 sm:left-4 flex flex-col gap-1.5 sm:gap-2 z-10">
+                    <button class="glass-panel p-2 sm:p-3 rounded-xl shadow-lg hover:bg-white transition-colors" aria-label="بزرگ‌نمایی">
+                        <span class="material-symbols-outlined text-primary text-base sm:text-xl">add</span>
+                    </button>
+                    <button class="glass-panel p-2 sm:p-3 rounded-xl shadow-lg hover:bg-white transition-colors" aria-label="کوچک‌نمایی">
+                        <span class="material-symbols-outlined text-primary text-base sm:text-xl">remove</span>
+                    </button>
+                </div>
+
+                <div class="absolute bottom-4 sm:bottom-8 right-1/2 translate-x-1/2 z-10">
+                    <button class="bg-primary text-on-primary px-4 sm:px-6 py-2 sm:py-3 rounded-full shadow-xl flex items-center gap-1.5 sm:gap-2 font-bold hover:scale-105 transition-transform text-xs sm:text-sm">
+                        <span class="material-symbols-outlined text-sm sm:text-base">explore</span>
+                        <span>جستجو در محدوده</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+
+    <!-- ============================================================
+    VIEW —  مدیریت
+    ============================================================ -->
+    <div id="view-admin" class="flex-1 flex overflow-hidden hidden">
+
+        <aside class="hidden lg:flex w-56 xl:w-64 bg-surface-container-low border-l border-outline-variant flex-col h-full shrink-0 overflow-y-auto custom-scrollbar">
+            <div class="p-4 sm:p-5 flex items-center gap-3 border-b border-outline-variant">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 bg-primary-container rounded-lg flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined text-base sm:text-xl">medical_services</span>
+                </div>
+                <h1 class="font-headline-md text-on-surface text-sm sm:text-base font-bold">تنظیمات پرسنلی</h1>
+            </div>
+            <nav class="flex-1 px-2 py-3 sm:py-4 space-y-1">
+                <a class="flex items-center gap-3 sm:gap-4 px-3 sm:px-4 py-2.5 sm:py-3 bg-secondary-container text-on-secondary-container rounded-full transition-all text-sm sm:text-base" href="#">
+                    <span class="material-symbols-outlined text-sm sm:text-base">dashboard</span>
+                    <span class="font-body-md">داشبورد</span>
+                </a>
+                <a class="flex items-center gap-3 sm:gap-4 px-3 sm:px-4 py-2.5 sm:py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all text-sm sm:text-base" href="#">
+                    <span class="material-symbols-outlined text-sm sm:text-base">edit</span>
+                    <span class="font-body-md">ویرایش اطلاعات</span>
+                </a>
+                <a class="flex items-center gap-3 sm:gap-4 px-3 sm:px-4 py-2.5 sm:py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all text-sm sm:text-base" href="#">
+                    <span class="material-symbols-outlined text-sm sm:text-base">schedule</span>
+                    <span class="font-body-md">ساعات کاری</span>
+                </a>
+                <a class="flex items-center gap-3 sm:gap-4 px-3 sm:px-4 py-2.5 sm:py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all text-sm sm:text-base" href="#">
+                    <span class="material-symbols-outlined text-sm sm:text-base">verified_user</span>
+                    <span class="font-body-md">بیمه‌ها</span>
+                </a>
+            </nav>
+            <div class="p-3 sm:p-4 border-t border-outline-variant">
+                <div class="flex items-center gap-3 p-2 bg-surface-container rounded-xl">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-sm sm:text-base">د.ا</div>
+                    <div class="overflow-hidden min-w-0">
+                        <p class="font-body-md font-bold truncate text-sm sm:text-base">دکتر احمدی</p>
+                        <p class="text-[10px] sm:text-xs text-on-surface-variant truncate">مسئول فنی</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 p-3 sm:p-4 md:p-5 lg:p-6 xl:p-7 overflow-y-auto custom-scrollbar">
+
+            <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 mb-5 sm:mb-6 md:mb-8">
+                <div>
+                    <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-primary mb-0.5 sm:mb-1">خوش آمدید، داروخانه مرکزی میلاد</h2>
+                    <p class="text-on-surface-variant text-xs sm:text-sm">مدیریت اطلاعات و نمایش لحظه‌ای داروخانه</p>
+                </div>
+                <div class="flex items-center gap-3 sm:gap-4 bg-white p-2.5 sm:p-4 rounded-xl shadow-sm border border-outline-variant shrink-0 w-full sm:w-auto">
+                    <span class="font-body-md font-bold text-primary text-xs sm:text-sm" id="status-label">وضعیت: باز</span>
+                    <label class="relative inline-flex items-center cursor-pointer" aria-label="تغییر وضعیت">
+                        <input class="toggle-input sr-only" id="status-toggle" type="checkbox" checked />
+                        <span class="toggle-track">
+                            <span class="toggle-dot"></span>
+                        </span>
+                    </label>
+                </div>
+            </header>
+
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 md:gap-4 mb-5 sm:mb-6 md:mb-8 lg:mb-10">
+                <div class="glass-card p-3 sm:p-4 rounded-xl sm:rounded-2xl flex flex-col gap-1.5 sm:gap-2 transition-transform hover:scale-[1.02]">
+                    <div class="flex justify-between items-center text-primary">
+                        <span class="material-symbols-outlined text-2xl sm:text-3xl">visibility</span>
+                        <span class="text-[10px] sm:text-xs font-label-sm bg-primary-container/10 px-1.5 sm:px-2 py-0.5 rounded">+۱۲%</span>
+                    </div>
+                    <span class="text-xl sm:text-2xl font-bold mt-1">۱٬۲۴۰</span>
+                    <span class="text-on-surface-variant text-[10px] sm:text-sm">کل بازدیدها (ماه)</span>
+                </div>
+                <div class="glass-card p-3 sm:p-4 rounded-xl sm:rounded-2xl flex flex-col gap-1.5 sm:gap-2 transition-transform hover:scale-[1.02]">
+                    <div class="flex justify-between items-center text-secondary">
+                        <span class="material-symbols-outlined text-2xl sm:text-3xl">contact_support</span>
+                        <span class="text-[10px] sm:text-xs font-label-sm bg-secondary-container/10 px-1.5 sm:px-2 py-0.5 rounded text-secondary">۴ جدید</span>
+                    </div>
+                    <span class="text-xl sm:text-2xl font-bold mt-1">۴۸</span>
+                    <span class="text-on-surface-variant text-[10px] sm:text-sm">استعلام موجودی</span>
+                </div>
+                <div class="glass-card p-3 sm:p-4 rounded-xl sm:rounded-2xl flex flex-col gap-1.5 sm:gap-2 transition-transform hover:scale-[1.02]">
+                    <div class="flex justify-between items-center text-tertiary">
+                        <span class="material-symbols-outlined text-2xl sm:text-3xl">directions</span>
+                    </div>
+                    <span class="text-xl sm:text-2xl font-bold mt-1">۱۵۶</span>
+                    <span class="text-on-surface-variant text-[10px] sm:text-sm">مسیریابی موفق</span>
+                </div>
+                <div class="glass-card p-3 sm:p-4 rounded-xl sm:rounded-2xl flex flex-col gap-1.5 sm:gap-2 transition-transform hover:scale-[1.02]">
+                    <div class="flex justify-between items-center text-primary-container">
+                        <span class="material-symbols-outlined text-2xl sm:text-3xl" style="font-variation-settings:'FILL'1;">star</span>
+                    </div>
+                    <span class="text-xl sm:text-2xl font-bold mt-1">۴.۸</span>
+                    <span class="text-on-surface-variant text-[10px] sm:text-sm">امتیاز رضایت</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
+
+                <section class="xl:col-span-2 bg-white p-4 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl shadow-sm border border-outline-variant">
+                    <div class="flex items-center gap-2 mb-4 sm:mb-5 md:mb-6 border-b border-outline-variant pb-3 sm:pb-4">
+                        <span class="material-symbols-outlined text-primary text-xl sm:text-2xl">settings</span>
+                        <h3 class="font-headline-md text-base sm:text-lg">ویرایش پروفایل عمومی داروخانه</h3>
+                    </div>
+                    <form id="pharmacy-form" class="space-y-4 sm:space-y-5 md:space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6">
+                            <div class="space-y-1.5 sm:space-y-2">
+                                <label class="block text-sm font-bold text-on-surface-variant" for="input-name">نام داروخانه</label>
+                                <input class="w-full px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm sm:text-base" id="input-name" type="text" value="داروخانه مرکزی میلاد" />
+                            </div>
+                            <div class="space-y-1.5 sm:space-y-2">
+                                <label class="block text-sm font-bold text-on-surface-variant" for="input-phone">شماره تماس</label>
+                                <input class="w-full px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-left text-sm sm:text-base" dir="ltr" id="input-phone" type="tel" value="۰۲۱-۸۸۷۷۶۶۵۵" />
+                            </div>
+                        </div>
+                        <div class="space-y-1.5 sm:space-y-2">
+                            <label class="block text-sm font-bold text-on-surface-variant" for="input-address">آدرس دقیق شهری</label>
+                            <textarea class="w-full px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm sm:text-base" id="input-address" rows="2">تهران، خیابان ولیعصر، بالاتر از میدان ونک، نبش کوچه یازدهم</textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8 py-2">
+                            <div class="space-y-3 sm:space-y-4">
+                                <p class="text-sm font-bold text-on-surface-variant border-r-4 border-primary-container pr-2 sm:pr-3">خدمات متمایز</p>
+                                <div class="space-y-2 sm:space-y-3">
+                                    <label class="flex items-center gap-2 sm:gap-3 cursor-pointer text-sm sm:text-base">
+                                        <input checked class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded border-outline-variant text-primary focus:ring-primary" id="check-247" type="checkbox" />
+                                        <span>شبانه‌روزی (۲۴/۷)</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 sm:gap-3 cursor-pointer text-sm sm:text-base">
+                                        <input class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox" />
+                                        <span>پیک و ارسال رایگان</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 sm:gap-3 cursor-pointer text-sm sm:text-base">
+                                        <input checked class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded border-outline-variant text-primary focus:ring-primary" id="check-equipment" type="checkbox" />
+                                        <span>تجهیزات ارتوپدی و پزشکی</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="space-y-3 sm:space-y-4">
+                                <p class="text-sm font-bold text-on-surface-variant border-r-4 border-secondary-container pr-2 sm:pr-3">بیمه‌های طرف قرارداد</p>
+                                <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                                    <span class="px-2 sm:px-3 py-0.5 sm:py-1 bg-surface-container rounded-full text-[10px] sm:text-xs flex items-center gap-0.5 sm:gap-1">تأمین اجتماعی <span class="material-symbols-outlined text-xs sm:text-sm cursor-pointer hover:text-error transition-colors">close</span></span>
+                                    <span class="px-2 sm:px-3 py-0.5 sm:py-1 bg-surface-container rounded-full text-[10px] sm:text-xs flex items-center gap-0.5 sm:gap-1">خدمات درمانی <span class="material-symbols-outlined text-xs sm:text-sm cursor-pointer hover:text-error transition-colors">close</span></span>
+                                    <span class="px-2 sm:px-3 py-0.5 sm:py-1 bg-surface-container rounded-full text-[10px] sm:text-xs flex items-center gap-0.5 sm:gap-1">نیروهای مسلح <span class="material-symbols-outlined text-xs sm:text-sm cursor-pointer hover:text-error transition-colors">close</span></span>
+                                    <button class="px-2 sm:px-3 py-0.5 sm:py-1 border border-dashed border-primary text-primary rounded-full text-[10px] sm:text-xs flex items-center gap-0.5 sm:gap-1 hover:bg-primary/5 transition-colors" type="button">+ افزودن</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 sm:pt-4 flex flex-wrap gap-3 sm:gap-4">
+                            <button class="bg-primary text-white px-5 sm:px-8 py-2 sm:py-2.5 rounded-full font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-1.5 sm:gap-2 text-sm sm:text-base" type="submit">
+                                <span class="material-symbols-outlined text-base sm:text-xl">save</span>
+                                <span>ذخیره تغییرات</span>
+                            </button>
+                            <button class="border border-outline-variant text-on-surface-variant px-4 sm:px-6 py-2 sm:py-2.5 rounded-full font-medium hover:bg-surface-container-low transition-all text-sm sm:text-base" type="reset">انصراف</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="space-y-3 sm:space-y-4 md:space-y-5">
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <span class="material-symbols-outlined text-secondary text-lg sm:text-xl">preview</span>
+                        <h3 class="font-headline-md text-sm sm:text-base">پیش‌نمایش در اپلیکیشن</h3>
+                    </div>
+                    <div class="bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-md border border-outline-variant">
+                        <div class="relative h-20 sm:h-24 md:h-28 bg-[#e5eeff] flex items-center justify-center">
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-full flex items-center justify-center text-white animate-bounce">
+                                <span class="material-symbols-outlined text-base sm:text-xl">medication</span>
+                            </div>
+                            <div class="absolute top-2 sm:top-3 md:top-4 right-2 sm:right-3 md:right-4 bg-primary text-white text-[8px] sm:text-[10px] md:text-xs px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full font-bold shadow-sm" id="preview-status-badge">باز است</div>
+                        </div>
+                        <div class="p-3 sm:p-4 md:p-5">
+                            <div class="flex justify-between items-start mb-1.5 sm:mb-2">
+                                <h4 class="font-bold text-sm sm:text-base md:text-lg text-primary truncate" id="preview-name">داروخانه مرکزی میلاد</h4>
+                                <span class="font-label-sm text-primary bg-primary/10 px-1.5 sm:px-2 py-0.5 rounded text-[8px] sm:text-[10px] md:text-xs shrink-0 mr-1">۴۵۰ متر</span>
+                            </div>
+                            <p class="text-on-surface-variant text-[10px] sm:text-xs mb-2 sm:mb-3 md:mb-4 leading-relaxed line-clamp-2" id="preview-address">تهران، خیابان ولیعصر، بالاتر از میدان ونک، نبش کوچه یازدهم</p>
+                            <div class="flex gap-1.5 sm:gap-2 mb-2 sm:mb-3 md:mb-4 flex-wrap">
+                                <span class="px-1.5 sm:px-2 py-0.5 bg-surface-container-high rounded text-[8px] sm:text-[10px] font-bold text-on-surface" id="preview-tag-247">۲۴ ساعته</span>
+                                <span class="px-1.5 sm:px-2 py-0.5 bg-surface-container-high rounded text-[8px] sm:text-[10px] font-bold text-on-surface">بیمه تکمیلی</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 sm:gap-3">
+                                <button type="button" class="bg-on-surface text-white py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold hover:bg-on-surface-variant transition-colors">مسیریابی</button>
+                                <button type="button" class="border border-on-surface text-on-surface py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold hover:bg-surface-container-low transition-colors">تماس</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer class="w-full py-2 sm:py-3 md:py-4 px-3 sm:px-4 md:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 sm:gap-3 md:gap-4 bg-surface-container-lowest border-t border-outline-variant text-on-surface-variant z-30 shrink-0">
+        <p class="font-label-sm text-[10px] sm:text-xs text-center sm:text-right">© ۲۰۲۶ سامانه هوشمند جستجوی داروخانه‌های اطراف من</p>
+        <div class="flex gap-3 sm:gap-4 md:gap-5 font-label-sm text-[10px] sm:text-xs flex-wrap justify-center">
+            <a class="hover:text-primary transition-colors" href="#">حریم خصوصی</a>
+            <a class="hover:text-primary transition-colors" href="#">قوانین</a>
+            <a class="hover:text-primary transition-colors" href="#">پشتیبانی</a>
+        </div>
+    </footer>
+
+
+    <!-- ============================================================
+    TOAST
+    ============================================================ -->
+    <div class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 bg-on-surface text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-2xl flex items-center gap-2 sm:gap-3 z-50 pointer-events-none" id="success-toast">
+        <span class="material-symbols-outlined text-primary-fixed-dim text-base sm:text-xl">check_circle</span>
+        <span class="text-[10px] sm:text-sm font-body-md">تغییرات با موفقیت ذخیره شد.</span>
+    </div>
+
+
+    <!-- ============================================================
+    SCRIPT
+    ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ============================================================
+            // ۱. منوی موبایل — کاملاً اصلاح شده
+            // ============================================================
+            const menuToggle = document.getElementById('menu-toggle');
+            const menuClose = document.getElementById('menu-close');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+
+            function openMenu() {
+                mobileMenu.classList.add('open');
+                mobileOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMenu() {
+                mobileMenu.classList.remove('open');
+                mobileOverlay.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            if (menuToggle) menuToggle.addEventListener('click', openMenu);
+            if (menuClose) menuClose.addEventListener('click', closeMenu);
+            if (mobileOverlay) mobileOverlay.addEventListener('click', closeMenu);
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('open')) {
+                    closeMenu();
+                }
+            });
+
+            // ============================================================
+            // ۲. سوئیچ بین نمایش‌ها
+            // ============================================================
+            window.switchView = function(view) {
+                const userView = document.getElementById('view-user');
+                const adminView = document.getElementById('view-admin');
+
+                const tabUser = document.getElementById('tab-user');
+                const tabAdmin = document.getElementById('tab-admin');
+                const tabUserMob = document.getElementById('tab-user-mobile');
+                const tabAdminMob = document.getElementById('tab-admin-mobile');
+
+                const activeClass =
+                    'tab-btn-mobile flex-1 max-w-[140px] py-1.5 rounded-full font-bold transition-all bg-primary text-on-primary text-center';
+                const inactiveClass =
+                    'tab-btn-mobile flex-1 max-w-[140px] py-1.5 rounded-full font-medium transition-all text-on-surface-variant hover:text-primary text-center';
+
+                const activeClassDesktop =
+                    'px-4 py-1.5 rounded-full font-body-md text-sm font-bold transition-all bg-primary text-on-primary whitespace-nowrap';
+                const inactiveClassDesktop =
+                    'px-4 py-1.5 rounded-full font-body-md text-sm font-medium transition-all text-on-surface-variant hover:text-primary whitespace-nowrap';
+
+                if (view === 'user') {
+                    userView.classList.remove('hidden');
+                    adminView.classList.add('hidden');
+                    if (tabUser) tabUser.className = activeClassDesktop;
+                    if (tabAdmin) tabAdmin.className = inactiveClassDesktop;
+                    if (tabUserMob) tabUserMob.className = activeClass;
+                    if (tabAdminMob) tabAdminMob.className = inactiveClass;
+                } else {
+                    adminView.classList.remove('hidden');
+                    userView.classList.add('hidden');
+                    if (tabAdmin) tabAdmin.className = activeClassDesktop;
+                    if (tabUser) tabUser.className = inactiveClassDesktop;
+                    if (tabAdminMob) tabAdminMob.className = activeClass;
+                    if (tabUserMob) tabUserMob.className = inactiveClass;
+                }
+
+                if (window.innerWidth < 1024) {
+                    closeMenu();
+                }
+            };
+
+            // ============================================================
+            // ۳. اسلایدر شعاع
+            // ============================================================
+            const slider = document.getElementById('radius-slider');
+            const sliderVal = document.getElementById('radius-val');
+            if (slider && sliderVal) {
+                slider.addEventListener('input', function(e) {
+                    sliderVal.textContent = e.target.value + '.۰ کیلومتر';
+                });
+            }
+
+            // ============================================================
+            // ۴. انتخاب کارت‌های داروخانه
+            // ============================================================
+            const cards = document.querySelectorAll('#view-user .pharmacy-card');
+            cards.forEach(function(card) {
+                card.addEventListener('click', function() {
+                    cards.forEach(function(c) {
+                        c.classList.remove('border-primary', 'shadow-lg', 'active');
+                        c.classList.add('border-outline-variant');
+                    });
+                    card.classList.remove('border-outline-variant');
+                    card.classList.add('border-primary', 'shadow-lg', 'active');
+                });
+            });
+
+            // ============================================================
+            // ۵. فرم ادمین + پیش‌نمایش
+            // ============================================================
+            const inputName = document.getElementById('input-name');
+            const inputAddress = document.getElementById('input-address');
+            const statusToggle = document.getElementById('status-toggle');
+            const check247 = document.getElementById('check-247');
+
+            const previewName = document.getElementById('preview-name');
+            const previewAddress = document.getElementById('preview-address');
+            const previewStatusBadge = document.getElementById('preview-status-badge');
+            const previewTag247 = document.getElementById('preview-tag-247');
+            const statusLabel = document.getElementById('status-label');
+
+            if (inputName) {
+                inputName.addEventListener('input', function(e) {
+                    previewName.textContent = e.target.value.trim() || 'نام داروخانه';
+                });
+            }
+            if (inputAddress) {
+                inputAddress.addEventListener('input', function(e) {
+                    previewAddress.textContent = e.target.value.trim() || 'آدرس وارد نشده است';
+                });
+            }
+
+            if (statusToggle) {
+                function updateStatus() {
+                    const isOpen = statusToggle.checked;
+                    if (isOpen) {
+                        previewStatusBadge.textContent = 'باز است';
+                        previewStatusBadge.className =
+                            'absolute top-2 sm:top-3 md:top-4 right-2 sm:right-3 md:right-4 bg-primary text-white text-[8px] sm:text-[10px] md:text-xs px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full font-bold shadow-sm';
+                        statusLabel.textContent = 'وضعیت: باز';
+                        statusLabel.className = 'font-body-md font-bold text-primary text-xs sm:text-sm';
+                    } else {
+                        previewStatusBadge.textContent = 'بسته است';
+                        previewStatusBadge.className =
+                            'absolute top-2 sm:top-3 md:top-4 right-2 sm:right-3 md:right-4 bg-error text-white text-[8px] sm:text-[10px] md:text-xs px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full font-bold shadow-sm';
+                        statusLabel.textContent = 'وضعیت: بسته';
+                        statusLabel.className = 'font-body-md font-bold text-error text-xs sm:text-sm';
+                    }
+                }
+                statusToggle.addEventListener('change', updateStatus);
+                updateStatus();
+            }
+
+            if (check247) {
+                check247.addEventListener('change', function(e) {
+                    previewTag247.style.display = e.target.checked ? 'inline-block' : 'none';
+                });
+                previewTag247.style.display = check247.checked ? 'inline-block' : 'none';
+            }
+
+            // ============================================================
+            // ۶. فرم + توست
+            // ============================================================
+            const form = document.getElementById('pharmacy-form');
+            const toast = document.getElementById('success-toast');
+
+            if (form && toast) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    toast.classList.add('show');
+                    clearTimeout(window._toastTimer);
+                    window._toastTimer = setTimeout(function() {
+                        toast.classList.remove('show');
+                    }, 3500);
+                });
+
+                form.querySelector('button[type="reset"]')?.addEventListener('click', function() {
+                    toast.classList.remove('show');
+                    clearTimeout(window._toastTimer);
+                });
+            }
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && toast) {
+                    toast.classList.remove('show');
+                    clearTimeout(window._toastTimer);
+                }
+            });
+
+            // ============================================================
+            // ۷. بستن منو در ریسایز به دسکتاپ
+            // ============================================================
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function() {
+                    if (window.innerWidth >= 1024 && mobileMenu && mobileMenu.classList.contains('open')) {
+                        closeMenu();
+                    }
+                }, 200);
+            });
+
+        })();
+    </script>
+
+</body>
+</html>

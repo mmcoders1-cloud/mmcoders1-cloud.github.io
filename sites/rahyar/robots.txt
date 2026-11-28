@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /rahyar/
+
+Sitemap: https://mmcoders.ir/rahyar/sitemap.xml

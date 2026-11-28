@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تکمیل سفارش | طلافرو</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="crumb"><div class="wrap"><a href="index.html">خانه</a><i>◀</i><a href="cart.html">سبد خرید</a><i>◀</i><span>تکمیل سفارش</span></div></div>
+<div class="page-title"><div class="wrap"><h1>تکمیل سفارش و پرداخت</h1><p>اطلاعات ارسال را وارد کنید و پرداخت را انجام دهید. این یک درگاه نمایشی است و هیچ تراکنش واقعی انجام نمی‌شود.</p></div></div>
+
+<section class="sec" style="padding-top:34px">
+  <div class="wrap">
+    <div class="co-layout">
+      <div id="co-forms">
+        <div class="form-card">
+          <h3>اطلاعات خریدار</h3>
+          <div class="f-grid">
+            <div><label class="f-label">نام و نام خانوادگی *</label><input class="inp" id="f-name" type="text" placeholder="مثلاً سارا محمدی"></div>
+            <div><label class="f-label">شماره موبایل *</label><input class="inp num" id="f-phone" type="tel" placeholder="۰۹۱۲···" style="direction:ltr;text-align:right"></div>
+            <div><label class="f-label">استان *</label>
+              <select class="inp" id="f-prov">
+                <option value="">انتخاب کنید…</option>
+                <option>تهران</option><option>اصفهان</option><option>مشهد (خراسان رضوی)</option><option>شیراز (فارس)</option>
+                <option>تبریز (آذربایجان شرقی)</option><option>اهواز (خوزستان)</option><option>کرج (البرز)</option><option>سایر استان‌ها</option>
+              </select>
+            </div>
+            <div><label class="f-label">شهر *</label><input class="inp" id="f-city" type="text" placeholder="مثلاً تهران"></div>
+            <div class="full"><label class="f-label">نشانی کامل *</label><textarea class="inp" id="f-addr" rows="2" placeholder="خیابان، کوچه، پلاک، واحد"></textarea></div>
+            <div><label class="f-label">کد پستی</label><input class="inp num" id="f-post" type="text" style="direction:ltr;text-align:right"></div>
+            <div><label class="f-label">کد ملی (برای فاکتور رسمی)</label><input class="inp num" id="f-nid" type="text" style="direction:ltr;text-align:right"></div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>روش تحویل</h3>
+          <label class="radio-line on"><input type="radio" name="ship" value="post" checked>
+            <span><b>ارسال بیمه‌شده و پلمپ (۲ تا ۴ روز کاری)</b><span class="num">هزینه: ۸۵۰,۰۰۰ تومان — بیمه باربری تا سقف کامل مبلغ</span></span></label>
+          <label class="radio-line"><input type="radio" name="ship" value="office">
+            <span><b>تحویل حضوری در گالری (ولیعصر، پلاک ۱۲۴)</b><span>رایگان — هماهنگی تلفنی پس از ثبت سفارش</span></span></label>
+        </div>
+
+        <div class="form-card">
+          <h3>روش پرداخت</h3>
+          <label class="radio-line on"><input type="radio" name="pay" value="online" checked>
+            <span><b>پرداخت آنلاین (درگاه بانکی)</b><span>اتصال به درگاه نمایشیِ دمو</span></span></label>
+          <label class="radio-line"><input type="radio" name="pay" value="office">
+            <span><b>پرداخت حضوری هنگام تحویل</b><span>فقط برای تحویل در گالری</span></span></label>
+        </div>
+      </div>
+
+      <div class="sum-box" id="co-sum">
+        <h3>فاکتور نهایی</h3>
+        <div class="price-lines" style="margin-top:0">
+          <div class="pl"><span>جمع کالاها</span><b class="num" id="cs-items">—</b></div>
+          <div class="pl"><span>هزینه ارسال</span><b class="num" id="cs-ship">—</b></div>
+          <div class="pl total"><span>مبلغ قابل پرداخت</span><b class="num" id="cs-total">—</b></div>
+        </div>
+        <button class="btn" id="co-pay" style="width:100%;margin-top:18px">پرداخت و ثبت سفارش</button>
+        <a class="btn btn-ghost btn-sm" href="cart.html" style="width:100%;margin-top:10px">بازگشت به سبد</a>
+        <p class="small mut" style="margin-top:14px;line-height:2">با ثبت سفارش، <a href="terms.html">قوانین فروش</a> طلافرو را می‌پذیرید. رسید پرداخت و شناسنامه کالا در پنل مشتری صادر می‌شود.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- مودال درگاه -->
+<div class="ov-modal" id="gw">
+  <div class="modal">
+    <button class="x" id="gw-x">×</button>
+    <div class="gateway-head">
+      <div class="gw-logo">BANK</div>
+      <div><h3>درگاه پرداخت اینترنتی</h3><span class="small mut num">پرداخت امن دمو — شماره سفارش: <b id="gw-order" class="gold"></b></span></div>
+    </div>
+    <div class="pl" style="padding:0 0 12px"><span>مبلغ</span><b class="num gold" id="gw-amount" style="font-size:16px">—</b></div>
+    <div class="card-field"><input id="gw-card" inputmode="numeric" maxlength="19" placeholder="6037 · · · · · · · · · · · ·" value="6037 9975 1234 5678"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--mut)"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg></div>
+    <div class="card-mini">
+      <div class="card-field"><input id="gw-cvv" inputmode="numeric" maxlength="4" placeholder="CVV2" value="123"></div>
+      <div class="card-field"><input id="gw-exp" maxlength="5" placeholder="AA/YY" value="08/07"></div>
+    </div>
+    <div class="card-field" style="direction:rtl"><input id="gw-pass" type="password" maxlength="12" placeholder="رمز دوم (داینامیک)" value="123456"></div>
+    <button class="btn" id="gw-pay" style="width:100%">پرداخت</button>
+    <p class="small mut2 num" style="margin-top:10px;text-align:center">این درگاه صرفاً برای نمایش فرایند است؛ کارتی واقعی وارد نکنید.</p>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

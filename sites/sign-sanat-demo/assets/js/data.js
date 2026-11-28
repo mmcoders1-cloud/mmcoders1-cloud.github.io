@@ -1,0 +1,223 @@
+/* ============ Sign Sanat demo — bilingual data ============ */
+const I18N = {
+  fa: {
+    brand:'ساین صنعت', brandSub:'Sign Sanat Co.',
+    navHome:'خانه', navAbout:'درباره ما', navServices:'خدمات', navProducts:'محصولات', navProjects:'پروژه‌ها', navContact:'تماس با ما', navCta:'درخواست مشاوره',
+    heroKicker:'بیش از یک دهه تجربه در صنعت تابلوهای راهنما',
+    heroTitle:'طراح و تولیدکننده تابلوهای راهنمای داخل و خارج ساختمان و علائم ایمنی',
+    heroSub:'از مشاوره و طراحی اختصاصی تا تولید، نصب و پشتیبانی؛ همراه پروژه‌های ملی در بیمارستان‌ها، فرودگاه‌ها و مراکز تجاری و اداری',
+    heroCta1:'درخواست مشاوره رایگان', heroCta2:'مشاهده پروژه‌ها',
+    stat1:'سال تجربه', stat2:'پروژه شاخص', stat3:'محصول تولیدی', stat4:'صنعت هدف',
+    prodKick:'دسته‌بندی محصولات', prodTitle:'هر آنچه برای راهنمایی و ایمنی ساختمان نیاز دارید', prodMore:'مشاهده همه محصولات',
+    indKick:'صنایع هدف', indTitle:'حضور در صنایع حساس و پروژه‌های ملی',
+    featKick:'نمونه‌کارها', featTitle:'پروژه‌های شاخص اجرا شده', featMore:'همه پروژه‌ها',
+    whyKick:'چرا ساین صنعت؟', whyTitle:'از ایده تا نصب، زیر یک سقف', whyBtn:'بیشتر درباره ما',
+    newsKick:'مقالات و اخبار', newsTitle:'آخرین مطالب و رویدادها', newsMore:'همه مقالات',
+    faqKick:'پرسش‌های متداول', faqTitle:'پاسخ سریع به پرسش‌های شما',
+    ctaTitle:'پروژه بعدی شما را با هم شروع کنیم', ctaSub:'کارشناسان ما در کمتر از یک روز کاری با شما تماس می‌گیرند', ctaBtn:'درخواست مشاوره',
+    viewDetails:'مشاهده جزئیات', readMore:'ادامه مطلب',
+    aboutKick:'درباره ما', aboutTitle:'ساین صنعت؛ باور به ساختِ درست',
+    aboutLead:'شرکت ساین صنعت با بیش از یک دهه تجربه، طراح و تولیدکننده تابلوهای راهنمای داخل و خارج ساختمان و علائم ایمنی است؛ با دستگاه‌های پیشرفته، تیم فنی متخصص و رزومه‌ای از پروژه‌های ملی.',
+    aboutStoryTitle:'داستان ما',
+    aboutP1:'ساین صنعت فعالیت خود را با هدف بومی‌سازی تولید تابلوهای راهنما و علائم ایمنی با کیفیت جهانی آغاز کرد. امروز با کارگاه تولیدی مجهز به دستگاه‌های CNC، لیزر و چاپ دیجیتال، امکان اجرای کامل پروژه‌های ویفایندینگ را از مرحله طراحی نقشه‌ها تا نصب نهایی در اختیار دارد.',
+    aboutP2:'تیم طراحی ما متناسب با هویت بصری هر مجموعه، سیستم جامع علائم را طراحی می‌کند و تابلوهای ایمنی بر اساس استانداردهای بین‌المللی و با نمادهای دارای مفهوم یکسان تولید می‌شوند. نتیجه این نگاه، اعتماد مجموعه‌های حساسی چون بیمارستان‌ها، فرودگاه‌ها و مراکز نفت و گاز است.',
+    aboutBadge:'سال تجربه',
+    valKick:'ارزش‌ها', valTitle:'سه اصل که به آن پایبندیم',
+    certKick:'استاندارد و کیفیت', certTitle:'تولید مطابق استانداردهای بین‌المللی',
+    certText:'تابلوهای ایمنی ساین صنعت بر اساس استاندارد بین‌المللی علائم ایمنی و با نمادهای گرافیکی دارای مفهوم یکسان تولید می‌شوند؛ تا پیام ایمنی برای همه مخاطبان، فارغ از زبان، به‌یک‌شکل منتقل شود.',
+    srvKick:'خدمات', srvTitle:'خدمات جامع تابلو و ويفایندینگ', srvLead:'یک تیم، تمام مراحل: مشاوره، طراحی، تولید، نصب و پشتیبانی',
+    consultTitle:'درخواست مشاوره رایگان', consultSub:'فرم را تکمیل کنید تا کارشناسان ما برای بررسی نیاز پروژه شما تماس بگیرند.',
+    pKick:'محصولات', pTitle:'کاتالوگ محصولات ساین صنعت', pLead:'فیلتر بر اساس دسته‌بندی و مشاهده جزئیات هر محصول',
+    allFilter:'همه محصولات',
+    catKick:'کاتالوگ‌ها', catTitle:'دانلود کاتالوگ‌ها و مستندات', catDownload:'دانلود PDF',
+    prKick:'نمونه‌کارها', prTitle:'پروژه‌های اجرا شده', prLead:'امکان فیلتر پروژه‌ها بر اساس صنعت — هر پروژه صفحه اختصاصی خود را دارد',
+    allProjects:'همه صنایع',
+    cKick:'تماس با ما', cTitle:'در ارتباط باشیم', cLead:'تیم فروش و پشتیبانی ساین صنعت پاسخگوی شماست',
+    tabContact:'تماس با ما', tabConsult:'درخواست مشاوره', tabDemo:'درخواست دموی محصول',
+    fTopic1:'استعلام قیمت', fTopic2:'مشاوره پروژه', fTopic3:'پشتیبانی پس از فروش',
+    fName:'نام و نام خانوادگی', fPhone:'شماره تماس', fEmail:'ایمیل (اختیاری)', fMsg:'متن پیام', fSend:'ارسال درخواست',
+    fTypePick:'نوع درخواست را انتخاب کنید', fType1:'سیستم ويفایندینگ و تابلوهای راهنما', fType2:'تابلوهای ایمنی', fType3:'تابلوهای LED و تبلیغاتی',
+    fProduct:'محصول مورد نظر (برای درخواست دمو)',
+    addrKick:'نشانی', addrTitle:'دفتر مرکزی و کارگاه تولید',
+    officeTitle:'دفتر مرکزی', officeText:'تهران، خیابان ولیعصر، روبه‌روی پارک ملت، نبش کوچه انصاری، برج اداری ملت، طبقه ۳، واحد ۸',
+    factoryTitle:'کارگاه تولید', factoryText:'کارگاه تولید ساین صنعت — تولید تابلوهای معماری و ایمنی با دستگاه‌های CNC، لیزر و چاپ دیجیتال',
+    fQuick:'دسترسی سریع', fCats:'دسته‌بندی محصولات', fContact:'اطلاعات تماس',
+    catLed:'تابلوهای LED', catInterior:'تابلوهای داخل ساختمان', catExterior:'تابلوهای خارج ساختمان', catSafety:'تابلوهای ایمنی', catProfiles:'پروفیل و قطعات جانبی',
+    fAddr:'تهران، خیابان ولیعصر، روبه‌روی پارک ملت، نبش کوچه انصاری، برج اداری ملت، طبقه ۳، واحد ۸',
+    copy:'© ۱۴۰۴ ساین صنعت — تمامی حقوق محفوظ است.', demoNote:'این صفحه یک پیش‌نمایش طراحی (دمو) است.',
+    toastOk:'<b>ارسال شد!</b> در نسخه نهایی، این درخواست برای تیم فروش ارسال و ایمیل تأیید دریافت می‌شود. (دمو)',
+    toastCat:'<b>دمو:</b> در نسخه نهایی، فایل PDF کاتالوگ دانلود می‌شود.',
+    contactCall:'تماس مستقیم', contactCallT:'شنبه تا پنجشنبه، ۸:۳۰ تا ۱۷:۳۰',
+    contactMail:'ایمیل', contactMailT:'پاسخ در کمتر از ۲۴ ساعت کاری',
+    contactW:'واتس‌اپ / موبایل', contactWT:'ارتباط سریع با تیم فروش',
+    contactLoc:'نشانی دفتر', contactLocT:'تهران، خیابان ولیعصر، برج اداری ملت، طبقه ۳، واحد ۸',
+    scope:'دامنه خدمات', industry:'حوزه صنایع', area:'متراژ', year:'سال اجرا',
+  },
+  en: {
+    brand:'Sign Sanat', brandSub:'ساین صنعت',
+    navHome:'Home', navAbout:'About Us', navServices:'Services', navProducts:'Products', navProjects:'Projects', navContact:'Contact', navCta:'Get a Quote',
+    heroKicker:'Over a decade of experience in signage',
+    heroTitle:'Designer & Manufacturer of Interior / Exterior Wayfinding Signage and Safety Signs',
+    heroSub:'From consultation and custom design to production, installation and support — trusted on national projects in hospitals, airports, and commercial & office centers',
+    heroCta1:'Request Free Consultation', heroCta2:'View Projects',
+    stat1:'Years of Experience', stat2:'Flagship Projects', stat3:'Products', stat4:'Target Industries',
+    prodKick:'Product Categories', prodTitle:'Everything You Need for Building Guidance & Safety', prodMore:'View All Products',
+    indKick:'Industries', indTitle:'Present in Sensitive Industries & National Projects',
+    featKick:'Portfolio', featTitle:'Selected Completed Projects', featMore:'All Projects',
+    whyKick:'Why Sign Sanat?', whyTitle:'From Idea to Installation, All Under One Roof', whyBtn:'More About Us',
+    newsKick:'Articles & News', newsTitle:'Latest Posts & Events', newsMore:'All Articles',
+    faqKick:'FAQ', faqTitle:'Quick Answers to Common Questions',
+    ctaTitle:'Let’s Start Your Next Project Together', ctaSub:'Our experts will contact you in less than one business day', ctaBtn:'Request Consultation',
+    viewDetails:'View Details', readMore:'Read More',
+    aboutKick:'About Us', aboutTitle:'Sign Sanat; Committed to Building It Right',
+    aboutLead:'With over a decade of experience, Sign Sanat is a designer and manufacturer of interior/exterior wayfinding signage and safety signs — equipped with advanced machinery, a specialized technical team and a resume of national projects.',
+    aboutStoryTitle:'Our Story',
+    aboutP1:'Sign Sanat began with the goal of localizing the production of world-class wayfinding signage and safety signs. Today, with a production workshop equipped with CNC, laser and digital printing machines, it delivers complete wayfinding projects from drawing design to final installation.',
+    aboutP2:'Our design team creates a complete signage system tailored to each organization’s visual identity, while safety signs are produced per international standards with universally-understood symbols. This approach has earned the trust of sensitive organizations such as hospitals, airports and oil & gas facilities.',
+    aboutBadge:'Years of Experience',
+    valKick:'Values', valTitle:'Three Principles We Stand By',
+    certKick:'Standards & Quality', certTitle:'Production per International Standards',
+    certText:'Sign Sanat safety signs are produced according to the international safety signage standard with graphical symbols carrying identical meaning — so the safety message is communicated the same way to every audience, regardless of language.',
+    srvKick:'Services', srvTitle:'End-to-End Signage & Wayfinding Services', srvLead:'One team, every step: consultation, design, production, installation and support',
+    consultTitle:'Request a Free Consultation', consultSub:'Fill out the form and our experts will contact you to assess your project’s needs.',
+    pKick:'Products', pTitle:'Sign Sanat Product Catalog', pLead:'Filter by category and view each product’s details',
+    allFilter:'All Products',
+    catKick:'Catalogs', catTitle:'Download Catalogs & Documents', catDownload:'Download PDF',
+    prKick:'Portfolio', prTitle:'Completed Projects', prLead:'Filter projects by industry — each project has its own dedicated page',
+    allProjects:'All Industries',
+    cKick:'Contact Us', cTitle:'Get in Touch', cLead:'The Sign Sanat sales & support team is at your service',
+    tabContact:'Contact', tabConsult:'Consultation', tabDemo:'Product Demo Request',
+    fTopic1:'Price Inquiry', fTopic2:'Project Consultation', fTopic3:'After-Sales Support',
+    fName:'Full Name', fPhone:'Phone Number', fEmail:'Email (optional)', fMsg:'Your Message', fSend:'Send Request',
+    fTypePick:'Choose request type', fType1:'Wayfinding & Guidance Signage System', fType2:'Safety Signs', fType3:'LED & Advertising Signs',
+    fProduct:'Desired product (for demo request)',
+    addrKick:'Address', addrTitle:'Head Office & Production Workshop',
+    officeTitle:'Head Office', officeText:'Melat Office Tower, 3rd Floor, Unit 8, Valiasr St. (opposite Mellat Park), Tehran, Iran',
+    factoryTitle:'Production Workshop', factoryText:'Sign Sanat production workshop — architectural & safety signage with CNC, laser and digital printing equipment',
+    fQuick:'Quick Links', fCats:'Product Categories', fContact:'Contact Info',
+    catLed:'LED Signs', catInterior:'Interior Signs', catExterior:'Exterior Signs', catSafety:'Safety Signs', catProfiles:'Profiles & Accessories',
+    fAddr:'Melat Office Tower, 3rd Floor, Unit 8, Valiasr St., Tehran, Iran',
+    copy:'© 2025 Sign Sanat — All rights reserved.', demoNote:'This page is a design preview (demo).',
+    toastOk:'<b>Sent!</b> In the final version, this request is delivered to the sales team and a confirmation email is sent. (Demo)',
+    toastCat:'<b>Demo:</b> In the final version, the catalog PDF is downloaded.',
+    contactCall:'Direct Call', contactCallT:'Saturday–Thursday, 8:30–17:30',
+    contactMail:'Email', contactMailT:'Response within 24 business hours',
+    contactW:'WhatsApp / Mobile', contactWT:'Fast connection with the sales team',
+    contactLoc:'Office Address', contactLocT:'Melat Office Tower, 3rd Floor, Valiasr St., Tehran',
+    scope:'Service Scope', industry:'Industry', area:'Area', year:'Year',
+  }
+};
+
+/* ---- Content data (bilingual) ---- */
+const CATS = { led:'catLed', interior:'catInterior', exterior:'catExterior', profiles:'catProfiles', safety:'catSafety' };
+
+const PRODUCTS = [
+  { id:'led-channels', cat:'led', img:'p-led.jpg', fa:{name:'تابلوهای چلنیوم LED', desc:'حروف و لوگوی برجسته با نور یکدست LED، مناسب نمای ساختمان و فضای تبلیغاتی در شب.'}, en:{name:'LED Channel Letters', desc:'Dimensional letters and logos with uniform LED illumination, ideal for facades and night-time branding.'} },
+  { id:'led-backlit', cat:'led', img:'p-exterior.jpg', fa:{name:'تابلوهای نورپردازی شده', desc:'تابلوهای بک‌لایت با نورپردازی مخفی و متریال آلومینیوم، برای ورودی‌های شیک و مدرن.'}, en:{name:'Backlit Signs', desc:'Backlit panels with concealed lighting and aluminum body for elegant, modern entrances.'} },
+  { id:'int-directory', cat:'interior', img:'p-interior.jpg', fa:{name:'دایرکتوری و تابلوهای فهرست طبقات', desc:'تابلوهای راهنمای لابی، فهرست واحد ها و طبقات با بدنه آلومینیوم و تعویض آسان اطلاعات.'}, en:{name:'Directories & Floor Lists', desc:'Lobby guidance boards and unit/floor directories with aluminum frames and easy-to-update inserts.'} },
+  { id:'int-room', cat:'interior', img:'proj-office.jpg', fa:{name:'تابلوهای اتاق و واحد ها', desc:'تابلوهای شناسایی اتاق جلسات، واحد ها و پرسنل با طراحی هماهنگ با هویت سازمان.'}, en:{name:'Room & Unit Signs', desc:'Identification signs for meeting rooms, units and staff, styled to match the organization’s identity.'} },
+  { id:'ext-totem', cat:'exterior', img:'p-exterior.jpg', fa:{name:'توتم و پایلون', desc:'تابلوهای عمودی ورودی سایت‌ها و مراکز تجاری، مقاوم در برابر شرایط جوی با نورپردازی شب.'}, en:{name:'Totem & Pylon Signs', desc:'Vertical entrance signs for sites and commercial centers, weather-resistant with night illumination.'} },
+  { id:'ext-facade', cat:'exterior', img:'p-led.jpg', fa:{name:'تابلوهای نمای ساختمان', desc:'طراحی و ساخت تابلوهای نمای ساختمان با متریال مقاوم و ساخت استاندارد برای نصب ارتفاع.'}, en:{name:'Facade Signs', desc:'Design and fabrication of durable building facade signs, engineered for high-rise installation.'} },
+  { id:'safety-iso', cat:'safety', img:'p-safety.jpg', fa:{name:'علائم ایمنی استاندارد', desc:'تابلوهای ایمنی مطابق استاندارد بین‌المللی با نمادهای گرافیکی دارای مفهوم یکسان.'}, en:{name:'Standard Safety Signs', desc:'Safety signs per the international standard, with graphical symbols of identical meaning.'} },
+  { id:'safety-ind', cat:'safety', img:'proj-oilgas.jpg', fa:{name:'تابلوهای ایمنی صنایع', desc:'علائم هشدار، اطفاء و مسیر فرار برای صنایع نفت، گاز و پتروشیمی با متریال ضد اشعه UV.'}, en:{name:'Industrial Safety Signs', desc:'Warning, firefighting and escape-route signs for oil, gas & petrochemical plants, UV-resistant.'} },
+  { id:'profiles', cat:'profiles', img:'p-profiles.jpg', fa:{name:'پروفیل و قطعات جانبی', desc:'پروفیل های آلومینیومی و متعلقات کامل تابلوهای راهنما، تولید داخل با کیفیت ثابت.'}, en:{name:'Profiles & Accessories', desc:'Aluminum profiles and full fittings for wayfinding signs, locally produced with consistent quality.'} },
+  { id:'profiles-rail', cat:'profiles', img:'p-profiles.jpg', fa:{name:'قاب و ریل تعویض اطلاعات', desc:'سیستم قاب و ریل برای تعویض سریع برگه‌ها و اطلاعات واحدها بدون تعویض کل تابلو.'}, en:{name:'Frames & Insert Rails', desc:'Frame-and-rail system for quickly swapping inserts and unit info without replacing the whole sign.'} },
+];
+
+const PROJECTS = [
+  { id:'p-yaz', ind:'hospital', img:'proj-hospital.jpg', fa:{name:'بیمارستان فوق‌تخصصی یازهرا دزفول', desc:'طراحی، ساخت و نصب تابلوهای ایمنی و راهنمای داخل و خارج بیمارستان ۵۰۰ تختخوابی.'}, en:{name:'Yazahra Superspecialty Hospital, Dezful', desc:'Design, fabrication and installation of interior/exterior wayfinding and safety signs for a 500-bed hospital.'}, meta:{fa:['۵۰۰ تختخواب','۳۸,۹۹۸ متر مربع','۵ طبقه','دانشگاه علوم پزشکی'],en:['500 beds','38,998 m²','5 floors','University of Medical Sciences']}},
+  { id:'p-air', ind:'airport', img:'proj-airport.jpg', fa:{name:'سیستم ويفایندینگ فرودگاهی', desc:'طراحی و اجرای گنتری‌ها، تابلوهای سقفی و مسیردهی ترمینال مسافری.'}, en:{name:'Airport Wayfinding System', desc:'Design and execution of gantries, ceiling-mounted and passenger flow signage for a passenger terminal.'}, meta:{fa:['ترمینال مسافری','تابلوهای سقفی','چندزبانه'],en:['Passenger terminal','Overhead signage','Multilingual']}},
+  { id:'p-mall', ind:'commercial', img:'proj-mall.jpg', fa:{name:'مرکز تجاری و خرید', desc:'دایرکتوری مرکزی، تابلوهای طبقات و راهنمای فروشگاه‌ها برای مجتمع تجاری.'}, en:{name:'Commercial & Shopping Center', desc:'Central directory, floor signs and shop guidance for a shopping complex.'}, meta:{fa:['دایرکتوری مرکزی','کشیک فروشگاه‌ها','توتم ورودی'],en:['Central directory','Shop signage','Entrance totem']}},
+  { id:'p-gov', ind:'office', img:'proj-office.jpg', fa:{name:'ساختمان اداری و وزارت‌خانه', desc:'سیستم جامع علائم شناسایی واحد ها، اتاق جلسات و مسیرهای عمومی.'}, en:{name:'Government & Office Building', desc:'Complete identification system for units, meeting rooms and public routes.'}, meta:{fa:['علائم اداری','اتاق جلسات','مسیر عمومی'],en:['Office signage','Meeting rooms','Public routes']}},
+  { id:'p-hotel', ind:'hotel', img:'proj-hotel.jpg', fa:{name:'هتل ۵ ستاره', desc:'تابلوهای اتاق، طبقات و امکانات هتل با طراحی لوکس و متریال هماهنگ با دکوراسیون.'}, en:{name:'5-Star Hotel', desc:'Room, floor and amenity signs with luxurious design and material matching the décor.'}, meta:{fa:['تابلوی اتاق','طبقات','استخر و اسپا'],en:['Room signs','Floors','Pool & spa']}},
+  { id:'p-oil', ind:'oilgas', img:'proj-oilgas.jpg', fa:{name:'مجتمع نفت، گاز و پتروشیمی', desc:'تابلوهای ایمنی، هشدار و مسیر فرار با استانداردهای صنعت و متریال مقاوم.'}, en:{name:'Oil, Gas & Petrochemical Complex', desc:'Safety, warning and escape-route signs per industry standards with durable materials.'}, meta:{fa:['علائم هشدار','مسیر فرار','ضد اشعه UV'],en:['Warning signs','Escape routes','UV-resistant']}},
+];
+
+const INDUSTRIES = [
+  { id:'hospital', fa:'بیمارستان‌ها و مراکز درمانی', en:'Hospitals & Medical Centers', icon:'M12 2v20M2 12h20M4 4h16v16H4z' },
+  { id:'airport', fa:'فرودگاه‌ها', en:'Airports', icon:'M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20' },
+  { id:'commercial', fa:'مراکز تجاری', en:'Commercial Centers', icon:'M4 8h16l-2 12H6L4 8zm4 0V6a4 4 0 018 0v2' },
+  { id:'office', fa:'مراکز اداری و وزارت‌خانه‌ها', en:'Government & Offices', icon:'M3 21h18M5 21V5l7-3v19M12 9h7v12M15 12h1m-1 3h1' },
+  { id:'edu', fa:'مراکز آموزشی', en:'Educational Centers', icon:'M12 3L2 9l10 6 10-6-10-6zM5 12v5c0 1 3 3 7 3s7-2 7-3v-5' },
+  { id:'hotel', fa:'هتل‌ها', en:'Hotels', icon:'M3 18v-8a2 2 0 012-2h14a2 2 0 012 2v8M3 18h18M3 18v2m18-2v2M7 12h4m-4 3h4' },
+  { id:'oilgas', fa:'نفت، گاز و پتروشیمی', en:'Oil, Gas & Petrochemical', icon:'M12 2s6 7 6 12a6 6 0 11-12 0c0-5 6-12 6-12z' },
+];
+
+const SERVICES = [
+  { fa:{name:'مشاوره و طراحی سیستم علائم', desc:'بررسی نقشه ساختمان، تدوین فهرست علائم و طراحی اختصاصی متناسب با هویت بصری مجموعه.'}, en:{name:'Consulting & Signage System Design', desc:'Building plan review, schedule of signs and custom design aligned with the organization’s visual identity.'}, icon:'M12 19l7-7-3-3-4 4-2-2-3 3 5 5zM3 21h18' },
+  { fa:{name:'تولید و ساخت', desc:'تولید در کارگاه مجهز با دستگاه‌های CNC، لیزر، خم و چاپ دیجیتال با کنترل کیفیت مرحله‌ای.'}, en:{name:'Fabrication & Production', desc:'In-house production with CNC, laser, bending and digital printing machines plus stage-by-stage QC.'}, icon:'M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z' },
+  { fa:{name:'نصب و اجرا', desc:'تیم نصب مجرب برای اجرای پروژه‌ها در سراسر کشور، حتی در ساعات کاری حساس مثل بیمارستان‌ها.'}, en:{name:'Installation & Execution', desc:'Experienced installation crews executing projects nationwide, even in sensitive operating hours like hospitals.'}, icon:'M14 4l6 6M3 21l4-1 12-12-3-3L4 17l-1 4zM14 6l4 4' },
+  { fa:{name:'ويفایندینگ جامع', desc:'طراحی مسیردهی کامل بازدیدکننده از ورود تا مقصد؛ کاهش گم‌شدن و افزایش رضایت.'}, en:{name:'Complete Wayfinding', desc:'Full visitor navigation design from entrance to destination; less confusion, higher satisfaction.'}, icon:'M4 4h10l4 4v12H4zM8 12h8m-8 4h5M12 8l4 0' },
+  { fa:{name:'پشتیبانی و نگهداری', desc:'خدمات دوره‌ای تعمیر، تعویض اطلاعات و نورپردازی برای حفظ کیفیت علائم در طول زمان.'}, en:{name:'Support & Maintenance', desc:'Periodic repair, information updates and lighting services to keep signage quality over time.'}, icon:'M12 15a3 3 0 100-6 3 3 0 000 6zm7-3l2-1-1-4-2 .5a7 7 0 00-2-1L15 3h-4l-.5 2.5a7 7 0 00-2 1L6 6 5 10l2 1v2l-2 1 1 4 2-.5a7 7 0 002 1l.5 2.5h4l.5-2.5a7 7 0 002-1l2 .5 1-4-2-1z' },
+  { fa:{name:'مشاوره رایگان', desc:'کارشناسان ما نیاز پروژه شما را بررسی و برآورد اولیه هزینه و زمان‌بندی ارائه می‌کنند.'}, en:{name:'Free Consultation', desc:'Our experts assess your project needs and provide an initial cost estimate and timeline.'}, icon:'M21 12a9 9 0 11-9-9m9 9h-9V3m9 9a9 9 0 00-9-9v9z' },
+];
+
+const WHY = [
+  {fa:'یکپارچگی کامل: طراحی، تولید و نصب توسط یک تیم بدون واسطه', en:'Full integration: design, production and installation by one team, no middlemen'},
+  {fa:'کارگاه مجهز به دستگاه‌های پیشرفته CNC، لیزر و چاپ دیجیتال', en:'Workshop equipped with advanced CNC, laser and digital printing machines'},
+  {fa:'تابلوهای ایمنی مطابق استاندارد بین‌المللی', en:'Safety signs per the international standard'},
+  {fa:'سابقه اجرا در پروژه‌های حساس: بیمارستان، فرودگاه و نفت و گاز', en:'Track record in sensitive projects: hospitals, airports, oil & gas'},
+  {fa:'امکان طراحی دوزبانه و چندزبانه متناسب با مخاطب', en:'Bilingual / multilingual sign design for the target audience'},
+];
+
+const ABOUT_POINTS = [
+  {fa:'بیش از یک دهه تجربه تخصصی در صنعت تابلو', en:'Over a decade of specialized experience in signage'},
+  {fa:'دستگاه‌های پیشرفته و خط تولید اختصاصی', en:'Advanced machinery and a dedicated production line'},
+  {fa:'تیم طراحی و مهندسی داخلی', en:'In-house design and engineering team'},
+  {fa:'پوشش پروژه‌ها در سراسر کشور', en:'Nationwide project coverage'},
+];
+
+const VALUES = [
+  {fa:{name:'کیفیت بومی، استاندارد جهانی', desc:'تولید داخل با کیفیت قابل مقایسه با برندهای بین‌المللی و متریال درجه یک.'}, en:{name:'Local Quality, Global Standard', desc:'Locally manufactured, comparable to international brands, with grade-A materials.'}, icon:'M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z'},
+  {fa:{name:'ایمنی بدون مرز زبان', desc:'نمادهای گرافیکی استاندارد که مفهومشان برای همه مخاطبان یکسان است.'}, en:{name:'Safety Beyond Language', desc:'Standard graphical symbols whose meaning is identical for every audience.'}, icon:'M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z'},
+  {fa:{name:'تعهد به زمان‌بندی', desc:'برنامه اجرایی شفاف و تحویل مرحله‌ای مطابق زمان‌بندی توافق‌شده.'}, en:{name:'Commitment to Schedule', desc:'Transparent execution plan and phased delivery per the agreed timeline.'}, icon:'M12 22a10 10 0 110-20 10 10 0 010 20zm0-16v6l4 2'},
+];
+
+const CATALOGS = [
+  { file:'catalog-architecture.pdf', fa:{name:'کاتالوگ محصولات معماری', pages:'۲۴ صفحه'}, en:{name:'Architectural Products Catalog', pages:'24 pages'} },
+  { file:'catalog-safety.pdf', fa:{name:'کاتالوگ علائم ایمنی', pages:'۱۸ صفحه'}, en:{name:'Safety Signs Catalog', pages:'18 pages'} },
+  { file:'catalog-guide.pdf', fa:{name:'راهنمای انتخاب تابلو', pages:'۱۲ صفحه'}, en:{name:'Sign Selection Guide', pages:'12 pages'} },
+  { file:'catalog-profile.pdf', fa:{name:'معرفی شرکت (پرزنتیشن)', pages:'۲۰ اسلاید'}, en:{name:'Company Profile (Presentation)', pages:'20 slides'} },
+];
+
+const NEWS = [
+  { id:'n-hospital', img:'proj-hospital.jpg', date:{fa:'آذر ۱۴۰۴', en:'Dec 2025'},
+    fa:{name:'شروع نصب تابلوهای بیمارستان فوق‌تخصصی یازهرا دزفول', desc:'فاز نصب تابلوهای راهنمای داخل و خارج بیمارستان ۵۰۰ تختخوابی آغاز شد.',
+        body:['نصب تابلوهای راهنمای داخل و خارج بیمارستان فوق‌تخصصی یازهرا دزفول با ۵۰۰ تختخواب آغاز شد. این بیمارستان با ۳۸,۹۹۸ متر مربع مساحت در ۵ طبقه، یکی از بزرگ‌ترین پروژه‌های درمانی در حال اجرای استان خوزستان است و سیستم علائم آن شامل تابلوهای مسیردهی، دایرکتوری طبقات، علائم ایمنی و تابلوهای شناسایی بخش‌ها می‌شود.',
+              'در پروژه‌های درمانی، دقت مسیردهی اهمیتی فراتر از زیبایی‌شناسی دارد؛ هر دقیقه سرگردانی بیمار یا همراه او، بخشی از ظرفیت پاسخگویی اورژانس را مصرف می‌کند. به همین دلیل طراحی این پروژه بر اساس مطالعه مسیر واقعی مراجع انجام شده و نقاط تصمیم‌گیری با تابلوهای در ارتفاع دید نشسته مشخص شده‌اند.',
+              'تولید تمام تابلوها در کارگاه ساین صنعت و با کنترل کیفیت مرحله‌ای انجام می‌شود و نصب به‌گونه‌ای برنامه‌ریزی شده که کمترین مزاحمتی برای فعالیت درمانی بخش‌های فعال ایجاد نکند. گزارش تصویری مراحل نصب، به‌تدریج در همین بخش منتشر خواهد شد.']},
+    en:{name:'Installation Begins at Yazahra Hospital, Dezful', desc:'Installation of interior/exterior signage has started for the 500-bed hospital.',
+        body:['Installation of interior and exterior wayfinding signs has begun at the 500-bed Yazahra Superspecialty Hospital in Dezful. Covering 38,998 m² across 5 floors, it is one of the largest medical projects under way in Khuzestan province; its signage system includes wayfinding signs, floor directories, safety signs and department identification.',
+              'In healthcare projects, wayfinding accuracy matters beyond aesthetics: every minute a patient or companion spends searching consumes emergency response capacity. The design was therefore based on studying real visitor paths, with decision points marked by signs at seated eye level.',
+              'All signs are fabricated in the Sign Sanat workshop with stage-by-stage QC, and installation is scheduled to minimize disruption to active departments. A photo report of the installation phases will be published here progressively.']} },
+  { id:'n-symbols', img:'p-safety.jpg', date:{fa:'آبان ۱۴۰۴', en:'Nov 2025'},
+    fa:{name:'چرا نمادهای استاندارد در علائم ایمنی حیاتی هستند؟', desc:'نمادهای گرافیکی دارای مفهوم یکسان، پیام ایمنی را فارغ از زبان مخاطب منتقل می‌کنند.',
+        body:['در فضاهای صنعتی و عمومی، مخاطب علائم همیشه هم‌زبان طراح نیست؛ کارگر مهاجر، مسافر خارجی یا مراجع اضطراری، همه در چند ثانیه باید همان پیام واحد را دریافت کنند. نمادهای گرافیکی استاندارد دقیقاً برای همین طراحی شده‌اند: شکل، رنگ و ترکیب هر نماد مفهومی پایدار و جهانی دارد.',
+              'استفاده از طرح‌های دلخواه به‌جای نماد استاندارد، دو ریسک جدی دارد؛ نخست اینکه پیام در لحظه بحران تفسیربردار و کُند می‌شود و دوم اینکه در بازرسی‌های ایمنی و بیمه، عدم انطباق با استاندارد می‌تواند مسئولیت حقوقی ایجاد کند.',
+              'توصیه ما به مجموعه‌ها ساده است: برای علائم ایمنی از نمادهای استاندارد و برای تابلوهای راهنما از طراحی هماهنگ با هویت بصری استفاده کنید؛ این دو نیاز، مسیرهای موازی‌اند نه یکی. کارشناسان ساین صنعت در تدوین فهرست علائم، این تفکیک را برای هر پروژه مشخص می‌کنند.']},
+    en:{name:'Why Standard Symbols Are Vital in Safety Signs', desc:'Standard graphical symbols convey the safety message regardless of the audience’s language.',
+        body:['In industrial and public spaces, the audience of a sign is not always the designer’s compatriot: migrant workers, international travelers or emergency visitors must all receive the same message within seconds. Standard graphical symbols are designed exactly for this — shape, color and composition of each symbol carry a stable, universal meaning.',
+              'Replacing standard symbols with custom artwork carries two serious risks: the message becomes slow to interpret at the moment of crisis, and non-compliance can create legal liability in safety and insurance inspections.',
+              'Our advice is simple: use standard symbols for safety signs and identity-driven design for wayfinding signs; these are parallel needs, not the same one. Sign Sanat experts define this distinction for every project’s sign schedule.']} },
+  { id:'n-wayfinding', img:'proj-mall.jpg', date:{fa:'مهر ۱۴۰۴', en:'Oct 2025'},
+    fa:{name:'راهنمای انتخاب سیستم ويفایندینگ مراکز تجاری', desc:'از دایرکتوری لابی تا تابلوهای طبقات؛ چه عناصری برای راهنمایی بازدیدکننده لازم است؟',
+        body:['در یک مجتمع تجاری، سیستم ویفایندینگ مثل کارکنان بی‌وقفه فروشگاه است: از لحظه ورود باید به سه پرسش بازدیدکننده پاسخ دهد — کجا هستم، مقصد من کجاست و چطور به آن برسم. پاسخ این سه پرسش به چهار عنصر اصلی ترجمه می‌شود: توتم ورودی، دایرکتوری لابی، تابلوهای مسیردهی در تقاطع‌ها و علائم شناسایی واحد ها.',
+              'تجربه نشان می‌دهد بیشترین گم‌شدگی در تقاطع‌ها و پای آسانسورها رخ می‌دهد، نه در لابی؛ پس بودجه مسیردهی باید به نقاط تصمیم‌گیری برسد، نه فقط به نقاط ورودی. ارتفاع نصب، اندازه فونت و کنتراست رنگ نیز تعیین‌کننده است؛ تابلوی خوانا در ارتفاع دید نشسته (۱۴۰ تا ۱۷۰ سانتی‌متر) اثربخشی به‌مراتب بیشتری دارد.',
+              'برای مراکزی با بازدیدکننده بین‌المللی، طراحی دوزبانه از ابتدا در فهرست علائم لحاظ شود؛ افزودن زبان دوم در میانه پروژه، معمولاً به بازطراحی و هزینه اضافه منجر می‌شود. کارشناسان ساین صنعت این چیدمان را متناسب با نقشه فضا و ترافیک بازدید شما تنظیم می‌کنند.']},
+    en:{name:'Choosing Wayfinding for Commercial Centers', desc:'From lobby directories to floor signs: which elements does a visitor need?',
+        body:['In a shopping complex, the wayfinding system works like a shop assistant who never rests: from the entrance it must answer three questions — where am I, where is my destination, and how do I get there. These answers translate into four core elements: entrance totem, lobby directory, junction wayfinding signs and unit identification.',
+              'Experience shows most disorientation happens at junctions and elevator lobbies, not the main lobby — so the wayfinding budget must reach decision points, not just entrances. Mounting height, font size and color contrast are equally decisive: a readable sign at seated eye level (140–170 cm) is far more effective.',
+              'For centers with international visitors, bilingual design should be part of the sign schedule from day one; adding a second language mid-project usually means redesign and extra cost. Sign Sanat experts tailor this layout to your floor plan and visitor traffic.']} },
+];
+
+const FAQS = [
+  {fa:{q:'آیا تابلوهای ایمنی مطابق استاندارد تولید می‌شوند؟', a:'بله؛ تمام علائم ایمنی ساین صنعت مطابق استاندارد بین‌المللی و با نمادهای گرافیکی دارای مفهوم یکسان تولید می‌شوند.'}, en:{q:'Are safety signs produced according to standards?', a:'Yes. All Sign Sanat safety signs are produced per the international standard with graphical symbols of identical meaning.'}},
+  {fa:{q:'فرآیند سفارش و اجرای پروژه چگونه است؟', a:'پس از تماس و بررسی نقشه ساختمان، فهرست علائم و پیش‌فاکتور ارائه می‌شود؛ سپس طراحی، تأیید مشتری، تولید، نصب و تحویل نهایی انجام می‌گیرد.'}, en:{q:'What is the ordering and execution process?', a:'After an initial call and review of the building plans, a sign schedule and proforma invoice are issued; then design, client approval, production, installation and final handover follow.'}},
+  {fa:{q:'آیا خدمات نصب در شهرستان‌ها هم ارائه می‌شود؟', a:'بله؛ تیم نصب مجرب پروژه‌ها را در سراسر کشور اجرا می‌کند.'}, en:{q:'Is installation available outside Tehran?', a:'Yes. Our experienced installation crews execute projects nationwide.'}},
+  {fa:{q:'امکان طراحی دوزبانه تابلوها وجود دارد؟', a:'بله؛ تابلوها می‌توانند دوزبانه یا چندزبانه طراحی شوند تا مخاطبان بین‌المللی نیز به‌راحتی راهنمایی شوند.'}, en:{q:'Can signs be designed bilingually?', a:'Yes. Signs can be designed bilingually or multilingually so international visitors can navigate easily.'}},
+  {fa:{q:'شرایط اعطای نمایندگی چگونه است؟', a:'برای دریافت اطلاعات نمایندگی با شماره‌های دفتر مرکزی تماس بگیرید تا شرایط و مناطق فعال اعلام شود.'}, en:{q:'What are the dealership conditions?', a:'For dealership information, contact the head office numbers to learn the conditions and available regions.'}},
+];
+
+/* Filters */
+const PRODUCT_FILTERS = ['all','safety','led','interior','exterior','profiles'];
+const PROJECT_FILTERS = ['all','hospital','airport','commercial','office','hotel','oilgas'];

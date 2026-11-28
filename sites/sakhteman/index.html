@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>صنایع مصالح | سیمان، میلگرد، بتن و آجر</title>
+<meta name="description" content="تولید و تأمین مصالح ساختمانی: سیمان، میلگرد، بتن آماده، آجر و شن. قیمت کارخانه و ارسال به کارگاه."/>
+<style>
+@font-face{font-family:Vazirmatn;src:url("assets/fonts/Vazirmatn-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("assets/fonts/Vazirmatn-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+:root{--ink:#1a1c1c;--muted:#5c6166;--line:#e8e6e1;--paper:#f7f5f1;--white:#fff;--brown:#8a4b12;--gold:#c27820}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(100% - 32px, 1120px);margin-inline:auto}
+.nav{position:sticky;top:0;z-index:40;background:rgba(247,245,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-weight:800}.logo span{color:var(--brown)}
+.nav-links{display:flex;gap:16px;font-size:.9rem;color:var(--muted)}
+.nav-links a:hover{color:var(--brown)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:.72rem 1.15rem;font:inherit;font-weight:800;cursor:pointer}
+.btn-b{background:var(--brown);color:#fff}
+.btn-g{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.menu{display:none;background:var(--white);border:1px solid var(--line);padding:7px 10px;border-radius:10px}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:44px 0 24px}
+.caps{color:var(--gold);font-size:.74rem;font-weight:800;letter-spacing:.14em}
+h1{font-size:clamp(1.7rem,4vw,2.75rem);line-height:1.28;margin:10px 0 14px;font-weight:800}
+.lead{color:var(--muted)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+.stats div{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stats b{display:block;font-size:1.15rem}
+.stats span{font-size:.75rem;color:var(--muted)}
+.hero-art{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/11}
+.hero-art img{width:100%;height:100%;object-fit:cover}
+
+.sec{padding:64px 0}
+h2{font-size:1.45rem}
+.kicker{color:var(--muted);margin:6px 0 20px}
+.grid5,.grid3,.faq{display:grid;gap:14px}
+.grid5{grid-template-columns:repeat(5,1fr)}
+.grid3{grid-template-columns:repeat(3,1fr)}
+.faq{grid-template-columns:1fr 1fr}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card img{width:100%;height:160px;object-fit:cover}
+.pad{padding:14px 16px 16px}
+.meta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.split img{width:100%;height:340px;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+.proj img{height:180px}
+.quote{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px}
+details{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+summary{cursor:pointer;font-weight:800}
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+form{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px}
+label{display:block;font-size:.82rem;font-weight:800;margin:10px 0 6px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;font:inherit;background:var(--paper)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aside{
+  background:#1a1c1c;color:#ececec;border-radius:18px;overflow:hidden;
+  display:flex;flex-direction:column;min-height:100%;
+}
+.aside-photo{height:148px;width:100%;object-fit:cover;filter:saturate(.85)}
+.aside-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.aside h3{font-size:1.15rem}
+.aside .sub{color:#b9b3ab;font-size:.85rem}
+.info{display:grid;gap:10px}
+.info-row{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start}
+.ico{width:40px;height:40px;border-radius:11px;background:#2b2622;display:grid;place-items:center}
+.ico svg{width:18px;height:18px;stroke:#f0c48a;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.info-row b{display:block;font-size:.78rem;color:#f0c48a}
+.info-row span,.info-row a{color:#ececec;font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#2b2622;border-radius:999px;padding:4px 10px;font-size:.75rem;color:#d7cfc6}
+.mapbox{height:92px;border-radius:12px;background:
+  linear-gradient(180deg,rgba(26,28,28,.15),rgba(26,28,28,.55)),
+  url("assets/images/sk-hero.webp") center/cover;
+  display:grid;place-items:end start;padding:10px}
+.mapbox span{background:rgba(26,28,28,.88);border:1px solid #3a342f;border-radius:999px;padding:4px 10px;font-size:.72rem}
+.aside-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.btn-gold{background:#c27820;color:#1a1c1c}
+.btn-dark{background:#2b2622;color:#fff;border:1px solid #3a342f}
+footer{background:#1a1c1c;color:#b8b8b8;padding:36px 0;margin-top:20px;border-top:4px solid var(--brown)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.foot b{color:#fff;display:block;margin-bottom:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a1c1c;color:#fff;padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;z-index:60;font-weight:800}
+.toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:55;padding:20px}
+.modal.on{display:grid}
+.sheet{background:#fff;border-radius:16px;padding:22px;width:min(100%,480px)}
+.sheet table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem}
+.sheet td{border-bottom:1px solid var(--line);padding:8px 0}
+@media(max-width:900px){
+  .hero,.grid5,.grid3,.faq,.split,.contact,.foot,.row{grid-template-columns:1fr}
+  .nav-links{display:none;position:absolute;top:64px;right:12px;left:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;flex-direction:column}
+  .nav-links.open{display:flex}
+  .menu{display:inline-flex}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><span>صنایع</span> مصالح</a>
+    <nav class="nav-links" id="links">
+      <a href="#products">محصولات</a>
+      <a href="#projects">پروژه‌ها</a>
+      <a href="#about">درباره</a>
+      <a href="#faq">پرسش‌ها</a>
+      <a href="#contact">استعلام</a>
+    </nav>
+    <div>
+      <button class="btn btn-b" type="button" onclick="price()">لیست قیمت</button>
+      <button class="menu" type="button" onclick="links.classList.toggle('open')">منو</button>
+    </div>
+  </div>
+</header>
+
+<section class="wrap hero" id="top">
+  <div>
+    <div class="caps">BUILDING MATERIALS</div>
+    <h1>مصالح کارخانه، مستقیم به کارگاه؛ بدون واسطه انبار شهر.</h1>
+    <p class="lead">سیمان، میلگرد، بتن آماده، آجر و شن‌ماسه با برگه آزمایش و ارسال ناوگان خودمان.</p>
+    <div class="hero-actions">
+      <a class="btn btn-b" href="#contact">استعلام قیمت</a>
+      <a class="btn btn-g" href="#products">سبد محصول</a>
+    </div>
+    <div class="stats">
+      <div><b>+۲٫۵ میلیون</b><span>تن ظرفیت سال</span></div>
+      <div><b>۱۴۰۰+</b><span>پروژه تأمین‌شده</span></div>
+      <div><b>۲۴ ساعت</b><span>بارگیری سیمان</span></div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="assets/images/sk-hero.webp" alt="کارخانه صنایع مصالح" width="1100" height="734"/>
+  </div>
+</section>
+
+<section class="sec" id="products">
+  <div class="wrap">
+    <h2>سبد مصالح</h2>
+    <p class="kicker">قیمت روز با استعلام؛ موجودی انبار کارخانه به‌روز است.</p>
+    <div class="grid5">
+      <article class="card">
+        <img src="assets/images/sk-cement.webp" alt="سیمان" width="1100" height="734" loading="lazy"/>
+        <div class="pad">
+          <h3>سیمان</h3>
+          <div class="meta"><span>کیسه ۵۰</span><span>تیپ ۲ و ۵</span></div>
+          <p class="lead">مقاومت ۴۲۵. بارگیری از خط تولید.</p>
+          <button class="btn btn-g" style="width:100%;margin-top:10px" type="button" onclick="ask('سیمان')">استعلام</button>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/images/sk-rebar.webp" alt="میلگرد" width="1100" height="734" loading="lazy"/>
+        <div class="pad">
+          <h3>میلگرد</h3>
+          <div class="meta"><span>۸ تا ۳۲</span><span>A3 جناغی</span></div>
+          <p class="lead">بندیل با برگه آنالیز ذوب.</p>
+          <button class="btn btn-g" style="width:100%;margin-top:10px" type="button" onclick="ask('میلگرد')">استعلام</button>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/images/sk-concrete.webp" alt="بتن آماده" width="1100" height="734" loading="lazy"/>
+        <div class="pad">
+          <h3>بتن آماده</h3>
+          <div class="meta"><span>عیار ۳۵۰–۵۰۰</span><span>C25–C35</span></div>
+          <p class="lead">پمپ و آزمایش مقاومت ۷ و ۲۸ روزه.</p>
+          <button class="btn btn-g" style="width:100%;margin-top:10px" type="button" onclick="ask('بتن آماده')">استعلام</button>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/images/sk-brick.webp" alt="آجر" width="1100" height="734" loading="lazy"/>
+        <div class="pad">
+          <h3>آجر</h3>
+          <div class="meta"><span>لفتون / فشاری</span><span>درجه ۱</span></div>
+          <p class="lead">پالت‌بندی برای تخلیه سریع کارگاه.</p>
+          <button class="btn btn-g" style="width:100%;margin-top:10px" type="button" onclick="ask('آجر')">استعلام</button>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/images/sk-sand.webp" alt="شن و ماسه" width="1100" height="734" loading="lazy"/>
+        <div class="pad">
+          <h3>شن و ماسه</h3>
+          <div class="meta"><span>شکسته / رودخانه‌ای</span><span>دانه‌بندی</span></div>
+          <p class="lead">برای بتن و ملات؛ بار کامیون ۱۰ و ۱۵ تن.</p>
+          <button class="btn btn-g" style="width:100%;margin-top:10px" type="button" onclick="ask('شن و ماسه')">استعلام</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about" style="background:#efece6">
+  <div class="wrap split">
+    <img src="assets/images/sk-lab.webp" alt="آزمایشگاه بتن" width="1100" height="734" loading="lazy"/>
+    <div>
+      <div class="caps">کیفیت</div>
+      <h2>هر محموله با برگه آزمایش می‌رود.</h2>
+      <p class="kicker">آزمایشگاه داخل کارخانه مقاومت سیمان و اسلامپ بتن را قبل از بارگیری ثبت می‌کند.</p>
+      <p class="lead">از ۱۳۷۸ روی جاده ساوه تولید می‌کنیم. پیمانکار می‌تواند نمونه شاهد را تا ۲۸ روز نگه دارد.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="wrap">
+    <h2>پروژه‌های تأمین‌شده</h2>
+    <p class="kicker">نمونه کار واقعی؛ مصالح از همین کارخانه.</p>
+    <div class="grid3">
+      <article class="card proj">
+        <img src="assets/images/sk-proj1.webp" alt="برج مسکونی" loading="lazy"/>
+        <div class="pad"><h3>برج باغ‌بهشت</h3><p class="lead">میلگرد و بتن آماده · کرج · ۱۸ ماه تأمین پیوسته</p></div>
+      </article>
+      <article class="card proj">
+        <img src="assets/images/sk-proj2.webp" alt="پل آزادراه" loading="lazy"/>
+        <div class="pad"><h3>تقاطع آزادراه ساوه</h3><p class="lead">سیمان تیپ ۵ و بتن C35 · پروژه عمرانی</p></div>
+      </article>
+      <article class="card proj">
+        <img src="assets/images/sk-hero.webp" alt="کارخانه" loading="lazy"/>
+        <div class="pad"><h3>شهرک صنعتی پرند</h3><p class="lead">آجر و شن برای سوله‌های تولیدی</p></div>
+      </article>
+    </div>
+    <div class="grid3" style="margin-top:14px">
+      <blockquote class="quote"><p>«بار سیمان همان شیفت به کارگاه رسید؛ برگه آزمایش همراه بار بود.»</p><small class="lead">پیمانکار باغ‌بهشت</small></blockquote>
+      <blockquote class="quote"><p>«عیار بتن را دو بار در ماه بدون هماهنگی قبلی تست کردند.»</p><small class="lead">ناظر مقیم آزادراه</small></blockquote>
+      <blockquote class="quote"><p>«پالت آجر بدون خرد شدن تخلیه شد؛ هزینه ضایعات نصف شد.»</p><small class="lead">انبوه‌ساز پرند</small></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="background:#efece6">
+  <div class="wrap">
+    <h2>پرسش‌ها</h2>
+    <p class="kicker">قبل از استعلام تلفنی.</p>
+    <div class="faq">
+      <details open><summary>حداقل سفارش سیمان؟</summary><p class="lead">یک بندیل ۱۰ تنی یا ۲۰۰ کیسه. کمتر با هماهنگی انبار خرده.</p></details>
+      <details><summary>ارسال شهرستان؟</summary><p class="lead">تا شعاع ۱۲۰ کیلومتر با ناوگان خودمان؛ دورتر باربری طرف قرارداد.</p></details>
+      <details><summary>قیمت میلگرد لحظه‌ای است؟</summary><p class="lead">بله؛ استعلام تا ساعت ۱۴ همان روز معتبر است.</p></details>
+      <details><summary>بتن جمعه هم می‌فرستید؟</summary><p class="lead">با هماهنگی پنجشنبه تا ظهر؛ پمپ جدا محاسبه می‌شود.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap contact">
+    <form onsubmit="return send(event)">
+      <h2>استعلام و مشاوره</h2>
+      <p class="kicker">کارشناس فروش تا یک ساعت کاری تماس می‌گیرد.</p>
+      <div class="row">
+        <div><label>نام *</label><input name="name" required></div>
+        <div><label>موبایل *</label><input name="phone" required dir="ltr"></div>
+      </div>
+      <div class="row">
+        <div>
+          <label>محصول</label>
+          <select name="p" id="prod">
+            <option>سیمان</option><option>میلگرد</option><option>بتن آماده</option><option>آجر</option><option>شن و ماسه</option>
+          </select>
+        </div>
+        <div>
+          <label>حجم تقریبی</label>
+          <select name="v"><option>کمتر از ۱۰ تن</option><option>۱۰ تا ۵۰ تن</option><option>بالای ۵۰ تن</option></select>
+        </div>
+      </div>
+      <label>آدرس کارگاه</label>
+      <textarea name="note" rows="3" placeholder="شهر، متراژ پروژه، زمان نیاز"></textarea>
+      <button class="btn btn-b" type="submit" style="margin-top:14px">ثبت استعلام</button>
+    </form>
+    <aside class="aside">
+      <img class="aside-photo" src="assets/images/sk-hero.webp" alt="نمای کارخانه صنایع مصالح" width="1100" height="734"/>
+      <div class="aside-body">
+        <div>
+          <h3>کارخانه و بارگیری</h3>
+          <p class="sub">ورود از درب جنوبی شهرک · باسکول داخل محوطه</p>
+        </div>
+        <div class="info">
+          <div class="info-row">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.3"/></svg></div>
+            <div><b>آدرس</b><span>جاده ساوه، شهرک صنعتی، بلوک C، پلاک ۱۱۰</span></div>
+          </div>
+          <div class="info-row">
+            <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg></div>
+            <div><b>ساعت بارگیری</b><span>شنبه تا پنجشنبه ۷–۱۷ · جمعه تعطیل</span></div>
+          </div>
+          <div class="info-row">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8.1 9.5a16 16 0 006.4 6.4l1.1-1.1a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6A2 2 0 0122 16.9z"/></svg></div>
+            <div><b>فروش</b><a href="tel:02155220000" dir="ltr">۰۲۱-۵۵۲۲۰۰۰۰</a><br/><span>موبایل: <span dir="ltr">۰۹۱۲ ۳۰۰ ۴۰۰۰</span></span></div>
+          </div>
+        </div>
+        <div class="chips">
+          <span class="chip">باسکول</span>
+          <span class="chip">آزمایشگاه</span>
+          <span class="chip">ناوگان ۱۰ و ۱۵ تن</span>
+        </div>
+        <div class="mapbox"><span>جاده ساوه · شهرک صنعتی</span></div>
+        <div class="aside-actions">
+          <a class="btn btn-gold" href="tel:02155220000">تماس</a>
+          <button class="btn btn-dark" type="button" onclick="copyAddr()">کپی آدرس</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>صنایع مصالح</b>تولید مصالح ساختمانی از ۱۳۷۸. این صفحه دمو است.</div>
+    <div><b>محصولات</b>سیمان · میلگرد · بتن · آجر · شن</div>
+    <div><b>تماس</b><span dir="ltr">۰۲۱-۵۵۲۲۰۰۰۰</span><br/>© ۱۴۰۵</div>
+  </div>
+</footer>
+<div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="sheet">
+    <h2>لیست قیمت امروز</h2>
+    <p class="lead">اعداد نمونهٔ دمو هستند.</p>
+    <table>
+      <tr><td>سیمان تیپ ۲</td><td>کیسه</td><td>استعلام</td></tr>
+      <tr><td>میلگرد ۱۴ A3</td><td>کیلو</td><td>استعلام</td></tr>
+      <tr><td>بتن C30</td><td>مترمکعب</td><td>استعلام</td></tr>
+      <tr><td>آجر لفتون</td><td>عدد</td><td>استعلام</td></tr>
+    </table>
+    <button class="btn btn-b" type="button" onclick="modal.classList.remove('on');location.hash='#contact'">رفتن به استعلام</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2400)}
+function price(){modal.classList.add("on")}
+function copyAddr(){
+  const t="جاده ساوه، شهرک صنعتی، بلوک C، پلاک ۱۱۰ — صنایع مصالح";
+  if(navigator.clipboard) navigator.clipboard.writeText(t);
+  toast("آدرس کارخانه کپی شد");
+}
+function ask(n){prod.value=n;location.hash="#contact";toast("محصول «"+n+"» برای استعلام انتخاب شد")}
+function send(e){e.preventDefault();e.target.reset();toast("استعلام ثبت شد. کارشناس تماس می‌گیرد.");return false}
+</script>
+</body>
+</html>

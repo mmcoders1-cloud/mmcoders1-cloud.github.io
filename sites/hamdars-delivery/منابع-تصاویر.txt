@@ -1,0 +1,29 @@
+منابع تصاویر استفاده‌شده در نمونه هم‌هدیه
+
+عکس آشپزخانه:
+https://github.com/martin-minghetti/norhaven-lodge/blob/main/public/images/life/modern-kitchen-forest.jpg
+اعتبار منبع اصلی در فایل CREDITS همان مخزن:
+https://unsplash.com/photos/modern-kitchen-with-a-view-of-a-forest-C86plNQ9wLk
+
+عکس دورهمی و فضای پذیرایی:
+https://github.com/codewithsadee/grilli/blob/master/assets/images/about-banner.jpg
+
+عکس‌های واقعی محصولات آشپزخانه (پس‌زمینه شفاف):
+https://dummyjson.com/products/category/kitchen-accessories
+https://cdn.dummyjson.com/product-images/kitchen-accessories/silver-pot-with-glass-cap/1.webp
+https://cdn.dummyjson.com/product-images/kitchen-accessories/plate/1.webp
+https://cdn.dummyjson.com/product-images/kitchen-accessories/mug-tree-stand/1.webp
+https://cdn.dummyjson.com/product-images/kitchen-accessories/hand-blender/1.webp
+https://cdn.dummyjson.com/product-images/kitchen-accessories/carbon-steel-wok/1.webp
+https://cdn.dummyjson.com/product-images/kitchen-accessories/chopping-board/1.webp
+https://cdn.dummyjson.com/product-images/kitchen-accessories/glass/1.webp
+https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/1.webp
+
+عکس‌ها از اینترنت دریافت، برای حجم مناسب بهینه و داخل HTML قرار داده شده‌اند. اتصال خارجی برای نمایش لازم نیست. عنوان‌ها و قیمت‌های فارسی، داده نمایشی این نمونه‌اند و قیمت واقعی منبع نیستند. استفاده تجاری نهایی از تصاویر محصولات باید با تصاویر متعلق به فروشگاه و مجوز مناسب جایگزین یا تأیید شود.
+
+فونت Vazirmatn:
+https://github.com/rastikerdar/vazirmatn
+مجوز SIL Open Font License در فایل FONT-LICENSE.txt همراه پروژه است.
+
+شرح پروژه مرجع:
+https://ponisha.ir/project/761685

@@ -1,0 +1,13 @@
+{
+  "name": "آزمون‌سرا",
+  "short_name": "آزمون‌سرا",
+  "dir": "rtl",
+  "lang": "fa",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4eee4",
+  "theme_color": "#0d5852",
+  "icons": [
+    { "src": "assets/img/logo.webp", "sizes": "256x256", "type": "image/webp" }
+  ]
+}

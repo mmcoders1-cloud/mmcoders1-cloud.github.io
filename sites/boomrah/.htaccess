@@ -1,0 +1,51 @@
+# Boomrah Platform - .htaccess
+# Configure for subdirectory installation (e.g. /boomrah/)
+
+# Disable directory listing
+Options -Indexes
+
+# Default index file
+DirectoryIndex index.html
+
+# Default charset
+AddDefaultCharset UTF-8
+
+# Enable URL rewriting
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # If installed in a subdirectory, set RewriteBase accordingly.
+    # The PHP code auto-detects the base path, so this is mostly
+    # needed only if you want pretty URLs (not currently used).
+    # RewriteBase /boomrah/
+
+    # Protect config and data files
+    RewriteRule ^config\.php$ - [F,L]
+    RewriteRule ^data/ - [F,L]
+
+    # Don't rewrite existing files/directories
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+</IfModule>
+
+# Security: hide .git, .env, etc.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Compression for faster loading
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Cache static assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

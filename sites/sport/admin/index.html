@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد | اسپورت‌هاب</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="admin-dash" data-title="داشبورد">
+<div id="admin-content">
+<div class="stats">
+    <div class="stat"><span>فروش کل</span><strong id="ad-sales">۰</strong></div>
+    <div class="stat"><span>سفارش‌ها</span><strong id="ad-orders">۰</strong></div>
+    <div class="stat"><span>موجودی کل</span><strong id="ad-stock">۰</strong></div>
+    <div class="stat"><span>پیام خوانده‌نشده</span><strong id="ad-unread">۰</strong></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div class="panel">
+        <h3 style="margin-top:0">کالاهای کم‌موجود</h3>
+        <div class="table-wrap"><table><thead><tr><th>شناسه</th><th>نام</th><th>مانده</th></tr></thead><tbody id="ad-low"></tbody></table></div>
+    </div>
+    <div class="panel">
+        <h3 style="margin-top:0">آخرین سفارش‌ها</h3>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>مشتری</th><th>مبلغ</th><th>تاریخ</th></tr></thead><tbody id="ad-recent"></tbody></table></div>
+    </div>
+</div>
+</div>
+<script src="../js/catalog.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/admin-chrome.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../js/pages.js"></script>
+</body>
+</html>

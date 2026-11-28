@@ -1,0 +1,160 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "mobileChecks": [
+    {
+      "brokenImages": [],
+      "clientWidth": 375,
+      "clippedControls": [],
+      "direction": "rtl",
+      "h1": 1,
+      "path": "/index.html",
+      "scrollWidth": 375
+    },
+    {
+      "brokenImages": [],
+      "clientWidth": 375,
+      "clippedControls": [],
+      "direction": "rtl",
+      "h1": 1,
+      "path": "/products.html",
+      "scrollWidth": 375
+    },
+    {
+      "brokenImages": [],
+      "clientWidth": 375,
+      "clippedControls": [],
+      "direction": "rtl",
+      "h1": 1,
+      "path": "/product.html",
+      "scrollWidth": 375
+    },
+    {
+      "brokenImages": [],
+      "clientWidth": 375,
+      "clippedControls": [],
+      "direction": "rtl",
+      "h1": 1,
+      "path": "/category.html",
+      "scrollWidth": 375
+    },
+    {
+      "brokenImages": [],
+      "clientWidth": 375,
+      "clippedControls": [],
+      "direction": "rtl",
+      "h1": 1,
+      "path": "/blog.html",
+      "scrollWidth": 375
+    },
+    {
+      "brokenImages": [],
+      "clientWidth": 375,
+      "clippedControls": [],
+      "direction": "rtl",
+      "h1": 1,
+      "path": "/article.html",
+      "scrollWidth": 375
+    },
+    {
+      "brokenImages": [],
+      "clientWidth": 375,
+      "clippedControls": [],
+      "direction": "rtl",
+      "h1": 1,
+      "path": "/about.html",
+      "scrollWidth": 375
+    },
+    {
+      "brokenImages": [],
+      "clientWidth": 375,
+      "clippedControls": [],
+      "direction": "rtl",
+      "h1": 1,
+      "path": "/contact.html",
+      "scrollWidth": 375
+    },
+    {
+      "brokenImages": [],
+      "clientWidth": 375,
+      "clippedControls": [],
+      "direction": "rtl",
+      "h1": 1,
+      "path": "/404.html",
+      "scrollWidth": 375
+    },
+    {
+      "brokenImages": [],
+      "clientWidth": 375,
+      "clippedControls": [],
+      "direction": "ltr",
+      "h1": 1,
+      "path": "/en/index.html",
+      "scrollWidth": 375
+    }
+  ],
+  "inventoryChecks": [
+    {
+      "path": "index.html",
+      "assetCount": 7,
+      "external": []
+    },
+    {
+      "path": "products.html",
+      "assetCount": 4,
+      "external": []
+    },
+    {
+      "path": "product.html",
+      "assetCount": 4,
+      "external": []
+    },
+    {
+      "path": "category.html",
+      "assetCount": 4,
+      "external": []
+    },
+    {
+      "path": "blog.html",
+      "assetCount": 7,
+      "external": []
+    },
+    {
+      "path": "article.html",
+      "assetCount": 5,
+      "external": []
+    },
+    {
+      "path": "about.html",
+      "assetCount": 4,
+      "external": []
+    },
+    {
+      "path": "contact.html",
+      "assetCount": 4,
+      "external": []
+    },
+    {
+      "path": "404.html",
+      "assetCount": 4,
+      "external": []
+    },
+    {
+      "path": "en/index.html",
+      "assetCount": 4,
+      "external": []
+    }
+  ],
+  "consoleErrors": [],
+  "verifiedInteractions": [
+    "drawer, scroll lock, ESC, focus return",
+    "search results and focus trap",
+    "FAQ aria-expanded",
+    "catalog text, type and combined industry filters, empty state, reset",
+    "product tabs and RTL arrow keys",
+    "form preselection and local-only validation",
+    "desktop megamenu and language dropdown"
+  ]
+}

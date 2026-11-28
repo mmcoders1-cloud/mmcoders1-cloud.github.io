@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه | قهوه پلاتو</title>
+    <meta name="description" content="فروشگاه آنلاین قهوه پلاتو - خرید دانه قهوه، اسپرسوساز، آسیاب، لوازم جانبی و پک‌های هدیه">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                colors: {
+                    cream: { 50:'#FDFBF7', 100:'#F8F1E7', 200:'#F1E5D1', 300:'#E8D5B7' },
+                    coffee: { 50:'#F7F3EE', 100:'#E8DAD0', 200:'#C9A98A', 300:'#A8825A', 400:'#8B5A2B', 500:'#6B4423', 600:'#5A3A1E', 700:'#4A3018', 800:'#3A2618', 900:'#2D1B0F', 950:'#1F130A' },
+                    accent: '#C8A876',
+                },
+                fontFamily: { vazir: ['Vazirmatn', 'sans-serif'] },
+                boxShadow: { 'soft':'0 4px 20px rgba(58,38,24,0.08)', 'card':'0 8px 30px rgba(58,38,24,0.12)', 'hover':'0 16px 40px rgba(58,38,24,0.18)' }
+            }}
+        }
+    </script>
+</head>
+<body class="font-vazir bg-cream-50 text-coffee-900">
+
+    <!-- HEADER (shared) -->
+    <header id="header" class="sticky top-0 z-50 bg-cream-50 transition-all duration-300">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="hidden lg:flex justify-between items-center py-2 text-xs text-coffee-600 border-b border-cream-200">
+                <div class="flex items-center gap-4">
+                    <span class="flex items-center gap-1.5"><i class="fas fa-phone-alt text-coffee-400"></i><span>۰۲۱-۸۸۷۷۶۶۵۵</span></span>
+                    <span class="flex items-center gap-1.5"><i class="fas fa-envelope text-coffee-400"></i><span>info@platocoffee.ir</span></span>
+                    <span class="flex items-center gap-1.5"><i class="fas fa-truck text-coffee-400"></i><span>ارسال رایگان برای سفارش‌های بالای ۵۰۰ هزار تومان</span></span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="#" class="hover:text-coffee-900 transition">پیگیری سفارش</a>
+                    <span class="text-cream-300">|</span>
+                    <a href="#" class="hover:text-coffee-900 transition">سوالات متداول</a>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between py-4">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-full bg-coffee-800 flex items-center justify-center shadow-soft group-hover:rotate-12 transition-transform duration-500">
+                        <i class="fas fa-mug-hot text-cream-100 text-xl"></i>
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="text-lg font-bold text-coffee-900">قهوه پلاتو</span>
+                        <span class="text-[10px] tracking-[0.2em] text-coffee-400 font-medium">PLATO COFFEE</span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+                    <a href="index.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">خانه</a>
+                    <div class="nav-item relative py-2">
+                        <a href="shop.html" class="nav-link active flex items-center gap-1 text-coffee-900 hover:text-coffee-600 transition">
+                            فروشگاه <i class="fas fa-chevron-down text-[10px] mt-0.5"></i>
+                        </a>
+                        <div class="nav-dropdown absolute top-full right-0 w-56 bg-white shadow-card rounded-xl p-4 mt-2">
+                            <a href="shop.html?cat=beans" class="block py-2 px-3 text-sm hover:bg-cream-100 rounded-lg transition">دانه قهوه</a>
+                            <a href="shop.html?cat=espresso" class="block py-2 px-3 text-sm hover:bg-cream-100 rounded-lg transition">اسپرسوساز</a>
+                            <a href="shop.html?cat=grinder" class="block py-2 px-3 text-sm hover:bg-cream-100 rounded-lg transition">آسیاب قهوه</a>
+                            <a href="shop.html?cat=accessories" class="block py-2 px-3 text-sm hover:bg-cream-100 rounded-lg transition">لوازم جانبی</a>
+                            <a href="shop.html?cat=gift" class="block py-2 px-3 text-sm hover:bg-cream-100 rounded-lg transition">پک‌های هدیه</a>
+                        </div>
+                    </div>
+                    <a href="about.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">درباره ما</a>
+                    <a href="blog.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">آموزش‌ها</a>
+                    <a href="blog.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">وبلاگ</a>
+                    <a href="contact.html" class="nav-link text-coffee-900 hover:text-coffee-600 transition py-2">تماس با ما</a>
+                </nav>
+
+                <div class="flex items-center gap-1 sm:gap-2">
+                    <button onclick="toggleSearch()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700"><i class="fas fa-search"></i></button>
+                    <a href="#" class="w-10 h-10 hidden sm:flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700"><i class="far fa-user"></i></a>
+                    <a href="#" class="w-10 h-10 hidden sm:flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700 relative"><i class="far fa-heart"></i><span class="wishlist-count absolute -top-0.5 -right-0.5 w-4 h-4 bg-accent text-white text-[9px] rounded-full flex items-center justify-center font-bold">۰</span></a>
+                    <button onclick="openCart()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700 relative"><i class="fas fa-shopping-bag"></i><span class="cart-count absolute -top-0.5 -right-0.5 w-4 h-4 bg-coffee-600 text-white text-[9px] rounded-full flex items-center justify-center font-bold">۰</span></button>
+                    <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-cream-100 transition text-coffee-700"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="search-overlay" class="search-overlay absolute top-full left-0 right-0 bg-white shadow-card border-t border-cream-200">
+            <div class="container mx-auto px-4 lg:px-8 py-6">
+                <div class="max-w-3xl mx-auto relative">
+                    <input type="text" placeholder="جستجوی محصول، دسته‌بندی، مقاله..." class="w-full pr-12 pl-4 py-3 bg-cream-50 border border-cream-200 rounded-xl focus:outline-none focus:border-coffee-400 transition">
+                    <i class="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-coffee-400"></i>
+                    <button onclick="toggleSearch()" class="absolute left-4 top-1/2 -translate-y-1/2 text-coffee-400 hover:text-coffee-700"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-72 h-full bg-white shadow-2xl z-50 lg:hidden overflow-y-auto">
+        <div class="p-4 border-b border-cream-200 flex justify-between items-center">
+            <span class="font-bold text-coffee-900">منوی اصلی</span>
+            <button onclick="toggleMobileMenu()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-cream-100"><i class="fas fa-times text-coffee-700"></i></button>
+        </div>
+        <nav class="p-4 flex flex-col gap-1 text-sm font-medium">
+            <a href="index.html" class="py-3 px-4 rounded-lg hover:bg-cream-100 transition flex items-center gap-2"><i class="fas fa-home text-coffee-400 w-5"></i> خانه</a>
+            <a href="shop.html" class="py-3 px-4 rounded-lg bg-cream-100 transition flex items-center gap-2"><i class="fas fa-store text-coffee-400 w-5"></i> فروشگاه</a>
+            <a href="about.html" class="py-3 px-4 rounded-lg hover:bg-cream-100 transition flex items-center gap-2"><i class="fas fa-info-circle text-coffee-400 w-5"></i> درباره ما</a>
+            <a href="blog.html" class="py-3 px-4 rounded-lg hover:bg-cream-100 transition flex items-center gap-2"><i class="fas fa-graduation-cap text-coffee-400 w-5"></i> آموزش‌ها</a>
+            <a href="blog.html" class="py-3 px-4 rounded-lg hover:bg-cream-100 transition flex items-center gap-2"><i class="fas fa-blog text-coffee-400 w-5"></i> وبلاگ</a>
+            <a href="contact.html" class="py-3 px-4 rounded-lg hover:bg-cream-100 transition flex items-center gap-2"><i class="fas fa-phone text-coffee-400 w-5"></i> تماس با ما</a>
+        </nav>
+    </div>
+    <div id="mobile-menu-overlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-coffee-900/50 z-40 lg:hidden hidden"></div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero py-16 lg:py-24 relative">
+        <div class="container mx-auto px-4 lg:px-8 relative z-10 text-center">
+            <nav class="breadcrumb flex justify-center items-center gap-2 text-cream-200 text-sm mb-4">
+                <a href="index.html" class="hover:text-accent">خانه</a>
+                <i class="fas fa-chevron-left text-[10px]"></i>
+                <span class="text-cream-50">فروشگاه</span>
+            </nav>
+            <h1 class="text-4xl lg:text-5xl font-black text-cream-50 mb-3">فروشگاه قهوه پلاتو</h1>
+            <p class="text-cream-200 max-w-xl mx-auto">مجموعه کاملی از دانه قهوه تازه، اسپرسوساز، آسیاب و تجهیزات حرفه‌ای برای تجربه‌ای متفاوت از قهوه</p>
+        </div>
+    </section>
+
+    <!-- SHOP CONTENT -->
+    <section class="py-12 bg-cream-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+
+                <!-- Sidebar -->
+                <aside class="lg:w-64 flex-shrink-0">
+                    <div class="bg-white rounded-2xl p-5 shadow-soft sticky top-24">
+                        <h3 class="font-bold text-coffee-900 mb-4 flex items-center gap-2"><i class="fas fa-filter text-coffee-500"></i> دسته‌بندی</h3>
+                        <div class="flex flex-wrap gap-2 mb-6" id="filter-chips">
+                            <button onclick="filterProducts('all', this)" class="filter-chip active px-4 py-1.5 text-sm border border-cream-300 rounded-full">همه</button>
+                            <button onclick="filterProducts('beans', this)" class="filter-chip px-4 py-1.5 text-sm border border-cream-300 rounded-full">دانه قهوه</button>
+                            <button onclick="filterProducts('espresso', this)" class="filter-chip px-4 py-1.5 text-sm border border-cream-300 rounded-full">اسپرسوساز</button>
+                            <button onclick="filterProducts('grinder', this)" class="filter-chip px-4 py-1.5 text-sm border border-cream-300 rounded-full">آسیاب</button>
+                            <button onclick="filterProducts('accessories', this)" class="filter-chip px-4 py-1.5 text-sm border border-cream-300 rounded-full">لوازم جانبی</button>
+                            <button onclick="filterProducts('gift', this)" class="filter-chip px-4 py-1.5 text-sm border border-cream-300 rounded-full">پک هدیه</button>
+                        </div>
+
+                        <h3 class="font-bold text-coffee-900 mb-4 flex items-center gap-2"><i class="fas fa-tags text-coffee-500"></i> محدوده قیمت</h3>
+                        <div class="space-y-2 mb-6">
+                            <label class="flex items-center gap-2 text-sm text-coffee-700 cursor-pointer hover:text-coffee-900">
+                                <input type="checkbox" class="rounded text-coffee-600 focus:ring-coffee-500"> زیر ۵۰۰ هزار تومان
+                            </label>
+                            <label class="flex items-center gap-2 text-sm text-coffee-700 cursor-pointer hover:text-coffee-900">
+                                <input type="checkbox" class="rounded text-coffee-600 focus:ring-coffee-500"> ۵۰۰ هزار تا ۲ میلیون
+                            </label>
+                            <label class="flex items-center gap-2 text-sm text-coffee-700 cursor-pointer hover:text-coffee-900">
+                                <input type="checkbox" class="rounded text-coffee-600 focus:ring-coffee-500"> ۲ تا ۵ میلیون
+                            </label>
+                            <label class="flex items-center gap-2 text-sm text-coffee-700 cursor-pointer hover:text-coffee-900">
+                                <input type="checkbox" class="rounded text-coffee-600 focus:ring-coffee-500"> بالای ۵ میلیون
+                            </label>
+                        </div>
+
+                        <h3 class="font-bold text-coffee-900 mb-4 flex items-center gap-2"><i class="fas fa-star text-coffee-500"></i> امتیاز</h3>
+                        <div class="space-y-2 mb-6">
+                            <label class="flex items-center gap-2 text-sm text-coffee-700 cursor-pointer">
+                                <input type="checkbox" class="rounded text-coffee-600"> ۵ ستاره
+                            </label>
+                            <label class="flex items-center gap-2 text-sm text-coffee-700 cursor-pointer">
+                                <input type="checkbox" class="rounded text-coffee-600"> ۴ ستاره به بالا
+                            </label>
+                            <label class="flex items-center gap-2 text-sm text-coffee-700 cursor-pointer">
+                                <input type="checkbox" class="rounded text-coffee-600"> ۳ ستاره به بالا
+                            </label>
+                        </div>
+
+                        <button class="w-full bg-coffee-100 hover:bg-coffee-200 text-coffee-700 py-2 rounded-full text-sm font-medium transition">پاک کردن فیلترها</button>
+                    </div>
+                </aside>
+
+                <!-- Products -->
+                <div class="flex-1">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <p class="text-coffee-500 text-sm">نمایش <span class="font-bold text-coffee-900">۱۲</span> محصول از <span class="font-bold text-coffee-900">۵۰</span> محصول</p>
+                        <div class="flex items-center gap-3">
+                            <select onchange="sortProducts(this.value)" class="px-4 py-2 bg-white border border-cream-200 rounded-full text-sm focus:outline-none focus:border-coffee-400 cursor-pointer">
+                                <option value="newest">مرتب‌سازی: جدیدترین</option>
+                                <option value="price-low">قیمت: کم به زیاد</option>
+                                <option value="price-high">قیمت: زیاد به کم</option>
+                                <option value="name">نام محصول</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-6">
+
+                        <!-- P1 -->
+                        <div class="shop-product product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-hover relative" data-category="grinder" data-price="2350000" data-name="آسیاب قهوه دستی TIME MORE">
+                            <div class="discount-badge absolute top-3 right-3 z-10 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">۱۰٪</div>
+                            <button onclick="toggleWishlist('آسیاب قهوه دستی TIME MORE', 'images/products/grinder-timemore.webp', 2350000, this)" class="absolute top-3 left-3 z-10 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-coffee-500 hover:text-red-500 hover:bg-white transition"><i class="far fa-heart"></i></button>
+                            <a href="product.html" class="block aspect-square overflow-hidden bg-cream-100"><img src="images/products/grinder-timemore.webp" alt="آسیاب قهوه دستی TIME MORE" class="product-img w-full h-full object-cover" loading="lazy"></a>
+                            <div class="p-4">
+                                <span class="text-[10px] text-coffee-400 font-medium">آسیاب قهوه</span>
+                                <a href="product.html"><h3 class="text-sm font-bold text-coffee-900 mt-1 mb-3 line-clamp-2 min-h-[2.5rem] hover:text-coffee-600 transition">آسیاب قهوه دستی TIME MORE مدل سی</h3></a>
+                                <div class="star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span class="text-xs text-coffee-400 mr-1">(۴.۸)</span></div>
+                                <div class="mb-3"><div class="text-xs text-coffee-400 line-through">۲,۶۱۱,۰۰۰ تومان</div><div class="text-base font-black text-coffee-900">۲,۳۵۰,۰۰۰ <span class="text-xs font-medium">تومان</span></div></div>
+                                <button onclick="addToCart('آسیاب قهوه دستی TIME MORE', 2350000, 'images/products/grinder-timemore.webp')" class="add-to-cart-btn w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-2.5 rounded-full font-medium text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-shopping-bag text-xs"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+
+                        <!-- P2 -->
+                        <div class="shop-product product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-hover relative" data-category="accessories" data-price="680000" data-name="پیچر استیل">
+                            <div class="discount-badge absolute top-3 right-3 z-10 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">۱۵٪</div>
+                            <button onclick="toggleWishlist('پیچر استیل ۶۰۰ میلی', 'images/products/pitcher-steel.webp', 680000, this)" class="absolute top-3 left-3 z-10 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-coffee-500 hover:text-red-500 hover:bg-white transition"><i class="far fa-heart"></i></button>
+                            <a href="product.html" class="block aspect-square overflow-hidden bg-cream-100"><img src="images/products/pitcher-steel.webp" alt="پیچر استیل" class="product-img w-full h-full object-cover" loading="lazy"></a>
+                            <div class="p-4">
+                                <span class="text-[10px] text-coffee-400 font-medium">لوازم جانبی</span>
+                                <a href="product.html"><h3 class="text-sm font-bold text-coffee-900 mt-1 mb-3 line-clamp-2 min-h-[2.5rem] hover:text-coffee-600 transition">پیچر استیل ۶۰۰ میلی لیتر</h3></a>
+                                <div class="star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span class="text-xs text-coffee-400 mr-1">(۴.۶)</span></div>
+                                <div class="mb-3"><div class="text-xs text-coffee-400 line-through">۸۰۰,۰۰۰ تومان</div><div class="text-base font-black text-coffee-900">۶۸۰,۰۰۰ <span class="text-xs font-medium">تومان</span></div></div>
+                                <button onclick="addToCart('پیچر استیل ۶۰۰ میلی', 680000, 'images/products/pitcher-steel.webp')" class="add-to-cart-btn w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-2.5 rounded-full font-medium text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-shopping-bag text-xs"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+
+                        <!-- P3 -->
+                        <div class="shop-product product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-hover relative" data-category="espresso" data-price="10650000" data-name="اسپرسوساز دلونگی">
+                            <div class="discount-badge absolute top-3 right-3 z-10 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">۱۰٪</div>
+                            <button onclick="toggleWishlist('اسپرسوساز دلونگی EC 685', 'images/products/espresso-delonghi.webp', 10650000, this)" class="absolute top-3 left-3 z-10 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-coffee-500 hover:text-red-500 hover:bg-white transition"><i class="far fa-heart"></i></button>
+                            <a href="product.html" class="block aspect-square overflow-hidden bg-cream-100"><img src="images/products/espresso-delonghi.webp" alt="اسپرسوساز دلونگی" class="product-img w-full h-full object-cover" loading="lazy"></a>
+                            <div class="p-4">
+                                <span class="text-[10px] text-coffee-400 font-medium">اسپرسوساز</span>
+                                <a href="product.html"><h3 class="text-sm font-bold text-coffee-900 mt-1 mb-3 line-clamp-2 min-h-[2.5rem] hover:text-coffee-600 transition">اسپرسوساز دلونگی EC 685</h3></a>
+                                <div class="star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span class="text-xs text-coffee-400 mr-1">(۵.۰)</span></div>
+                                <div class="mb-3"><div class="text-xs text-coffee-400 line-through">۱۱,۸۳۳,۰۰۰ تومان</div><div class="text-base font-black text-coffee-900">۱۰,۶۵۰,۰۰۰ <span class="text-xs font-medium">تومان</span></div></div>
+                                <button onclick="addToCart('اسپرسوساز دلونگی EC 685', 10650000, 'images/products/espresso-delonghi.webp')" class="add-to-cart-btn w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-2.5 rounded-full font-medium text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-shopping-bag text-xs"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+
+                        <!-- P4 -->
+                        <div class="shop-product product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-hover relative" data-category="beans" data-price="840000" data-name="دانه قهوه عربیکا">
+                            <div class="discount-badge absolute top-3 right-3 z-10 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">۱۵٪</div>
+                            <button onclick="toggleWishlist('دانه قهوه عربیکا', 'images/products/beans-arabica.webp', 840000, this)" class="absolute top-3 left-3 z-10 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-coffee-500 hover:text-red-500 hover:bg-white transition"><i class="far fa-heart"></i></button>
+                            <a href="product.html" class="block aspect-square overflow-hidden bg-cream-100"><img src="images/products/beans-arabica.webp" alt="دانه قهوه عربیکا" class="product-img w-full h-full object-cover" loading="lazy"></a>
+                            <div class="p-4">
+                                <span class="text-[10px] text-coffee-400 font-medium">دانه قهوه</span>
+                                <a href="product.html"><h3 class="text-sm font-bold text-coffee-900 mt-1 mb-3 line-clamp-2 min-h-[2.5rem] hover:text-coffee-600 transition">دانه قهوه ۱۰۰٪ عربیکا ۱ کیلوگرم</h3></a>
+                                <div class="star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span class="text-xs text-coffee-400 mr-1">(۴.۹)</span></div>
+                                <div class="mb-3"><div class="text-xs text-coffee-400 line-through">۹۸۸,۰۰۰ تومان</div><div class="text-base font-black text-coffee-900">۸۴۰,۰۰۰ <span class="text-xs font-medium">تومان</span></div></div>
+                                <button onclick="addToCart('دانه قهوه ۱۰۰٪ عربیکا', 840000, 'images/products/beans-arabica.webp')" class="add-to-cart-btn w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-2.5 rounded-full font-medium text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-shopping-bag text-xs"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+
+                        <!-- P5 -->
+                        <div class="shop-product product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-hover relative" data-category="espresso" data-price="1450000" data-name="موکاپات روکر">
+                            <div class="discount-badge absolute top-3 right-3 z-10 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">۲۰٪</div>
+                            <button onclick="toggleWishlist('موکاپات روکر ۳ کاپ', 'images/products/mokapot-rocker.webp', 1450000, this)" class="absolute top-3 left-3 z-10 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-coffee-500 hover:text-red-500 hover:bg-white transition"><i class="far fa-heart"></i></button>
+                            <a href="product.html" class="block aspect-square overflow-hidden bg-cream-100"><img src="images/products/mokapot-rocker.webp" alt="موکاپات روکر" class="product-img w-full h-full object-cover" loading="lazy"></a>
+                            <div class="p-4">
+                                <span class="text-[10px] text-coffee-400 font-medium">قهوه‌ساز</span>
+                                <a href="product.html"><h3 class="text-sm font-bold text-coffee-900 mt-1 mb-3 line-clamp-2 min-h-[2.5rem] hover:text-coffee-600 transition">موکاپات روکر ۳ کاپ</h3></a>
+                                <div class="star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span class="text-xs text-coffee-400 mr-1">(۴.۳)</span></div>
+                                <div class="mb-3"><div class="text-xs text-coffee-400 line-through">۱,۸۱۲,۰۰۰ تومان</div><div class="text-base font-black text-coffee-900">۱,۴۵۰,۰۰۰ <span class="text-xs font-medium">تومان</span></div></div>
+                                <button onclick="addToCart('موکاپات روکر ۳ کاپ', 1450000, 'images/products/mokapot-rocker.webp')" class="add-to-cart-btn w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-2.5 rounded-full font-medium text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-shopping-bag text-xs"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+
+                        <!-- P6 -->
+                        <div class="shop-product product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-hover relative" data-category="grinder" data-price="4200000" data-name="آسیاب برقی">
+                            <button onclick="toggleWishlist('آسیاب برقی تخصصی', 'images/products/grinder-electric.webp', 4200000, this)" class="absolute top-3 left-3 z-10 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-coffee-500 hover:text-red-500 hover:bg-white transition"><i class="far fa-heart"></i></button>
+                            <a href="product.html" class="block aspect-square overflow-hidden bg-cream-100"><img src="images/products/grinder-electric.webp" alt="آسیاب برقی" class="product-img w-full h-full object-cover" loading="lazy"></a>
+                            <div class="p-4">
+                                <span class="text-[10px] text-coffee-400 font-medium">آسیاب قهوه</span>
+                                <a href="product.html"><h3 class="text-sm font-bold text-coffee-900 mt-1 mb-3 line-clamp-2 min-h-[2.5rem] hover:text-coffee-600 transition">آسیاب برقی تخصصی بارینزا</h3></a>
+                                <div class="star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span class="text-xs text-coffee-400 mr-1">(۴.۹)</span></div>
+                                <div class="mb-3"><div class="text-base font-black text-coffee-900">۴,۲۰۰,۰۰۰ <span class="text-xs font-medium">تومان</span></div></div>
+                                <button onclick="addToCart('آسیاب برقی تخصصی بارینزا', 4200000, 'images/products/grinder-electric.webp')" class="add-to-cart-btn w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-2.5 rounded-full font-medium text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-shopping-bag text-xs"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+
+                        <!-- P7 -->
+                        <div class="shop-product product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-hover relative" data-category="espresso" data-price="8500000" data-name="اسپرسوساز حرفه‌ای">
+                            <div class="discount-badge absolute top-3 right-3 z-10 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">۵٪</div>
+                            <button onclick="toggleWishlist('اسپرسوساز حرفه‌ای', 'images/products/espresso-machine-pro.webp', 8500000, this)" class="absolute top-3 left-3 z-10 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-coffee-500 hover:text-red-500 hover:bg-white transition"><i class="far fa-heart"></i></button>
+                            <a href="product.html" class="block aspect-square overflow-hidden bg-cream-100"><img src="images/products/espresso-machine-pro.webp" alt="اسپرسوساز حرفه‌ای" class="product-img w-full h-full object-cover" loading="lazy"></a>
+                            <div class="p-4">
+                                <span class="text-[10px] text-coffee-400 font-medium">اسپرسوساز</span>
+                                <a href="product.html"><h3 class="text-sm font-bold text-coffee-900 mt-1 mb-3 line-clamp-2 min-h-[2.5rem] hover:text-coffee-600 transition">اسپرسوساز حرفه‌ای سینکو</h3></a>
+                                <div class="star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span class="text-xs text-coffee-400 mr-1">(۴.۷)</span></div>
+                                <div class="mb-3"><div class="text-xs text-coffee-400 line-through">۸,۹۵۰,۰۰۰ تومان</div><div class="text-base font-black text-coffee-900">۸,۵۰۰,۰۰۰ <span class="text-xs font-medium">تومان</span></div></div>
+                                <button onclick="addToCart('اسپرسوساز حرفه‌ای سینکو', 8500000, 'images/products/espresso-machine-pro.webp')" class="add-to-cart-btn w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-2.5 rounded-full font-medium text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-shopping-bag text-xs"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+
+                        <!-- P8 -->
+                        <div class="shop-product product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-hover relative" data-category="accessories" data-price="320000" data-name="ترازوی قهوه">
+                            <button onclick="toggleWishlist('ترازوی دیجیتال قهوه', 'images/products/coffee-scale.webp', 320000, this)" class="absolute top-3 left-3 z-10 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-coffee-500 hover:text-red-500 hover:bg-white transition"><i class="far fa-heart"></i></button>
+                            <a href="product.html" class="block aspect-square overflow-hidden bg-cream-100"><img src="images/products/coffee-scale.webp" alt="ترازوی قهوه" class="product-img w-full h-full object-cover" loading="lazy"></a>
+                            <div class="p-4">
+                                <span class="text-[10px] text-coffee-400 font-medium">لوازم جانبی</span>
+                                <a href="product.html"><h3 class="text-sm font-bold text-coffee-900 mt-1 mb-3 line-clamp-2 min-h-[2.5rem] hover:text-coffee-600 transition">ترازوی دیجیتال قهوه تخصصی</h3></a>
+                                <div class="star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span class="text-xs text-coffee-400 mr-1">(۴.۲)</span></div>
+                                <div class="mb-3"><div class="text-base font-black text-coffee-900">۳۲۰,۰۰۰ <span class="text-xs font-medium">تومان</span></div></div>
+                                <button onclick="addToCart('ترازوی دیجیتال قهوه', 320000, 'images/products/coffee-scale.webp')" class="add-to-cart-btn w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-2.5 rounded-full font-medium text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-shopping-bag text-xs"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+
+                        <!-- P9 -->
+                        <div class="shop-product product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-hover relative" data-category="accessories" data-price="590000" data-name="کتل گرانشی">
+                            <div class="discount-badge absolute top-3 right-3 z-10 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">۱۰٪</div>
+                            <button onclick="toggleWishlist('کتل گرانشی قهوه', 'images/products/coffee-kettle.webp', 590000, this)" class="absolute top-3 left-3 z-10 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-coffee-500 hover:text-red-500 hover:bg-white transition"><i class="far fa-heart"></i></button>
+                            <a href="product.html" class="block aspect-square overflow-hidden bg-cream-100"><img src="images/products/coffee-kettle.webp" alt="کتل گرانشی" class="product-img w-full h-full object-cover" loading="lazy"></a>
+                            <div class="p-4">
+                                <span class="text-[10px] text-coffee-400 font-medium">لوازم جانبی</span>
+                                <a href="product.html"><h3 class="text-sm font-bold text-coffee-900 mt-1 mb-3 line-clamp-2 min-h-[2.5rem] hover:text-coffee-600 transition">کتل گرانشی قهوه استیل</h3></a>
+                                <div class="star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span class="text-xs text-coffee-400 mr-1">(۴.۵)</span></div>
+                                <div class="mb-3"><div class="text-xs text-coffee-400 line-through">۶۵۵,۰۰۰ تومان</div><div class="text-base font-black text-coffee-900">۵۹۰,۰۰۰ <span class="text-xs font-medium">تومان</span></div></div>
+                                <button onclick="addToCart('کتل گرانشی قهوه استیل', 590000, 'images/products/coffee-kettle.webp')" class="add-to-cart-btn w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-2.5 rounded-full font-medium text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-shopping-bag text-xs"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+
+                        <!-- P10 -->
+                        <div class="shop-product product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-hover relative" data-category="accessories" data-price="450000" data-name="وی شصت">
+                            <button onclick="toggleWishlist('V60 درپ قهوه', 'images/products/v60-dripper.webp', 450000, this)" class="absolute top-3 left-3 z-10 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-coffee-500 hover:text-red-500 hover:bg-white transition"><i class="far fa-heart"></i></button>
+                            <a href="product.html" class="block aspect-square overflow-hidden bg-cream-100"><img src="images/products/v60-dripper.webp" alt="V60" class="product-img w-full h-full object-cover" loading="lazy"></a>
+                            <div class="p-4">
+                                <span class="text-[10px] text-coffee-400 font-medium">لوازم جانبی</span>
+                                <a href="product.html"><h3 class="text-sm font-bold text-coffee-900 mt-1 mb-3 line-clamp-2 min-h-[2.5rem] hover:text-coffee-600 transition">V60 درپ قهوه سرامیکی</h3></a>
+                                <div class="star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span class="text-xs text-coffee-400 mr-1">(۴.۸)</span></div>
+                                <div class="mb-3"><div class="text-base font-black text-coffee-900">۴۵۰,۰۰۰ <span class="text-xs font-medium">تومان</span></div></div>
+                                <button onclick="addToCart('V60 درپ قهوه سرامیکی', 450000, 'images/products/v60-dripper.webp')" class="add-to-cart-btn w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-2.5 rounded-full font-medium text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-shopping-bag text-xs"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+
+                        <!-- P11 -->
+                        <div class="shop-product product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-hover relative" data-category="gift" data-price="1850000" data-name="پک هدیه قهوه">
+                            <div class="discount-badge absolute top-3 right-3 z-10 bg-accent text-coffee-900 text-xs font-bold px-2.5 py-1 rounded-full">ویژه</div>
+                            <button onclick="toggleWishlist('پک هدیه قهوه پلاتو', 'images/products/coffee-gift-pack.webp', 1850000, this)" class="absolute top-3 left-3 z-10 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-coffee-500 hover:text-red-500 hover:bg-white transition"><i class="far fa-heart"></i></button>
+                            <a href="product.html" class="block aspect-square overflow-hidden bg-cream-100"><img src="images/products/coffee-gift-pack.webp" alt="پک هدیه" class="product-img w-full h-full object-cover" loading="lazy"></a>
+                            <div class="p-4">
+                                <span class="text-[10px] text-coffee-400 font-medium">پک هدیه</span>
+                                <a href="product.html"><h3 class="text-sm font-bold text-coffee-900 mt-1 mb-3 line-clamp-2 min-h-[2.5rem] hover:text-coffee-600 transition">پک هدیه قهوه پلاتو ویژه</h3></a>
+                                <div class="star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span class="text-xs text-coffee-400 mr-1">(۵.۰)</span></div>
+                                <div class="mb-3"><div class="text-base font-black text-coffee-900">۱,۸۵۰,۰۰۰ <span class="text-xs font-medium">تومان</span></div></div>
+                                <button onclick="addToCart('پک هدیه قهوه پلاتو ویژه', 1850000, 'images/products/coffee-gift-pack.webp')" class="add-to-cart-btn w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-2.5 rounded-full font-medium text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-shopping-bag text-xs"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+
+                        <!-- P12 -->
+                        <div class="shop-product product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-hover relative" data-category="accessories" data-price="780000" data-name="ست فنجان قهوه">
+                            <button onclick="toggleWishlist('ست فنجان قهوه', 'images/products/coffee-cups.webp', 780000, this)" class="absolute top-3 left-3 z-10 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-coffee-500 hover:text-red-500 hover:bg-white transition"><i class="far fa-heart"></i></button>
+                            <a href="product.html" class="block aspect-square overflow-hidden bg-cream-100"><img src="images/products/coffee-cups.webp" alt="ست فنجان" class="product-img w-full h-full object-cover" loading="lazy"></a>
+                            <div class="p-4">
+                                <span class="text-[10px] text-coffee-400 font-medium">لوازم جانبی</span>
+                                <a href="product.html"><h3 class="text-sm font-bold text-coffee-900 mt-1 mb-3 line-clamp-2 min-h-[2.5rem] hover:text-coffee-600 transition">ست ۶ تایی فنجان قهوه سرامیکی</h3></a>
+                                <div class="star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span class="text-xs text-coffee-400 mr-1">(۴.۱)</span></div>
+                                <div class="mb-3"><div class="text-base font-black text-coffee-900">۷۸۰,۰۰۰ <span class="text-xs font-medium">تومان</span></div></div>
+                                <button onclick="addToCart('ست ۶ تایی فنجان قهوه', 780000, 'images/products/coffee-cups.webp')" class="add-to-cart-btn w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-2.5 rounded-full font-medium text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-shopping-bag text-xs"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="flex justify-center items-center gap-2 mt-12">
+                        <button class="w-10 h-10 rounded-full bg-white border border-cream-200 hover:bg-cream-100 text-coffee-700 transition flex items-center justify-center"><i class="fas fa-chevron-right text-xs"></i></button>
+                        <button class="w-10 h-10 rounded-full bg-coffee-800 text-cream-50 font-bold transition">۱</button>
+                        <button class="w-10 h-10 rounded-full bg-white border border-cream-200 hover:bg-cream-100 text-coffee-700 transition">۲</button>
+                        <button class="w-10 h-10 rounded-full bg-white border border-cream-200 hover:bg-cream-100 text-coffee-700 transition">۳</button>
+                        <span class="text-coffee-400 px-2">...</span>
+                        <button class="w-10 h-10 rounded-full bg-white border border-cream-200 hover:bg-cream-100 text-coffee-700 transition">۵</button>
+                        <button class="w-10 h-10 rounded-full bg-white border border-cream-200 hover:bg-cream-100 text-coffee-700 transition flex items-center justify-center"><i class="fas fa-chevron-left text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (shared) -->
+    <footer class="bg-coffee-950 text-cream-200 pt-16 pb-8">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-cream-50 font-bold text-lg mb-5 flex items-center gap-2"><i class="fas fa-headset text-accent"></i> اطلاعات تماس</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt text-accent mt-1"></i><span>تهران، خیابان ولیعصر، نبش کوچه آهنی، پلاک ۱۲۳</span></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-phone-alt text-accent"></i><span dir="ltr">۰۲۱-۸۸۷۷۶۶۵۵</span></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-mobile-alt text-accent"></i><span dir="ltr">۰۹۱۲-۳۴۵۶۷۸۹</span></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-accent"></i><span>info@platocoffee.ir</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-cream-50 font-bold text-lg mb-5 flex items-center gap-2"><i class="fas fa-th-large text-accent"></i> دسته‌بندی‌ها</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="shop.html?cat=beans" class="hover:text-accent transition flex items-center gap-2"><i class="fas fa-chevron-left text-[10px] text-coffee-600"></i> دانه قهوه</a></li>
+                        <li><a href="shop.html?cat=espresso" class="hover:text-accent transition flex items-center gap-2"><i class="fas fa-chevron-left text-[10px] text-coffee-600"></i> اسپرسوساز</a></li>
+                        <li><a href="shop.html?cat=grinder" class="hover:text-accent transition flex items-center gap-2"><i class="fas fa-chevron-left text-[10px] text-coffee-600"></i> آسیاب قهوه</a></li>
+                        <li><a href="shop.html?cat=accessories" class="hover:text-accent transition flex items-center gap-2"><i class="fas fa-chevron-left text-[10px] text-coffee-600"></i> لوازم جانبی</a></li>
+                        <li><a href="shop.html?cat=gift" class="hover:text-accent transition flex items-center gap-2"><i class="fas fa-chevron-left text-[10px] text-coffee-600"></i> پک هدیه</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-cream-50 font-bold text-lg mb-5 flex items-center gap-2"><i class="fas fa-link text-accent"></i> دسترسی سریع</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="shop.html" class="hover:text-accent transition flex items-center gap-2"><i class="fas fa-chevron-left text-[10px] text-coffee-600"></i> فروشگاه</a></li>
+                        <li><a href="about.html" class="hover:text-accent transition flex items-center gap-2"><i class="fas fa-chevron-left text-[10px] text-coffee-600"></i> درباره ما</a></li>
+                        <li><a href="blog.html" class="hover:text-accent transition flex items-center gap-2"><i class="fas fa-chevron-left text-[10px] text-coffee-600"></i> وبلاگ</a></li>
+                        <li><a href="#" class="hover:text-accent transition flex items-center gap-2"><i class="fas fa-chevron-left text-[10px] text-coffee-600"></i> سوالات متداول</a></li>
+                        <li><a href="contact.html" class="hover:text-accent transition flex items-center gap-2"><i class="fas fa-chevron-left text-[10px] text-coffee-600"></i> تماس با ما</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-coffee-700 flex items-center justify-center"><i class="fas fa-mug-hot text-cream-100 text-xl"></i></div>
+                        <div class="flex flex-col leading-tight">
+                            <span class="text-lg font-bold text-cream-50">قهوه پلاتو</span>
+                            <span class="text-[10px] tracking-[0.2em] text-cream-200/70 font-medium">PLATO COFFEE</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-5">قهوه پلاتو با هدف ارائه بهترین کیفیت قهوه و تجهیزات تخصصی، تجربه‌ای متفاوت و لذت‌بخش از قهوه را برای شما رقم می‌زند.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-10 h-10 bg-coffee-800 hover:bg-accent hover:text-coffee-900 rounded-full flex items-center justify-center transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-coffee-800 hover:bg-accent hover:text-coffee-900 rounded-full flex items-center justify-center transition"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-coffee-800 hover:bg-accent hover:text-coffee-900 rounded-full flex items-center justify-center transition"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="w-10 h-10 bg-coffee-800 hover:bg-accent hover:text-coffee-900 rounded-full flex items-center justify-center transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-coffee-800 pt-8 pb-6">
+                <div class="flex flex-wrap items-center justify-center gap-6 lg:gap-10 text-coffee-400 text-sm">
+                    <div class="flex items-center gap-2"><i class="fas fa-shield-alt text-accent text-lg"></i><span>نماد اعتماد الکترونیکی</span></div>
+                    <div class="flex items-center gap-2"><i class="fas fa-credit-card text-accent text-lg"></i><span>درگاه پرداخت امن</span></div>
+                    <div class="flex items-center gap-2"><i class="fas fa-truck text-accent text-lg"></i><span>ارسال به سراسر کشور</span></div>
+                    <div class="flex items-center gap-2"><i class="fas fa-undo-alt text-accent text-lg"></i><span>۷ روز ضمانت بازگشت</span></div>
+                </div>
+            </div>
+            <div class="border-t border-coffee-800 pt-6 text-center text-sm text-coffee-400">
+                <p>تمامی حقوق برای سایت قهوه پلاتو محفوظ است. &copy; ۱۴۰۳</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART DRAWER -->
+    <div id="cart-drawer" class="cart-drawer fixed top-0 left-0 w-full sm:w-96 h-full bg-cream-50 shadow-2xl z-50 overflow-y-auto">
+        <div class="p-5 border-b border-cream-200 flex justify-between items-center bg-white sticky top-0">
+            <h3 class="font-bold text-coffee-900 flex items-center gap-2">
+                <i class="fas fa-shopping-bag text-coffee-600"></i> سبد خرید
+                <span class="cart-count text-xs bg-coffee-100 text-coffee-700 px-2 py-0.5 rounded-full">۰</span>
+            </h3>
+            <button onclick="closeCart()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-cream-100"><i class="fas fa-times text-coffee-700"></i></button>
+        </div>
+        <div id="cart-items" class="p-5 min-h-[200px]"></div>
+        <div id="cart-footer" class="p-5 border-t border-cream-200 bg-white sticky bottom-0 hidden">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-coffee-500">مجموع:</span>
+                <span id="cart-total" class="font-black text-coffee-900 text-lg">۰ تومان</span>
+            </div>
+            <button class="w-full bg-coffee-800 hover:bg-coffee-900 text-cream-50 py-3 rounded-full font-bold transition">تکمیل سفارش</button>
+        </div>
+    </div>
+    <div id="cart-overlay" onclick="closeCart()" class="fixed inset-0 bg-coffee-900/50 z-40 hidden"></div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast fixed bottom-6 right-6 bg-coffee-900 text-cream-50 px-6 py-4 rounded-2xl shadow-2xl z-50 flex items-center gap-3 max-w-sm">
+        <div class="w-10 h-10 bg-green-500/20 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-green-400"></i></div>
+        <div>
+            <div id="toast-title" class="font-bold text-sm">به سبد خرید اضافه شد</div>
+            <div id="toast-message" class="text-xs text-cream-200 mt-0.5"></div>
+        </div>
+    </div>
+
+    <a href="#" class="fixed bottom-6 left-6 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-2xl z-40 transition-all hover:scale-110"><i class="fab fa-whatsapp text-white text-2xl"></i></a>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Auto-apply category filter from URL
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const cat = params.get('cat');
+            if (cat) {
+                const chips = document.querySelectorAll('.filter-chip');
+                chips.forEach(c => {
+                    if (c.textContent.trim().includes(getCatName(cat))) {
+                        filterProducts(cat, c);
+                    }
+                });
+            }
+        });
+        function getCatName(cat) {
+            const map = { beans:'دانه قهوه', espresso:'اسپرسوساز', grinder:'آسیاب', accessories:'لوازم جانبی', gift:'پک هدیه' };
+            return map[cat] || '';
+        }
+    </script>
+</body>
+</html>

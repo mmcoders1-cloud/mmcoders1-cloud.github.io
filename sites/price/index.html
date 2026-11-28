@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>پنل مدیریت محصولات و لیست قیمت</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root{
+  --bg:#eef1f7;
+  --card:#fff;
+  --text:#101828;
+  --muted:#667085;
+  --line:#e4e8ee;
+  --primary:#4f46e5;
+  --primary-hover:#4338ca;
+  --primary-soft:#eef2ff;
+  --danger:#ef4444;
+  --danger-soft:#fef2f2;
+  --success:#10b981;
+  --success-soft:#ecfdf5;
+  --warning:#f59e0b;
+  --warning-soft:#fffbeb;
+  --blue:#3b82f6;
+  --shadow:0 4px 24px rgba(0,0,0,.06);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.10);
+  --radius:16px;
+  --radius-sm:12px;
+  --radius-xs:8px;
+  --transition:all .25s cubic-bezier(.4,0,.2,1);
+  --header-h:64px;
+  --sidebar-w:320px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Vazirmatn',Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(900px 380px at 100% 0%, rgba(79,70,229,.12), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ───── HEADER ───── */
+.header{
+  position:sticky;top:0;z-index:100;
+  height:var(--header-h);
+  background:linear-gradient(135deg,#1e1b4b 0%,#312e81 50%,#4338ca 100%);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;
+  box-shadow:0 2px 16px rgba(30,27,75,.25);
+}
+.header .logo{
+  display:flex;align-items:center;gap:12px;color:#fff;
+}
+.header .logo-icon{
+  width:40px;height:40px;border-radius:12px;
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+}
+.header .logo-text{font-weight:800;font-size:18px;letter-spacing:-.3px}
+.header .logo-sub{font-size:11px;color:#c7d2fe;font-weight:400}
+
+.header-actions{display:flex;align-items:center;gap:10px}
+
+.icon-btn{
+  width:40px;height:40px;border-radius:12px;border:none;
+  background:rgba(255,255,255,.12);color:#fff;
+  cursor:pointer;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--transition);
+}
+.icon-btn:hover{background:rgba(255,255,255,.22)}
+
+.hamburger{display:none}
+
+/* ───── LAYOUT ───── */
+.layout{
+  display:flex;
+  min-height:calc(100vh - var(--header-h));
+}
+
+/* ───── SIDEBAR ───── */
+.sidebar{
+  width:var(--sidebar-w);
+  min-width:var(--sidebar-w);
+  background:var(--card);
+  border-left:1px solid var(--line);
+  padding:20px 16px;
+  overflow-y:auto;
+  height:calc(100vh - var(--header-h));
+  position:sticky;top:var(--header-h);
+  transition:var(--transition);
+}
+
+.sidebar-section{margin-bottom:24px}
+.sidebar-section-title{
+  font-size:13px;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.5px;
+  margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.sidebar-section-title svg{width:16px;height:16px;opacity:.6}
+
+/* ───── MAIN ───── */
+.main{
+  flex:1;
+  padding:20px;
+  overflow-y:auto;
+}
+
+/* ───── CARD ───── */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:20px;
+  margin-bottom:16px;
+}
+.card-flush{padding:0}
+.card-header{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+  margin-bottom:16px;
+}
+.card-title{font-size:17px;font-weight:800}
+.card-subtitle{font-size:13px;color:var(--muted);margin-top:2px}
+
+/* ───── FORM ───── */
+.form-group{margin-bottom:14px}
+label{
+  display:block;font-size:13px;font-weight:600;
+  color:#374151;margin-bottom:6px;
+}
+.required::after{content:" *";color:var(--danger)}
+
+input,select,textarea{
+  width:100%;border:1.5px solid var(--line);
+  background:#fafbfc;border-radius:var(--radius-sm);
+  padding:11px 14px;font-size:14px;font-family:inherit;
+  outline:none;transition:var(--transition);
+  color:var(--text);
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 4px rgba(79,70,229,.1);
+  background:#fff;
+}
+textarea{resize:vertical;min-height:80px}
+select{cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236c7a89' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:left 14px center;
+  padding-left:36px;
+}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+
+/* ───── BUTTONS ───── */
+.btn{
+  border:none;border-radius:var(--radius-sm);
+  padding:11px 20px;font-size:14px;font-weight:700;
+  cursor:pointer;transition:var(--transition);
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:inherit;white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-success{background:var(--success);color:#fff}
+.btn-success:hover{filter:brightness(.92)}
+.btn-danger{background:var(--danger-soft);color:#b91c1c;border:1px solid #fecaca}
+.btn-danger:hover{background:#fee2e2}
+.btn-light{background:#f3f4f6;color:#374151;border:1px solid var(--line)}
+.btn-light:hover{background:#e5e7eb}
+.btn-outline{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
+.btn-outline:hover{background:var(--primary-soft)}
+.btn-sm{padding:8px 14px;font-size:12px;border-radius:var(--radius-xs)}
+.btn-block{width:100%}
+.btn-icon{width:36px;height:36px;padding:0;border-radius:10px}
+
+/* ───── CHIPS / TAGS ───── */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:999px;
+  font-size:13px;font-weight:600;
+  cursor:pointer;user-select:none;
+  border:1.5px solid var(--line);
+  background:#fafbfc;
+  transition:var(--transition);
+}
+.chip:hover{border-color:#c7d2fe;background:#f5f3ff}
+.chip.active{
+  background:var(--primary);color:#fff;
+  border-color:var(--primary);
+}
+.chip .chip-count{
+  background:rgba(255,255,255,.25);
+  padding:2px 7px;border-radius:999px;font-size:11px;
+  min-width:20px;text-align:center;
+}
+.chip:not(.active) .chip-count{
+  background:#e5e7eb;color:#374151;
+}
+.chip .chip-x{
+  width:18px;height:18px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:400;
+  background:rgba(255,255,255,.25);
+  transition:var(--transition);
+}
+.chip:not(.active) .chip-x{background:#f3f4f6;color:#6c7a89}
+.chip .chip-x:hover{background:var(--danger);color:#fff}
+
+/* ───── STATS ───── */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  margin-bottom:16px;
+}
+.stat-card{
+  padding:18px;border-radius:var(--radius);
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,#fff 0%,#fafbfc 100%);
+  position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;top:0;right:0;
+  width:4px;height:100%;border-radius:0 4px 4px 0;
+}
+.stat-card.purple::before{background:var(--primary)}
+.stat-card.green::before{background:var(--success)}
+.stat-card.blue::before{background:var(--blue)}
+.stat-card.orange::before{background:var(--warning)}
+
+.stat-label{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:6px}
+.stat-value{font-size:26px;font-weight:900;letter-spacing:-.5px}
+.stat-change{font-size:11px;margin-top:4px;font-weight:600}
+
+/* ───── TOOLBAR ───── */
+.toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;gap:12px;
+  margin-bottom:16px;
+  padding:14px 16px;
+  background:#fafbfc;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+}
+.toolbar-group{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+
+.search-box{
+  position:relative;min-width:260px;
+}
+.search-box input{
+  padding-right:40px;
+  border-radius:var(--radius-sm);
+}
+.search-box .search-icon{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  color:var(--muted);pointer-events:none;font-size:16px;
+}
+
+/* ───── TABLE ───── */
+.table-wrap{
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:#fff;
+}
+table{
+  width:100%;border-collapse:collapse;
+  min-width:820px;
+}
+th,td{
+  padding:14px 14px;
+  text-align:right;font-size:14px;
+  border-bottom:1px solid var(--line);
+}
+th{
+  background:#f8f9fb;color:#475569;font-size:12px;
+  font-weight:700;text-transform:uppercase;letter-spacing:.3px;
+  position:sticky;top:0;z-index:2;
+}
+tbody tr{transition:var(--transition)}
+tbody tr:hover{background:#f8f9ff}
+tbody tr:last-child td{border-bottom:none}
+
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:5px 12px;border-radius:999px;
+  font-size:12px;font-weight:700;
+}
+.badge-primary{background:var(--primary-soft);color:var(--primary);border:1px solid #c7d2fe}
+.badge-green{background:var(--success-soft);color:#065f46;border:1px solid #a7f3d0}
+.badge-orange{background:var(--warning-soft);color:#92400e;border:1px solid #fde68a}
+
+.price-cell{
+  font-weight:800;font-size:15px;
+  color:var(--text);white-space:nowrap;
+  font-feature-settings:'tnum';
+}
+
+.actions-cell{display:flex;gap:6px;flex-wrap:nowrap}
+
+.page-hero{
+  position:relative;border-radius:20px;overflow:hidden;min-height:168px;
+  margin-bottom:18px;isolation:isolate;
+}
+.page-hero img{width:100%;height:168px;object-fit:cover;display:block;animation:heroZoom 18s ease-in-out infinite alternate}
+@keyframes heroZoom{to{transform:scale(1.08)}}
+.page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,23,42,.82),rgba(15,23,42,.25))}
+.page-hero-copy{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;padding:24px 28px;color:#fff}
+.page-hero-copy h1{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:900;margin:0 0 6px}
+.page-hero-copy p{margin:0;color:#c7d2fe;max-width:46ch}
+.thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#eef2ff;border:1px solid var(--line)}
+.prod-name{display:flex;align-items:center;gap:10px}
+.grid-view{display:none;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.grid-view.on{display:grid}
+.grid-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:.25s}
+.grid-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.grid-card img{width:100%;height:150px;object-fit:cover}
+.grid-card .g-body{padding:12px}
+.grid-card h3{font-size:14px;margin:0 0 4px}
+.low{color:#b45309;font-weight:800;font-size:12px}
+.view-toggle{display:flex;gap:6px}
+.quote-bar{display:none;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;margin-bottom:14px;border-radius:14px;background:#eef2ff;border:1px solid #c7d2fe}
+.quote-bar.show{display:flex}
+.print-only{display:none}
+.empty-state{
+  padding:48px 20px;text-align:center;color:var(--muted);
+}
+.empty-state svg{width:64px;height:64px;opacity:.3;margin-bottom:16px}
+.empty-state p{font-size:14px;line-height:1.8}
+
+/* ───── MODAL ───── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;
+  padding:16px;
+}
+.modal-overlay.show{display:flex}
+
+.modal{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow-lg);
+  width:min(540px,100%);
+  max-height:90vh;overflow-y:auto;
+  animation:modalIn .3s ease;
+}
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(20px) scale(.97)}
+  to{opacity:1;transform:none}
+}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 20px;border-bottom:1px solid var(--line);
+}
+.modal-header h3{font-size:17px;font-weight:800}
+.modal-body{padding:20px}
+.modal-footer{
+  display:flex;justify-content:flex-end;gap:10px;
+  padding:14px 20px;border-top:1px solid var(--line);
+  background:#fafbfc;border-radius:0 0 var(--radius) var(--radius);
+}
+
+/* ───── TOAST ───── */
+.toast-container{
+  position:fixed;bottom:20px;left:20px;z-index:300;
+  display:flex;flex-direction:column;gap:10px;
+}
+.toast{
+  padding:14px 20px;border-radius:var(--radius-sm);
+  font-size:13px;font-weight:600;
+  box-shadow:var(--shadow-lg);
+  animation:toastIn .35s ease;
+  display:flex;align-items:center;gap:10px;
+  min-width:280px;
+}
+@keyframes toastIn{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:none}
+}
+.toast-success{background:#065f46;color:#fff}
+.toast-error{background:#991b1b;color:#fff}
+.toast-info{background:#1e40af;color:#fff}
+
+/* ───── TAB ───── */
+.tabs{
+  display:flex;gap:0;border-bottom:2px solid var(--line);
+  margin-bottom:16px;overflow-x:auto;
+}
+.tab{
+  padding:12px 20px;font-size:14px;font-weight:600;
+  color:var(--muted);cursor:pointer;
+  border-bottom:3px solid transparent;
+  margin-bottom:-2px;white-space:nowrap;
+  transition:var(--transition);
+}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+
+/* ───── MOBILE ───── */
+.mobile-fab{
+  display:none;position:fixed;bottom:20px;right:20px;z-index:90;
+  width:56px;height:56px;border-radius:16px;border:none;
+  background:var(--primary);color:#fff;font-size:28px;
+  box-shadow:0 6px 24px rgba(79,70,229,.4);
+  cursor:pointer;transition:var(--transition);
+}
+.mobile-fab:active{transform:scale(.92)}
+
+.sidebar-overlay{
+  display:none;position:fixed;inset:0;z-index:49;
+  background:rgba(0,0,0,.35);
+}
+
+/* ───── MOBILE CARDS VIEW ───── */
+.mobile-cards{display:none}
+.product-card-mobile{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+.product-card-mobile .pcm-header{
+  display:flex;justify-content:space-between;align-items:start;gap:10px;
+  margin-bottom:10px;
+}
+.product-card-mobile .pcm-name{font-weight:800;font-size:15px}
+.product-card-mobile .pcm-code{font-size:12px;color:var(--muted)}
+.product-card-mobile .pcm-details{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  font-size:13px;margin-bottom:10px;
+}
+.product-card-mobile .pcm-label{color:var(--muted);font-size:11px}
+.product-card-mobile .pcm-value{font-weight:700}
+.product-card-mobile .pcm-price{
+  font-size:18px;font-weight:900;color:var(--primary);
+}
+.product-card-mobile .pcm-actions{
+  display:flex;gap:8px;margin-top:10px;
+  padding-top:10px;border-top:1px solid var(--line);
+}
+
+@media(max-width:1024px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .sidebar{width:280px;min-width:280px}
+}
+
+@media(max-width:768px){
+  .hamburger{display:flex}
+
+  .sidebar{
+    position:fixed;top:var(--header-h);right:-100%;
+    width:85%;max-width:340px;height:calc(100vh - var(--header-h));
+    z-index:50;box-shadow:var(--shadow-lg);
+    border-left:none;
+  }
+  .sidebar.open{right:0}
+  .sidebar-overlay.show{display:block}
+
+  .main{padding:14px}
+
+  .stats-grid{grid-template-columns:1fr 1fr}
+
+  .toolbar{
+    flex-direction:column;align-items:stretch;
+  }
+  .toolbar-group{width:100%}
+  .search-box{min-width:unset;width:100%}
+
+  .row2,.row3{grid-template-columns:1fr}
+
+  .table-wrap{display:none}
+  .mobile-cards{display:block}
+  .grid-view.on{display:none}
+  .mobile-fab{display:flex;align-items:center;justify-content:center}
+
+  .header .logo-text{font-size:15px}
+  .header .logo-sub{display:none}
+
+  .card-header{flex-direction:column;align-items:stretch}
+}
+
+.print-sheet{display:none}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff!important;height:auto}
+  body > *:not(.print-sheet){display:none!important}
+  .print-sheet{display:block!important;color:#0f172a;font-size:11.5px;line-height:1.65}
+  .ps-head{
+    display:flex;justify-content:space-between;align-items:stretch;gap:16px;
+    border-bottom:3px solid #4f46e5;padding-bottom:14px;margin-bottom:16px;
+  }
+  .ps-brand{display:flex;gap:12px;align-items:center}
+  .ps-mark{
+    width:52px;height:52px;border-radius:14px;
+    background:linear-gradient(135deg,#312e81,#4f46e5);color:#fff;
+    display:grid;place-items:center;font-weight:900;font-size:18px;
+  }
+  .ps-brand h1{font-size:20px;margin:0;font-weight:900}
+  .ps-brand p{margin:2px 0 0;color:#64748b;font-size:11px}
+  .ps-meta{
+    text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;min-width:210px
+  }
+  .ps-meta b{display:block;font-size:13px;color:#4f46e5}
+  .ps-chip{
+    display:inline-block;background:#4f46e5;color:#fff;font-size:10px;font-weight:800;
+    padding:3px 10px;border-radius:999px;margin-bottom:6px;letter-spacing:.04em
+  }
+  .ps-info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+  .ps-info div{border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;background:#fff}
+  .ps-info span{display:block;color:#64748b;font-size:10px}
+  .ps-info strong{font-size:12px}
+  .ps-table{width:100%;border-collapse:collapse;min-width:0!important}
+  .ps-table th{
+    background:#312e81!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+    font-size:10px;padding:8px 8px;text-align:right;border:none
+  }
+  .ps-table td{padding:8px;border-bottom:1px solid #e2e8f0;vertical-align:middle}
+  .ps-table tr:nth-child(even) td{background:#f8fafc!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ps-thumb{width:36px;height:36px;object-fit:cover;border-radius:8px}
+  .ps-totals{
+    margin-top:14px;margin-right:auto;width:280px;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden
+  }
+  .ps-totals div{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #e2e8f0}
+  .ps-totals div:last-child{border:none;background:#eef2ff;font-weight:900;color:#312e81}
+  .ps-notes{margin-top:18px;font-size:10.5px;color:#475569}
+  .ps-sign{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+  .ps-sign p{border-top:1px solid #cbd5e1;padding-top:8px;text-align:center;color:#64748b}
+  .ps-foot{margin-top:22px;padding-top:10px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;color:#94a3b8;font-size:10px}
+}
+
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr}
+  .stat-value{font-size:22px}
+  .header{padding:0 14px}
+  .chips .chip{font-size:12px;padding:6px 10px}
+}
+
+</style>
+</head>
+<body>
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">◈</div>
+    <div>
+      <div class="logo-text">نرخ‌نامه پارس‌الکترو</div>
+      <div class="logo-sub">پنل مدیریت قیمت، موجودی و پیش‌فاکتور</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="exportCSV()" title="خروجی CSV">📥</button>
+    <button class="icon-btn" onclick="printPriceList()" title="چاپ">🖨️</button>
+    <button class="icon-btn hamburger" onclick="toggleSidebar()" title="منو">☰</button>
+  </div>
+</header>
+
+<!-- ═══════════ LAYOUT ═══════════ -->
+<div class="layout">
+
+  <!-- SIDEBAR OVERLAY (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- ═══════════ SIDEBAR ═══════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Categories Section -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">
+        <span>📁</span> مدیریت دسته‌بندی‌ها
+      </div>
+      <div class="form-group">
+        <label class="required">نام دسته‌بندی جدید</label>
+        <input id="catInput" type="text" placeholder="مثلاً: تجهیزات روشنایی"
+               onkeydown="if(event.key==='Enter')addCategory()">
+      </div>
+      <button class="btn btn-primary btn-block" onclick="addCategory()">
+        ＋ افزودن دسته‌بندی
+      </button>
+      <div class="chips" id="chipsList"></div>
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:0 0 20px">
+
+    <!-- Add Product Section -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">
+        <span>🏷️</span> افزودن محصول جدید
+      </div>
+      <div class="form-group">
+        <label class="required">نام محصول</label>
+        <input id="pName" type="text" placeholder="مثلاً: لامپ LED 20W">
+      </div>
+      <div class="row2">
+        <div class="form-group">
+          <label class="required">کد محصول</label>
+          <input id="pCode" type="text" placeholder="PR-1001">
+        </div>
+        <div class="form-group">
+          <label class="required">واحد</label>
+          <select id="pUnit">
+            <option value="عدد">عدد</option>
+            <option value="متر">متر</option>
+            <option value="کیلوگرم">کیلوگرم</option>
+            <option value="بسته">بسته</option>
+            <option value="جعبه">جعبه</option>
+            <option value="لیتر">لیتر</option>
+            <option value="شاخه">شاخه</option>
+            <option value="رول">رول</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="form-group">
+          <label class="required">قیمت (تومان)</label>
+          <input id="pPrice" type="text" placeholder="250,000" oninput="formatPriceInput(this)">
+        </div>
+        <div class="form-group">
+          <label class="required">دسته‌بندی</label>
+          <select id="pCat"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>موجودی</label>
+        <input id="pStock" type="number" placeholder="مثلاً: 50" value="">
+      </div>
+      <div class="form-group">
+        <label>توضیحات</label>
+        <textarea id="pDesc" placeholder="توضیح مختصر (اختیاری)"></textarea>
+      </div>
+      <button class="btn btn-success btn-block" onclick="addProduct()">
+        ✓ ثبت محصول
+      </button>
+    </div>
+
+    <div style="font-size:11px;color:var(--muted);line-height:1.8;margin-top:8px">
+      💾 داده‌ها به صورت خودکار در مرورگر ذخیره می‌شوند.
+    </div>
+  </aside>
+
+  <!-- ═══════════ MAIN ═══════════ -->
+  <main class="main">
+    <section class="page-hero">
+      <img src="assets/images/price-hero.webp" alt="انبار تجهیزات برق">
+      <div class="page-hero-copy">
+        <h1>لیست قیمت هوشمند برق و روشنایی</h1>
+        <p>دسته‌بندی، جستجو، هشدار موجودی، خروجی CSV و ساخت پیش‌فاکتور برای مشتری — همه در مرورگر ذخیره می‌شود.</p>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card purple">
+        <div class="stat-label">دسته‌بندی‌ها</div>
+        <div class="stat-value" id="sCats">۰</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">کل محصولات</div>
+        <div class="stat-value" id="sAll">۰</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-label">محصولات نمایش داده شده</div>
+        <div class="stat-value" id="sFiltered">۰</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-label">مجموع قیمت فیلتر فعلی</div>
+        <div class="stat-value" id="sTotal">۰</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs" id="tabsContainer"></div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="text" placeholder="جستجو در نام، کد، توضیحات..."
+                 oninput="renderProducts()">
+        </div>
+        <select id="stockFilter" onchange="renderProducts()" style="min-width:140px">
+          <option value="all">همه موجودی‌ها</option>
+          <option value="ok">موجود</option>
+          <option value="low">کم‌موجود (≤۱۰)</option>
+          <option value="out">ناموجود</option>
+        </select>
+        <select id="sortSelect" onchange="renderProducts()" style="min-width:160px">
+          <option value="newest">جدیدترین</option>
+          <option value="oldest">قدیمی‌ترین</option>
+          <option value="price-asc">ارزان‌ترین</option>
+          <option value="price-desc">گران‌ترین</option>
+          <option value="name-asc">نام (الف-ی)</option>
+          <option value="name-desc">نام (ی-الف)</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <div class="view-toggle">
+          <button class="btn btn-light btn-sm" type="button" onclick="setView('table')">جدول</button>
+          <button class="btn btn-light btn-sm" type="button" onclick="setView('grid')">کارت</button>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" onclick="openQuote()">پیش‌فاکتور</button>
+        <button class="btn btn-light btn-sm" onclick="exportCSV()">خروجی CSV</button>
+        <button class="btn btn-light btn-sm" onclick="printPriceList()">🖨️ چاپ</button>
+        <button class="btn btn-danger btn-sm" onclick="resetAll()">🗑️ ریست</button>
+      </div>
+    </div>
+
+    <div class="quote-bar" id="quoteBar">
+      <span id="quoteCount">۰ کالا انتخاب شده</span>
+      <div>
+        <button class="btn btn-light btn-sm" onclick="clearSel()">لغو انتخاب</button>
+        <button class="btn btn-primary btn-sm" onclick="openQuote()">ساخت پیش‌فاکتور</button>
+      </div>
+    </div>
+
+    <!-- Table (desktop) -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><input type="checkbox" id="chkAll" onchange="toggleAll(this.checked)"></th>
+            <th>#</th>
+            <th>نام محصول</th>
+            <th>کد</th>
+            <th>دسته‌بندی</th>
+            <th>واحد</th>
+            <th>موجودی</th>
+            <th>قیمت واحد</th>
+            <th>توضیحات</th>
+            <th>عملیات</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" style="display:none">
+        <div style="font-size:48px;margin-bottom:12px">📭</div>
+        <p>محصولی یافت نشد.<br>از پنل کناری محصول جدید اضافه کنید یا فیلتر را تغییر دهید.</p>
+      </div>
+    </div>
+
+    <div class="grid-view" id="gridView"></div>
+
+    <!-- Mobile Cards -->
+    <div class="mobile-cards" id="mobileCards"></div>
+
+  </main>
+</div>
+
+<!-- ═══════════ EDIT MODAL ═══════════ -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>✏️ ویرایش محصول</h3>
+      <button class="btn btn-light btn-sm" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editId">
+      <div class="form-group">
+        <label class="required">نام محصول</label>
+        <input id="editName" type="text">
+      </div>
+      <div class="row2">
+        <div class="form-group">
+          <label class="required">کد</label>
+          <input id="editCode" type="text">
+        </div>
+        <div class="form-group">
+          <label class="required">واحد</label>
+          <select id="editUnit">
+            <option value="عدد">عدد</option>
+            <option value="متر">متر</option>
+            <option value="کیلوگرم">کیلوگرم</option>
+            <option value="بسته">بسته</option>
+            <option value="جعبه">جعبه</option>
+            <option value="لیتر">لیتر</option>
+            <option value="شاخه">شاخه</option>
+            <option value="رول">رول</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="form-group">
+          <label class="required">قیمت (تومان)</label>
+          <input id="editPrice" type="text" oninput="formatPriceInput(this)">
+        </div>
+        <div class="form-group">
+          <label class="required">دسته‌بندی</label>
+          <select id="editCat"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>موجودی</label>
+        <input id="editStock" type="number">
+      </div>
+      <div class="form-group">
+        <label>توضیحات</label>
+        <textarea id="editDesc"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-light" onclick="closeModal()">انصراف</button>
+      <button class="btn btn-primary" onclick="saveEdit()">ذخیره تغییرات</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="quoteModal">
+  <div class="modal" style="width:min(680px,100%)">
+    <div class="modal-header">
+      <h3>پیش‌فاکتور مشتری</h3>
+      <button class="btn btn-light btn-sm" onclick="document.getElementById('quoteModal').classList.remove('show')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="row2">
+        <div class="form-group"><label>نام مشتری</label><input id="qName" placeholder="شرکت یا شخص"></div>
+        <div class="form-group"><label>تخفیف ٪</label><input id="qDisc" type="number" value="0" min="0" max="100"></div>
+      </div>
+      <div id="quotePreview"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-light" onclick="document.getElementById('quoteModal').classList.remove('show')">بستن</button>
+      <button class="btn btn-primary" onclick="printQuote()">چاپ پیش‌فاکتور</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FAB (mobile) ═══════════ -->
+<button class="mobile-fab" onclick="toggleSidebar()">＋</button>
+
+<!-- ═══════════ TOASTS ═══════════ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="print-sheet" id="printSheet"></div>
+
+<!-- ═══════════ JAVASCRIPT ═══════════ -->
+<script>
+const KEY = "product_pricing_v3";
+
+let state = { categories: [], products: [], activeTab: "all" };
+let selected = new Set();
+let viewMode = "table";
+
+const IMG = "assets/images/";
+
+// ── Helpers ──
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fa = n => Number(n).toLocaleString("fa-IR");
+const priceStr = v => fa(v) + " تومان";
+const catName = id => (state.categories.find(c=>c.id===id)||{}).name || "—";
+
+function formatPriceInput(el){
+  let v = el.value.replace(/[^\d]/g,"");
+  el.value = v ? Number(v).toLocaleString() : "";
+}
+function parsePriceInput(el){
+  return Number(el.value.replace(/[^\d]/g,"")) || 0;
+}
+
+// ── Storage ──
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)) }
+function load(){
+  const raw = localStorage.getItem(KEY);
+  if(raw){ state = JSON.parse(raw) }
+  else { seedDemo() }
+}
+
+function seedDemo(){
+  const c1={id:uid(),name:"روشنایی"};
+  const c2={id:uid(),name:"برق صنعتی"};
+  const c3={id:uid(),name:"ابزار دقیق"};
+  const c4={id:uid(),name:"لوازم جانبی"};
+  state.categories=[c1,c2,c3,c4];
+  const now = Date.now();
+  state.products=[
+    {id:uid(),name:"لامپ LED 20W حبابی",code:"LG-2001",unit:"عدد",price:185000,categoryId:c1.id,stock:120,description:"نور سفید مهتابی، عمر ۲۵۰۰۰ ساعت",image:"price-led.webp",createdAt:now},
+    {id:uid(),name:"پروژکتور SMD 100W",code:"PJ-100",unit:"عدد",price:980000,categoryId:c1.id,stock:45,description:"ضدآب IP65، مناسب نما و محوطه",image:"price-flood.webp",createdAt:now},
+    {id:uid(),name:"ریسه LED رنگی ۱۰ متری",code:"RS-10M",unit:"عدد",price:320000,categoryId:c1.id,stock:200,description:"قابل کنترل با ریموت، RGB",image:"price-strip.webp",createdAt:now},
+    {id:uid(),name:"کنتاکتور ۲۵ آمپر",code:"KT-25A",unit:"عدد",price:1240000,categoryId:c2.id,stock:8,description:"سه فاز، بوبین ۲۲۰ ولت",image:"price-contactor.webp",createdAt:now},
+    {id:uid(),name:"کلید مینیاتوری ۱۶A تکفاز",code:"MCB-16",unit:"عدد",price:165000,categoryId:c2.id,stock:500,description:"استاندارد IEC",image:"price-mcb.webp",createdAt:now},
+    {id:uid(),name:"ترانس کاهنده ۲۴ ولت",code:"TR-24",unit:"عدد",price:890000,categoryId:c2.id,stock:12,description:"مناسب تابلو و اتوماسیون",image:"price-trans.webp",createdAt:now},
+    {id:uid(),name:"مولتی‌متر دیجیتال",code:"MM-880",unit:"عدد",price:2150000,categoryId:c3.id,stock:4,description:"True RMS، ولتاژ جریان مقاومت",image:"price-meter.webp",createdAt:now},
+    {id:uid(),name:"کابل افشان ۲×۱.۵",code:"CB-215",unit:"متر",price:18500,categoryId:c4.id,stock:5000,description:"استاندارد ملی ایران",image:"price-cable.webp",createdAt:now},
+    {id:uid(),name:"داکت برق ۴×۴",code:"DK-44",unit:"شاخه",price:42000,categoryId:c4.id,stock:800,description:"PVC درجه یک",image:"price-duct.webp",createdAt:now},
+    {id:uid(),name:"کلید و پریز توکار",code:"SW-01",unit:"عدد",price:95000,categoryId:c4.id,stock:0,description:"قاب سفید، مکانیزم مرغوب",image:"price-switch.webp",createdAt:now},
+  ];
+  state.activeTab="all";
+  save();
+}
+
+// ── Toast ──
+function toast(msg, type="success"){
+  const c = document.getElementById("toastContainer");
+  const t = document.createElement("div");
+  t.className = `toast toast-${type}`;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(()=>{ t.style.opacity="0"; t.style.transform="translateY(16px)";
+    setTimeout(()=>t.remove(),300) },2800);
+}
+
+// ── Sidebar Toggle ──
+function toggleSidebar(){
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("sidebarOverlay").classList.toggle("show");
+}
+function closeSidebar(){
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("sidebarOverlay").classList.remove("show");
+}
+
+// ── Category ──
+function addCategory(){
+  const inp = document.getElementById("catInput");
+  const name = inp.value.trim();
+  if(!name){ toast("نام دسته‌بندی را وارد کنید","error"); return }
+  if(state.categories.some(c=>c.name===name)){ toast("این دسته قبلاً وجود دارد","error"); return }
+  state.categories.push({id:uid(), name});
+  inp.value="";
+  save(); renderAll();
+  toast("دسته‌بندی «"+name+"» اضافه شد");
+}
+function removeCategory(id){
+  const count = state.products.filter(p=>p.categoryId===id).length;
+  const cat = catName(id);
+  let msg = `دسته‌بندی «${cat}» حذف شود؟`;
+  if(count) msg += `\n⚠️ ${count} محصول مرتبط نیز حذف خواهد شد.`;
+  if(!confirm(msg)) return;
+  state.categories = state.categories.filter(c=>c.id!==id);
+  state.products = state.products.filter(p=>p.categoryId!==id);
+  if(state.activeTab===id) state.activeTab="all";
+  save(); renderAll();
+  toast("دسته‌بندی حذف شد");
+}
+
+// ── Product ──
+function addProduct(){
+  const name = document.getElementById("pName").value.trim();
+  const code = document.getElementById("pCode").value.trim();
+  const unit = document.getElementById("pUnit").value;
+  const price = parsePriceInput(document.getElementById("pPrice"));
+  const categoryId = document.getElementById("pCat").value;
+  const stock = Number(document.getElementById("pStock").value) || 0;
+  const description = document.getElementById("pDesc").value.trim();
+
+  if(!name||!code||!price||!categoryId){
+    toast("لطفاً فیلدهای ستاره‌دار را کامل کنید","error"); return;
+  }
+  if(state.products.some(p=>p.code===code)){
+    toast("کد محصول تکراری است","error"); return;
+  }
+
+  state.products.unshift({id:uid(),name,code,unit,price,categoryId,stock,description,image:"price-led.webp",createdAt:Date.now()});
+
+  ["pName","pCode","pPrice","pStock","pDesc"].forEach(id=>document.getElementById(id).value="");
+  state.activeTab = categoryId;
+  save(); renderAll(); closeSidebar();
+  toast("محصول «"+name+"» ثبت شد ✓");
+}
+
+function deleteProduct(id){
+  if(!confirm("محصول حذف شود؟")) return;
+  state.products = state.products.filter(p=>p.id!==id);
+  save(); renderAll();
+  toast("محصول حذف شد");
+}
+
+// ── Edit Modal ──
+function openEdit(id){
+  const p = state.products.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById("editId").value = p.id;
+  document.getElementById("editName").value = p.name;
+  document.getElementById("editCode").value = p.code;
+  document.getElementById("editUnit").value = p.unit;
+  document.getElementById("editPrice").value = p.price.toLocaleString();
+  document.getElementById("editStock").value = p.stock || "";
+  document.getElementById("editDesc").value = p.description || "";
+
+  const sel = document.getElementById("editCat");
+  sel.innerHTML="";
+  state.categories.forEach(c=>{
+    const o = document.createElement("option");
+    o.value=c.id; o.textContent=c.name;
+    if(c.id===p.categoryId) o.selected=true;
+    sel.appendChild(o);
+  });
+
+  document.getElementById("editModal").classList.add("show");
+}
+function closeModal(){
+  document.getElementById("editModal").classList.remove("show");
+}
+function saveEdit(){
+  const id = document.getElementById("editId").value;
+  const p = state.products.find(x=>x.id===id);
+  if(!p) return;
+  const name = document.getElementById("editName").value.trim();
+  const code = document.getElementById("editCode").value.trim();
+  const price = parsePriceInput(document.getElementById("editPrice"));
+  if(!name||!code||!price){ toast("فیلدهای ضروری را کامل کنید","error"); return }
+  if(state.products.some(x=>x.code===code && x.id!==id)){ toast("کد تکراری","error"); return }
+
+  p.name=name;
+  p.code=code;
+  p.unit=document.getElementById("editUnit").value;
+  p.price=price;
+  p.categoryId=document.getElementById("editCat").value;
+  p.stock=Number(document.getElementById("editStock").value)||0;
+  p.description=document.getElementById("editDesc").value.trim();
+
+  save(); renderAll(); closeModal();
+  toast("محصول ویرایش شد ✓");
+}
+
+// ── Filter & Sort ──
+function getFiltered(){
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const sort = document.getElementById("sortSelect").value;
+
+  let list = state.products.filter(p=>{
+    const byCat = state.activeTab==="all" || p.categoryId===state.activeTab;
+    const byQ = !q || p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q)
+      || (p.description||"").toLowerCase().includes(q) || catName(p.categoryId).toLowerCase().includes(q);
+    const st = document.getElementById("stockFilter")?.value || "all";
+    const byStock = st==="all" || (st==="ok" && p.stock>10) || (st==="low" && p.stock>0 && p.stock<=10) || (st==="out" && !p.stock);
+    return byCat && byQ && byStock;
+  });
+
+  list.sort((a,b)=>{
+    switch(sort){
+      case "oldest": return (a.createdAt||0) - (b.createdAt||0);
+      case "price-asc": return a.price - b.price;
+      case "price-desc": return b.price - a.price;
+      case "name-asc": return a.name.localeCompare(b.name,"fa");
+      case "name-desc": return b.name.localeCompare(a.name,"fa");
+      default: return (b.createdAt||0) - (a.createdAt||0);
+    }
+  });
+
+  return list;
+}
+
+// ── Render ──
+function renderChips(){
+  const wrap = document.getElementById("chipsList");
+  wrap.innerHTML = "";
+  state.categories.forEach(c=>{
+    const count = state.products.filter(p=>p.categoryId===c.id).length;
+    const chip = document.createElement("div");
+    chip.className = "chip" + (state.activeTab===c.id?" active":"");
+    chip.innerHTML = `<span>${esc(c.name)}</span><span class="chip-count">${fa(count)}</span><span class="chip-x" title="حذف">×</span>`;
+    chip.onclick = e=>{
+      if(e.target.classList.contains("chip-x")){ removeCategory(c.id) }
+      else{ state.activeTab=c.id; save(); renderAll() }
+    };
+    wrap.appendChild(chip);
+  });
+}
+
+function renderTabs(){
+  const wrap = document.getElementById("tabsContainer");
+  wrap.innerHTML="";
+
+  const allTab = document.createElement("div");
+  allTab.className="tab"+(state.activeTab==="all"?" active":"");
+  allTab.textContent=`همه (${fa(state.products.length)})`;
+  allTab.onclick=()=>{ state.activeTab="all"; save(); renderAll() };
+  wrap.appendChild(allTab);
+
+  state.categories.forEach(c=>{
+    const count = state.products.filter(p=>p.categoryId===c.id).length;
+    const tab = document.createElement("div");
+    tab.className="tab"+(state.activeTab===c.id?" active":"");
+    tab.textContent=`${c.name} (${fa(count)})`;
+    tab.onclick=()=>{ state.activeTab=c.id; save(); renderAll() };
+    wrap.appendChild(tab);
+  });
+}
+
+function renderCatSelects(){
+  const sel = document.getElementById("pCat");
+  sel.innerHTML="";
+  if(!state.categories.length){
+    sel.innerHTML=`<option value="">ابتدا دسته بسازید</option>`;
+    return;
+  }
+  state.categories.forEach(c=>{
+    const o=document.createElement("option");
+    o.value=c.id; o.textContent=c.name; sel.appendChild(o);
+  });
+}
+
+function renderProducts(){
+  const filtered = getFiltered();
+  const tbody = document.getElementById("tableBody");
+  const empty = document.getElementById("emptyState");
+  const mobileWrap = document.getElementById("mobileCards");
+  const grid = document.getElementById("gridView");
+  const tableWrap = document.querySelector(".table-wrap");
+
+  const totalPrice = filtered.reduce((s,p)=>s+p.price,0);
+  const low = state.products.filter(p=>p.stock>0 && p.stock<=10).length;
+  document.getElementById("sCats").textContent = fa(state.categories.length);
+  document.getElementById("sAll").textContent = fa(state.products.length);
+  document.getElementById("sFiltered").textContent = fa(filtered.length);
+  document.getElementById("sTotal").textContent = priceStr(totalPrice);
+  const orange = document.querySelector(".stat-card.orange .stat-label");
+  if(orange) orange.textContent = low ? `مجموع قیمت فیلتر · ${fa(low)} کالای کم‌موجود` : "مجموع قیمت فیلتر فعلی";
+
+  tbody.innerHTML="";
+  if(!filtered.length){
+    empty.style.display="block";
+  } else {
+    empty.style.display="none";
+    filtered.forEach((p,i)=>{
+      const tr = document.createElement("tr");
+      const stockHtml = !p.stock ? '<span class="low">ناموجود</span>' : (p.stock<=10 ? `<span class="low">${fa(p.stock)} (کم)</span>` : fa(p.stock));
+      tr.innerHTML = `
+        <td><input type="checkbox" ${selected.has(p.id)?"checked":""} onchange="toggleSel('${p.id}',this.checked)"></td>
+        <td>${fa(i+1)}</td>
+        <td><div class="prod-name"><img class="thumb" src="${IMG+esc(p.image||"price-led.webp")}" alt=""><strong>${esc(p.name)}</strong></div></td>
+        <td style="font-family:monospace;font-size:13px;color:var(--muted)">${esc(p.code)}</td>
+        <td><span class="badge badge-primary">${esc(catName(p.categoryId))}</span></td>
+        <td>${esc(p.unit)}</td>
+        <td>${stockHtml}</td>
+        <td class="price-cell">${priceStr(p.price)}</td>
+        <td style="max-width:180px;font-size:12px;color:var(--muted)">${esc(p.description||"—")}</td>
+        <td>
+          <div class="actions-cell">
+            <button class="btn btn-light btn-sm" onclick="dupProduct('${p.id}')">کپی</button>
+            <button class="btn btn-outline btn-sm" onclick="openEdit('${p.id}')">ویرایش</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">حذف</button>
+          </div>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  grid.innerHTML = filtered.map(p=>`
+    <article class="grid-card">
+      <img src="${IMG+esc(p.image||"price-led.webp")}" alt="${esc(p.name)}">
+      <div class="g-body">
+        <span class="badge badge-primary">${esc(catName(p.categoryId))}</span>
+        <h3>${esc(p.name)}</h3>
+        <div class="pcm-code">${esc(p.code)}</div>
+        <div class="pcm-price" style="font-weight:900;margin:8px 0">${priceStr(p.price)}</div>
+        <button class="btn btn-primary btn-sm btn-block" onclick="toggleSel('${p.id}', true); openQuote()">افزودن به پیش‌فاکتور</button>
+      </div>
+    </article>`).join("");
+  grid.classList.toggle("on", viewMode==="grid");
+  if(tableWrap) tableWrap.style.display = (viewMode==="grid" && window.innerWidth>768) ? "none" : "";
+
+  mobileWrap.innerHTML="";
+  if(!filtered.length){
+    mobileWrap.innerHTML=`<div class="empty-state"><p>محصولی یافت نشد.</p></div>`;
+  } else {
+    filtered.forEach((p)=>{
+      mobileWrap.innerHTML += `
+      <div class="product-card-mobile">
+        <div class="pcm-header">
+          <div class="prod-name"><img class="thumb" src="${IMG+esc(p.image||"price-led.webp")}" alt="">
+            <div><div class="pcm-name">${esc(p.name)}</div><div class="pcm-code">${esc(p.code)}</div></div>
+          </div>
+          <span class="badge badge-primary">${esc(catName(p.categoryId))}</span>
+        </div>
+        <div class="pcm-details">
+          <div><div class="pcm-label">واحد</div><div class="pcm-value">${esc(p.unit)}</div></div>
+          <div><div class="pcm-label">موجودی</div><div class="pcm-value">${p.stock? fa(p.stock) : "ناموجود"}</div></div>
+        </div>
+        <div class="pcm-price">${priceStr(p.price)}</div>
+        <div class="pcm-actions">
+          <button class="btn btn-outline btn-sm" onclick="openEdit('${p.id}')" style="flex:1">ویرایش</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')" style="flex:1">حذف</button>
+        </div>
+      </div>`;
+    });
+  }
+  updateQuoteBar();
+}
+
+function renderAll(){
+  renderChips();
+  renderTabs();
+  renderCatSelects();
+  renderProducts();
+}
+
+// ── CSV Export ──
+function exportCSV(){
+  const filtered = getFiltered();
+  if(!filtered.length){ toast("داده‌ای برای خروجی نیست","error"); return }
+
+  const headers=["ردیف","نام محصول","کد","دسته‌بندی","واحد","موجودی","قیمت (تومان)","توضیحات"];
+  const rows = filtered.map((p,i)=>[
+    i+1, p.name, p.code, catName(p.categoryId), p.unit, p.stock||"", p.price, p.description||""
+  ]);
+  const csv = [headers,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob = new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+  const a = document.createElement("a");
+  const label = state.activeTab==="all" ? "همه-دسته‌ها" : catName(state.activeTab);
+  a.href=URL.createObjectURL(blob);
+  a.download=`لیست-قیمت-${label}.csv`;
+  a.click();
+  toast("فایل CSV دانلود شد 📥","info");
+}
+
+// ── Reset ──
+function resetAll(){
+  if(!confirm("تمام داده‌ها پاک و داده‌های نمونه بارگذاری شوند؟")) return;
+  localStorage.removeItem(KEY);
+  state={categories:[],products:[],activeTab:"all"};
+  selected.clear();
+  seedDemo(); renderAll();
+  toast("دمو ریست شد","info");
+}
+
+function setView(mode){
+  viewMode = mode;
+  renderProducts();
+}
+function toggleSel(id, on){
+  if(on) selected.add(id); else selected.delete(id);
+  updateQuoteBar();
+}
+function toggleAll(on){
+  getFiltered().forEach(p=> on ? selected.add(p.id) : selected.delete(p.id));
+  renderProducts();
+}
+function clearSel(){ selected.clear(); renderProducts(); }
+function updateQuoteBar(){
+  const bar = document.getElementById("quoteBar");
+  const n = selected.size;
+  bar.classList.toggle("show", n>0);
+  document.getElementById("quoteCount").textContent = fa(n) + " کالا انتخاب شده";
+}
+function dupProduct(id){
+  const p = state.products.find(x=>x.id===id);
+  if(!p) return;
+  const copy = {...p, id:uid(), code:p.code+"-C", name:p.name+" (کپی)", createdAt:Date.now()};
+  state.products.unshift(copy); save(); renderAll();
+  toast("کپی ساخته شد");
+}
+function openQuote(){
+  const items = state.products.filter(p=>selected.has(p.id));
+  if(!items.length){ toast("ابتدا کالا را از جدول انتخاب کنید","error"); return; }
+  const disc = Number(document.getElementById("qDisc").value)||0;
+  const sum = items.reduce((s,p)=>s+p.price,0);
+  const after = Math.round(sum * (1 - disc/100));
+  document.getElementById("quotePreview").innerHTML = `
+    <table style="min-width:unset"><thead><tr><th>کالا</th><th>قیمت</th></tr></thead>
+    <tbody>${items.map(p=>`<tr><td>${esc(p.name)}</td><td>${priceStr(p.price)}</td></tr>`).join("")}</tbody></table>
+    <p style="margin-top:12px">جمع: <strong>${priceStr(sum)}</strong>${disc? ` · پس از تخفیف: <strong>${priceStr(after)}</strong>`:""}</p>`;
+  document.getElementById("quoteModal").classList.add("show");
+}
+function docNo(prefix){
+  const d = new Date();
+  return prefix + "-" + d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + "-" + String(d.getHours()).padStart(2,"0") + String(d.getMinutes()).padStart(2,"0");
+}
+function validUntil(){
+  const d = new Date(); d.setDate(d.getDate()+7);
+  return d.toLocaleDateString("fa-IR");
+}
+function printShell(opts){
+  const {chip, title, meta, rowsHtml, totalsHtml, notes} = opts;
+  return `
+  <div class="ps-head">
+    <div class="ps-brand">
+      <div class="ps-mark">PE</div>
+      <div>
+        <h1>پارس‌الکترو</h1>
+        <p>تأمین تجهیزات برق، روشنایی و ابزار دقیق</p>
+        <p>تهران · ۰۲۱-۹۱۰۹۸۰۰۰ · sales@parselectro.ir</p>
+      </div>
+    </div>
+    <div class="ps-meta">
+      <span class="ps-chip">${chip}</span>
+      <b>${title}</b>
+      ${meta}
+    </div>
+  </div>
+  ${opts.infoHtml || ""}
+  <table class="ps-table">${rowsHtml}</table>
+  ${totalsHtml || ""}
+  <div class="ps-notes">${notes}</div>
+  <div class="ps-sign">
+    <p>مهر و امضای فروشنده</p>
+    <p>امضای خریدار</p>
+  </div>
+  <div class="ps-foot">
+    <span>این سند با نرم‌افزار نرخ‌نامه پارس‌الکترو تهیه شده است.</span>
+    <span>صفحه ۱</span>
+  </div>`;
+}
+function printPriceList(){
+  const list = getFiltered();
+  if(!list.length){ toast("برای چاپ موردی وجود ندارد","error"); return; }
+  const cat = state.activeTab==="all" ? "همه دسته‌ها" : catName(state.activeTab);
+  const rowsHtml = `<thead><tr><th>ردیف</th><th></th><th>شرح کالا</th><th>کد</th><th>دسته</th><th>واحد</th><th>موجودی</th><th>قیمت واحد</th></tr></thead>
+  <tbody>${list.map((p,i)=>`<tr>
+    <td>${fa(i+1)}</td>
+    <td><img class="ps-thumb" src="${IMG+(p.image||"price-led.webp")}" alt=""></td>
+    <td><strong>${esc(p.name)}</strong><br><span style="color:#64748b;font-size:10px">${esc(p.description||"")}</span></td>
+    <td style="font-family:monospace">${esc(p.code)}</td>
+    <td>${esc(catName(p.categoryId))}</td>
+    <td>${esc(p.unit)}</td>
+    <td>${p.stock? fa(p.stock) : "—"}</td>
+    <td style="font-weight:800;white-space:nowrap">${priceStr(p.price)}</td>
+  </tr>`).join("")}</tbody>`;
+  const infoHtml = `<div class="ps-info">
+    <div><span>نوع سند</span><strong>نرخ‌نامه رسمی</strong></div>
+    <div><span>محدوده</span><strong>${esc(cat)}</strong></div>
+    <div><span>تعداد اقلام</span><strong>${fa(list.length)} قلم</strong></div>
+  </div>`;
+  document.getElementById("printSheet").innerHTML = printShell({
+    chip: "PRICE LIST",
+    title: "نرخ‌نامه " + new Date().toLocaleDateString("fa-IR"),
+    meta: `<span>شماره: ${docNo("PL")}</span>`,
+    infoHtml, rowsHtml,
+    notes: `<strong>شرایط:</strong> قیمت‌ها به تومان و بدون ارزش افزوده است. اعتبار نرخ‌نامه تا ${validUntil()}. موجودی اعلام‌شده تقریبی انبار است.`
+  });
+  window.print();
+}
+function printQuote(){
+  const items = state.products.filter(p=>selected.has(p.id));
+  if(!items.length){ toast("ابتدا کالا را از جدول انتخاب کنید","error"); return; }
+  const name = document.getElementById("qName").value.trim() || "مشتری گرامی";
+  const disc = Number(document.getElementById("qDisc").value)||0;
+  const sum = items.reduce((s,p)=>s+p.price,0);
+  const off = Math.round(sum * disc/100);
+  const after = sum - off;
+  const rowsHtml = `<thead><tr><th>ردیف</th><th></th><th>شرح کالا</th><th>کد</th><th>واحد</th><th>قیمت واحد</th></tr></thead>
+  <tbody>${items.map((p,i)=>`<tr>
+    <td>${fa(i+1)}</td>
+    <td><img class="ps-thumb" src="${IMG+(p.image||"price-led.webp")}" alt=""></td>
+    <td><strong>${esc(p.name)}</strong></td>
+    <td>${esc(p.code)}</td>
+    <td>${esc(p.unit)}</td>
+    <td style="font-weight:800;white-space:nowrap">${priceStr(p.price)}</td>
+  </tr>`).join("")}</tbody>`;
+  const infoHtml = `<div class="ps-info">
+    <div><span>خریدار</span><strong>${esc(name)}</strong></div>
+    <div><span>تاریخ صدور</span><strong>${new Date().toLocaleDateString("fa-IR")}</strong></div>
+    <div><span>اعتبار تا</span><strong>${validUntil()}</strong></div>
+  </div>`;
+  const totalsHtml = `<div class="ps-totals">
+    <div><span>جمع جزء</span><span>${priceStr(sum)}</span></div>
+    <div><span>تخفیف ${disc? fa(disc)+ "٪":"—"}</span><span>${priceStr(off)}</span></div>
+    <div><span>قابل پرداخت</span><span>${priceStr(after)}</span></div>
+  </div>`;
+  document.getElementById("printSheet").innerHTML = printShell({
+    chip: "PROFORMA",
+    title: "پیش‌فاکتور " + docNo("PF"),
+    meta: `<span>برای ${esc(name)}</span>`,
+    infoHtml, rowsHtml, totalsHtml,
+    notes: `<strong>شرایط:</strong> این پیش‌فاکتور تعهد قطعی فروش نیست. قیمت‌ها به تومان است. تحویل پس از تأیید و واریز. اعتبار تا ${validUntil()}.`
+  });
+  document.getElementById("quoteModal").classList.remove("show");
+  window.print();
+}
+
+// ── Init ──
+load();
+renderAll();
+</script>
+</body>
+</html>

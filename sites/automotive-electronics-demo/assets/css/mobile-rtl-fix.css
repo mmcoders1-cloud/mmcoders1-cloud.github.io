@@ -1,0 +1,39 @@
+/* Mobile RTL corrections */
+@media (max-width:760px){
+  html[dir="rtl"],body[dir="rtl"]{width:100%;max-width:100%;overflow-x:hidden}
+  body[dir="rtl"] .container{width:calc(100% - 28px);max-width:100%;margin-inline:auto}
+  body[dir="rtl"] .site-header .nav{gap:8px}
+  body[dir="rtl"] .brand{gap:8px;min-width:0}
+  body[dir="rtl"] .brand-mark{width:32px;height:32px;flex:0 0 32px;border-radius:7px}
+  body[dir="rtl"] .brand strong{display:block;font-size:.61rem;letter-spacing:.065em;white-space:nowrap}
+  body[dir="rtl"] .brand small{font-size:.48rem;letter-spacing:.08em;white-space:nowrap}
+  body[dir="rtl"] .nav-actions{gap:6px;flex:0 0 auto}
+  body[dir="rtl"] .lang{padding:7px 9px}
+  body[dir="rtl"] .menu-btn{padding:8px}
+  body[dir="rtl"] .nav-links{right:0;left:0;max-height:calc(100vh - 70px);overflow-y:auto;text-align:right;padding:20px 18px}
+  body[dir="rtl"] .hero{min-height:760px;height:auto;padding:120px 0 55px;align-items:flex-end}
+  body[dir="rtl"] .hero-bg{background-position:72% center;transform:scaleX(-1)}
+  body[dir="rtl"] .hero-bg:after{background:linear-gradient(0deg,#080a0d 0%,rgba(8,10,13,.78) 46%,rgba(8,10,13,.18) 100%),linear-gradient(270deg,rgba(8,10,13,.88),transparent 75%)}
+  body[dir="rtl"] .circuit{mask-image:linear-gradient(270deg,transparent 20%,#000 95%);opacity:.22}
+  body[dir="rtl"] .hero-content{width:100%;max-width:100%;text-align:right}
+  body[dir="rtl"] .hero .eyebrow{font-size:.62rem;letter-spacing:.08em;line-height:1.8;flex-wrap:wrap}
+  body[dir="rtl"] .hero h1{font-size:clamp(2.55rem,12vw,3.2rem);line-height:1.12;letter-spacing:-.035em;margin:18px 0 22px;max-width:100%;overflow-wrap:normal;word-break:normal}
+  body[dir="rtl"] .hero h1 span{color:#c6e8ff;-webkit-text-stroke:0;text-shadow:0 0 35px rgba(58,168,255,.25)}
+  body[dir="rtl"] .hero-copy{font-size:.94rem;line-height:1.95;max-width:100%;margin-bottom:27px;color:#d0d7dd}
+  body[dir="rtl"] .hero-actions{display:grid;grid-template-columns:1fr;width:100%;gap:9px}
+  body[dir="rtl"] .hero-actions .btn{width:100%;min-height:50px}
+  body[dir="rtl"] h2{font-size:clamp(1.9rem,9vw,2.55rem);line-height:1.25}
+  body[dir="rtl"] .section-head p{font-size:.9rem}
+  body[dir="rtl"] .card,body[dir="rtl"] .product-body{min-width:0}
+  body[dir="rtl"] .grid-3,body[dir="rtl"] .grid-4{width:100%;min-width:0}
+  body[dir="rtl"] .product-link{width:100%;min-width:0}
+  body[dir="rtl"] .stats{width:100%}
+  body[dir="rtl"] .stat{padding:28px 24px}
+  body[dir="rtl"] .cta{text-align:right}
+  body[dir="rtl"] .footer-grid{gap:34px 22px}
+}
+@media (max-width:380px){
+  body[dir="rtl"] .brand small{display:none}
+  body[dir="rtl"] .hero h1{font-size:2.42rem}
+  body[dir="rtl"] .hero{min-height:730px}
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فروشگاه طلا | طلافرو</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="crumb"><div class="wrap"><a href="index.html">خانه</a><i>◀</i><span>فروشگاه</span></div></div>
+<div class="page-title"><div class="wrap"><h1>فروشگاه طلا و جواهر</h1><p>همه محصولات با وزن، عیار و اجرت دقیق؛ قیمت هر کالا بر اساس نرخ لحظه‌ای محاسبه می‌شود.</p></div></div>
+
+<section class="sec" style="padding-top:34px">
+  <div class="wrap">
+    <div class="filter-line">
+      <input class="inp" id="shop-q" type="search" placeholder="جستجوی محصول…" style="flex:1;min-width:200px">
+      <select class="inp" id="shop-sort">
+        <option value="new">جدیدترین</option>
+        <option value="cheap">ارزان‌ترین</option>
+        <option value="exp">گران‌ترین</option>
+        <option value="light">سبک‌ترین (وزن)</option>
+      </select>
+    </div>
+    <div class="filter-line" style="gap:8px">
+      <a class="btn btn-sm btn-ghost" data-cat="" href="shop.html">همه</a>
+      <a class="btn btn-sm btn-ghost" data-cat="گردنبند" href="shop.html?cat=گردنبند">گردنبند و پلاک</a>
+      <a class="btn btn-sm btn-ghost" data-cat="دستبند" href="shop.html?cat=دستبند">دستبند</a>
+      <a class="btn btn-sm btn-ghost" data-cat="النگو" href="shop.html?cat=النگو">النگو</a>
+      <a class="btn btn-sm btn-ghost" data-cat="انگشتر" href="shop.html?cat=انگشتر">انگشتر</a>
+      <a class="btn btn-sm btn-ghost" data-cat="گوشواره" href="shop.html?cat=گوشواره">گوشواره</a>
+      <a class="btn btn-sm btn-ghost" data-cat="ست" href="shop.html?cat=ست">ست طلا</a>
+      <a class="btn btn-sm btn-ghost" data-cat="سکه" href="shop.html?cat=سکه">سکه</a>
+    </div>
+    <p class="small mut num" style="margin-bottom:18px" id="shop-count">—</p>
+    <div class="grid-p" id="shop-grid"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

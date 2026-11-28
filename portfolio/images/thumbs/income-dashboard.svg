@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" aria-label="درآمدیار">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1224"/>
+      <stop offset="1" stop-color="#3b2f9e"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#g)"/>
+  <circle cx="676" cy="74" r="176" fill="#6366f1" opacity=".18"/>
+  <rect x="120" y="330" width="26" height="70" rx="6" fill="url(#bar)" opacity=".55"/>
+  <rect x="162" y="300" width="26" height="100" rx="6" fill="url(#bar)" opacity=".65"/>
+  <rect x="204" y="270" width="26" height="130" rx="6" fill="url(#bar)" opacity=".75"/>
+  <rect x="246" y="238" width="26" height="162" rx="6" fill="url(#bar)" opacity=".85"/>
+  <text x="340" y="252" text-anchor="start" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="236" font-weight="bold" fill="#ffffff" opacity=".08">د</text>
+  <text x="452" y="352" text-anchor="middle" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="40" font-weight="bold" fill="#ffffff">درآمدیار</text>
+  <text x="452" y="388" text-anchor="middle" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="16" fill="#c7d2fe">داشبورد درآمد ماهانه پرسنل</text>
+  <rect x="382" y="414" width="140" height="34" rx="17" fill="#ffffff" opacity=".12"/>
+  <text x="452" y="436" text-anchor="middle" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="13" fill="#e0e7ff">HTML · CSS · JS</text>
+</svg>

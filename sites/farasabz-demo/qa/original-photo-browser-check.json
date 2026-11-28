@@ -1,0 +1,58 @@
+[
+  {
+    "broken": [],
+    "images": 6,
+    "path": "/index.html",
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "broken": [],
+    "images": 20,
+    "path": "/products.html",
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "broken": [],
+    "images": 1,
+    "path": "/product.html",
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "broken": [],
+    "images": 2,
+    "path": "/category.html",
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "broken": [],
+    "images": 3,
+    "path": "/blog.html",
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "broken": [],
+    "images": 1,
+    "path": "/article.html",
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "broken": [],
+    "images": 1,
+    "path": "/about.html",
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "broken": [],
+    "images": 0,
+    "path": "/en/index.html",
+    "scroll": 375,
+    "width": 375
+  }
+]

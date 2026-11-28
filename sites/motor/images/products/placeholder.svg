@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#f1f5f9"/>
+  <circle cx="300" cy="260" r="80" fill="#fee2e2"/>
+  <path d="M240 280 L300 200 L360 280 Z" fill="#dc2626" opacity="0.8"/>
+  <rect x="270" y="300" width="60" height="40" rx="8" fill="#0f172a"/>
+  <text x="300" y="400" text-anchor="middle" font-family="Tahoma" font-size="28" fill="#64748b">موتور یدک</text>
+</svg>

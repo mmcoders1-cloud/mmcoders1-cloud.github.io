@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سبد خرید | نکست‌لِوِل</title>
+  <meta name="description" content="سبد خرید فروشگاه نکست‌لِوِل؛ بررسی سفارش، اعمال کد تخفیف و ثبت نهایی خرید با ارسال سریع به سراسر کشور.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0">
+  <link rel="stylesheet" href="assets/css/pages.css?v=1.0">
+</head>
+<body>
+
+  <header id="siteHeader" class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="نکست‌لِوِل">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m8-1h.01M17 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+        </span>
+        <span class="logo-text"><b>نکست‌لِوِل</b><span>NEXTLEVEL GAMING</span></span>
+      </a>
+      <nav class="main-nav" aria-label="ناوبری اصلی">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="shop.html">فروشگاه</a>
+        <a href="services.html">خدمات</a>
+        <a href="about.html">درباره ما</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="services.html#booking">ثبت نوبت تعمیر</a>
+        <a class="icon-btn cart-btn" href="cart.html" aria-label="سبد خرید">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span id="cartCount" class="cart-count hide-badge">۰</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="باز و بسته کردن منو"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="منوی موبایل">
+      <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> صفحه اصلی</a>
+      <a href="shop.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg> فروشگاه</a>
+      <a href="services.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> خدمات</a>
+      <a href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg> درباره ما</a>
+      <a href="cart.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> سبد خرید</a>
+    </nav>
+  </header>
+
+  <main id="cartView">
+    <div class="page-hero">
+      <div class="container">
+        <div class="crumbs">
+          <a href="index.html">خانه</a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>سبد خرید</span>
+        </div>
+        <h1>سبد <span class="grad-text">خرید</span> شما</h1>
+        <p class="sub">اقلام سفارش را بررسی کنید، کد تخفیف بزنید و خرید را نهایی کنید</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top:44px">
+      <div class="container">
+
+        <!-- حالت خالی -->
+        <div class="cart-empty hide" id="cartEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <h3>سبد خرید شما خالی است</h3>
+          <p>هنوز محصولی انتخاب نکرده‌اید؛ از فروشگاه دیدن کنید و تجهیزات گیمینگ مورد علاقه‌تان را ببینید.</p>
+          <a href="shop.html" class="btn btn-primary btn-lg">رفتن به فروشگاه</a>
+        </div>
+
+        <!-- سبد و خلاصه -->
+        <div class="cart-layout">
+          <div>
+            <div class="cart-items" id="cartItems"></div>
+
+            <!-- فرم تکمیل سفارش -->
+            <div class="checkout-form hide" id="checkoutBox">
+              <h3>اطلاعات ارسال سفارش</h3>
+              <div class="form-msg" id="coMsg"></div>
+              <form id="checkoutForm" novalidate>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="coName">نام و نام خانوادگی گیرنده *</label>
+                    <input type="text" id="coName" name="coName" class="input" placeholder="مثلاً امیر حسینی">
+                  </div>
+                  <div class="field">
+                    <label for="coPhone">شماره موبایل *</label>
+                    <input type="tel" id="coPhone" name="coPhone" class="input" placeholder="۰۹۱۲۴۴۰۰۸۸۹" dir="ltr" style="text-align:right">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="coCity">شهر *</label>
+                    <input type="text" id="coCity" name="coCity" class="input" placeholder="مثلاً تهران">
+                  </div>
+                  <div class="field">
+                    <label for="coPostal">کد پستی (اختیاری)</label>
+                    <input type="text" id="coPostal" name="coPostal" class="input" placeholder="۱۰ رقم" dir="ltr" style="text-align:right">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="coAddress">نشانی کامل پستی *</label>
+                  <textarea id="coAddress" name="coAddress" class="textarea" placeholder="خیابان، کوچه، پلاک و واحد" style="min-height:90px"></textarea>
+                </div>
+                <h3 style="margin-top:0">روش پرداخت</h3>
+                <div class="pay-methods">
+                  <label class="pay-opt">
+                    <input type="radio" name="pay" value="پرداخت آنلاین" checked>
+                    <span class="pm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                      درگاه اینترنتی
+                    </span>
+                  </label>
+                  <label class="pay-opt">
+                    <input type="radio" name="pay" value="کارت به کارت">
+                    <span class="pm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                      کارت به کارت
+                    </span>
+                  </label>
+                  <label class="pay-opt">
+                    <input type="radio" name="pay" value="پرداخت در محل">
+                    <span class="pm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+                      پرداخت در محل
+                    </span>
+                  </label>
+                </div>
+                <div class="field">
+                  <label for="coNote">یادداشت سفارش (اختیاری)</label>
+                  <input type="text" id="coNote" name="coNote" class="input" placeholder="مثلاً: تحویل بعد از ساعت ۱۷">
+                </div>
+                <button type="submit" class="btn btn-success btn-lg btn-block">ثبت نهایی سفارش</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- خلاصه سفارش -->
+          <aside>
+            <div class="summary-card" id="cartSummary">
+              <h3>خلاصه سفارش</h3>
+              <div class="ship-progress" id="shipProgress"></div>
+              <div class="sum-row"><span>مجموع کالاها</span><b id="sumSub">۰ تومان</b></div>
+              <div class="sum-row discount hide" id="sumDiscountRow"><span id="sumDiscountLbl">تخفیف</span><b id="sumDiscountVal">۰ تومان</b></div>
+              <div class="sum-row"><span>هزینه ارسال</span><b id="sumShip">۰ تومان</b></div>
+              <div class="sum-divider"></div>
+              <div class="sum-total"><span>مبلغ قابل پرداخت</span><b id="sumGrand">۰ <small>تومان</small></b></div>
+              <div class="coupon-box">
+                <input type="text" id="couponInput" class="input" placeholder="کد تخفیف" dir="ltr" style="text-align:right">
+                <button type="button" class="btn btn-soft" id="couponBtn">اعمال</button>
+              </div>
+              <p class="coupon-note">هدیه فروشگاه: با کد <b dir="ltr">NEXTLEVEL</b> ده درصد تخفیف بگیرید.</p>
+              <button type="button" class="btn btn-primary btn-lg btn-block" id="toCheckoutBtn">ادامه و تکمیل خرید</button>
+              <a href="shop.html" class="btn btn-ghost btn-block" style="margin-top:10px">ادامه خرید</a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- ثبت موفق -->
+        <div class="order-success hide" id="orderSuccess">
+          <span class="os-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <h3>سفارش شما با موفقیت ثبت شد</h3>
+          <p>از اعتماد شما سپاسگزاریم. کارشناسان ما برای تأیید نهایی و هماهنگی ارسال، به‌زودی با شما تماس می‌گیرند.</p>
+          <span class="order-code">کد سفارش: <span id="orderCode">—</span></span>
+          <p>روش پرداخت انتخابی: <b id="orderPay">—</b></p>
+          <div class="btns">
+            <a href="shop.html" class="btn btn-primary">ادامه خرید</a>
+            <a href="index.html" class="btn btn-ghost">بازگشت به صفحه اصلی</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">
+            <span class="logo-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m8-1h.01M17 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+            </span>
+            <span class="logo-text"><b>نکست‌لِوِل</b><span>NEXTLEVEL GAMING</span></span>
+          </a>
+          <p>نکست‌لِوِل پلتفرم کامل گیمینگ است؛ فروش تجهیزات اورجینال و کارگاه تخصصی تعمیر و ارتقای کنسول و دسته، با بیش از هشت سال تجربه در خدمت گیمرها.</p>
+          <div class="socials">
+            <a href="#" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+            <a href="#" aria-label="تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></a>
+            <a href="#" aria-label="یوتیوب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+            <a href="#" aria-label="واتساپ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>دسترسی سریع</h4>
+          <ul>
+            <li><a href="index.html">صفحه اصلی</a></li>
+            <li><a href="shop.html">فروشگاه</a></li>
+            <li><a href="services.html">خدمات تخصصی</a></li>
+            <li><a href="services.html#booking">رزرو نوبت تعمیر</a></li>
+            <li><a href="about.html">درباره ما و تماس</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>دسته‌بندی‌ها</h4>
+          <ul>
+            <li><a href="shop.html?cat=console">کنسول بازی</a></li>
+            <li><a href="shop.html?cat=controller">دسته و کنترلر</a></li>
+            <li><a href="shop.html?cat=audio">هدست و صوت</a></li>
+            <li><a href="shop.html?cat=input">کیبورد و ماوس</a></li>
+            <li><a href="shop.html?cat=accessory">اکسسوری گیمینگ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>اطلاعات تماس</h4>
+          <ul class="footer-contact">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>تهران، خیابان ولیعصر، مرکز کامپیوتر پایتخت، طبقه دوم، واحد ۲۱۴</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>۰۲۱-۹۱۰۰۴۴۸۸ | ۰۹۱۲۴۴۰۰۸۸۹</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>شنبه تا پنجشنبه، ۱۰ صبح تا ۸ شب</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© ۱۴۰۴ نکست‌لِوِل — تمامی حقوق مادی و معنوی محفوظ است.</p>
+        <div class="links">
+          <a href="about.html#policies">قوانین فروشگاه</a>
+          <a href="about.html#policies">حریم خصوصی</a>
+          <a href="about.html#faq">سؤالات متداول</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js?v=1.0"></script>
+  <script src="assets/js/app.js?v=1.0"></script>
+  <script src="assets/js/cart.js?v=1.0"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mmcoders.ir/bazargani/sitemap.xml

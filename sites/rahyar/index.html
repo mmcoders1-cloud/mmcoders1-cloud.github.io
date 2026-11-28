@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>رهیار | مشاوره مهاجرت به استرالیا</title>
+<meta name="description" content="ارزیابی امتیاز، مسیر ویزا، مشاغل ایالتی و رزرو مشاوره برای مهاجرت به استرالیا."/>
+<style>
+@font-face{font-family:Vazirmatn;src:url("assets/fonts/Vazirmatn-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("assets/fonts/Vazirmatn-Bold.woff2") format("woff2");font-weight:800;font-display:swap}
+:root{--navy:#0a2430;--sand:#c9a87a;--bg:#faf8f5;--ink:#0c1a20;--muted:#3d525c;--line:#e4ddd3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(100% - 32px,1100px);margin-inline:auto}
+.nav{position:sticky;top:0;z-index:40;background:rgba(250,248,245,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-weight:800;letter-spacing:.04em}.logo span{color:var(--sand)}
+.nav-links{display:flex;gap:16px;font-size:.9rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:.7rem 1.15rem;font:inherit;font-weight:800;cursor:pointer}
+.btn-n{background:var(--navy);color:#fff}
+.btn-g{background:var(--sand);color:#1a140c}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff}
+.menu{display:none;border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:10px;font:inherit;cursor:pointer}
+.hero{position:relative;margin:20px auto 0;min-height:460px;border-radius:20px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0a2430f2 8%,#0a2430a8 52%,#0a243028)}
+.hero-in{position:relative;z-index:1;max-width:38rem;padding:48px 36px;color:#fff}
+.caps{font-size:.72rem;font-weight:800;letter-spacing:.16em;color:var(--sand)}
+h1{font-size:clamp(1.55rem,3.4vw,2.45rem);line-height:1.35;margin:10px 0 12px;font-weight:800}
+.hero p{color:#d5e4ea}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:18px auto 0}
+.stats div{background:#fff;padding:16px}
+.stats b{display:block;font-size:1.1rem;color:var(--navy)}
+.stats span{font-size:.8rem;color:var(--muted)}
+.sec{padding:64px 0}
+.band{background:#f2eee8}
+h2{font-size:1.4rem;font-weight:800;color:var(--navy)}
+.kicker{color:var(--muted);margin:6px 0 22px;max-width:52ch}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:168px;object-fit:cover}
+.pad{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column;gap:8px}
+.lead{color:var(--muted);font-size:.92rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.split img{width:100%;height:340px;object-fit:cover;border-radius:18px}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filter button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.filter button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.job{display:grid;grid-template-columns:1fr auto;gap:8px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.job b{color:var(--navy)}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.score{font-size:2rem;font-weight:800;color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.step img{width:100%;height:118px;object-fit:cover}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+summary{cursor:pointer;font-weight:800}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+label{display:block;font-size:.8rem;font-weight:800;margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;background:#faf8f5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aside{background:var(--navy);color:#d5e4ea;border-radius:18px;overflow:hidden}
+.aside img{height:170px;width:100%;object-fit:cover}
+.aside a{color:var(--sand);font-weight:800}
+footer{background:var(--navy);color:#8aa3ad;padding:36px 0}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:18px}
+.foot b{color:#fff;display:block;margin-bottom:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;opacity:0;z-index:50;font-weight:800;transition:.25s}
+.toast.on{opacity:1}
+@media(max-width:900px){
+  .stats,.grid3,.split,.faq,.contact,.foot,.row,.steps,.points{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .hero-in{padding:28px 20px}
+  .nav-links{display:none;position:absolute;top:64px;inset-inline:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;flex-direction:column}
+  .nav-links.open{display:flex}
+  .menu{display:inline-flex}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">Rah<span>yar</span></a>
+    <nav class="nav-links" id="links">
+      <a href="#visas">ویزاها</a>
+      <a href="#jobs">مشاغل</a>
+      <a href="#points">امتیاز</a>
+      <a href="#path">مسیر</a>
+      <a href="#contact">مشاوره</a>
+    </nav>
+    <div>
+      <a class="btn btn-n" href="#assess">ارزیابی رایگان</a>
+      <button class="menu" type="button" onclick="links.classList.toggle('open')">منو</button>
+    </div>
+  </div>
+</header>
+
+<section class="wrap hero" id="top">
+  <img src="assets/images/rh-hero.webp" alt="سیدنی، بندر و اپرا هاوس" width="1100" height="720"/>
+  <div class="hero-in">
+    <div class="caps">AUSTRALIA MIGRATION</div>
+    <h1>امتیاز و مسیر ویزا را شفاف ببینید؛ نه با وعدهٔ اقامت قطعی.</h1>
+    <p>رهیار پروندهٔ مهارتی، تحصیلی و خانوادگی استرالیا را با چک‌لیست واقعی و زمان‌بندی ایالت جلو می‌برد.</p>
+    <div class="hero-actions">
+      <a class="btn btn-g" href="#assess">شروع ارزیابی</a>
+      <a class="btn btn-ghost" href="#contact">رزرو جلسه</a>
+    </div>
+  </div>
+</section>
+<div class="wrap stats">
+  <div><b>+۱۲ سال</b><span>مشاوره استرالیا</span></div>
+  <div><b>۲۴۰۰+</b><span>پرونده بررسی‌شده</span></div>
+  <div><b>۶ ایالت</b><span>نامزدی فعال</span></div>
+  <div><b>۴۸ ساعت</b><span>پاسخ ارزیابی</span></div>
+</div>
+
+<section class="sec" id="visas">
+  <div class="wrap">
+    <h2>چهار مسیر اصلی</h2>
+    <p class="kicker">هر کارت عکس همان مسیر است؛ نه آیکون.</p>
+    <div class="grid3">
+      <article class="card"><img src="assets/images/rh-syd.webp" alt="سیدنی مسیر مهارتی"/><div class="pad"><h3>مهارتی ۱۸۹ / ۱۹۰</h3><p class="lead">لیست مهارت، زبان و امتیاز؛ دعوت بر اساس راند.</p></div></article>
+      <article class="card"><img src="assets/images/rh-mel.webp" alt="ملبورن نامزدی ایالتی"/><div class="pad"><h3>نامزدی ایالتی ۴۹۱</h3><p class="lead">نیاز ایالت به شغل شما؛ تعهد زندگی در منطقه.</p></div></article>
+      <article class="card"><img src="assets/images/rh-uni.webp" alt="دانشگاه استرالیا"/><div class="pad"><h3>تحصیلی و پس از تحصیل</h3><p class="lead">رشته‌ای که به اسکیل‌لیست وصل شود؛ نه فقط پذیرش.</p></div></article>
+      <article class="card"><img src="assets/images/rh-fam.webp" alt="مسیر خانوادگی"/><div class="pad"><h3>همسر و خانواده</h3><p class="lead">مدارک رابطه و زمان‌بندی ساب‌کلاس پارتنر.</p></div></article>
+      <article class="card"><img src="assets/images/rh-meet.webp" alt="جلسه مشاوره"/><div class="pad"><h3>مشاوره پرونده</h3><p class="lead">۴۵ دقیقه با کارشناس؛ برنامه اقدام مکتوب.</p></div></article>
+      <article class="card"><img src="assets/images/rh-docs.webp" alt="مدارک مهاجرت"/><div class="pad"><h3>آماده‌سازی مدارک</h3><p class="lead">ترجمه، ارزیابی مهارت، پزشکی و پلیس چک.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="jobs">
+  <div class="wrap">
+    <h2>نمونه مشاغل ایالتی</h2>
+    <p class="kicker">فیلتر حوزه؛ حقوق دمو به دلار استرالیا است.</p>
+    <div class="filter" id="jflt">
+      <button class="on" type="button" data-g="">همه</button>
+      <button type="button" data-g="IT">فناوری</button>
+      <button type="button" data-g="Healthcare">سلامت</button>
+      <button type="button" data-g="Engineering">مهندسی</button>
+      <button type="button" data-g="Education">آموزش</button>
+    </div>
+    <div id="jlist"></div>
+  </div>
+</section>
+
+<section class="sec" id="points">
+  <div class="wrap split">
+    <img src="assets/images/rh-coast.webp" alt="ساحل استرالیا" width="1100" height="734"/>
+    <div>
+      <div class="caps">POINTS TEST</div>
+      <h2>تخمین امتیاز مهارتی</h2>
+      <p class="kicker">عدد دمو است؛ جلسه مشاوره رقم واقعی را با مدرک زبان قطعی می‌کند.</p>
+      <div class="points">
+        <div><label>سن</label>
+          <select id="age" onchange="pts()">
+            <option value="25">۲۵–۳۲ (۳۰ امتیاز)</option>
+            <option value="15">۱۸–۲۴ یا ۳۳–۳۹</option>
+            <option value="5">۴۰–۴۴</option>
+          </select>
+        </div>
+        <div><label>زبان</label>
+          <select id="eng" onchange="pts()">
+            <option value="0">هنوز آزمون نداده‌ام</option>
+            <option value="10">Competent</option>
+            <option value="20">Proficient</option>
+          </select>
+        </div>
+        <div><label>سابقه کار خارج</label>
+          <select id="work" onchange="pts()">
+            <option value="0">کمتر از ۳ سال</option>
+            <option value="5">۳ تا ۵ سال</option>
+            <option value="10">۵ تا ۸ سال</option>
+          </select>
+        </div>
+        <div><label>مدرک</label>
+          <select id="edu" onchange="pts()">
+            <option value="10">کارشناسی</option>
+            <option value="15">ارشد / دکترا</option>
+          </select>
+        </div>
+        <div>
+          <div class="score" id="sc">۶۵</div>
+          <p class="lead" id="scnote">حد آستانه دعوت معمولاً ۶۵ است؛ دعوت قطعی نیست.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="path">
+  <div class="wrap">
+    <h2>از فرم تا پیگیری</h2>
+    <div class="steps" style="margin-top:18px">
+      <article class="step"><img src="assets/images/rh-docs.webp" alt="ارزیابی" loading="lazy"/><div class="pad"><h3>۱. ارزیابی</h3><p class="lead">۱۵ دقیقه فرم.</p></div></article>
+      <article class="step"><img src="assets/images/rh-meet.webp" alt="جلسه" loading="lazy"/><div class="pad"><h3>۲. جلسه</h3><p class="lead">۴۵ تا ۶۰ دقیقه.</p></div></article>
+      <article class="step"><img src="assets/images/rh-uni.webp" alt="برنامه" loading="lazy"/><div class="pad"><h3>۳. برنامه</h3><p class="lead">چک‌لیست شخصی.</p></div></article>
+      <article class="step"><img src="assets/images/rh-syd.webp" alt="پیگیری" loading="lazy"/><div class="pad"><h3>۴. پیگیری</h3><p class="lead">تا نتیجه راند.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="faq">
+  <h2>پرسش‌های پرتکرار</h2>
+  <div class="faq" style="margin-top:16px">
+    <details open><summary>اقامت را تضمین می‌کنید؟</summary><p class="lead">خیر. دعوت ویزا دست دولت استرالیا است؛ ما مسیر و مدارک را مرتب می‌کنیم.</p></details>
+    <details><summary>بدون زبان می‌شود شروع کرد؟</summary><p class="lead">ارزیابی بله؛ سابمیت مهارتی معمولاً بعد از نمره Competent.</p></details>
+    <details><summary>کدام ایالت بهتر است؟</summary><p class="lead">به شغل و تعهد زندگی بستگی دارد؛ NSW و VIC رقابت بالاتر دارند.</p></details>
+    <details><summary>هزینه مشاوره؟</summary><p class="lead">ارزیابی اولیه رایگان است. جلسه تخصصی طبق تعرفه روز.</p></details>
+  </div>
+</section>
+
+<section class="sec band" id="assess">
+  <div class="wrap contact">
+    <form onsubmit="return send(event)">
+      <h2>ارزیابی رایگان</h2>
+      <p class="kicker">تا ۴۸ ساعت پاسخ اولیه می‌آید.</p>
+      <div class="row">
+        <div><label>نام *</label><input name="n" required></div>
+        <div><label>موبایل *</label><input name="ph" required dir="ltr"></div>
+      </div>
+      <div class="row">
+        <div><label>شغل</label><select><option>پرستار / سلامت</option><option>IT</option><option>مهندسی</option><option>آموزش</option><option>سایر</option></select></div>
+        <div><label>هدف</label><select><option>مهارتی</option><option>تحصیلی</option><option>خانوادگی</option></select></div>
+      </div>
+      <label>توضیح کوتاه</label>
+      <textarea rows="3" placeholder="سن، مدرک، نمره زبان اگر دارید"></textarea>
+      <button class="btn btn-n" type="submit" style="margin-top:14px">ارسال ارزیابی</button>
+    </form>
+    <aside class="aside" id="contact">
+      <img src="assets/images/rh-mel.webp" alt="دفتر مشاوره رهیار"/>
+      <div class="pad">
+        <h3>رزرو جلسه</h3>
+        <p class="lead" style="color:#b9cdd4" id="addr">تهران، سعادت‌آباد · شنبه تا چهارشنبه ۱۰–۱۸</p>
+        <p><a href="tel:02122000000" dir="ltr">۰۲۱-۲۲۰۰۰۰۰۰</a></p>
+        <button class="btn btn-g" type="button" onclick="copyAddr()">کپی آدرس</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>رهیار</b>مشاوره مهاجرت به استرالیا. این صفحه دمو است و جایگزین وکیل مهاجرت نیست.</div>
+    <div><b>مسیر</b>مهارتی · ایالتی · تحصیلی · خانواده</div>
+    <div><b>تماس</b><span dir="ltr">۰۲۱-۲۲۰۰۰۰۰۰</span><br/>© ۱۴۰۵</div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+const JOBS=[
+  {g:"Healthcare",title:"Registered Nurse",city:"Sydney · NSW",pay:"۹۵–۱۱۵k AUD"},
+  {g:"IT",title:"Software Engineer",city:"Melbourne · VIC",pay:"۱۲۰–۱۵۰k AUD"},
+  {g:"Engineering",title:"Civil Engineer",city:"Brisbane · QLD",pay:"۱۰۰–۱۳۰k AUD"},
+  {g:"Education",title:"Secondary Teacher",city:"Perth · WA",pay:"۸۵–۱۰۵k AUD"},
+  {g:"IT",title:"DevOps Engineer",city:"Melbourne · VIC",pay:"۱۳۰–۱۶۰k AUD"},
+  {g:"Healthcare",title:"Physiotherapist",city:"Adelaide · SA",pay:"۸۸–۱۰۸k AUD"}
+];
+let JG="";
+function renderJ(){
+  jlist.innerHTML=JOBS.filter(j=>!JG||j.g===JG).map(j=>`<div class="job"><div><b>${j.title}</b><p class="lead">${j.city}</p></div><span>${j.pay}</span></div>`).join("");
+}
+document.querySelectorAll("#jflt button").forEach(b=>b.onclick=()=>{
+  JG=b.dataset.g; document.querySelectorAll("#jflt button").forEach(x=>x.classList.toggle("on",x===b)); renderJ();
+});
+function pts(){
+  const n=+age.value+ +eng.value+ +work.value+ +edu.value;
+  sc.textContent=n;
+  scnote.textContent=n>=65?"بالای آستانه دمو هستید؛ دعوت تضمین نیست.":"زیر ۶۵؛ زبان یا سابقه را بالا ببرید.";
+}
+function send(e){e.preventDefault();e.target.reset();toast("ارزیابی ثبت شد");return false}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2400)}
+function copyAddr(){navigator.clipboard.writeText(addr.textContent).then(()=>toast("آدرس کپی شد"))}
+pts(); renderJ();
+</script>
+</body>
+</html>

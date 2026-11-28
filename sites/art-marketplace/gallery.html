@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گالری آثار | خرید تابلو و wall art — گالری‌خانه</title>
+<meta name="description" content="همه آثار گالری‌خانه را با فیلتر دسته‌بندی، هنرمند، بازه قیمت و مرتب‌سازی مرور کنید. انتخاب سایز و قاب، ارسال امن.">
+<meta name="theme-color" content="#17171b">
+<meta property="og:title" content="گالری آثار — گالری‌خانه">
+<meta property="og:image" content="assets/img/site/gallery-2.jpg">
+<link rel="canonical" href="gallery.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2317171b'/><text x='50' y='68' font-size='58' font-family='sans-serif' fill='white' text-anchor='middle'>گ</text></svg>">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="gallery">
+
+<header data-header></header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="index.html">خانه</a>
+      <span data-icon-inline="chevronLeft"></span>
+      <span class="muted">گالری آثار</span>
+    </nav>
+
+    <div class="row-between" style="margin-bottom:26px">
+      <div>
+        <span class="eyebrow">گالری</span>
+        <h1 style="margin:0">همه آثار</h1>
+        <p class="muted" style="margin:8px 0 0" id="results-count">در حال بارگذاری…</p>
+      </div>
+      <div class="row" style="gap:10px">
+        <button class="btn btn-outline btn-sm mobile-filter-btn" type="button" data-open-filters>
+          <span data-icon-inline="filter"></span> فیلترها
+        </button>
+        <label class="row tiny muted" style="gap:8px">
+          چیدمان
+          <span class="row" style="gap:3px">
+            <button class="icon-btn" type="button" data-view="cols-4" title="چهارستونه" aria-label="چهارستونه" data-icon="grid"></button>
+            <button class="icon-btn" type="button" data-view="cols-3" title="سه‌ستونه" aria-label="سه‌ستونه" data-icon="rows"></button>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div class="gallery-layout">
+      <!-- ============ FILTERS ============ -->
+      <aside class="filters" id="filters" aria-label="فیلترها">
+        <div class="row-between" style="margin-bottom:14px">
+          <b style="font-size:.95rem">فیلترها</b>
+          <div class="row" style="gap:6px">
+            <button class="btn btn-ghost btn-sm" type="button" data-clear-filters>پاک کردن</button>
+            <button class="icon-btn nav-toggle" type="button" data-close-filters aria-label="بستن"><span data-icon="close"></span></button>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="field">
+            <label for="f-q">جستجو در گالری</label>
+            <input class="input input-sm" id="f-q" type="search" placeholder="نام اثر یا هنرمند…" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-title">دسته‌بندی</div>
+          <div class="check-list" id="f-cats"></div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-title">هنرمند</div>
+          <div class="check-list" id="f-artists"></div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-title">
+            <span>بازه قیمت</span>
+            <span class="tiny muted" id="f-price-label"></span>
+          </div>
+          <input type="range" id="f-price" min="2000000" max="5000000" step="50000" value="5000000" aria-label="حداکثر قیمت">
+          <div class="row-between tiny muted" style="margin-top:7px">
+            <span>۲ میلیون</span><span>۵ میلیون تومان</span>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-title">گزینه‌های دیگر</div>
+          <label class="switch"><input type="checkbox" id="f-off"><span class="switch-track"></span> فقط تخفیف‌دار</label>
+          <label class="switch" style="margin-top:11px"><input type="checkbox" id="f-featured"><span class="switch-track"></span> آثار ویژه</label>
+        </div>
+      </aside>
+
+      <!-- ============ RESULTS ============ -->
+      <section aria-label="نتایج">
+        <div class="results-bar">
+          <div class="active-filters" id="active-filters"></div>
+          <div class="row" style="gap:10px;margin-inline-start:auto">
+            <label class="tiny muted" for="f-sort" style="white-space:nowrap">مرتب‌سازی</label>
+            <select class="select input-sm" id="f-sort" style="min-width:180px">
+              <option value="featured">پیشنهاد گالری</option>
+              <option value="new">جدیدترین</option>
+              <option value="popular">محبوب‌ترین</option>
+              <option value="price-asc">ارزان‌ترین</option>
+              <option value="price-desc">گران‌ترین</option>
+              <option value="title">الفبایی</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="art-grid cols-4" id="grid"></div>
+
+        <div id="empty" hidden>
+          <div class="empty-state">
+            <div class="empty-ico" data-icon="search" data-icon-class="ico-lg"></div>
+            <h3>اثری با این فیلترها پیدا نشد</h3>
+            <p class="muted">محدوده قیمت را بازتر کن یا فیلترها را پاک کن.</p>
+            <button class="btn btn-primary" type="button" data-clear-filters>پاک کردن فیلترها</button>
+          </div>
+        </div>
+
+        <div class="center" style="margin-top:34px">
+          <button class="btn btn-outline btn-lg" type="button" id="load-more" hidden>نمایش آثار بیشتر</button>
+          <p class="tiny muted" id="loaded-note" style="margin-top:12px"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="cta-band">
+      <div class="cta-band-grid">
+        <div>
+          <span class="eyebrow">هنرمندی؟</span>
+          <h2>آثارت را در گالری‌خانه بفروش</h2>
+          <p class="lead">پنل اختصاصی، مدیریت محصولات، مشاهده سفارش‌ها و محاسبه خودکار سهم فروش — همه در یک‌جا.</p>
+          <div class="hero-actions" style="margin-top:20px">
+            <a class="btn btn-primary btn-lg" href="sell.html">شروع فروش</a>
+            <a class="btn btn-outline btn-lg" href="about.html">درباره فرآیند</a>
+          </div>
+        </div>
+        <div class="cta-media"><img src="assets/img/site/gallery-1.jpg" alt="سالن موزه هنری با تابلوهای نقاشی" width="1500" height="1141" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer data-footer></footer>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/gallery.js"></script>
+</body>
+</html>

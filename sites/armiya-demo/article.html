@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مقاله | مجله ارمیا</title>
+  <meta name="description" content="مقالهٔ آموزشی مجلهٔ فروشگاه لوازم‌التحریر ارمیا.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="topbar">دخلِ کاغذی ما: <b>تهران، خیابان انقلاب، نبش کوچه امیر، پلاک ۱۵</b> — شنبه تا پنجشنبه ۹ تا ۲۱، جمعه‌ها تعطیل</div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-main">
+        <a class="logo" href="index.html">
+          <span class="logo-mark">ا</span>
+          <span class="logo-text"><span class="name">ارمیا</span><span class="tag">دخلِ لوازم‌التحریر از ۱۳۹۶</span></span>
+        </a>
+        <div class="addr-micro">حضوری و آنلاین<br>ارسال به سراسر کشور</div>
+        <form class="search-form" action="shop.html" method="get">
+          <input type="text" name="q" placeholder="جستجو در دفترِ کالاها… مثلاً مداد رنگی" aria-label="جستجوی محصول">
+          <button type="submit" aria-label="جستجو">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+        </form>
+        <div class="header-actions">
+          <button class="header-link js-demo" data-msg="ورود و ثبت‌نام در نسخهٔ نهایی فعال می‌شود.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5S18.5 17 20 21"/></svg>
+            <span>حساب من</span>
+          </button>
+          <a class="header-link" href="cart.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 7H6"/></svg>
+            <span>سبد خرید</span>
+            <span class="cart-count hidden" id="cart-count">۰</span>
+          </a>
+          <button class="nav-toggle" id="nav-toggle" aria-label="باز و بسته کردن منو">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="nav-row" id="nav-row">
+        <ul>
+          <li><a href="index.html">صفحه اصلی</a></li>
+          <li><a href="shop.html">فروشگاه</a></li>
+          <li><a href="shop.html?cat=neveshtafzar">نوشت‌افزار</a></li>
+          <li><a href="shop.html?cat=honari">هنری و نقاشی</a></li>
+          <li><a href="blog.html" class="active">مجله ارمیا</a></li>
+          <li><a href="about.html">درباره ما</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>ارسال رایگان سفارش‌های بالای <b>۵۰۰ هزار تومان</b></span><span class="sep">✳</span>
+      <span><b>۷ روز</b> ضمانت بازگشت کالا</span><span class="sep">✳</span>
+      <span>مُهرِ اصالت ارمیا روی <b>برندهای معتبر</b></span><span class="sep">✳</span>
+      <span>ارسال <b>همان روز</b> برای سفارش‌های تا ساعت ۱۴</span><span class="sep">✳</span>
+      <span>ارسال رایگان سفارش‌های بالای <b>۵۰۰ هزار تومان</b></span><span class="sep">✳</span>
+      <span><b>۷ روز</b> ضمانت بازگشت کالا</span><span class="sep">✳</span>
+      <span>مُهرِ اصالت ارمیا روی <b>برندهای معتبر</b></span><span class="sep">✳</span>
+      <span>ارسال <b>همان روز</b> برای سفارش‌های تا ساعت ۱۴</span><span class="sep">✳</span>
+    </div>
+  </div>
+
+  <div class="article-layout" id="article-full"></div>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-word" aria-hidden="true">ارمیا</div>
+      <div class="footer-grid">
+        <div>
+          <h4>لوازم‌التحریر ارمیا</h4>
+          <p>ارمیا از سال ۱۳۹۶ در خیابان انقلاب تهران دایر است؛ ما نوشت‌افزار و لوازم مدرسه‌ای را با ضمانت اصالت و قیمت منصفانه به دست دانش‌آموزان و معلمان می‌رسانیم.</p>
+          <div class="socials">
+            <button class="js-social" data-net="اینستاگرام" aria-label="اینستاگرام">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button class="js-social" data-net="تلگرام" aria-label="تلگرام">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 4-3 16-5-4-3 4-1-5.5L3 11z"/></svg>
+            </button>
+            <button class="js-social" data-net="واتس‌اپ" aria-label="واتس‌اپ">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.6 13.8L3 21l4.4-1.3A9 9 0 1 0 12 3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5.8 0 1.5-.7 1.5-1.2 0-.3-1.5-1.3-1.8-1.3l-1 .8c-1-.4-2.1-1.5-2.5-2.5l.8-1c0-.3-1-1.8-1.3-1.8-.5 0-1.2.7-1.2 1.5z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div>
+          <h4>دسترسی سریع</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">صفحه اصلی</a></li>
+            <li><a href="shop.html">فروشگاه</a></li>
+            <li><a href="blog.html">مجله ارمیا</a></li>
+            <li><a href="about.html">درباره ما</a></li>
+            <li><a href="contact.html">تماس با ما</a></li>
+            <li><a href="cart.html">سبد خرید</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>فهرست قفسه‌ها</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?cat=neveshtafzar">نوشت‌افزار و دفتر</a></li>
+            <li><a href="shop.html?cat=honari">هنری و نقاشی</a></li>
+            <li><a href="shop.html?cat=kole">کوله و کیف</a></li>
+            <li><a href="shop.html?cat=abzar">ابزار اداری و مدرسه</a></li>
+            <li><a href="shop.html?sort=off">تخفیف‌دارها</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>اطلاعات تماس</h4>
+          <ul class="footer-contact">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              <span>تهران، خیابان انقلاب، نبش کوچه امیر، پلاک ۱۵</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              <a href="tel:02166765432">۰۲۱-۶۶۷۶۵۴۳۲</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <a href="mailto:info@armia-store.ir">info@armia-store.ir</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <span>شنبه تا پنجشنبه، ۹ صبح تا ۹ شب</span>
+            </li>
+          </ul>
+          <form class="newsletter js-newsletter">
+            <input type="text" placeholder="ایمیل یا موبایل برای خبرنامه" aria-label="خبرنامه">
+            <button type="submit">عضویت</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">© ۱۴۰۵ فروشگاه لوازم‌التحریر ارمیا <span class="dot">✳</span> نسخهٔ نمایشی برای پیش‌نمایش پروژه</div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

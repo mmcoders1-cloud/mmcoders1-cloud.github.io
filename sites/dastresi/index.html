@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پورتال دسترسی</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <section id="screen-login" class="login-wrap">
+    <div class="login-visual">
+      <div class="frame">
+        <img src="img/hero.webp" alt="فضای آرام معماری">
+        <div class="veil"></div>
+        <div class="login-copy">
+          <small>Access Portal</small>
+          <h1 class="serif">هر نفر،<br>فقط آنچه باید ببیند.</h1>
+        </div>
+      </div>
+    </div>
+    <div class="login-panel">
+      <form class="login-card" id="login-form">
+        <div class="brand">
+          <img src="img/logo.webp" alt="لوگو">
+          <span>سامانه مدیریت دسترسی</span>
+        </div>
+        <h2 class="serif">خوش آمدید</h2>
+        <p class="lead">ورود به پورتال لینک‌های سازمانی. دسترسی هر کاربر بر اساس گروه او تعیین می‌شود.</p>
+        <div class="field">
+          <label for="username">نام کاربری</label>
+          <input id="username" autocomplete="username" value="admin">
+        </div>
+        <div class="field">
+          <label for="password">رمز عبور</label>
+          <input id="password" type="password" autocomplete="current-password" value="admin123">
+        </div>
+        <div class="err" id="login-err"></div>
+        <button class="btn full" type="submit">ورود به پورتال</button>
+        <div class="hint">
+          <div class="hint-item"><span>مدیر</span><b>admin · admin123</b></div>
+          <div class="hint-item"><span>بازاریابی</span><b>sara · sara123</b></div>
+          <div class="hint-item"><span>پشتیبانی</span><b>reza · reza123</b></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="screen-app" class="shell hidden">
+    <aside class="side">
+      <div class="brand" style="margin-bottom:28px">
+        <img src="img/logo.webp" alt="">
+        <span>پورتال دسترسی</span>
+      </div>
+      <div class="nav-row">
+        <button class="nav-item" data-view="links">لینک‌های من</button>
+        <div id="nav-admin">
+          <button class="nav-item" data-view="dash">داشبورد</button>
+          <button class="nav-item" data-view="users">کاربران</button>
+          <button class="nav-item" data-view="groups">گروه‌ها</button>
+          <button class="nav-item" data-view="mlinks">لینک‌ها</button>
+        </div>
+      </div>
+      <div class="grow"></div>
+      <div class="who">
+        <img id="who-avatar" alt="">
+        <div>
+          <b id="who-name"></b>
+          <small id="who-role"></small>
+        </div>
+      </div>
+      <button class="nav-item" id="logout" style="margin-top:8px">خروج</button>
+    </aside>
+    <main class="main" id="content"></main>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

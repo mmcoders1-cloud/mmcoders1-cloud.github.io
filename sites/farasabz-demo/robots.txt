@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /qa/
+Sitemap: https://farasabz.com/sitemap.xml

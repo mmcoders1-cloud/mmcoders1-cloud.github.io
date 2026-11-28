@@ -1,0 +1,18 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /daro/
+
+    # فایل‌ها و پوشه‌های واقعی
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # همه درخواست‌ها به index.php
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# امنیت
+<FilesMatch "^(config\.php|\.env)$">
+    Require all denied
+</FilesMatch>
+
+RedirectMatch 403 ^/storage/

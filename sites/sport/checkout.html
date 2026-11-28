@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت سفارش | اسپورت‌هاب</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="checkout">
+<div id="site-header"></div>
+<main class="site-main">
+<section class="page-hero">
+    <div class="container">
+        <h1>تکمیل سفارش</h1>
+        <p>اطلاعات گیرنده را وارد کنید تا سفارشتان ثبت و آماده‌سازی شود.</p>
+    </div>
+</section>
+<section class="section" style="padding-top:0">
+    <div class="container" style="display:grid;grid-template-columns:1.1fr .9fr;gap:1.2rem">
+        <div class="form-panel reveal">
+            <div class="alert alert-error" id="checkout-error" style="display:none"></div>
+            <form id="checkoutForm" class="form-grid">
+                <label>نام مشتری *<input type="text" name="customer_name" required></label>
+                <label>شماره تماس *<input type="text" name="customer_phone" required></label>
+                <label>آدرس<textarea name="customer_address"></textarea></label>
+                <button class="btn btn-primary" type="submit">ثبت نهایی سفارش</button>
+            </form>
+        </div>
+        <div class="panel reveal">
+            <h3 style="margin-top:0">خلاصه سبد</h3>
+            <div id="checkout-summary"></div>
+        </div>
+    </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="js/catalog.js"></script>
+<script src="js/store.js"></script>
+<script src="js/chrome.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

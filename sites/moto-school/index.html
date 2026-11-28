@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آموزشگاه موتورسواری ایمن‌ران | آموزش موتورسواری از صفر در تهران</title>
+<meta name="description" content="آموزش حرفه‌ای موتورسواری از صفر مطلق با موتور و تجهیزات کامل آموزشگاه؛ زیر نظر مربی رسمی با ۱۲ سال تجربه. برای مشاوره و رزرو کلاس تماس بگیرید: ۰۹۱۲ ۳۴۵ ۶۷۸۹">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<style>
+  .art-road-dash{stroke-dasharray:26 30;animation:dashmove 1.1s linear infinite}
+  @keyframes dashmove{to{stroke-dashoffset:-56}}
+  .art-bike{animation:bikebob 3.4s ease-in-out infinite}
+  @keyframes bikebob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .art-flag{transform-origin:290px 176px;animation:flagwave 2.6s ease-in-out infinite}
+  @keyframes flagwave{0%,100%{transform:skewY(0deg)}50%{transform:skewY(-5deg)}}
+  .art-heat{animation:heat 2.2s ease-in-out infinite}
+  @keyframes heat{0%,100%{opacity:.25}50%{opacity:.55}}
+</style>
+</head>
+<body>
+
+<!-- نوار بالایی -->
+<div class="topbar">
+  <div class="container">
+    <div style="display:flex;align-items:center">
+      <a href="tel:+989123456789"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><b class="num" style="color:#fff">۰۹۱۲ ۳۴۵ ۶۷۸۹</b></a>
+      <span class="dot-sep"></span>
+      <span>مشاوره رایگان قبل از ثبت‌نام</span>
+    </div>
+    <span style="display:inline-flex;align-items:center;gap:7px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>شنبه تا پنجشنبه، ۸ صبح تا ۸ شب</span>
+  </div>
+</div>
+
+<!-- هدر -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="ایمن‌ران — صفحه اصلی">
+      <svg width="46" height="46" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#F97316"/><path d="M11 24.5 C11 16.5 15.8 11.5 22 11.5 C28.2 11.5 33 16.5 33 24.5 L33 28 C33 29.1 32.1 30 31 30 L27.4 30 L25.2 25.8 L18.8 25.8 L16.6 30 L13 30 C11.9 30 11 29.1 11 28 Z" fill="#101828"/><path d="M22.5 14.8 C26.6 14.8 29.6 18.2 29.8 22 L22.5 22 Z" fill="#FFE3C2"/><rect x="13.6" y="30" width="16.8" height="2.4" rx="1.2" fill="#101828"/></svg>
+      <span class="logo-text"><b>ایمن‌ران</b><span>آموزش حرفه‌ای موتورسواری</span></span>
+    </a>
+    <nav class="nav" aria-label="ناوبری اصلی">
+      <a class="nav-link active" data-page="index.html" href="index.html">خانه</a>
+      <a class="nav-link" data-page="courses.html" href="courses.html">دوره‌ها</a>
+      <a class="nav-link" data-page="videos.html" href="videos.html">فیلم هنرجویان</a>
+      <a class="nav-link" data-page="about.html" href="about.html">درباره مربی</a>
+      <a class="nav-link" data-page="contact.html" href="contact.html">تماس</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary btn-sm" href="courses.html#register">ثبت‌نام دوره</a>
+      <button class="burger" aria-label="باز کردن منو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- منوی موبایل -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mm-head">
+    <span style="display:flex;align-items:center;gap:10px">
+      <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#F97316"/><path d="M11 24.5 C11 16.5 15.8 11.5 22 11.5 C28.2 11.5 33 16.5 33 24.5 L33 28 C33 29.1 32.1 30 31 30 L27.4 30 L25.2 25.8 L18.8 25.8 L16.6 30 L13 30 C11.9 30 11 29.1 11 28 Z" fill="#101828"/><path d="M22.5 14.8 C26.6 14.8 29.6 18.2 29.8 22 L22.5 22 Z" fill="#FFE3C2"/><rect x="13.6" y="30" width="16.8" height="2.4" rx="1.2" fill="#101828"/></svg>
+      <b style="color:#fff;font-size:1.1rem">ایمن‌ران</b>
+    </span>
+    <button class="mm-close" aria-label="بستن منو"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <nav class="mm-links" aria-label="منوی موبایل">
+    <a href="index.html">خانه <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+    <a href="courses.html">دوره‌های آموزشی <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+    <a href="videos.html">فیلم هنرجویان <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+    <a href="about.html">درباره مربی <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+    <a href="contact.html">تماس با ما <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+  </nav>
+  <div class="mm-foot">
+    <a class="mm-phone" href="tel:+989123456789">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span><b class="num">۰۹۱۲ ۳۴۵ ۶۷۸۹</b><span>تماس مستقیم با مربی</span></span>
+    </a>
+    <p class="mm-note">شنبه تا پنجشنبه — ۸ صبح تا ۸ شب</p>
+  </div>
+</div>
+
+<main>
+<!-- ================= هیرو ================= -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="hero-badge"><span class="dot"></span> ثبت‌نام دوره‌های جدید — مهر ۱۴۰۵ آغاز شد</span>
+      <h1 class="hero-title">موتورسواری را از صفر،<br><span class="hl">ایمن و حرفه‌ای</span> یاد بگیرید</h1>
+      <p class="hero-sub">کلاس‌های تمرینی عملی با موتور و تجهیزات کامل آموزشگاه، در زمین اختصاصی و دور از ترافیک؛ زیر نظر مربی رسمی با بیش از ۱۲ سال تجربه. کافی است یک تماس بزنید تا مسیر شروع را برایتان بچینیم.</p>
+      <div class="phone-pill">
+        <span class="ic-call"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <div class="pp-num"><span class="num">۰۹۱۲ ۳۴۵ ۶۷۸۹</span><small>تماس مستقیم با استاد شریفی — مشاوره رایگان</small></div>
+        <button class="pp-copy" data-copy="09123456789" aria-label="کپی شماره تماس"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="videos.html"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.5v15a1 1 0 0 0 1.54.84l11.2-7.5a1 1 0 0 0 0-1.68L7.54 3.66A1 1 0 0 0 6 4.5z"/></svg> فیلم هنرجویان را ببینید</a>
+        <a class="btn btn-ghost btn-lg" href="#register">ثبت‌نام سریع</a>
+      </div>
+      <div class="trust-row">
+        <span class="trust-chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>مربی رسمی فدراسیون موتورسواری</span>
+        <span class="trust-chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>موتور و تجهیزات آموزشگاه</span>
+        <span class="trust-chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>بدون نیاز به تجربه قبلی</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="glow"></div>
+      <svg class="art-main" viewBox="0 0 560 470">
+        <defs>
+          <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#22315B"/><stop offset=".6" stop-color="#31437A"/><stop offset="1" stop-color="#3E549B"/>
+          </linearGradient>
+          <linearGradient id="hRoad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#17223F"/><stop offset="1" stop-color="#0E1830"/>
+          </linearGradient>
+        </defs>
+        <rect x="20" y="18" width="520" height="434" rx="28" fill="url(#hSky)"/>
+        <circle cx="430" cy="106" r="56" fill="#F97316" opacity=".9"/>
+        <circle cx="430" cy="106" r="80" fill="#F97316" opacity=".18"/>
+        <g fill="#0C1530" opacity=".8">
+          <rect x="52" y="196" width="58" height="86" rx="4"/><rect x="122" y="166" width="44" height="116" rx="4"/>
+          <rect x="178" y="212" width="64" height="70" rx="4"/><rect x="470" y="186" width="46" height="96" rx="4"/>
+        </g>
+        <rect x="20" y="282" width="520" height="170" rx="28" fill="url(#hRoad)"/>
+        <path d="M20 310 h520" stroke="#31437A" stroke-width="2"/>
+        <path class="art-road-dash" d="M20 386 h520" stroke="#F8B36B" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+        <g class="art-flag">
+          <line x1="290" y1="176" x2="290" y2="256" stroke="#C7D2E4" stroke-width="5" stroke-linecap="round"/>
+          <path d="M290 178 l64 12 -64 14 z" fill="#F97316"/>
+        </g>
+        <g class="art-bike">
+          <g transform="translate(210,352) scale(1.5)">
+            <ellipse cx="2" cy="1.5" rx="74" ry="6.5" fill="#05090F" opacity=".4"/>
+            <g transform="translate(-44,-24)"><circle r="24" fill="#0A1120"/><circle r="14.5" fill="none" stroke="#7E90AC" stroke-width="3"/><g stroke="#7E90AC" stroke-width="2.6"><line y2="-13"/><line y2="-13" transform="rotate(36)"/><line y2="-13" transform="rotate(72)"/><line y2="-13" transform="rotate(108)"/><line y2="-13" transform="rotate(144)"/></g><circle r="3.6" fill="#DCE5F2"/></g>
+            <g transform="translate(48,-24)"><circle r="24" fill="#0A1120"/><circle r="14.5" fill="none" stroke="#7E90AC" stroke-width="3"/><g stroke="#7E90AC" stroke-width="2.6"><line y2="-13"/><line y2="-13" transform="rotate(36)"/><line y2="-13" transform="rotate(72)"/><line y2="-13" transform="rotate(108)"/><line y2="-13" transform="rotate(144)"/></g><circle r="3.6" fill="#DCE5F2"/></g>
+            <line x1="-44" y1="-24" x2="-8" y2="-34" stroke="#2C3B5E" stroke-width="5.5" stroke-linecap="round"/>
+            <rect x="-14" y="-45" width="32" height="19" rx="5" fill="#1C2949"/>
+            <path d="M -6 -38 C -20 -36 -34 -30 -44 -24 C -38 -16 -30 -14 -24 -16 C -18 -18 -10 -24 -6 -28 Z" fill="#33446F"/>
+            <line x1="30" y1="-56" x2="48" y2="-24" stroke="#5C6F94" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 24 -70 L 36 -62 L 30 -56 L 20 -62 Z" fill="#2C3B5E"/>
+            <path d="M -18 -60 L 14 -60 Q 25 -58 23 -48 L -14 -46 Q -22 -52 -18 -60 Z" fill="#F97316"/>
+            <path d="M -16 -60 L -34 -56 L -46 -44 L -44 -38 L -36 -40 L -14 -50 Z" fill="#26355A"/>
+            <path d="M 34 -34 Q 46 -34 50 -26 L 42 -22 Q 38 -28 32 -28 Z" fill="#F97316"/>
+            <line x1="34" y1="-30" x2="30" y2="-14" stroke="#7E90AC" stroke-width="5" stroke-linecap="round"/>
+            <path d="M -22 -58 C -20 -76 -8 -88 6 -90" fill="none" stroke="#1E2C50" stroke-width="15" stroke-linecap="round"/>
+            <path d="M -22 -56 C -18 -42 -10 -32 -4 -22" fill="none" stroke="#141F3D" stroke-width="9" stroke-linecap="round"/>
+            <path d="M -8 -24 L -1 -21" stroke="#0A1120" stroke-width="8" stroke-linecap="round"/>
+            <path d="M 4 -86 C 12 -82 22 -70 30 -61" fill="none" stroke="#1E2C50" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="12" cy="-94" r="12.5" fill="#FBBF24"/>
+            <path d="M 12 -104 C 19 -104 24 -99 24.5 -91 L 12 -91 Z" fill="#0A1120"/>
+            <path d="M -14 -50 L 12 -52" stroke="#FDE68A" stroke-width="2.2" opacity=".9"/>
+          </g>
+        </g>
+        <g transform="translate(120,352)">
+          <ellipse cy="2" rx="15" ry="3" fill="#05090F" opacity=".4"/>
+          <path d="M -11 0 L 11 0 L 4 -24 L -4 -24 Z" fill="#F97316"/>
+          <path d="M -8.4 -8 L 8.4 -8 L 7 -14 L -7 -14 Z" fill="#FFF3E4"/>
+          <rect x="-13" y="0" width="26" height="3.2" rx="1.6" fill="#C2410C"/>
+        </g>
+        <g transform="translate(432,352)">
+          <ellipse cy="2" rx="15" ry="3" fill="#05090F" opacity=".4"/>
+          <path d="M -11 0 L 11 0 L 4 -24 L -4 -24 Z" fill="#F97316"/>
+          <path d="M -8.4 -8 L 8.4 -8 L 7 -14 L -7 -14 Z" fill="#FFF3E4"/>
+          <rect x="-13" y="0" width="26" height="3.2" rx="1.6" fill="#C2410C"/>
+        </g>
+        <circle class="art-heat" cx="150" cy="330" r="6" fill="#F8B36B"/>
+        <circle class="art-heat" cx="470" cy="318" r="5" fill="#F8B36B"/>
+      </svg>
+      <div class="float-card fc-1">
+        <span class="fc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <span><b class="num">+۸۵۰ هنرجو</b><span>از سال ۱۳۹۲ تا امروز</span></span>
+      </div>
+      <div class="float-card fc-2">
+        <span class="fc-ic"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span><b class="num">رضایت ۹۸٪</b><span>نظرات هنرجویان دوره‌ها</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= آمار ================= -->
+<div class="container stats-overlap">
+  <div class="stats-band reveal">
+    <div class="stat"><div class="stat-num num" data-count="12" data-suffix="+">۰</div><div class="stat-label">سال سابقه مربیگری</div></div>
+    <div class="stat"><div class="stat-num num" data-count="850" data-suffix="+">۰</div><div class="stat-label">هنرجوی فارغ‌التحصیل</div></div>
+    <div class="stat"><div class="stat-num num" data-count="98" data-suffix="٪">۰</div><div class="stat-label">رضایت هنرجویان</div></div>
+    <div class="stat"><div class="stat-num num" data-count="15000" data-suffix="+">۰</div><div class="stat-label">ساعت تمرین عملی</div></div>
+  </div>
+</div>
+
+<!-- ================= چرا ایمن‌ران ================= -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">چرا ایمن‌ران؟</span>
+      <h2 class="sec-title">موتورسواری، همان‌طور که باید یاد گرفته شود</h2>
+      <p class="sec-sub">ما آموزش را از نقطه صفر شروع می‌کنیم و هر جلسه روی یک مهارت مشخص تمرکز داریم؛ نتیجه‌اش هنرجوهایی هستند که با اعتمادبه‌نفس و اصولی رانندگی می‌کنند.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <span class="feature-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <h3>آموزش از صفرِ صفر</h3>
+        <p>هیچ پیش‌زمینه‌ای لازم نیست؛ جلسه اول با شناخت قطعات موتور، حالت نشستن صحیح و حفظ تعادل شروع می‌شود و آرام‌آرام جلو می‌رویم.</p>
+      </div>
+      <div class="feature-card reveal d1">
+        <span class="feature-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h3>موتور و تجهیزات کامل آموزشگاه</h3>
+        <p>نیازی به موتور شخصی ندارید. موتورهای سبک و مناسب آموزش، کلاه ایمنی استاندارد، دستکش و محافظ زانو کاملاً رایگان در اختیار شماست.</p>
+      </div>
+      <div class="feature-card reveal d2">
+        <span class="feature-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17"/><path d="M12 21V10a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/></svg></span>
+        <h3>زمین تمرین اختصاصی و امن</h3>
+        <p>تمرین‌ها در زمین بسته و اختصاصی انجام می‌شود؛ دور از ترافیک، با آسفالت تمیز و مانع‌های استاندارد. اینجا جایی است که اشتباه کردن امن است.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span>
+        <h3>مربی رسمی فدراسیون</h3>
+        <p>استاد مهدی شریفی، دارنده مدرک مربیگری درجه یک فدراسیون موتورسواری با ۱۲ سال تجربه آموزش؛ آموزش زیر نظر کسی است که استاندارد را می‌شناسد.</p>
+      </div>
+      <div class="feature-card reveal d1">
+        <span class="feature-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+        <h3>آمادگی کامل آزمون گواهینامه</h3>
+        <p>مسیرهای آزمون، معیارهای ارزیابی و نکاتی که داوران دقت می‌کنند را دقیق تمرین می‌کنیم تا روز آزمون با خیال راحت سر جلسه حاضر شوید.</p>
+      </div>
+      <div class="feature-card reveal d2">
+        <span class="feature-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <h3>برنامه‌ریزی متناسب با زندگی شما</h3>
+        <p>کلاس صبح، عصر یا آخر هفته؛ حتی برای شاغل‌ها هم برنامه می‌چینیم. جلسه‌های جبرانی برای روزهای بارانی هم بدون کسر هزینه برگزار می‌شود.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= دوره‌ها ================= -->
+<section class="section" id="courses" style="background:#fff;border-block:1px solid var(--line-soft)">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">دوره‌های تمرینی</span>
+      <h2 class="sec-title">از اولین استارت تا رانندگی مطمئن در شهر</h2>
+      <p class="sec-sub">سه مسیر شفاف با سرفصل‌های مشخص؛ هر دوره برای یک هدف دقیق طراحی شده است.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card reveal">
+        <span class="course-level lv-base">دوره پایه</span>
+        <h3 class="course-title">پایه — شروع از صفر</h3>
+        <p class="course-desc">برای کسانی که هیچ‌وقت سوار موتور نشده‌اند یا می‌ترسند؛ تا اعتمادبه‌نفس کامل و کنترل واقعی موتور.</p>
+        <div class="course-meta">
+          <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>۱۲ جلسه</span>
+          <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>هر جلسه ۹۰ دقیقه</span>
+        </div>
+        <ul class="course-feats">
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>تعادل، استارت و حرکت مستقیم</li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>دورزدن بین مانع و گردش آهسته</li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>موتور و تجهیزات آموزشگاه</li>
+        </ul>
+        <div class="course-price-row">
+          <div class="course-price"><b class="num">۲٬۸۰۰٬۰۰۰ <span style="font-size:.7em">تومان</span></b><span>پرداخت در دو مرحله</span></div>
+          <a class="btn btn-outline" href="courses.html">جزئیات</a>
+        </div>
+      </div>
+      <div class="course-card featured reveal d1">
+        <span class="badge-hot">پرطرفدارترین دوره</span>
+        <span class="course-level lv-adv">دوره تکمیلی</span>
+        <h3 class="course-title">تکمیلی — آماده شهر</h3>
+        <p class="course-desc">برای کسانی که پایه را بلدند و می‌خواهند مطمئن وارد خیابان شوند و آزمون گواهینامه را بار اول قبول شوند.</p>
+        <div class="course-meta">
+          <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>۱۰ جلسه</span>
+          <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>هر جلسه ۹۰ دقیقه</span>
+        </div>
+        <ul class="course-feats">
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>ترمزگیری اضطراری و عبور از پیچ</li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>رانندگی واقعی در خیابان با مربی</li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>تمرین دقیق مسیر آزمون</li>
+        </ul>
+        <div class="course-price-row">
+          <div class="course-price"><b class="num">۳٬۶۰۰٬۰۰۰ <span style="font-size:.7em">تومان</span></b><span>پرداخت در دو مرحله</span></div>
+          <a class="btn btn-primary" href="courses.html">جزئیات</a>
+        </div>
+      </div>
+      <div class="course-card reveal d2">
+        <span class="course-level lv-vip">دوره خصوصی</span>
+        <h3 class="course-title">خصوصی VIP — یک‌به‌یک</h3>
+        <p class="course-desc">تمرین کاملاً خصوصی با برنامه شخصی‌سازی‌شده؛ برای کسانی که وقت محدود یا هدف مشخص دارند.</p>
+        <div class="course-meta">
+          <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>۸ جلسه</span>
+          <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>هر جلسه ۱۲۰ دقیقه</span>
+        </div>
+        <ul class="course-feats">
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>تمرین اختصاصی، فقط شما و مربی</li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>آنالیز ویدئویی پیشرفت هر جلسه</li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>زمان‌بندی کاملاً آزاد</li>
+        </ul>
+        <div class="course-price-row">
+          <div class="course-price"><b class="num">۵٬۹۰۰٬۰۰۰ <span style="font-size:.7em">تومان</span></b><span>پرداخت در دو مرحله</span></div>
+          <a class="btn btn-outline" href="courses.html">جزئیات</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= فیلم هنرجویان ================= -->
+<section class="section" id="student-videos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">فیلم‌های تمرینی</span>
+      <h2 class="sec-title">پیشرفت واقعی هنرجوها را ببینید</h2>
+      <p class="sec-sub">بهترین تبلیغ، نتیجه واقعی است؛ هر هفته فیلم تمرین هنرجویان دوره‌های مختلف را همین‌جا منتشر می‌کنیم.</p>
+    </div>
+    <div class="videos-grid" id="videoPreview"></div>
+    <div class="text-center mt-4 reveal">
+      <a class="btn btn-dark btn-lg" href="videos.html">مشاهده همه فیلم‌ها<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= نظرات ================= -->
+<section class="section" id="testimonials" style="background:#fff;border-block:1px solid var(--line-soft)">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">نظر هنرجویان</span>
+      <h2 class="sec-title">حرف‌های کسانی که از صفر شروع کردند</h2>
+    </div>
+    <div class="quotes-grid">
+      <div class="quote-card reveal">
+        <span class="qmark">”</span>
+        <div class="stars"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="quote-text">از صفر شروع کردم و واقعاً فکر نمی‌کردم این‌قدر سریع به اعتمادبه‌نفس برسم. صبر و حوصله استاد شریفی حرف ندارد؛ هیچ‌وقت عجله‌ات نمی‌کند تا چیزی که یاد نگرفته‌ای را انجام دهی.</p>
+        <div class="quote-foot"><span class="avatar">ا.م</span><div class="quote-who"><b>امیر محمدی</b><span>دوره پایه — زمین ۱۴۰۵</span></div></div>
+      </div>
+      <div class="quote-card reveal d1">
+        <span class="qmark">”</span>
+        <div class="stars"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="quote-text">هر جلسه دقیقاً برنامه داشت و پیشرفتم را با فیلم ضبط می‌کرد تا اشتباه‌هایم را خودم ببینم. برای آزمون گواهینامه هم کامل آماده‌ام کرد و بار اول قبول شدم.</p>
+        <div class="quote-foot"><span class="avatar">س.ک</span><div class="quote-who"><b>سارا کریمی</b><span>دوره تکمیلی — تیر ۱۴۰۵</span></div></div>
+      </div>
+      <div class="quote-card reveal">
+        <span class="qmark">”</span>
+        <div class="stars"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="quote-text">کلاس خصوصی گرفتم چون شیفت کاری عوض می‌شود؛ زمان‌بندی کاملاً منعطف بود و دقیقاً همان تمرین‌هایی که لازم داشتم را برنامه‌ریزی کردیم. کیفیت آموزش واقعاً حرفه‌ای است.</p>
+        <div class="quote-foot"><span class="avatar">ر.ق</span><div class="quote-who"><b>رضا قاسمی</b><span>دوره خصوصی VIP — خرداد ۱۴۰۵</span></div></div>
+      </div>
+      <div class="quote-card reveal d1">
+        <span class="qmark">”</span>
+        <div class="stars"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="quote-text">موتور، کلاه و همه تجهیزات مال آموزشگاه بود؛ فقط خودم آمدم. اول فکر می‌کردم خانم‌ها سخت‌تر یاد می‌گیرند، اما با برنامه قدم‌به‌قدم، جلسه چهارم آزادانه دور زمین می‌چرخیدم.</p>
+        <div class="quote-foot"><span class="avatar">ن.ا</span><div class="quote-who"><b>نگین احمدی</b><span>دوره پایه — مرداد ۱۴۰۵</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= سوالات پرتکرار ================= -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">سوالات پرتکرار</span>
+      <h2 class="sec-title">هر چه می‌خواهید بدانید</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q">برای شروع کلاس به موتور شخصی نیاز دارم؟<span class="chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-in">نه، اصلاً. تمام تمرین‌ها با موتورهای سبک و مناسب آموزشِ خودِ آموزشگاه انجام می‌شود و کلاه ایمنی استاندارد، دستکش و محافظ هم رایگان در اختیار شماست. بعد از اتمام دوره هم اگر خواستید موتور بخرید، در انتخاب مدل مناسب با شما مشورت می‌کنیم.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">حداقل سن و مدارک لازم برای ثبت‌نام چیست؟<span class="chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-in">طبق قانون، حداقل سن شرکت در دوره ۱۸ سال تمام است و از ۱۶ سالگی با رضایت کتبی والدین امکان پیش‌ثبت‌نام و تمرین در زمین بسته وجود دارد. برای ثبت‌نام فقط کارت ملی یا شناسنامه کافی است؛ هیچ مدرک دیگری لازم نیست.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">کلاس‌ها چه روزها و ساعاتی برگزار می‌شوند؟<span class="chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-in">شنبه تا پنجشنبه از ساعت ۸ صبح تا ۸ شب فعال هستیم. جلسات معمولاً ۲ تا ۳ بار در هفته و هر بار ۹۰ دقیقه برگزار می‌شود، اما برنامه دقیقاً با هماهنگی شما چیده می‌شود؛ حتی برای شیفت‌های کاری متفاوت هم راه‌حل داریم.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">اگر هوا بارانی یا خیلی سرد باشد چه می‌شود؟<span class="chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-in">در روزهای بارانی یا هوای نامناسب، جلسه به اولین فرصت منتقل و بدون هیچ کسری در هزینه جبران می‌شود. ضمناً بخشی از جلسات (مانند آشنایی با قطعات، قوانین ایمنی و آنالیز فیلم‌های تمرین) در کلاس سرپوشیده برگزار می‌شود.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">امکان پرداخت اقساطی هزینه دوره هست؟<span class="chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-in">بله؛ هزینه همه دوره‌ها در دو مرحله پرداخت می‌شود: نیمی در زمان ثبت‌نام و نیمی قبل از جلسه ششم. برای شرایط خاص هم قابل گفت‌وگوست — کافی است قبل از ثبت‌نام تماس بگیرید و صادقانه توضیح دهید.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">بانوان هم می‌توانند در کلاس‌ها شرکت کنند؟<span class="chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-in">بله، ثبت‌نام بانوان آزاد است و ساعات مخصوصی در شنبه تا چهارشنبه‌ها برای علاقه‌مندان در نظر گرفته شده تا با آرامش کامل تمرین کنند. همین حالا چند هنرجوی خانم در دوره پایه فعال هستند و فیلم تمرین‌شان را در صفحه گالری می‌توانید ببینید.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ثبت‌نام ================= -->
+<section class="section register-band" id="register">
+  <div class="container register-grid">
+    <div class="register-copy">
+      <span class="eyebrow">ظرفیت محدود</span>
+      <h2 class="sec-title">جای شما در کلاس بعدی خالی است</h2>
+      <p>فرم را پر کنید تا در اولین فرصت برای مشاوره رایگان و تعیین سطح با شما تماس بگیریم؛ یا اگر عجله دارید، همین حالا تماس بگیرید.</p>
+      <ul class="register-points">
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>مشاوره و تعیین سطح رایگان قبل از ثبت‌نام</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>برنامه تمرینی متناسب با ساعت کاری شما</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>امکان پرداخت هزینه در دو مرحله</li>
+      </ul>
+    </div>
+    <div class="register-card reveal">
+      <h3>فرم ثبت‌نام سریع</h3>
+      <p>کمتر از یک دقیقه — بدون تعهد</p>
+      <form id="registerForm" novalidate>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="regName">نام و نام خانوادگی <span class="req">*</span></label>
+            <input type="text" id="regName" name="name" autocomplete="name">
+            <span class="field-err"></span>
+          </div>
+          <div class="field">
+            <label for="regPhone">شماره موبایل <span class="req">*</span></label>
+            <input type="tel" id="regPhone" name="phone" inputmode="tel" autocomplete="tel" class="ltr" style="text-align:right">
+            <span class="field-err"></span>
+          </div>
+          <div class="field">
+            <label for="regSlot">زمان ترجیحی کلاس</label>
+            <select id="regSlot" name="slot">
+              <option value="morning">صبح‌ها (۸ تا ۱۲)</option>
+              <option value="evening" selected>عصرها (۱۶ تا ۲۰)</option>
+              <option value="weekend">آخر هفته</option>
+            </select>
+            <span class="field-err"></span>
+          </div>
+          <div class="field full">
+            <label for="regCourse">انتخاب دوره <span class="req">*</span></label>
+            <select id="regCourse" name="course">
+              <option value="">— انتخاب کنید —</option>
+              <option value="base">دوره پایه (مبتدی) — ۲٬۸۰۰٬۰۰۰ تومان</option>
+              <option value="adv">دوره تکمیلی (پیشرفته) — ۳٬۶۰۰٬۰۰۰ تومان</option>
+              <option value="vip">دوره خصوصی VIP — ۵٬۹۰۰٬۰۰۰ تومان</option>
+            </select>
+            <span class="field-err"></span>
+          </div>
+          <div class="field full">
+            <label for="regNote">توضیحات (اختیاری)</label>
+            <textarea id="regNote" name="note" style="min-height:84px"></textarea>
+            <span class="field-err"></span>
+          </div>
+          <div class="full">
+            <button type="submit" class="btn btn-primary btn-lg btn-block">ارسال درخواست ثبت‌نام</button>
+            <p class="form-note mt-2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>اطلاعات شما فقط برای هماهنگی کلاس استفاده می‌شود و نزد ما محفوظ است.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= نوار تماس ================= -->
+<section class="section">
+  <div class="container">
+    <div class="phone-hero reveal">
+      <div class="ph-inner">
+        <div>
+          <span class="ph-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>مشاوره رایگان قبل از ثبت‌نام</span>
+          <div class="ph-number num ltr" style="text-align:right">۰۹۱۲ ۳۴۵ ۶۷۸۹<small>استاد مهدی شریفی — هر روز از ۸ صبح تا ۸ شب پاسخ‌گو هستیم</small></div>
+        </div>
+        <div class="ph-actions">
+          <a class="btn btn-primary btn-lg" href="tel:+989123456789"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>تماس بگیرید</a>
+          <button class="btn btn-ghost btn-lg" data-copy="09123456789"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>کپی شماره</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= فوتر ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <a class="logo" href="index.html">
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#F97316"/><path d="M11 24.5 C11 16.5 15.8 11.5 22 11.5 C28.2 11.5 33 16.5 33 24.5 L33 28 C33 29.1 32.1 30 31 30 L27.4 30 L25.2 25.8 L18.8 25.8 L16.6 30 L13 30 C11.9 30 11 29.1 11 28 Z" fill="#101828"/><path d="M22.5 14.8 C26.6 14.8 29.6 18.2 29.8 22 L22.5 22 Z" fill="#FFE3C2"/><rect x="13.6" y="30" width="16.8" height="2.4" rx="1.2" fill="#101828"/></svg>
+          <span class="logo-text"><b style="color:#fff">ایمن‌ران</b><span style="color:#8DA0BE">آموزش حرفه‌ای موتورسواری</span></span>
+        </a>
+        <p>از سال ۱۳۹۲ در کنار علاقه‌مندان موتورسواری هستیم؛ از اولین تعادل تا رانندگی مطمئن در خیابان‌های شهر. آموزش اصولی، تمرین عملی و ایمنی کامل، سه اصل تغییرناپذیر ماست.</p>
+        <div class="foot-socials">
+          <a href="https://instagram.com/imaran.moto" target="_blank" rel="noopener" aria-label="اینستاگرام"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://t.me/imaran_moto" target="_blank" rel="noopener" aria-label="تلگرام"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21.9 4.6c.3-1.2-.9-2.2-2-1.7L2.7 9.6c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.4c.4 1.1 1.8 1.4 2.6.6l2.4-2.3 4.5 3.3c1 .8 2.5.2 2.7-1.1l2.8-14.9zM8.5 12.9l9.7-6.1c.3-.2.6.2.3.4l-8 7.4-.3 3.2-1.7-4.9z"/></svg></a>
+          <a href="https://wa.me/989123456789" target="_blank" rel="noopener" aria-label="واتساپ"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></a>
+          <a href="https://youtube.com/@imaran_moto" target="_blank" rel="noopener" aria-label="یوتیوب"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.92 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="foot-title">دسترسی سریع</h4>
+        <ul class="foot-links">
+          <li><a href="index.html">صفحه اصلی</a></li>
+          <li><a href="courses.html">دوره‌های آموزشی</a></li>
+          <li><a href="videos.html">فیلم هنرجویان</a></li>
+          <li><a href="about.html">درباره مربی</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="foot-title">دوره‌ها</h4>
+        <ul class="foot-links">
+          <li><a href="courses.html#course-base">دوره پایه (مبتدی)</a></li>
+          <li><a href="courses.html#course-adv">دوره تکمیلی</a></li>
+          <li><a href="courses.html#course-vip">دوره خصوصی VIP</a></li>
+          <li><a href="courses.html#compare">مقایسه دوره‌ها</a></li>
+          <li><a href="courses.html#register">ثبت‌نام آنلاین</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="foot-title">اطلاعات تماس</h4>
+        <ul class="foot-contact">
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><b>نشانی:</b> تهران، جاده مخصوص کرج، کیلومتر ۸، مجموعه ورزشی آرارات، زمین تمرین موتورسواری ایمن‌ران</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><b>تلفن ثبت‌نام:</b> <a class="num" href="tel:+989123456789" style="color:#FDBA74">۰۹۱۲ ۳۴۵ ۶۷۸۹</a></span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span><b>ساعات کاری:</b> شنبه تا پنجشنبه، ۸ صبح تا ۸ شب</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span class="num">۱۴۰۵</span> آموزشگاه موتورسواری ایمن‌ران — تمامی حقوق محفوظ است.</span>
+      <span>طراحی و توسعه با عشق به موتورسواری ایمن</span>
+    </div>
+  </div>
+</footer>
+
+<!-- دکمه‌های شناور -->
+<div class="fab-stack">
+  <a class="fab fab-call" href="tel:+989123456789" aria-label="تماس با مربی"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  <button class="fab fab-top" aria-label="بازگشت به بالا"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

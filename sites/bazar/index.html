@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>آریا ماده | بازرگانی مواد صنعتی</title>
+<meta name="description" content="تأمین فولاد، آلومینیوم، پلیمر، مس و مواد شیمیایی صنعتی با برگه آنالیز و تحویل کارخانه."/>
+<style>
+@font-face{font-family:Vazirmatn;src:url("assets/fonts/Vazirmatn-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("assets/fonts/Vazirmatn-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+:root{--navy:#0a1628;--gold:#c8952a;--bg:#f4f6f8;--card:#fff;--ink:#122033;--muted:#5b6b7c;--line:#e3e8ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(100% - 32px, 1100px);margin-inline:auto}
+.nav{position:sticky;top:0;z-index:40;background:rgba(244,246,248,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-weight:800;color:var(--navy)}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:16px;font-size:.9rem;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.step img{width:100%;height:120px;object-fit:cover}
+.chip{display:inline-block;background:#eef2f6;border-radius:999px;padding:4px 10px;font-size:.78rem;margin:4px 4px 0 0}
+.addr{font-size:.88rem;color:#c5d0de;margin:8px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:.7rem 1.15rem;font:inherit;font-weight:800;cursor:pointer}
+.btn-n{background:var(--navy);color:#fff}
+.btn-g{background:var(--gold);color:#1a1204}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff}
+.menu{display:none;border:1px solid var(--line);background:#fff;padding:6px 10px;border-radius:10px}
+
+.hero{position:relative;margin:20px auto 0;min-height:440px;border-radius:20px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0a1628f0 8%,#0a1628aa 48%,#0a162822)}
+.hero-in{position:relative;z-index:1;max-width:36rem;padding:48px 36px;color:#fff}
+.caps{font-size:.72rem;font-weight:800;letter-spacing:.16em;color:var(--gold)}
+h1{font-size:clamp(1.6rem,3.5vw,2.5rem);line-height:1.3;margin:10px 0 12px;font-weight:800}
+.hero p{color:#d5dde8}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:18px auto 0}
+.stats div{background:#fff;padding:16px}
+.stats b{display:block;color:var(--navy);font-size:1.15rem}
+.stats span{font-size:.8rem;color:var(--muted)}
+
+.sec{padding:64px 0}
+.band{background:#eef2f6}
+h2{font-size:1.4rem;color:var(--navy);font-weight:800}
+.kicker{color:var(--muted);margin:6px 0 22px;max-width:48ch}
+.grid3,.grid2{display:grid;gap:16px}
+.grid3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:168px;object-fit:cover}
+.pad{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column;gap:8px}
+.pad h3{font-size:1.05rem}
+.lead{color:var(--muted);font-size:.92rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.split img{width:100%;height:340px;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+.meta{font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:6px}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filter button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.filter button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:right;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{background:#f7f9fb;color:var(--muted);font-size:.78rem}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+summary{cursor:pointer;font-weight:800}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+label{display:block;font-size:.8rem;font-weight:800;margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;background:#fafbfc}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aside{background:var(--navy);color:#d7e0ec;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.aside img{height:160px;width:100%;object-fit:cover}
+.aside .pad a{color:var(--gold);font-weight:800}
+footer{background:var(--navy);color:#9aacbf;padding:36px 0}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:18px}
+.foot b{color:#fff;display:block;margin-bottom:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;opacity:0;z-index:50;font-weight:800;transition:.25s}
+.toast.on{opacity:1}
+.hide{display:none}
+@media(max-width:900px){
+  .stats,.grid3,.split,.faq,.contact,.foot,.row,.steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .hero-in{padding:28px 20px}
+  .nav-links{display:none;position:absolute;top:64px;inset-inline:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;flex-direction:column}
+  .nav-links.open{display:flex}
+  .menu{display:inline-flex}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">آریا <span>ماده</span></a>
+    <nav class="nav-links" id="links">
+      <a href="#catalog">کاتالوگ</a>
+      <a href="#flow">مسیر تأمین</a>
+      <a href="#about">انبار</a>
+      <a href="#specs">مشخصات</a>
+      <a href="#contact">استعلام</a>
+    </nav>
+    <div>
+      <a class="btn btn-n" href="#contact">درخواست قیمت</a>
+      <button class="menu" type="button" onclick="links.classList.toggle('open')">منو</button>
+    </div>
+  </div>
+</header>
+
+<section class="wrap hero" id="top">
+  <img src="assets/images/bzr-hero.webp" alt="انبار کویل فولادی آریا ماده" width="1100" height="734"/>
+  <div class="hero-in">
+    <div class="caps">INDUSTRIAL MATERIALS</div>
+    <h1>مواد صنعتی با برگه آنالیز؛ نه نزدیک‌ترین موجودی بازار.</h1>
+    <p>آریا ماده فولاد، آلومینیوم، پلیمر، مس و مواد شیمیایی را مستقیم از کارخانه و واردات به خط تولید می‌رساند.</p>
+    <div class="hero-actions">
+      <a class="btn btn-g" href="#catalog">مشاهده کاتالوگ</a>
+      <a class="btn btn-ghost" href="#contact">استعلام تناژ</a>
+    </div>
+  </div>
+</section>
+<div class="wrap stats">
+  <div><b>+۱۸ سال</b><span>بازرگانی صنعتی</span></div>
+  <div><b>۵ گروه</b><span>کالایی فعال</span></div>
+  <div><b>۴۸ ساعت</b><span>بارگیری انبار تهران</span></div>
+  <div><b>ISO / Mill Test</b><span>همراه محموله</span></div>
+</div>
+
+<section class="sec" id="catalog">
+  <div class="wrap">
+    <h2>کاتالوگ مواد</h2>
+    <p class="kicker">هر کارت عکس واقعی انبار است؛ فیلتر گروه را بزنید.</p>
+    <div class="filter" id="flt">
+      <button class="on" type="button" data-g="">همه</button>
+      <button type="button" data-g="steel">فولاد</button>
+      <button type="button" data-g="alu">آلومینیوم</button>
+      <button type="button" data-g="poly">پلیمر</button>
+      <button type="button" data-g="cu">مس</button>
+      <button type="button" data-g="chem">شیمیایی</button>
+    </div>
+    <div class="grid3" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec band" id="flow">
+  <div class="wrap">
+    <h2>از استعلام تا بارگیری</h2>
+    <p class="kicker">چهار مرحله؛ هر مرحله عکس واقعی انبار یا کنترل کیفیت است.</p>
+    <div class="steps">
+      <article class="step"><img src="assets/images/bzr-steel.webp" alt="موجودی فولاد" loading="lazy"/><div class="pad"><h3>۱. موجودی</h3><p class="lead">تناژ انبار تهران یا ورود بندر اعلام می‌شود.</p></div></article>
+      <article class="step"><img src="assets/images/bzr-mill.webp" alt="برگه آنالیز" loading="lazy"/><div class="pad"><h3>۲. تطبیق آنالیز</h3><p class="lead">Mill Test با گرید درخواستی چک می‌شود.</p></div></article>
+      <article class="step"><img src="assets/images/bzr-plant.webp" alt="محوطه کارخانه" loading="lazy"/><div class="pad"><h3>۳. بسته‌بندی</h3><p class="lead">بندیل، پالت یا جامبو طبق استاندارد کارخانه.</p></div></article>
+      <article class="step"><img src="assets/images/bzr-load.webp" alt="بارگیری کویل" loading="lazy"/><div class="pad"><h3>۴. بارگیری</h3><p class="lead">تا ۴۸ ساعت از انبار ساوه / چهاردانگه.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap split">
+    <img src="assets/images/bzr-plant.webp" alt="محوطه صنعتی تأمین‌کننده" width="1100" height="734"/>
+    <div>
+      <div class="caps">انبار و کنترل</div>
+      <h2>کویل و پروفیل در انبار اختصاصی؛ نه حیاط بنگاه.</h2>
+      <p class="kicker">نمونه Mill Test قبل از بارگیری با محموله تطبیق داده می‌شود. تناژ زیر ۱۰ تن هم از برش انبار قابل تحویل است.</p>
+      <p class="lead">دفتر فروش در تهران و بارگیری در جاده ساوه. برای خطوط پیوسته، قرارداد تأمین ماهانه می‌بندیم.</p>
+      <span class="chip">برش سفارشی</span><span class="chip">قرارداد ماهانه</span><span class="chip">بیمه بار</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="specs">
+  <div class="wrap">
+    <h2>نمونه مشخصات فنی</h2>
+    <p class="kicker">اعداد کاتالوگ دمو هستند؛ استعلام روز جایگزین جدول است.</p>
+    <table>
+      <thead><tr><th>کالا</th><th>گرید / استاندارد</th><th>ابعاد</th><th>بسته‌بندی</th></tr></thead>
+      <tbody>
+        <tr><td>ورق فولادی گرم</td><td>St37 / DIN 17100</td><td>۲ تا ۱۶ میلیمتر</td><td>بندیل کارخانه</td></tr>
+        <tr><td>شمش آلومینیوم</td><td>A7 / P1020</td><td>شمش ۲۰ کیلو</td><td>پالت صادراتی</td></tr>
+        <tr><td>پلی‌اتیلن سنگین</td><td>PE100</td><td>گرانول</td><td>کیسه ۲۵ کیلو</td></tr>
+        <tr><td>لوله مسی</td><td>ASTM B88</td><td>۱/۲ تا ۲ اینچ</td><td>کلاف / شاخه</td></tr>
+        <tr><td>سود پرک</td><td>۹۸٪</td><td>—</td><td>کیسه ۲۵ / جامبو</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec band" id="ind">
+  <div class="wrap">
+    <h2>صنایعی که تغذیه می‌کنیم</h2>
+    <p class="kicker">عکس از همان مواد در کاربرد واقعی انبار.</p>
+    <div class="grid3">
+      <article class="card"><img src="assets/images/bzr-steel.webp" alt="فولاد ساختمانی" loading="lazy"/><div class="pad"><h3>سازه و کارخانه</h3><p class="lead">ورق، تیرآهن و میلگرد برای اسکلت و سوله.</p></div></article>
+      <article class="card"><img src="assets/images/bzr-alu.webp" alt="آلومینیوم" loading="lazy"/><div class="pad"><h3>قطعه‌سازی</h3><p class="lead">شمش و ورق برای دایکاست و اکستروژن.</p></div></article>
+      <article class="card"><img src="assets/images/bzr-poly.webp" alt="پلیمر" loading="lazy"/><div class="pad"><h3>پلاستیک و لوله</h3><p class="lead">گرانول PE و PP برای تزریق و اکسترودر.</p></div></article>
+      <article class="card"><img src="assets/images/bzr-cu.webp" alt="مس صنعتی" loading="lazy"/><div class="pad"><h3>برودت و برق</h3><p class="lead">لوله و کلاف مسی برای چیلر و تابلو.</p></div></article>
+      <article class="card"><img src="assets/images/bzr-chem.webp" alt="شیمیایی صنعتی" loading="lazy"/><div class="pad"><h3>فرآیند شیمیایی</h3><p class="lead">سود پرک و حلال با برگه آنالیز.</p></div></article>
+      <article class="card"><img src="assets/images/bzr-beam.webp" alt="پروفیل فولادی" loading="lazy"/><div class="pad"><h3>اسکلت فلزی</h3><p class="lead">تیرآهن و ناودانی از ذوب‌آهن و CIS.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="faq">
+  <h2>پرسش‌های خرید صنعتی</h2>
+  <div class="faq" style="margin-top:16px">
+    <details open><summary>حداقل سفارش؟</summary><p class="lead">ورق از یک بندیل؛ پلیمر از یک پالت ۲۵×۴۰ کیسه. کمتر با هماهنگی برش.</p></details>
+    <details><summary>آنالیز همراه بار است؟</summary><p class="lead">بله؛ Mill Test یا COA اسکن‌شده قبل از بارگیری ارسال می‌شود.</p></details>
+    <details><summary>قیمت جهانی است یا داخلی؟</summary><p class="lead">هر دو منبع. استعلام مشخص می‌کند موجودی انبار یا ورود بندر.</p></details>
+    <details><summary>ارسال شهرستان؟</summary><p class="lead">باربری طرف قرارداد تا درب کارخانه؛ بیمه بار جدا.</p></details>
+  </div>
+</section>
+
+<section class="sec band" id="contact">
+  <div class="wrap contact">
+    <form onsubmit="return send(event)">
+      <h2>استعلام تناژ</h2>
+      <p class="kicker">تا دو ساعت کاری قیمت معتبر اعلام می‌شود.</p>
+      <div class="row">
+        <div><label>شرکت *</label><input name="co" required></div>
+        <div><label>موبایل *</label><input name="ph" required dir="ltr"></div>
+      </div>
+      <div class="row">
+        <div>
+          <label>گروه کالا</label>
+          <select id="prod">
+            <option>فولاد</option><option>آلومینیوم</option><option>پلیمر</option><option>مس</option><option>شیمیایی</option>
+          </select>
+        </div>
+        <div><label>تناژ تقریبی</label><select><option>زیر ۱۰ تن</option><option>۱۰ تا ۵۰</option><option>بالای ۵۰</option></select></div>
+      </div>
+      <label>گرید و ابعاد</label>
+      <textarea rows="3" placeholder="مثلاً ورق St37 ضخامت ۸، عرض ۱۲۵۰"></textarea>
+      <button class="btn btn-n" type="submit" style="margin-top:14px">ارسال استعلام</button>
+    </form>
+    <aside class="aside">
+      <img src="assets/images/bzr-load.webp" alt="بارگیری انبار آریا ماده"/>
+      <div class="pad">
+        <h3>دفتر و انبار</h3>
+        <p class="addr" id="addr">تهران، شهرک صنعتی چهاردانگه، خیابان صنعت ۸ · بارگیری ۷–۱۶</p>
+        <p><a href="tel:02155280000" dir="ltr">۰۲۱-۵۵۲۸۰۰۰۰</a></p>
+        <p>بازرگانی: <span dir="ltr">۰۹۱۲ ۴۰۰ ۵۰۰۰</span></p>
+        <button class="btn btn-g" type="button" style="margin-top:8px" onclick="copyAddr()">کپی آدرس</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>آریا ماده</b>بازرگانی مواد صنعتی از ۱۳۸۶. این صفحه دمو است.</div>
+    <div><b>کالا</b>فولاد · آلومینیوم · پلیمر · مس · شیمیایی</div>
+    <div><b>تماس</b><span dir="ltr">۰۲۱-۵۵۲۸۰۰۰۰</span><br/>© ۱۴۰۵</div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+const LAB={steel:"فولاد",alu:"آلومینیوم",poly:"پلیمر",cu:"مس",chem:"شیمیایی"};
+const ITEMS=[
+  {g:"steel",name:"ورق گرم نوردی",spec:"St37 · ۲ تا ۱۶ میل",img:"assets/images/bzr-steel.webp"},
+  {g:"steel",name:"تیرآهن و ناودانی",spec:"۱۴ تا ۳۰ · ذوب‌آهن / CIS",img:"assets/images/bzr-beam.webp"},
+  {g:"cu",name:"شاخه مسی صنعتی",spec:"ASTM B88 · ۱/۲ تا ۲ اینچ",img:"assets/images/bzr-cu2.webp"},
+  {g:"alu",name:"شمش آلومینیوم",spec:"A7 · خلوص ۹۹٫۷",img:"assets/images/bzr-alu.webp"},
+  {g:"poly",name:"گرانول PE100",spec:"کیسه ۲۵ کیلو · پالت",img:"assets/images/bzr-poly.webp"},
+  {g:"cu",name:"لوله و کلاف مسی",spec:"ASTM · برودتی و صنعتی",img:"assets/images/bzr-cu.webp"},
+  {g:"chem",name:"سود پرک و حلال",spec:"بسته‌بندی صنعتی",img:"assets/images/bzr-chem.webp"}
+];
+let G="";
+function render(){
+  const list=ITEMS.filter(p=>!G||p.g===G);
+  grid.innerHTML=list.map(p=>`
+    <article class="card">
+      <img src="${p.img}" alt="${p.name}" loading="lazy" width="1100" height="734"/>
+      <div class="pad">
+        <div class="meta"><span>${p.spec}</span></div>
+        <h3>${p.name}</h3>
+        <button class="btn btn-n" type="button" onclick="ask('${p.g}')">استعلام</button>
+      </div>
+    </article>`).join("");
+}
+document.querySelectorAll("#flt button").forEach(b=>b.onclick=()=>{
+  G=b.dataset.g; document.querySelectorAll("#flt button").forEach(x=>x.classList.toggle("on",x===b)); render();
+});
+function ask(g){prod.value=LAB[g];location.hash="#contact";toast("گروه «"+LAB[g]+"» برای استعلام انتخاب شد")}
+function send(e){e.preventDefault();e.target.reset();toast("استعلام ثبت شد.");return false}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2400)}
+function copyAddr(){navigator.clipboard.writeText(addr.textContent).then(()=>toast("آدرس کپی شد"))}
+render();
+</script>
+</body>
+</html>

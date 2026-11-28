@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اساتید | پیانو گالری</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>window.SITE_BASE='.'; window.siteUrl=function(p){if(!p)return'./';return p.replace(/\.php/g,'.html');};</script>
+</head>
+<body data-page="teachers">
+<header class="site-header" id="siteHeader">
+    <div class="top-bar"><div class="container top-bar-inner"><div class="top-bar-right"><span><i class="fas fa-phone"></i> ۰۲۱-۸۸۱۲۳۴۵۶</span></div></div></div>
+    <div class="main-header"><div class="container header-inner">
+        <a href="index.html" class="logo"><i class="fas fa-music"></i><div class="logo-text"><span class="logo-title">پیانو گالری</span><span class="logo-sub">Piano Gallery</span></div></a>
+        <form class="search-box" action="products.html" method="get"><input type="text" name="q" placeholder="جستجو..."><button type="submit"><i class="fas fa-search"></i></button></form>
+        <div class="header-actions">
+            <a href="cart.html" class="header-action" title="سبد خرید"><i class="fas fa-shopping-cart"></i><span class="badge cart-count">۰</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="منو"><i class="fas fa-bars"></i></button>
+        </div>
+    </div></div>
+    <nav class="main-nav" id="mainNav"><div class="container nav-inner">
+        <ul class="nav-list">
+            <li><a href="index.html"><i class="fas fa-home"></i> خانه</a></li>
+            <li><a href="products.html"><i class="fas fa-store"></i> محصولات</a></li>
+            <li><a href="teachers.html" class="active"><i class="fas fa-chalkboard-teacher"></i> اساتید</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+            <li><a href="news.html"><i class="fas fa-newspaper"></i> مقالات</a></li>
+            <li><a href="contact.html"><i class="fas fa-headset"></i> تماس با ما</a></li>
+        </ul>
+        <a href="contact.html" class="nav-cta"><i class="fas fa-calendar-check"></i> مشاوره رایگان</a>
+    </div></nav>
+</header>
+<main class="main-content">
+<div class="page-header"><div class="container page-header-content"><h1>اساتید پیانو</h1><div class="breadcrumb"><span><a href="index.html">خانه</a></span><span>اساتید</span></div></div></div>
+<section class="section"><div class="container">
+    <h2 class="section-title">با اساتید ما آشنا شوید</h2>
+    <p class="section-subtitle">از بهترین اساتید موسیقی ایران آموزش ببینید</p>
+    <form method="get" action="teachers.html" style="background: var(--color-white); padding: 20px; border-radius: var(--radius); margin-bottom: 30px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; border: 1px solid var(--color-border);">
+        <div style="display: flex; gap: 8px; align-items: center;"><label style="font-weight: 600; font-size: 0.9rem;">تخصص:</label><select name="specialty" id="specialty-select" onchange="this.form.submit()" style="padding: 8px 14px; border: 1px solid var(--color-border); border-radius: 6px;"></select></div>
+        <div style="display: flex; gap: 8px; align-items: center;"><label style="font-weight: 600; font-size: 0.9rem;">سطح:</label>
+            <select name="level" id="level-select" onchange="this.form.submit()" style="padding: 8px 14px; border: 1px solid var(--color-border); border-radius: 6px;">
+                <option value="">همه</option><option value="مبتدی">مبتدی</option><option value="متوسط">متوسط</option><option value="حرفه‌ای">حرفه‌ای</option>
+            </select>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;"><label style="font-weight: 600; font-size: 0.9rem;">مرتب‌سازی:</label>
+            <select name="sort" id="teacher-sort" onchange="this.form.submit()" style="padding: 8px 14px; border: 1px solid var(--color-border); border-radius: 6px;">
+                <option value="default">پیشفرض</option><option value="rating">بالاترین امتیاز</option><option value="experience">بیشترین تجربه</option><option value="students">بیشترین دانشجو</option>
+            </select>
+        </div>
+        <div id="teacher-count" style="margin-right: auto; font-size: 0.9rem; color: var(--color-text-soft);"></div>
+    </form>
+    <div class="empty-state" id="teachers-empty" style="display:none;"><i class="fas fa-user-graduate"></i><h3>استادی یافت نشد</h3><a href="teachers.html" class="btn btn-primary">حذف فیلترها</a></div>
+    <div class="teachers-grid" id="teachers-grid"></div>
+</div></section>
+<section class="cta-banner"><div class="container cta-banner-content"><h2>هنوز مطمئن نیستید کدام استاد مناسب شماست؟</h2><p>کارشناسان آموزش ما به صورت رایگان کمک می‌کنند</p><div class="cta-banner-actions"><a href="contact.html" class="btn btn-primary btn-lg"><i class="fas fa-headset"></i> مشاوره رایگان</a></div></div></section>
+</main>
+<footer class="site-footer"><div class="footer-bottom"><div class="container footer-bottom-inner"><p>&copy; ۱۴۰۵ پیانو گالری</p></div></div></footer>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

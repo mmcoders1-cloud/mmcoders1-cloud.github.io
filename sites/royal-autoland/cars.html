@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>خودروهای موجود | رویال اتولند</title>
+  <meta name="description" content="فهرست خودروهای لوکس موجود با مشخصات فنی کامل، نمودار تغییرات قیمت، فیلتر حرفه‌ای و ثبت درخواست خرید با کد پیگیری.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="assets/img/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="mask-icon" href="assets/img/favicon.svg" color="#d9b877">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="cars">
+  <a class="visually-hidden" href="#main">پرش به محتوای اصلی</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container inner">
+        <nav class="breadcrumb" aria-label="مسیر">
+          <a href="index.html">خانه</a><span class="sep">/</span><span>فروش خودرو</span>
+        </nav>
+        <span class="eyebrow mt-16">پورتال فروش خودرو</span>
+        <h1>خودروهای موجود،<br><span class="grad-text">با تاریخچهٔ شفاف قیمت.</span></h1>
+        <p>هر خودرو با مشخصات فنی کامل، گالری تصاویر و نمودار هفتگی و ماهانهٔ تغییرات قیمت ارائه می‌شود. درخواست خرید آنلاین ثبت می‌شود و کارشناس فروش با شما تماس می‌گیرد.</p>
+        <div class="row wrap mt-24">
+          <span class="badge badge-green"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg> کارشناسی ۱۲۰ نقطه‌ای</span>
+          <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-chart"></use></svg> نمودار تغییرات قیمت</span>
+          <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-file"></use></svg> کد پیگیری درخواست</span>
+          <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg> گارانتی اصالت</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" style="padding-top:0">
+      <div class="container">
+        <div class="layout-sidebar">
+          <aside class="panel" style="padding:20px" data-reveal>
+            <div class="row-between" style="margin-bottom:18px">
+              <h3 style="font-size:.95rem">فیلترها</h3>
+              <button class="link-arrow" type="button" data-reset-filters style="font-size:.76rem">حذف همه</button>
+            </div>
+            <div class="side-filters">
+              <div class="filter-group">
+                <h4>برند</h4>
+                <div class="list" id="brandFilters"></div>
+              </div>
+              <div class="filter-group">
+                <h4>نوع بدنه</h4>
+                <div class="list" id="bodyFilters"></div>
+              </div>
+              <div class="filter-group">
+                <h4>حداکثر قیمت</h4>
+                <input type="range" id="priceRange" min="8" max="26" step="1" value="26" aria-label="حداکثر قیمت">
+                <div class="range-values"><span>۸ میلیارد</span><span id="priceValue">۲۶ میلیارد</span></div>
+              </div>
+              <div class="filter-group">
+                <h4>حداکثر کارکرد</h4>
+                <input type="range" id="kmRange" min="0" max="60000" step="5000" value="60000" aria-label="حداکثر کارکرد">
+                <div class="range-values"><span>۰</span><span id="kmValue">۶۰٬۰۰۰ کیلومتر</span></div>
+              </div>
+              <div class="filter-group">
+                <h4>سال ساخت</h4>
+                <select class="select" id="yearFilter" aria-label="سال ساخت">
+                  <option value="0">همه سال‌ها</option>
+                  <option value="2023">۲۰۲۳ و جدیدتر</option>
+                  <option value="2022">۲۰۲۲ و جدیدتر</option>
+                  <option value="2021">۲۰۲۱ و جدیدتر</option>
+                </select>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="filter-bar" data-reveal>
+              <div class="filter-search">
+                <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input class="input" id="carsSearch" type="search" placeholder="جستجوی برند، مدل یا شهر…" aria-label="جستجوی خودرو">
+              </div>
+              <select class="select" id="carsSort" aria-label="مرتب‌سازی" style="width:auto;min-width:180px">
+                <option value="featured">پیشنهاد رویال</option>
+                <option value="price-asc">ارزان‌ترین</option>
+                <option value="price-desc">گران‌ترین</option>
+                <option value="year-desc">جدیدترین</option>
+                <option value="km-asc">کم‌کارکردترین</option>
+              </select>
+            </div>
+
+            <div class="result-bar mt-24">
+              <span class="count" id="carsCount"></span>
+              <button class="chip" type="button" data-compare-open>
+                <svg class="ico" aria-hidden="true"><use href="#i-compare"></use></svg>
+                مقایسه (<span id="compareCount">۰</span>)
+              </button>
+            </div>
+
+            <div class="grid grid-2" id="carsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div>
+            <span class="eyebrow">خرید مطمئن</span>
+            <h2>قبل از پرداخت، خودرو را کارشناسی کنید</h2>
+            <p>تیم کارشناسی رویال با بازرسی ۱۲۰ نقطه‌ای، گزارش کامل بدنه، فنی و مدارک را در اختیار شما می‌گذارد.</p>
+          </div>
+          <div class="row wrap">
+            <a class="btn btn-gold btn-lg" href="services.html#request">درخواست کارشناسی</a>
+            <a class="btn btn-ghost btn-lg" href="contact.html">مشاورهٔ خرید</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="compare-tray" id="compareTray">
+    <div class="container">
+      <div class="compare-items" id="compareItems"></div>
+      <button class="btn btn-gold btn-sm" type="button" data-compare-run>مقایسه</button>
+      <button class="icon-btn" type="button" data-compare-clear aria-label="پاک کردن مقایسه">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/photos.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/pages/cars.js" defer></script>
+</body>
+</html>

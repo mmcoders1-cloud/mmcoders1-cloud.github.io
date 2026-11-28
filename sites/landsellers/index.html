@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LandSellers | Buy &amp; List Land Parcels</title>
+  <meta name="description" content="English land marketplace demo for browsing verified parcels, comparing listings and contacting sellers.">
+  <meta name="theme-color" content="#1a3d2f">
+  <link rel="preload" as="image" href="assets/images/hero.webp">
+  <style>
+    :root {
+      --ink: #142018;
+      --muted: #5f6f66;
+      --line: #dde5df;
+      --bg: #f6f8f6;
+      --card: #ffffff;
+      --green: #1a6b4b;
+      --green-soft: #e8f3ed;
+      --gold: #c49a3a;
+      --shadow: 0 18px 50px rgba(20, 32, 24, 0.08);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .sans { font-family: "Segoe UI", system-ui, sans-serif; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(100% - 32px, 1120px); margin-inline: auto; }
+
+    .top {
+      background: var(--ink);
+      color: #d7e2db;
+      font-size: 0.78rem;
+      padding: 8px 0;
+    }
+    .top .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(246, 248, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-in {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 72px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(145deg, var(--green), #0f4f37);
+      color: #fff; display: grid; place-items: center;
+      font-family: "Segoe UI", sans-serif; font-weight: 800; font-size: 0.85rem;
+    }
+    .brand strong { display: block; font-size: 1.05rem; }
+    .brand small { color: var(--muted); font-size: 0.78rem; }
+    .menu { display: flex; gap: 22px; align-items: center; font-size: 0.92rem; color: var(--muted); }
+    .menu a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 0; border-radius: 999px; padding: 0.8rem 1.25rem;
+      font: inherit; font-weight: 700; cursor: pointer;
+    }
+    .btn-main { background: var(--green); color: #fff; }
+    .btn-line { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+
+    .hero {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px;
+      align-items: center; padding: 42px 0 28px;
+    }
+    .eyebrow {
+      color: var(--green); letter-spacing: 0.12em; text-transform: uppercase;
+      font-size: 0.74rem; font-weight: 800;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.08; margin: 10px 0 14px;
+    }
+    .hero p { color: var(--muted); max-width: 46ch; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+    .hero-media {
+      position: relative; border-radius: calc(var(--radius) + 8px);
+      overflow: hidden; min-height: 360px; box-shadow: var(--shadow);
+    }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; min-height: 360px; }
+    .hero-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(20, 32, 24, 0.35));
+    }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      margin: 8px 0 34px;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 18px;
+    }
+    .stat b { display: block; font-size: 1.6rem; color: var(--green); }
+    .stat span { color: var(--muted); font-size: 0.88rem; }
+
+    .section { padding: 18px 0 42px; }
+    .section-head { display: flex; justify-content: space-between; gap: 16px; align-items: end; margin-bottom: 22px; }
+    .section-head h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .section-head p { color: var(--muted); max-width: 42ch; font-size: 0.95rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+    }
+    .card img { height: 190px; width: 100%; object-fit: cover; }
+    .card-body { padding: 18px; }
+    .tag {
+      display: inline-block; background: var(--green-soft); color: var(--green);
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .meta { color: var(--muted); font-size: 0.88rem; margin-bottom: 12px; }
+    .price { font-size: 1.2rem; font-weight: 800; color: var(--green); }
+
+    .split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 4px); overflow: hidden;
+    }
+    .split img { height: 100%; min-height: 320px; object-fit: cover; }
+    .split-copy { padding: 28px; }
+    .split-copy ul { margin-top: 14px; color: var(--muted); padding-left: 18px; }
+    .split-copy li { margin: 8px 0; }
+
+    .cta {
+      margin-top: 28px; padding: 28px; border-radius: calc(var(--radius) + 4px);
+      background: linear-gradient(120deg, #1a6b4b, #0f4f37); color: #eef6f1;
+      display: flex; justify-content: space-between; gap: 18px; align-items: center; flex-wrap: wrap;
+    }
+    .cta p { opacity: 0.88; max-width: 52ch; }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 28px 0 40px;
+      color: var(--muted); font-size: 0.88rem; text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .grid, .split, .stats { grid-template-columns: 1fr; }
+      .menu { display: none; }
+      .hero-media { min-height: 240px; }
+      .hero-media img { min-height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top sans">
+    <div class="wrap">
+      <span>Verified parcel listings · Demo marketplace</span>
+      <span>Support: hello@landsellers.demo</span>
+    </div>
+  </div>
+
+  <header class="nav sans">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top">
+        <span class="brand-mark">LS</span>
+        <span>
+          <strong>LandSellers</strong>
+          <small>Land marketplace</small>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Primary">
+        <a href="#listings">Listings</a>
+        <a href="#process">How it works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-main" href="#listings">Browse parcels</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        <p class="eyebrow sans">English marketplace demo</p>
+        <h1>Find land parcels with clarity, not guesswork.</h1>
+        <p class="sans">Browse verified listings, compare acreage and zoning notes, and reach sellers through a clean, trust-first experience built for international buyers.</p>
+        <div class="hero-actions sans">
+          <a class="btn btn-main" href="#listings">View featured parcels</a>
+          <a class="btn btn-line" href="#contact">List your land</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="assets/images/hero.webp" alt="Aerial view of green land parcels" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="wrap stats sans">
+      <div class="stat"><b>128</b><span>Active listings</span></div>
+      <div class="stat"><b>14</b><span>Regions covered</span></div>
+      <div class="stat"><b>96%</b><span>Verified seller docs</span></div>
+      <div class="stat"><b>48h</b><span>Average response time</span></div>
+    </section>
+
+    <section class="section wrap" id="listings">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow sans">Featured listings</p>
+          <h2>Parcels ready for review</h2>
+        </div>
+        <p class="sans">Sample cards for a static demo. Each listing includes zoning, acreage and a direct inquiry action.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <img src="assets/images/gallery-1.webp" alt="Rolling hillside parcel">
+          <div class="card-body sans">
+            <span class="tag">Residential</span>
+            <h3>Hillside Ridge Lot</h3>
+            <p class="meta">2.4 acres · Utilities nearby · Sonoma County</p>
+            <p class="price">$186,000</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="assets/images/hero.webp" alt="Open meadow parcel">
+          <div class="card-body sans">
+            <span class="tag">Agricultural</span>
+            <h3>Meadow Creek Field</h3>
+            <p class="meta">11.8 acres · Irrigation access · Willamette Valley</p>
+            <p class="price">$420,000</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="assets/images/gallery-1.webp" alt="Forest edge parcel">
+          <div class="card-body sans">
+            <span class="tag">Mixed use</span>
+            <h3>Timber Edge Parcel</h3>
+            <p class="meta">6.1 acres · Road frontage · Blue Ridge foothills</p>
+            <p class="price">$275,000</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="process">
+      <div class="split">
+        <img src="assets/images/gallery-1.webp" alt="Survey map on land parcel">
+        <div class="split-copy">
+          <p class="eyebrow sans">How it works</p>
+          <h2>A simple path from search to conversation</h2>
+          <ul class="sans">
+            <li>Filter listings by region, acreage and intended use.</li>
+            <li>Review parcel notes, zoning summary and seller verification badges.</li>
+            <li>Send an inquiry with your timeline and financing status.</li>
+            <li>Coordinate site visits and documentation with the seller team.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="contact">
+      <div class="cta sans">
+        <div>
+          <h2 style="margin-bottom:8px">Ready to list or buy?</h2>
+          <p>This demo shows the front-end flow only. In production, listings sync to CRM, map search and document verification.</p>
+        </div>
+        <a class="btn btn-line" href="mailto:hello@landsellers.demo" style="background:#fff;color:var(--ink)">Request a walkthrough</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sans">
+    <div class="wrap">LandSellers demo · Static HTML marketplace concept · MM Coders portfolio</div>
+  </footer>
+</body>
+</html>

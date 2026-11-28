@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محصولات | اسپورت‌هاب</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="admin-products" data-title="محصولات و موجودی">
+<div id="admin-content">
+<div class="panel">
+    <h3 style="margin-top:0">افزودن محصول</h3>
+    <form id="productAdd" class="form-grid">
+        <div class="form-row">
+            <label>شناسه<input name="sku" required></label>
+            <label>نام<input name="name" required></label>
+        </div>
+        <div class="form-row">
+            <label>دسته<input name="category" value="عمومی"></label>
+            <label>قیمت فروش<input type="number" name="sell_price" required></label>
+            <label>موجودی<input type="number" name="stock" value="10"></label>
+        </div>
+        <label>توضیح<textarea name="description"></textarea></label>
+        <button class="btn btn-primary" type="submit">ذخیره محصول</button>
+    </form>
+</div>
+<div class="panel" style="margin-top:1rem">
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>شناسه</th><th>نام</th><th>دسته</th><th>قیمت</th><th>موجودی</th></tr></thead>
+            <tbody id="ap-rows"></tbody>
+        </table>
+    </div>
+</div>
+</div>
+<script src="../js/catalog.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/admin-chrome.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../js/pages.js"></script>
+</body>
+</html>

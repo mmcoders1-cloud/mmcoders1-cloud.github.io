@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>کارتابل کاربر | غرفه‌آرا</title>
+  <meta name="description" content="وضعیت سفارش‌های طراحی، نقشه اجرایی و پروژه‌های طراحان را در کارتابل دنبال کنید و پیامک‌های اطلاع‌رسانی را ببینید.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero" style="padding-bottom:26px">
+      <div class="container">
+        <span class="crumbs"><a href="index.html">خانه</a> / کارتابل</span>
+        <h1 class="h1">کارتابل <span class="text-gradient">کاربری شما</span></h1>
+        <p class="lead">وضعیت لحظه‌ای سفارش‌ها، فایل‌های تحویل‌شده و پیامک‌های اطلاع‌رسانی — همه در یک نگاه.</p>
+      </div>
+    </section>
+
+    <section class="section-sm" style="padding-top:0">
+      <div class="container dash-layout">
+        <!-- ستون کنار -->
+        <aside class="dash-side">
+          <div class="dash-user">
+            <div class="avatar" id="dashAvatar"><img src="assets/img/team/keyvan.jpg" alt="کاربر"></div>
+            <div><b id="dashName">کاربر دمو</b><span id="dashPhone">۰۹۱۲۰۰۰۰۰۰۰</span></div>
+          </div>
+          <nav class="dash-menu" id="dashMenu">
+            <button class="active" data-filter="all"><span data-ico-layers></span> همه سفارش‌ها <span class="count" data-count="all">۰</span></button>
+            <button data-filter="design"><span data-ico-pen></span> طراحی غرفه <span class="count" data-count="design">۰</span></button>
+            <button data-filter="map"><span data-ico-ruler></span> نقشه اجرایی <span class="count" data-count="map">۰</span></button>
+            <button data-filter="plan"><span data-ico-package></span> طرح‌های آماده <span class="count" data-count="plan">۰</span></button>
+            <button data-filter="project"><span data-ico-user></span> پروژه‌های طراحان <span class="count" data-count="project">۰</span></button>
+            <button data-filter="sms"><span data-ico-sms></span> پیامک‌های من <span class="count" data-count="sms">۰</span></button>
+          </nav>
+          <div class="wallet-box">
+            <span>موجودی کیف پول امانی</span>
+            <b id="walletAmount">۰ تومان</b>
+            <p class="small muted" style="margin-top:6px">هزینه پروژه‌های طراحان تا زمان تحویل اینجا بلوکه می‌شود.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm btn-block mt-2" id="resetDemo">بازنشانی داده‌های دمو</button>
+        </aside>
+
+        <!-- ستون اصلی -->
+        <div class="dash-main">
+          <div class="dash-head">
+            <div><h2 class="h3" id="dashTitle">همه سفارش‌ها</h2><p class="muted small">آخرین به‌روزرسانی: همین حالا</p></div>
+            <a class="btn btn-primary btn-sm" href="order-design.html">سفارش جدید</a>
+          </div>
+          <div id="dashContent"><div class="loading-box"><div class="spinner"></div><p>در حال بارگذاری سفارش‌ها…</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- مودال پیش‌نمایش تحویل -->
+  <div class="modal" id="modal-preview">
+    <div class="m-backdrop"></div>
+    <div class="m-box wide">
+      <div class="m-head"><h3 id="pvTitle">پیش‌نمایش تحویل</h3><button class="m-close" aria-label="بستن"></button></div>
+      <img src="assets/img/preview-booth.jpg" alt="پیش‌نمایش طرح تحویل‌شده" style="width:100%;border-radius:14px;border:1px solid var(--line2)">
+      <div class="flex mt-2" style="justify-content:space-between;flex-wrap:wrap">
+        <span class="muted small">بسته تحویل شامل: رندرهای سه‌بعدی، پلان، و فایل‌های آماده سازنده است.</span>
+        <button class="btn btn-success btn-sm" id="pvDownload">دانلود بسته نهایی (ZIP)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

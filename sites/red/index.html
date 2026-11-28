@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>گروه تئاتر دماغ قرمز</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --red:#e11d48; --red2:#fb7185; --ink:#f4ecec; --muted:#c4b4b6;
+  --bg:#0a0708; --card:#160e10;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(100% - 32px, 1180px);margin-inline:auto}
+
+.nav{
+  position:fixed;inset:0 0 auto;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 28px;
+  background:linear-gradient(180deg,rgba(10,7,8,.92),rgba(10,7,8,.4) 80%,transparent);
+  backdrop-filter:blur(10px);
+}
+.logo{font-weight:900;letter-spacing:.04em;color:var(--red2);font-size:1.2rem}
+.nav a{color:var(--muted);font-size:.92rem;padding:6px 10px;border-radius:999px}
+.nav a:hover,.nav a.is-on{color:#fff;background:rgba(225,29,72,.2)}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:999px;padding:.85rem 1.4rem;font:inherit;font-weight:800;cursor:pointer;
+  transition:.25s;
+}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px rgba(225,29,72,.35)}
+.btn-red:hover{transform:translateY(-2px);background:#be123c}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px 12px;border-radius:10px}
+
+.hero{position:relative;min-height:92vh;display:grid;align-items:end;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;background-size:cover;background-position:center;transform:scale(1.06);animation:none}
+.slide.on{opacity:1;animation:ken 14s ease-in-out infinite alternate}
+@keyframes ken{to{transform:scale(1.14)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,8,.25) 0%,rgba(10,7,8,.2) 40%,rgba(10,7,8,.92) 100%)}
+.hero-inner{position:relative;z-index:2;padding:0 28px 72px;width:min(100%,1180px);margin:0 auto}
+.caps{color:var(--red2);letter-spacing:.28em;font-size:.72rem;font-weight:800}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(2.4rem,7vw,5rem);line-height:.95;margin:.4rem 0 12px;max-width:14ch}
+.hero p{max-width:38ch;color:var(--muted);font-size:1.08rem;margin-bottom:22px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.dots{position:absolute;z-index:3;left:28px;bottom:28px;display:flex;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.3);cursor:pointer}
+.dot.on{background:var(--red);transform:scale(1.2)}
+.slide-cap{position:absolute;z-index:3;right:28px;bottom:28px;color:var(--muted);font-size:.82rem}
+
+.marquee{overflow:hidden;border-block:1px solid rgba(225,29,72,.25);background:#11090b}
+.marquee-track{display:flex;gap:48px;white-space:nowrap;animation:mq 28s linear infinite;padding:14px 0;color:var(--red2);font-weight:800}
+@keyframes mq{to{transform:translateX(50%)}}
+
+.sec{padding:88px 0}
+.sec h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px}
+.lead{color:var(--muted);margin-bottom:28px;max-width:46ch}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--card);border:1px solid rgba(225,29,72,.18);border-radius:22px;overflow:hidden;transition:.35s}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(225,29,72,.18)}
+.poster{aspect-ratio:3/4;position:relative;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.card:hover .poster img{transform:scale(1.08)}
+.badge{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;padding:5px 10px;border-radius:999px}
+.badge.soon{background:#3f3a3a}
+.card-body{padding:16px 16px 18px}
+.card-body h3{font-size:1.15rem;margin-bottom:8px}
+.meta{color:var(--muted);font-size:.85rem;margin:4px 0}
+.card-body .btn{width:100%;margin-top:12px}
+
+.about{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.about img{border-radius:24px;height:420px;width:100%;object-fit:cover}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{background:#11090b;border:1px solid rgba(225,29,72,.2);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:1.5rem;color:var(--red2)}
+.stat span{font-size:.8rem;color:var(--muted)}
+
+.arch{position:relative;aspect-ratio:1;overflow:hidden;border-radius:18px}
+.arch img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.arch:hover img{transform:scale(1.08)}
+.arch .ov{
+  position:absolute;inset:auto 0 0;padding:16px;
+  background:linear-gradient(transparent,rgba(0,0,0,.88));
+}
+.arch h4{font-size:1rem}
+.arch p{color:var(--red2);font-size:.8rem}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.chip{border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--muted);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+.chip.on{background:var(--red);color:#fff;border-color:transparent}
+
+.member{text-align:center}
+.member img{width:160px;height:160px;object-fit:cover;border-radius:50%;margin:0 auto 12px;border:2px solid rgba(225,29,72,.35);filter:grayscale(.35);transition:.4s}
+.member:hover img{filter:none;border-color:var(--red)}
+.role{color:var(--red2);font-size:.82rem;font-weight:800}
+.member p{color:var(--muted);font-size:.85rem;margin-top:6px}
+
+.quote{
+  max-width:720px;margin:0 auto;text-align:center;
+  background:linear-gradient(180deg,rgba(225,29,72,.12),transparent);
+  border:1px solid rgba(225,29,72,.2);border-radius:24px;padding:36px 28px;
+}
+.quote p{font-size:1.15rem;line-height:2;margin:12px 0 18px}
+
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+input,textarea,select{
+  width:100%;background:#11090b;border:1px solid rgba(255,255,255,.12);color:#fff;
+  border-radius:14px;padding:12px 14px;font:inherit;margin-top:6px
+}
+label{display:block;margin:12px 0;font-size:.88rem;color:var(--muted)}
+.side-info{display:grid;gap:16px}
+.side-info div{background:var(--card);border:1px solid rgba(225,29,72,.16);border-radius:16px;padding:16px}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;place-items:center;z-index:80;padding:16px}
+.modal.on{display:grid}
+.modal-box{background:#140b0d;border:1px solid rgba(225,29,72,.3);border-radius:22px;padding:22px;width:min(440px,100%)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a0d10;border:1px solid var(--red);padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:90}
+.toast.on{opacity:1}
+
+footer{border-top:1px solid rgba(225,29,72,.2);padding:28px 0;color:var(--muted);font-size:.88rem}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .grid-3,.grid-4,.about,.contact{grid-template-columns:1fr}
+  .nav-links{display:none;position:absolute;top:62px;right:16px;left:16px;background:#140b0d;flex-direction:column;padding:12px;border-radius:16px;border:1px solid rgba(225,29,72,.25)}
+  .nav-links.open{display:flex}
+  .menu-btn{display:inline-flex}
+  .hero-inner{padding-bottom:96px}
+  .stat-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#hero">دماغ قرمز</a>
+  <nav class="nav-links" id="links">
+    <a href="#hero">خانه</a>
+    <a href="#upcoming">نمایش‌ها</a>
+    <a href="#about">درباره</a>
+    <a href="#archive">آرشیو</a>
+    <a href="#team">اعضا</a>
+    <a href="#contact">تماس</a>
+  </nav>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="btn btn-red" type="button" onclick="openTicket()">رزرو بلیت</button>
+    <button class="menu-btn" type="button" onclick="document.getElementById('links').classList.toggle('open')">منو</button>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="slide on" style="background-image:url('assets/images/red-hero-1.webp')"></div>
+  <div class="slide" style="background-image:url('assets/images/red-hero-2.webp')"></div>
+  <div class="slide" style="background-image:url('assets/images/red-hero-3.webp')"></div>
+  <div class="hero-inner">
+    <div class="caps">DAMAGH GHERMEZ THEATER</div>
+    <h1>تئاتر برای مردم، برای تغییر</h1>
+    <p>گروه نمایشی دماغ قرمز از ۱۳۸۹ روی صحنه است؛ کمدی سیاه، بازخوانی کلاسیک و تجربه‌های اجتماعی. بلیت بخر، به آرشیو سر بزن، یا با ما همکاری کن.</p>
+    <div class="hero-actions">
+      <a class="btn btn-red" href="#upcoming">نمایش‌های پیش رو</a>
+      <a class="btn btn-ghost" href="#about">داستان گروه</a>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="slide-cap" id="cap">صحنه · پرده سرخ</div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>کمدی سیاه</span><span>ایرانشهر</span><span>تئاتر شهر</span><span>دایره سرخ</span><span>دماغ قرمز</span><span>رزرو بلیت</span>
+    <span>کمدی سیاه</span><span>ایرانشهر</span><span>تئاتر شهر</span><span>دایره سرخ</span><span>دماغ قرمز</span><span>رزرو بلیت</span>
+  </div>
+</div>
+
+<section class="sec" id="upcoming">
+  <div class="wrap">
+    <h2>روی صحنه و به‌زودی</h2>
+    <p class="lead">سه اجرای جاری و آینده. زمان، سالن و وضعیت بلیت مشخص است — رزرو در همین صفحه ثبت می‌شود.</p>
+    <div class="grid-3">
+      <article class="card">
+        <div class="poster"><span class="badge">بلیت باز</span><img src="assets/images/red-show-comedy.webp" alt="کمدی سیاه"></div>
+        <div class="card-body">
+          <h3>کمدی سیاه</h3>
+          <div class="meta">۱۰ شهریور تا ۱۵ مهر ۱۴۰۵</div>
+          <div class="meta">تماشاخانه ایرانشهر · ناظرزاده</div>
+          <p class="meta">خنده‌ای که بعد از خاموشی چراغ‌ها در گلو می‌ماند. کارگردان: آرش امینی.</p>
+          <button class="btn btn-red" type="button" onclick="openTicket('کمدی سیاه')">رزرو بلیت</button>
+        </div>
+      </article>
+      <article class="card">
+        <div class="poster"><span class="badge">بلیت باز</span><img src="assets/images/red-show-masks.webp" alt="ماسک‌های خندان"></div>
+        <div class="card-body">
+          <h3>ماسک‌های خندان</h3>
+          <div class="meta">۲۵ مهر تا ۲۰ آبان ۱۴۰۵</div>
+          <div class="meta">تئاتر شهر · سالن سایه</div>
+          <p class="meta">بازی هویت و نقاب در شهری که همه نقش بازی می‌کنند. بازی: سارا کریمی.</p>
+          <button class="btn btn-red" type="button" onclick="openTicket('ماسک‌های خندان')">رزرو بلیت</button>
+        </div>
+      </article>
+      <article class="card">
+        <div class="poster"><span class="badge soon">به‌زودی</span><img src="assets/images/red-show-circle.webp" alt="دایره سرخ"></div>
+        <div class="card-body">
+          <h3>دایره سرخ</h3>
+          <div class="meta">زمستان ۱۴۰۵</div>
+          <div class="meta">تالار وحدت</div>
+          <p class="meta">اجرای بزرگ زمستانی با طراحی صحنه نیما راد. پیش‌فروش از آذر.</p>
+          <button class="btn btn-ghost" type="button" disabled>پیش‌فروش به‌زودی</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about" style="background:#11090b">
+  <div class="wrap about">
+    <div>
+      <div class="caps">MANIFESTO</div>
+      <h2>ما برای خنده و زخم روی صحنه می‌رویم</h2>
+      <p class="lead">دماغ قرمز نام یک بینی دلقک نیست؛ نشانی است برای تئاتری که نمی‌ترسد زشت و زیبا را کنار هم بگذارد. تمرین در کارگاه خیابان خارک، اجرا در سالن‌های شهر.</p>
+      <p class="lead">از ۱۳۸۹ تا امروز بیش از ۴۰ اجرا، کارگاه بازیگری و بازخوانی متون کلاسیک با زبان امروز.</p>
+      <div class="stat-row">
+        <div class="stat"><b>+۴۰</b><span>اجرا روی صحنه</span></div>
+        <div class="stat"><b>۱۵</b><span>سال فعالیت</span></div>
+        <div class="stat"><b>۱۲</b><span>عضو ثابت گروه</span></div>
+      </div>
+    </div>
+    <img src="assets/images/red-hero-2.webp" alt="اجرای گروه">
+  </div>
+</section>
+
+<section class="sec" id="archive">
+  <div class="wrap">
+    <h2>آرشیو نمایش‌ها</h2>
+    <p class="lead">عنوان و سال روی تصویر هست؛ لازم نیست موس ببری تا بفهمی چه اجرایی است.</p>
+    <div class="filters">
+      <button class="chip on" data-y="all">همه</button>
+      <button class="chip" data-y="1404">۱۴۰۴</button>
+      <button class="chip" data-y="1403">۱۴۰۳</button>
+      <button class="chip" data-y="1402">۱۴۰۲</button>
+    </div>
+    <div class="grid-4">
+      <article class="arch" data-y="1403"><img src="assets/images/red-arch-hamlet.webp" alt=""><div class="ov"><h4>هملت بی‌قرار</h4><p>زمستان ۱۴۰۳</p></div></article>
+      <article class="arch" data-y="1404"><img src="assets/images/red-arch-silence.webp" alt=""><div class="ov"><h4>سکوت سرخ</h4><p>بهار ۱۴۰۴</p></div></article>
+      <article class="arch" data-y="1403"><img src="assets/images/red-arch-game.webp" alt=""><div class="ov"><h4>بازی مرگ</h4><p>پاییز ۱۴۰۳</p></div></article>
+      <article class="arch" data-y="1402"><img src="assets/images/red-arch-sleep.webp" alt=""><div class="ov"><h4>خوابگردها</h4><p>تابستان ۱۴۰۲</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="team" style="background:#11090b">
+  <div class="wrap">
+    <h2>اعضای گروه</h2>
+    <p class="lead">چهره‌هایی که دماغ قرمز را روی صحنه نگه می‌دارند.</p>
+    <div class="grid-4" style="margin-top:8px">
+      <div class="member"><img src="assets/images/red-team-arash.webp" alt="آرش امینی"><h3>آرش امینی</h3><div class="role">کارگردان و سرپرست</div><p>۱۵ سال تئاتر مستند و کمدی سیاه.</p></div>
+      <div class="member"><img src="assets/images/red-team-sara.webp" alt="سارا کریمی"><h3>سارا کریمی</h3><div class="role">بازیگر</div><p>بدن و بیان؛ برگزیده جشنواره فجر.</p></div>
+      <div class="member"><img src="assets/images/red-team-nima.webp" alt="نیما راد"><h3>نیما راد</h3><div class="role">طراح صحنه</div><p>فضاهای مینیمال و نمادین.</p></div>
+      <div class="member"><img src="assets/images/red-team-mahsa.webp" alt="مهسا علوی"><h3>مهسا علوی</h3><div class="role">نویسنده</div><p>درام اجتماعی و بازخوانی کلاسیک.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="quote">
+      <div class="caps">مخاطب</div>
+      <p>«اجراهای دماغ قرمز فقط تئاتر نیست؛ تا چند روز در سرت می‌ماند. صحنه، نور و بازی‌ها دقیق و بی‌تعارف‌اند.»</p>
+      <strong>رضا کیانی · تماشاگر همیشگی</strong>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>تماس و همکاری</h2>
+      <p class="lead">برای رزرو گروهی، کارگاه یا پرسش، پیام بگذار.</p>
+      <form id="cForm">
+        <label>نام<input name="name" required></label>
+        <label>تلفن یا ایمیل<input name="contact" required></label>
+        <label>پیام<textarea name="msg" rows="4" required></textarea></label>
+        <button class="btn btn-red" type="submit">ارسال پیام</button>
+      </form>
+    </div>
+    <div class="side-info">
+      <div><strong>آدرس کارگاه</strong><p class="meta">تهران، انقلاب، خارک، کوچه سینا، پلاک ۱۰</p></div>
+      <div><strong>تلفن</strong><p class="meta" dir="ltr">+98 21 8899 7766</p></div>
+      <div><strong>ساعات صندوق</strong><p class="meta">شنبه تا پنجشنبه ۱۶ تا ۲۱</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>دماغ قرمز</span>
+    <span>© ۱۴۰۵ گروه تئاتر دماغ قرمز</span>
+  </div>
+</footer>
+
+<div class="modal" id="ticket">
+  <div class="modal-box">
+    <h3 style="margin-bottom:8px">رزرو بلیت</h3>
+    <p class="meta" style="margin-bottom:12px">ظرفیت نمایشی است؛ تأیید به صندوق پیامک می‌شود.</p>
+    <label>نمایش
+      <select id="tShow">
+        <option>کمدی سیاه</option>
+        <option>ماسک‌های خندان</option>
+      </select>
+    </label>
+    <label>تعداد<input id="tQty" type="number" min="1" max="8" value="2"></label>
+    <label>موبایل<input id="tPhone" placeholder="۰۹۱۲..."></label>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn btn-ghost" type="button" onclick="closeTicket()">انصراف</button>
+      <button class="btn btn-red" type="button" onclick="sendTicket()">ثبت رزرو</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const caps=["صحنه · پرده سرخ","اجرا · نور قرمز","نشانه · دماغ قرمز"];
+const slides=[...document.querySelectorAll(".slide")];
+const dots=document.getElementById("dots");
+let i=0;
+slides.forEach((_,n)=>{
+  const b=document.createElement("button");
+  b.className="dot"+(n===0?" on":"");
+  b.onclick=()=>go(n);
+  dots.appendChild(b);
+});
+function go(n){
+  slides[i].classList.remove("on");
+  dots.children[i].classList.remove("on");
+  i=n;
+  slides[i].classList.add("on");
+  dots.children[i].classList.add("on");
+  document.getElementById("cap").textContent=caps[i];
+}
+setInterval(()=>go((i+1)%slides.length),5500);
+
+document.querySelectorAll(".chip").forEach(ch=>{
+  ch.onclick=()=>{
+    document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+    ch.classList.add("on");
+    const y=ch.dataset.y;
+    document.querySelectorAll(".arch").forEach(el=>{
+      el.style.display=(y==="all"||el.dataset.y===y)?"":"none";
+    });
+  };
+});
+
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2400)}
+function openTicket(show){if(show)document.getElementById("tShow").value=show;document.getElementById("ticket").classList.add("on")}
+function closeTicket(){document.getElementById("ticket").classList.remove("on")}
+function sendTicket(){
+  if(!document.getElementById("tPhone").value.trim()){toast("شماره موبایل را وارد کنید");return}
+  closeTicket(); toast("رزرو ثبت شد. پیامک تأیید می‌آید.");
+}
+document.getElementById("cForm").onsubmit=e=>{e.preventDefault();toast("پیام شما رسید.");e.target.reset()};
+document.getElementById("ticket").addEventListener("click",e=>{if(e.target.id==="ticket")closeTicket()});
+</script>
+</body>
+</html>

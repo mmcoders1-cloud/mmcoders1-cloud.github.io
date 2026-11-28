@@ -1,0 +1,15 @@
+Project brief:
+https://ponisha.ir/project/761713/
+Archived page: source/project-source.html
+
+Real sample photography downloaded from this public education template:
+https://github.com/prabinmagar/education-website-template-html-css-jquery
+https://raw.githubusercontent.com/prabinmagar/education-website-template-html-css-jquery/master/images/banner_bg_1.jpg
+https://raw.githubusercontent.com/prabinmagar/education-website-template-html-css-jquery/master/images/courses_img_1.png
+https://raw.githubusercontent.com/prabinmagar/education-website-template-html-css-jquery/master/images/courses_img_2.png
+https://raw.githubusercontent.com/prabinmagar/education-website-template-html-css-jquery/master/images/teachers_img_1.png
+https://raw.githubusercontent.com/prabinmagar/education-website-template-html-css-jquery/master/images/client_img_1.jpg
+Photos are embedded as optimized WebP. Names and profiles in the interface are fictional demo data; photographs do not identify actual course members. Public availability does not establish commercial reuse rights; verify image permissions or replace with owned/licensed photos before public commercial deployment.
+
+Font: Vazirmatn. License copied to source/FONT-LICENSE.txt.
+Icons: inline SVG drawings within the HTML.

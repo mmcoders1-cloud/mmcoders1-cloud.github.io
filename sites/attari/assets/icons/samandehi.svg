@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="90" viewBox="0 0 80 90">
+  <rect width="80" height="90" rx="8" fill="#f4efe6" stroke="#8b5a2b" stroke-width="2"/>
+  <rect x="22" y="16" width="36" height="28" rx="4" fill="none" stroke="#8b5a2b" stroke-width="2"/>
+  <path d="M28 30h24M28 36h16" stroke="#8b5a2b" stroke-width="2"/>
+  <text x="40" y="68" text-anchor="middle" font-size="10" fill="#8b5a2b" font-family="Tahoma">3'E'F/GÌ</text>
+  <text x="40" y="80" text-anchor="middle" font-size="8" fill="#6b5e4f">FE'Ì4Ì</text>
+</svg>

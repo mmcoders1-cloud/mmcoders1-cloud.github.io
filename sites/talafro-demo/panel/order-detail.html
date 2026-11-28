@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جزئیات سفارش | پنل مشتری طلافرو</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="1">
+<div id="site-header"></div>
+
+<div class="crumb"><div class="wrap"><a href="../index.html">خانه</a><i>◀</i><a href="orders.html">سفارش‌های من</a><i>◀</i><span id="crumb-code">جزئیات سفارش</span></div></div>
+
+<div class="panel-wrap">
+  <div class="panel-head">
+    <h1>پیگیری سفارش <span class="gold num" id="o-code">—</span></h1>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-o btn-sm" id="print-btn">چاپ رسید</button>
+      <a class="btn btn-ghost btn-sm" href="orders.html">بازگشت</a>
+    </div>
+  </div>
+
+  <div class="info-grid" id="o-info"></div>
+
+  <div class="tbl-wrap" style="margin-bottom:24px"><table class="gold-table"><thead><tr><th>کالا</th><th>مشخصات</th><th>مبلغ</th></tr></thead><tbody id="o-items"></tbody></table></div>
+
+  <div class="box">
+    <h3>وضعیت پیشرفت سفارش</h3>
+    <span class="sub">هر مرحله پس از تأیید کارشناس در سامانه ثبت و به همین صفحه اضافه می‌شود.</span>
+    <div class="timeline" id="o-timeline"></div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/panel.js"></script>
+<script>
+  window.renderOrderDetail();
+</script>
+</body>
+</html>

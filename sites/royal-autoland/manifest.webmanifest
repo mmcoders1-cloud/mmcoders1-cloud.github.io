@@ -1,0 +1,21 @@
+{
+  "name": "رویال اتولند | اکوسیستم لوکس خودرو",
+  "short_name": "Royal AutoLand",
+  "description": "مارکت‌پلیس خدمات، فروشگاه قطعات، آکادمی تخصصی و پلتفرم خرید خودروهای لوکس",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07080a",
+  "theme_color": "#07080a",
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

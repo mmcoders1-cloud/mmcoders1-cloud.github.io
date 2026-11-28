@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود کارکنان | اسپورت‌هاب</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="page-bg"></div>
+<div class="login-wrap">
+    <div class="login-card form-panel">
+        <div style="text-align:center;margin-bottom:1.2rem">
+            <div class="brand-mark" style="justify-content:center;display:flex;color:var(--brand)">
+                <svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 28c4-10 16-10 20 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="18" r="4" fill="currentColor"/></svg>
+            </div>
+            <h1 style="margin:.5rem 0 0">ورود کارکنان</h1>
+            <p style="color:var(--muted);margin:.3rem 0 0">پنل مدیریت فروشگاه اسپورت‌هاب</p>
+            <p style="color:var(--muted);font-size:.85rem">دمو: admin / admin123</p>
+        </div>
+        <div class="alert alert-error" id="login-error" style="display:none"></div>
+        <form id="adminLogin" class="form-grid">
+            <label>نام کاربری<input type="text" name="username" required autofocus></label>
+            <label>رمز عبور<input type="password" name="password" required></label>
+            <button class="btn btn-primary" type="submit">ورود</button>
+            <a class="btn btn-secondary" href="../index.html">بازگشت به فروشگاه</a>
+        </form>
+    </div>
+</div>
+<script src="../js/catalog.js"></script>
+<script src="../js/store.js"></script>
+<script>
+document.getElementById("adminLogin").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const fd = new FormData(this);
+  if (SportStore.loginAdmin(fd.get("username"), fd.get("password"))) {
+    location.href = "index.html";
+  } else {
+    const err = document.getElementById("login-error");
+    err.textContent = "نام کاربری یا رمز عبور اشتباه است.";
+    err.style.display = "block";
+  }
+});
+</script>
+</body>
+</html>

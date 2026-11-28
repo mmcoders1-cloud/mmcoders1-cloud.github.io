@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سبد خرید | عطارخانه</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <button class="icon-btn menu-toggle" data-menu-toggle aria-label="منو"><img src="assets/icons/menu.svg" alt=""></button>
+      <a class="logo" href="index.html">عطارخانه</a>
+      <nav class="nav">
+        <a href="category.html">عطاری</a>
+        <a href="category.html">خشکبار</a>
+        <a href="category.html">خوراکی</a>
+        <a href="category.html">ادویه‌جات</a>
+      </nav>
+      <div class="header-actions">
+        <a class="phone-chip" href="tel:02191001234"><img src="assets/icons/whatsapp.svg" alt="">۰۲۱-۹۱۰۰۱۲۳۴</a>
+        <button class="icon-btn" data-search-toggle aria-label="جستجو"><img src="assets/icons/search.svg" alt=""></button>
+        <a class="icon-btn" href="cart.html" aria-label="سبد خرید"><img src="assets/icons/cart.svg" alt=""><span class="badge" data-cart-badge>۰</span></a>
+      </div>
+    </div>
+    <div class="container nav-mobile">
+      <a href="category.html">عطاری</a>
+      <a href="category.html">خشکبار</a>
+      <a href="category.html">خوراکی</a>
+      <a href="category.html">ادویه‌جات</a>
+    </div>
+    <div class="search-panel">
+      <form class="container" data-search-form>
+        <input type="search" placeholder="جستجوی محصول">
+        <button class="btn btn-brand" type="submit">جستجو</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container section" style="padding-top:1.5rem">
+    <h1>سبد خرید</h1>
+    <div class="cart-layout">
+      <div id="cart-list"></div>
+      <aside class="summary">
+        <h3>خلاصه سفارش</h3>
+        <div class="summary-row"><span>جمع کالا</span><span data-sub>۰ تومان</span></div>
+        <div class="summary-row"><span>هزینه ارسال</span><span data-ship>۰ تومان</span></div>
+        <div class="summary-row"><span>تخفیف</span><span data-disc>۰ تومان</span></div>
+        <div class="summary-row total"><span>مبلغ قابل پرداخت</span><span data-total>۰ تومان</span></div>
+        <button class="btn btn-accent btn-block" data-checkout>ادامه فرآیند خرید</button>
+        <p class="muted" style="margin-top:.8rem;font-size:.85rem">در نسخه واقعی اینجا آدرس، زمان ارسال و درگاه پرداخت قرار می‌گیرد.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container copyright">© ۱۴۰۴ عطارخانه — دمو</div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="90" viewBox="0 0 80 90">
+  <rect width="80" height="90" rx="8" fill="#f4efe6" stroke="#3d4f3a" stroke-width="2"/>
+  <circle cx="40" cy="34" r="16" fill="none" stroke="#3d4f3a" stroke-width="2"/>
+  <path d="M32 34l5 5 11-11" fill="none" stroke="#3d4f3a" stroke-width="2"/>
+  <text x="40" y="68" text-anchor="middle" font-size="11" fill="#3d4f3a" font-family="Tahoma">'ÌFE'/</text>
+  <text x="40" y="80" text-anchor="middle" font-size="8" fill="#6b5e4f">FE'Ì4Ì</text>
+</svg>

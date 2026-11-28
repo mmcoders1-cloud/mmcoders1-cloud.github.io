@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>جزئیات محصول | نیمو شاپ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>.material-symbols-outlined{opacity:0;overflow:hidden;display:inline-block;width:1.2em;height:1.2em;line-height:1;font-size:1.35em;speak:never}html.icons-ready .material-symbols-outlined{opacity:1}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html"><img src="assets/logo.webp" alt="Nimo Shop" /></a>
+        <nav class="nav-pill">
+          <a href="index.html">صفحه اصلی</a>
+          <a href="girls.html">پوشاک دخترانه</a>
+          <a href="boys.html">پوشاک پسرانه</a>
+          <a href="baby.html">نوزادی</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <a class="icon-btn" href="cart.html"><span class="material-symbols-outlined">shopping_cart</span><span class="cart-badge" data-cart-count>۰</span></a>
+        <a class="btn btn-primary btn-login" href="login.html">ورود | ثبت‌نام</a>
+        <button class="icon-btn menu-toggle" type="button" data-open-menu><span class="material-symbols-outlined">menu</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav">
+    <div class="mobile-nav-backdrop"></div>
+    <div class="mobile-nav-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>منو</strong><button class="icon-btn" type="button" data-close-menu><span class="material-symbols-outlined">close</span></button></div>
+      <a href="index.html">صفحه اصلی</a>
+      <a href="girls.html">پوشاک دخترانه</a>
+      <a href="boys.html">پوشاک پسرانه</a>
+      <a href="baby.html">نوزادی</a>
+      <a href="cart.html">سبد خرید</a>
+      <a href="login.html">ورود | ثبت‌نام</a>
+    </div>
+  </div>
+
+  <main class="section" data-product-root>
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">نیمو شاپ</a><span>/</span><a href="girls.html">فروشگاه</a><span>/</span><strong data-p-title>محصول</strong></div>
+      <div class="pdp">
+        <div class="pdp-gallery">
+          <img data-p-image src="assets/product-born.webp" alt="" />
+        </div>
+        <div class="pdp-info">
+          <h1 data-p-title>عنوان محصول</h1>
+          <div class="pdp-price" data-p-price></div>
+          <p style="color:var(--muted);margin:0 0 1rem" data-p-ages></p>
+          <p style="line-height:1.9;color:var(--text)" data-p-desc></p>
+
+          <h3 style="margin:1.5rem 0 .5rem;font-size:1rem">رنگ</h3>
+          <div class="swatches" data-p-colors></div>
+
+          <h3 style="margin:0 0 .5rem;font-size:1rem">سایز</h3>
+          <div class="size-options" data-p-sizes></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem">
+            <button class="btn btn-primary" type="button" data-p-add style="flex:1;min-width:200px">
+              افزودن به سبد خرید
+              <span class="material-symbols-outlined">add_shopping_cart</span>
+            </button>
+            <a class="btn btn-outline" href="cart.html">مشاهده سبد</a>
+          </div>
+
+          <div class="trust-row" style="margin-top:1.5rem">
+            <div class="trust-item"><span class="material-symbols-outlined">local_shipping</span><strong>ارسال سریع</strong></div>
+            <div class="trust-item"><span class="material-symbols-outlined">cached</span><strong>مرجوعی آسان</strong></div>
+            <div class="trust-item"><span class="material-symbols-outlined">lock</span><strong>پرداخت امن</strong></div>
+            <div class="trust-item"><span class="material-symbols-outlined">straighten</span><strong>راهنمای سایز</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:2.5rem">
+        <div>
+          <h2>محصولات مرتبط</h2>
+          <p>پیشنهادهای مشابه برای تکمیل خرید</p>
+        </div>
+      </div>
+      <div class="product-grid" data-products="butterfly,lv,linen,three"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border:none;margin:0;padding:1rem 0">تمامی حقوق برای فروشگاه نیمو محفوظ است</div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

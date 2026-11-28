@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محصولات | اسپورت‌هاب</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="products">
+<div id="site-header"></div>
+<main class="site-main">
+<section class="page-hero">
+    <div class="container">
+        <h1>فروشگاه ورزشی</h1>
+        <p>۲۶ محصول فعال — جستجو کنید، دسته را انتخاب کنید و با موجودی واقعی سفارش دهید</p>
+        <p id="products-count" style="margin-top:.6rem;color:var(--brand);font-weight:800"></p>
+    </div>
+</section>
+<section class="section" style="padding-top:0">
+    <div class="container">
+        <form class="filters reveal" method="get" action="products.html" id="filter-form">
+            <span id="filter-chips"></span>
+            <input type="search" name="q" placeholder="جستجوی نام یا شناسه..." style="flex:1;min-width:200px">
+            <button class="btn btn-primary btn-sm" type="submit">جستجو</button>
+        </form>
+        <div class="product-grid" id="products-grid"></div>
+    </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="js/catalog.js"></script>
+<script src="js/store.js"></script>
+<script src="js/chrome.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

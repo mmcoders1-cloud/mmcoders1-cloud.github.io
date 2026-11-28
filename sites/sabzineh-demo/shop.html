@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-zcode-design>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فروشگاه | سبزینه — همه محصولات</title>
+<meta name="description" content="لیست محصولات فروشگاه نمونه سبزینه با فیلتر دسته‌بندی، جستجوی زنده و مرتب‌سازی قیمت و امتیاز. دموی نمایشی.">
+<link rel="stylesheet" href="assets/css/style.css?v=15">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+</head>
+<body>
+<div class="topbar">ارسال رایگان برای خرید بالای <b>۵۰۰ هزار تومان</b> در تهران · ضمانت اصالت و بازگشت ۷ روزه کالا</div>
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18.4" stroke="currentColor" stroke-width="1.7"/><path d="M13 26c1.5-7.5 6-11 14.5-12.5-.5 8-4 12.5-11 13-1.5.1-2.8-.1-3.5-.5z" fill="currentColor"/><path d="M12 27.5h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>سبزینه<small>عطاری آنلاین</small></span></a>
+    <nav class="nav-links" aria-label="منوی اصلی"><a href="index.html">خانه</a><a href="shop.html" class="active">فروشگاه</a><a href="before-after.html">قبل و بعد</a><a href="about.html">درباره ما</a><a href="contact.html">تماس</a></nav>
+    <div class="nav-cta">
+      <button class="icon-btn js-cart hide-m" aria-label="سبد خرید"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16l-1.5 11h-13z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg><span class="count cart-count" style="display:none">۰</span></button>
+      <button class="icon-btn burger" aria-label="باز کردن منو" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-menu"><a href="index.html">خانه</a><a href="shop.html">فروشگاه</a><a href="before-after.html">قبل و بعد</a><a href="about.html">درباره ما</a><a href="contact.html">تماس</a><a href="shop.html">دسته‌بندی‌ها</a></div>
+</header>
+<main>
+
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="index.html">خانه</a><span>/</span><span>فروشگاه</span></div>
+  <h1>فروشگاه سبزینه</h1>
+  <p class="lead">۱۵ محصول منتخب در چهار قفسه؛ جستجو، فیلتر دسته و مرتب‌سازی را همین‌جا امتحان کنید — همه‌چیز واقعاً کار می‌کند.</p>
+  <div class="chips">
+    <button class="chip active" data-cat="all">همه محصولات</button>
+    <button class="chip" data-cat="spice">ادویه و زعفران</button>
+    <button class="chip" data-cat="tea">دمنوش و گل خشک</button>
+    <button class="chip" data-cat="honey">عسل و خرمای طبیعی</button>
+    <button class="chip" data-cat="distill">عرقیات سنتی</button>
+  </div>
+</div></div>
+
+<div class="container shop-layout">
+  <aside class="shop-side">
+    <div class="side-box">
+      <h4>دسته‌بندی</h4>
+      <label><input type="radio" name="fcat" value="all" checked>همه محصولات<span class="n">۱۵</span></label>
+      <label><input type="radio" name="fcat" value="spice">ادویه و زعفران<span class="n">۸</span></label>
+      <label><input type="radio" name="fcat" value="tea">دمنوش و گل خشک<span class="n">۳</span></label>
+      <label><input type="radio" name="fcat" value="honey">عسل و خرمای طبیعی<span class="n">۳</span></label>
+      <label><input type="radio" name="fcat" value="distill">عرقیات سنتی<span class="n">۱</span></label>
+    </div>
+    <div class="side-box">
+      <h4>حداکثر قیمت <span style="font-weight:400;font-size:.88rem;color:var(--muted)">تومان</span></h4>
+      <div class="price-range"><input id="price-max" inputmode="numeric" placeholder="مثلاً ۲۰۰٬۰۰۰" aria-label="حداکثر قیمت"></div>
+    </div>
+    <div class="side-box" style="background:var(--green-tint);border-color:var(--green)">
+      <h4>ضمانت سبزینه</h4>
+      <p style="font-size:.8rem;color:#3a4132">کالای دریافتی با توضیحات تفاوت داشت؟ تا ۷ روز، بی‌پرسش و بی‌دردسر پس بگیرید.</p>
+    </div>
+  </aside>
+
+  <div>
+    <div class="shop-toolbar">
+      <span class="result" id="result-count"></span>
+      <div class="shop-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="shop-q" placeholder="جستجو در محصولات…" aria-label="جستجوی محصول"></div>
+      <select id="sort-select" aria-label="مرتب‌سازی محصولات">
+        <option value="pop">محبوب‌ترین</option>
+        <option value="cheap">ارزان‌ترین</option>
+        <option value="exp">گران‌ترین</option>
+        <option value="rate">بیشترین امتیاز</option>
+      </select>
+    </div>
+    <div class="grid-products" id="shop-grid"></div>
+  </div>
+</div>
+<div class="container" style="margin-top:34px"><p style="font-size:.88rem;color:var(--muted)">* قیمت‌ها و موجودی این دمو نمایشی است؛ در سایت اصلی از ووکامرس به‌روزرسانی می‌شود.</p></div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18.4" stroke="currentColor" stroke-width="1.7"/><path d="M13 26c1.5-7.5 6-11 14.5-12.5-.5 8-4 12.5-11 13-1.5.1-2.8-.1-3.5-.5z" fill="currentColor"/><path d="M12 27.5h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>سبزینه</span></div>
+      <p>عطاری آنلاینِ مستقیم با مزرعه؛ زعفران، ادویه، دمنوش، عسل و عرقیات سنتی — بدون واسطه، با ضمانت اصالت و آزمایشگاه. این سایت یک دموی نمایشی از بخش محصولات است.</p>
+      <form class="newsletter" id="nl-form"><input type="email" placeholder="ایمیل برای خبرنامه هفتگی" aria-label="ایمیل خبرنامه"><button type="submit">عضویت</button></form>
+    </div>
+    <div>
+      <h4>دسترسی سریع</h4>
+      <a href="index.html">صفحه اصلی</a>
+      <a href="shop.html">فروشگاه</a>
+      <a href="before-after.html">قبل و بعد بازسازی</a>
+      <a href="about.html">درباره ما</a>
+    </div>
+    <div>
+      <h4>دسته‌بندی‌ها</h4>
+      <a href="shop.html?cat=spice">ادویه و زعفران</a>
+      <a href="shop.html?cat=tea">دمنوش و گل خشک</a>
+      <a href="shop.html?cat=honey">عسل و خرمای طبیعی</a>
+      <a href="shop.html?cat=distill">عرقیات سنتی</a>
+    </div>
+    <div>
+      <h4>پشتیبانی</h4>
+      <a href="contact.html">تماس با ما</a>
+      <a href="contact.html#hours">ساعات کاری</a>
+      <a href="contact.html#return">رویه بازگشت کالا</a>
+      <a href="about.html#process">فرایند تأمین کالا</a>
+    </div>
+  </div>
+  <div class="container footer-bar">
+    <span>© ۱۴۰۴ سبزینه — تمام داده‌ها و قیمت‌های این دمو نمایشی است.</span>
+    <span>پیش‌نمایش بازسازی بخش محصولات ووکامرس</span>
+  </div>
+</footer>
+<div class="overlay"></div>
+<aside class="drawer" id="cart-drawer" aria-label="سبد خرید">
+  <div class="drawer-head">سبد خرید<button data-close aria-label="بستن">×</button></div>
+  <div class="drawer-items" id="cart-items"></div>
+  <div class="drawer-foot">
+    <div class="sum"><span>جمع کل سبد</span><span id="cart-total">۰ تومان</span></div>
+    <button class="btn btn-primary btn-block" id="checkout-btn">ادامه و پرداخت</button>
+    <button class="btn btn-ghost btn-block" id="drawer-shop" style="margin-top:8px">رفتن به فروشگاه</button>
+  </div>
+</aside>
+<div class="modal" id="quick-modal"></div>
+<script src="assets/js/data.js?v=15"></script>
+<script src="assets/js/main.js?v=15"></script>
+</body>
+</html>

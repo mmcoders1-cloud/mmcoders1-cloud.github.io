@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مالی و سود و زیان | سامانه مدیریت طلافرو</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="adm">
+  <div id="adm-side-root"></div>
+  <main class="adm-main">
+    <div class="adm-top">
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="icon-btn adm-burger" id="adm-burger" style="display:none" title="منو"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <h1 id="adm-title">—</h1>
+      </div>
+      <div class="who"><span>مدیر سیستم — آخرین ورود: امروز ۱۶:۱۰</span><div class="avatar">م</div></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><small>درآمد ماه جاری</small><b class="num">۲٫۸۴ میلیارد</b><span class="d" style="color:var(--ok)">▲ ۹٪</span></div>
+      <div class="kpi"><small>هزینه ماه جاری</small><b class="num">۲٫۶۵ میلیارد</b><span class="d mut">شامل خرید طلا</span></div>
+      <div class="kpi"><small>سود خالص</small><b class="num">۱۸۶ میلیون</b><span class="d" style="color:var(--ok)">حاشیه سود ۶٫۵٪</span></div>
+      <div class="kpi"><small>درگاه و تسویه امروز</small><b class="num">۲۱۰ میلیون</b><span class="d mut">۵ تراکنش موفق</span></div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="box">
+        <h3>درآمد و هزینه ۶ ماه اخیر</h3>
+        <span class="sub">میلیون تومان — تفکیک دو سری داده</span>
+        <canvas class="chart" id="fin-chart"></canvas>
+        <div class="legend"><span><i style="background:#c9a45c"></i>درآمد</span><span><i style="background:#5a6b7d"></i>هزینه</span></div>
+      </div>
+      <div class="box">
+        <h3>صورت سود و زیان (آبان ۱۴۰۵)</h3>
+        <span class="sub">ساختار خلاصه گزارش مالی سامانه</span>
+        <div class="price-lines" style="margin-top:0">
+          <div class="pl"><span>فروش کالا (سایت + شعب)</span><b class="num">۲,۷۱۰م</b></div>
+          <div class="pl"><span>اجرت و سود ساخت</span><b class="num">۲۱۲م</b></div>
+          <div class="pl"><span>بازخرید و خرید طلا</span><b class="num" style="color:var(--bad)">(۲,۴۹۰م)</b></div>
+          <div class="pl"><span>حقوق و دستمزد</span><b class="num" style="color:var(--bad)">(۹۸م)</b></div>
+          <div class="pl"><span>اجاره، بیمه و متفرقه</span><b class="num" style="color:var(--bad)">(۱۴۸م)</b></div>
+          <div class="pl total"><span>سود خالص دوره</span><b class="num">۱۸۶م</b></div>
+        </div>
+        <a class="btn btn-o btn-sm" href="audit.html" style="width:100%;margin-top:16px">مشاهده لاگ ثبت‌های مالی</a>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>فاکتورها و اسناد اخیر</h3>
+      <span class="sub">اتصال دوطرفه با نرم‌افزار حسابداری در نسخه نهایی</span>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>شماره سند</th><th>نوع</th><th>طرف حساب</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th></tr></thead><tbody>
+        <tr><td class="num gold">INV-14050915</td><td>فروش</td><td>سارا محمدی</td><td class="num">۶۳,۵۰۰,۰۰۰</td><td><span class="st-pill s-ok">تسویه شده</span></td><td class="num">۱۴۰۵/۰۹/۱۵</td></tr>
+        <tr><td class="num gold">INV-14050914</td><td>فروش</td><td>علی کاظمی</td><td class="num">۱۱۰,۰۰۰,۰۰۰</td><td><span class="st-pill s-ok">تسویه شده</span></td><td class="num">۱۴۰۵/۰۹/۱۴</td></tr>
+        <tr><td class="num gold">BUY-14050912</td><td>خرید طلا</td><td>تأمین‌کننده — شمش ۲۴</td><td class="num">۴۱۲,۰۰۰,۰۰۰</td><td><span class="st-pill s-run">در انتظار تأیید</span></td><td class="num">۱۴۰۵/۰۹/۱۲</td></tr>
+        <tr><td class="num gold">EXP-14050910</td><td>هزینه</td><td>بیمه باربری ماهانه</td><td class="num">۱۸,۵۰۰,۰۰۰</td><td><span class="st-pill s-ok">پرداخت شده</span></td><td class="num">۱۴۰۵/۰۹/۱۰</td></tr>
+        <tr><td class="num gold">INV-14050908</td><td>فروش</td><td>مریم اسدی</td><td class="num">۱۲۸,۵۰۰,۰۰۰</td><td><span class="st-pill s-ok">تسویه شده</span></td><td class="num">۱۴۰۵/۰۹/۰۸</td></tr>
+      </tbody></table></div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+initAdmin('fin', 'مدیریت مالی و سود و زیان');
+tfBars('fin-chart',
+  ['شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن'],
+  [2130, 2460, 2840, 3120, 2760, 3380],
+  [1980, 2270, 2654, 2940, 2570, 3130]);
+</script>
+</body>
+</html>

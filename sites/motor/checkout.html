@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسویه حساب | موتور یدک</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#dc2626', 'primary-dark': '#b91c1c', dark: '#0f172a' },
+                    fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <span><i class="fas fa-phone-alt ml-1"></i> ۰۲۱-۱۲۳۴۵۶۷۸</span>
+            <a href="cart.html" class="text-xs">بازگشت به سبد</a>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white"><i class="fas fa-motorcycle"></i></div>
+                <span class="logo-text">موتور<span>یدک</span></span>
+            </a>
+            <a href="cart.html" class="icon-btn"><i class="fas fa-shopping-cart"></i><span class="cart-badge" id="cartBadge" style="display:none">۰</span></a>
+        </div>
+    </nav>
+
+    <section class="about-hero !py-10">
+        <div class="container mx-auto px-4 relative z-10">
+            <h1 class="text-3xl font-bold mb-2">تسویه حساب</h1>
+            <p class="text-slate-300 text-sm">دمو — پرداخت واقعی انجام نمی‌شود</p>
+        </div>
+    </section>
+
+    <section class="py-10 bg-slate-50 min-h-[60vh]">
+        <div class="container mx-auto px-4">
+            <div id="checkoutSuccess" class="hidden max-w-xl mx-auto bg-white rounded-2xl p-10 text-center border border-slate-200">
+                <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">سفارش با موفقیت ثبت شد</h2>
+                <p class="text-slate-600 mb-2">شماره سفارش:</p>
+                <p class="text-primary font-bold text-xl mb-6" id="orderIdDisplay">—</p>
+                <p class="text-sm text-slate-500 mb-8">این یک دمو است. در نسخه واقعی لینک پرداخت بانکی نمایش داده می‌شود.</p>
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <a href="shop.html" class="btn-primary"><i class="fas fa-store"></i> ادامه خرید</a>
+                    <a href="index.html" class="btn-outline !text-dark !border-slate-300">صفحه اصلی</a>
+                </div>
+            </div>
+
+            <div id="checkoutWrap" class="grid lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2">
+                    <form id="checkoutForm" class="contact-form">
+                        <h2 class="text-xl font-bold mb-6">اطلاعات گیرنده</h2>
+                        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="form-label">نام و نام خانوادگی *</label>
+                                <input type="text" class="form-control" required placeholder="مثلاً علی رضایی">
+                            </div>
+                            <div>
+                                <label class="form-label">شماره موبایل *</label>
+                                <input type="tel" class="form-control" required placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">ایمیل</label>
+                            <input type="email" class="form-control" placeholder="email@example.com">
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="form-label">استان *</label>
+                                <select class="form-control" required>
+                                    <option value="">انتخاب کنید</option>
+                                    <option>تهران</option>
+                                    <option>اصفهان</option>
+                                    <option>فارس</option>
+                                    <option>خراسان رضوی</option>
+                                    <option>البرز</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label">شهر *</label>
+                                <input type="text" class="form-control" required placeholder="شهر">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">آدرس کامل *</label>
+                            <textarea class="form-control" required placeholder="خیابان، کوچه، پلاک، واحد"></textarea>
+                        </div>
+                        <div class="mb-6">
+                            <label class="form-label">کد پستی</label>
+                            <input type="text" class="form-control" placeholder="۱۰ رقم">
+                        </div>
+
+                        <h3 class="font-bold mb-3">روش پرداخت (دمو)</h3>
+                        <div class="space-y-2 mb-6">
+                            <label class="filter-option border rounded-xl p-3"><input type="radio" name="pay" checked> پرداخت آنلاین (درگاه بانکی)</label>
+                            <label class="filter-option border rounded-xl p-3"><input type="radio" name="pay"> پرداخت در محل (تهران)</label>
+                            <label class="filter-option border rounded-xl p-3"><input type="radio" name="pay"> کارت به کارت</label>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full justify-center">
+                            <i class="fas fa-lock"></i> ثبت سفارش دمو
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-1">
+                    <div class="cart-summary">
+                        <h3 class="font-bold text-lg mb-4">سفارش شما</h3>
+                        <div id="checkoutItems" class="mb-4"></div>
+                        <div class="summary-row"><span>جمع محصولات</span><span id="coSubtotal">۰ ت</span></div>
+                        <div class="summary-row"><span>تخفیف کد</span><span id="coDiscount">۰ ت</span></div>
+                        <div class="summary-row"><span>ارسال</span><span id="coShipping">رایگان</span></div>
+                        <div class="summary-total flex justify-between">
+                            <span>قابل پرداخت</span>
+                            <span id="coPayable">۰</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="footer-bottom"><p>© ۱۴۰۴ موتور یدک — دمو فروشگاهی</p></div>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

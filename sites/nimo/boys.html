@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>کالکشن پسرانه | نیمو شاپ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>.material-symbols-outlined{opacity:0;overflow:hidden;display:inline-block;width:1.2em;height:1.2em;line-height:1;font-size:1.35em;speak:never}html.icons-ready .material-symbols-outlined{opacity:1}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html"><img src="assets/logo.webp" alt="Nimo Shop" /></a>
+        <nav class="nav-pill">
+          <a href="index.html">صفحه اصلی</a>
+          <a href="girls.html">پوشاک دخترانه</a>
+          <a class="active" href="boys.html">پوشاک پسرانه</a>
+          <a href="baby.html">نوزادی</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <a class="icon-btn" href="cart.html"><span class="material-symbols-outlined">shopping_cart</span><span class="cart-badge" data-cart-count>۰</span></a>
+        <a class="btn btn-primary btn-login" href="login.html">ورود | ثبت‌نام</a>
+        <button class="icon-btn menu-toggle" type="button" data-open-menu><span class="material-symbols-outlined">menu</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav">
+    <div class="mobile-nav-backdrop"></div>
+    <div class="mobile-nav-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>منو</strong><button class="icon-btn" type="button" data-close-menu><span class="material-symbols-outlined">close</span></button></div>
+      <a href="index.html">صفحه اصلی</a>
+      <a href="girls.html">پوشاک دخترانه</a>
+      <a class="active" href="boys.html">پوشاک پسرانه</a>
+      <a href="baby.html">نوزادی</a>
+      <a href="cart.html">سبد خرید</a>
+      <a href="login.html">ورود | ثبت‌نام</a>
+    </div>
+  </div>
+
+  <main class="section">
+    <div class="container">
+      <div class="page-hero" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:end;margin-bottom:1.5rem">
+        <div>
+          <h1>کالکشن جدید پسرانه</h1>
+          <p>تیشرت شلوارک، ست بیرونی و مدل‌های روزمره پسرانه با دوخت تمیز و پارچه نخ پنبه — مناسب بازی و مهمانی.</p>
+        </div>
+        <div style="display:flex;gap:1rem;background:#fff;border:1px solid var(--border);border-radius:1rem;padding:.85rem 1rem">
+          <div style="text-align:center"><strong style="display:block;color:var(--primary-deep)">۴۴۱</strong><span style="font-size:.8rem;color:var(--muted)">محصول فعال</span></div>
+          <div style="width:1px;background:var(--border)"></div>
+          <div style="text-align:center"><strong style="display:block;color:var(--secondary)">۱۵٪</strong><span style="font-size:.8rem;color:var(--muted)">تخفیف میانگین</span></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn btn-primary" type="button" style="border-radius:.85rem;padding:.65rem 1rem"><span class="material-symbols-outlined">tune</span> فیلترها</button>
+        <div class="chips">
+          <button class="chip-btn active" type="button">همه</button>
+          <button class="chip-btn" type="button">تیشرت و شلوارک</button>
+          <button class="chip-btn" type="button">ست بیرونی</button>
+          <button class="chip-btn" type="button">شلوار</button>
+        </div>
+        <input class="input" style="max-width:240px" placeholder="جستجو در محصولات..." />
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem;align-items:center">
+        <span class="chip-btn" style="cursor:default">سایز: ۲ تا ۱۴ سال</span>
+        <span class="chip-btn" style="cursor:default">قیمت: زیر ۱,۵۰۰,۰۰۰ تومان</span>
+        <button type="button" style="border:none;background:transparent;color:var(--secondary);font-weight:800;cursor:pointer">پاک کردن همه</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr;gap:1.25rem">
+        <div style="display:grid;grid-template-columns:1fr;gap:1.25rem" class="boys-layout">
+          <aside style="background:linear-gradient(180deg,#ebf8ff,#bee3f8);border-radius:1.75rem;padding:1.5rem;color:var(--primary-deep);min-height:280px;display:flex;flex-direction:column;justify-content:center">
+            <span class="chip-btn" style="align-self:flex-start;background:#fff;border:none;margin-bottom:1rem">جدیدترین‌ها</span>
+            <h2 style="margin:0 0 .75rem;font-size:1.6rem">کالکشن بهاره رسید!</h2>
+            <p style="margin:0 0 1.25rem;line-height:1.8">مدل‌های حروف، نینجا و باکسی برای فصل گرم، با رنگ‌های شاد و جنس راحت.</p>
+            <a class="btn btn-primary" href="product.html?id=letters" style="align-self:flex-start">مشاهده کالکشن <span class="material-symbols-outlined">arrow_back</span></a>
+          </aside>
+          <div class="product-grid" data-products-category="boys"></div>
+        </div>
+      </div>
+
+      <div class="center mt-2">
+        <button class="btn btn-outline" type="button">مشاهده محصولات بیشتر <span class="material-symbols-outlined">expand_more</span></button>
+      </div>
+    </div>
+  </main>
+
+  <style>
+    @media (min-width: 1100px) {
+      .boys-layout { grid-template-columns: 280px 1fr !important; align-items: start; }
+    }
+  </style>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><img src="assets/logo.webp" alt="Nimo Shop" style="height:2.8rem;margin-bottom:1rem" /><p>پوشاک پسرانه با کیفیت تولید مستقیم برای بازار B2C.</p></div>
+      <div><h4>دسترسی سریع</h4><nav><a href="cart.html">سبد خرید</a><a href="login.html">ورود</a></nav></div>
+      <div><h4>دسته‌بندی‌ها</h4><nav><a href="girls.html">دخترانه</a><a href="boys.html">پسرانه</a><a href="baby.html">نوزادی</a></nav></div>
+      <div><h4>تماس</h4><p>۰۲۱-۱۲۳۴۵۶۷۸</p></div>
+    </div>
+    <div class="container footer-bottom">تمامی حقوق برای فروشگاه نیمو محفوظ است</div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

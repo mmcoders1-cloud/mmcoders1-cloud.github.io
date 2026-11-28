@@ -1,0 +1,23 @@
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # اگر بدون اسلش پایانی باز شد، به /ahan/ هدایت شود
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^(.*[^/])$ $1/ [R=301,L]
+
+    # جلوگیری از دسترسی مستقیم به کتابخانه‌ها
+    RewriteRule ^libs/ - [F,L]
+</IfModule>
+
+# جلوگیری از لیست شدن پوشه‌ها
+Options -Indexes
+
+# کش سبک برای فایل‌های استاتیک
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType font/ttf "access plus 30 days"
+</IfModule>

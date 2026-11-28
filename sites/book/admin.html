@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت | نشر باران</title>
+  <meta name="description" content="پنل مدیریت نشر باران - نمایش دمو.">
+  <link rel="icon" type="image/webp" href="images/favicon.webp?v=20260806w">
+  <link rel="stylesheet" href="css/style.css?v=20260806w">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="نشر باران">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>
+        <span class="logo-text"><span class="name">نشر باران</span><span class="tag">پنل مدیریت</span></span>
+      </a>
+      <nav class="main-nav" aria-label="منوی اصلی">
+        <a href="index.html">خانه</a>
+        <a href="books.html">کتاب‌ها</a>
+        <a href="authors.html">نویسندگان</a>
+        <a href="blog.html">وبلاگ</a>
+        <a href="about.html">درباره ما</a>
+        <a href="contact.html">تماس</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html" class="icon-btn" aria-label="بازگشت به سایت">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </a>
+        <a href="#" class="icon-btn" aria-label="اعلان‌ها">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        </a>
+        <button class="menu-toggle" aria-label="منو" aria-expanded="false">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+          <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسیر">
+          <a href="index.html">خانه</a>
+          <span class="sep">/</span>
+          <span>پنل مدیریت</span>
+        </nav>
+        <h1>پنل مدیریت نشر باران</h1>
+        <p>نمای کلی از کتاب‌ها، سفارش‌ها و فعالیت‌های نشر. (این صفحه یک نمونه نمایشی است و بدون بک‌اند کار می‌کند.)</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="admin-layout">
+          <!-- Sidebar -->
+          <aside class="admin-sidebar">
+            <div class="brand">پنل مدیریت</div>
+            <nav class="admin-nav">
+              <a href="#" class="active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>داشبورد</span>
+              </a>
+              <a href="#books-table">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                <span>کتاب‌ها</span>
+              </a>
+              <a href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11H1l8-8 8 8h-8z" transform="rotate(180 9 7)"></path><path d="M9 13h8l-8 8-8-8h8z" transform="rotate(180 9 17)"></path></svg>
+                <span>سفارش‌ها</span>
+              </a>
+              <a href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                <span>نویسندگان</span>
+              </a>
+              <a href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>نظرات</span>
+              </a>
+              <a href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                <span>گزارش‌ها</span>
+              </a>
+              <a href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                <span>تنظیمات</span>
+              </a>
+            </nav>
+          </aside>
+
+          <!-- Main -->
+          <div class="admin-main">
+            <!-- Stats -->
+            <div class="admin-stats">
+              <div class="admin-stat">
+                <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></div>
+                <div>
+                  <span class="num">۵۸۰</span>
+                  <div class="label">کتاب</div>
+                </div>
+              </div>
+              <div class="admin-stat">
+                <div class="icon" style="background:rgba(74,107,58,0.12); color:var(--success);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></div>
+                <div>
+                  <span class="num">۲۴۸</span>
+                  <div class="label">سفارش امروز</div>
+                </div>
+              </div>
+              <div class="admin-stat">
+                <div class="icon" style="background:rgba(122,47,56,0.12); color:var(--wine);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+                <div>
+                  <span class="num">۴۸م</span>
+                  <div class="label">درآمد امروز (تومان)</div>
+                </div>
+              </div>
+              <div class="admin-stat">
+                <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
+                <div>
+                  <span class="num">۱۲۰</span>
+                  <div class="label">نویسنده</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Books table -->
+            <div class="admin-panel" id="books-table">
+              <div class="admin-panel-header">
+                <h3>مدیریت کتاب‌ها</h3>
+                <button class="btn btn-primary btn-sm" data-add-new-book>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span>افزودن کتاب</span>
+                </button>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>کتاب</th>
+                      <th>دسته</th>
+                      <th>قیمت</th>
+                      <th>موجودی</th>
+                      <th>فروش</th>
+                      <th>وضعیت</th>
+                      <th>عملیات</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-id="1" data-title="سکوت برف" data-author="سارا احمدی" data-price="85000" data-category="novel">
+                      <td>
+                        <div class="book-row-mini">
+                          <img src="images/books/book-1.webp?v=20260806w" alt="سکوت برف">
+                          <div class="info">
+                            <span class="title">سکوت برف</span>
+                            <span class="sub">سارا احمدی</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td>رمان</td>
+                      <td>۸۵٬۰۰۰ ت</td>
+                      <td>۱۲۰</td>
+                      <td>۲٬۱۸۵</td>
+                      <td><span class="status published">منتشرشده</span></td>
+                      <td>
+                        <div class="action-btns">
+                          <button class="action-btn" data-edit-book="1" aria-label="ویرایش">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                          </button>
+                          <button class="action-btn delete" data-delete-book="1" aria-label="حذف">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-id="2" data-title="خانۀ روشنی" data-author="رضا محمدی" data-price="120000" data-category="novel">
+                      <td>
+                        <div class="book-row-mini">
+                          <img src="images/books/book-2.webp?v=20260806w" alt="خانۀ روشنی">
+                          <div class="info">
+                            <span class="title">خانۀ روشنی</span>
+                            <span class="sub">رضا محمدی</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td>رمان</td>
+                      <td>۱۲۰٬۰۰۰ ت</td>
+                      <td>۸۵</td>
+                      <td>۱٬۴۲۰</td>
+                      <td><span class="status published">منتشرشده</span></td>
+                      <td>
+                        <div class="action-btns">
+                          <button class="action-btn" data-edit-book="2" aria-label="ویرایش">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                          </button>
+                          <button class="action-btn delete" data-delete-book="2" aria-label="حذف">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-id="3" data-title="نامه‌هایی به فردا" data-author="مریم حسینی" data-price="95000" data-category="short">
+                      <td>
+                        <div class="book-row-mini">
+                          <img src="images/books/book-3.webp?v=20260806w" alt="نامه‌هایی به فردا">
+                          <div class="info">
+                            <span class="title">نامه‌هایی به فردا</span>
+                            <span class="sub">مریم حسینی</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td>داستان کوتاه</td>
+                      <td>۹۵٬۰۰۰ ت</td>
+                      <td>۴۲</td>
+                      <td>۸۹۰</td>
+                      <td><span class="status published">منتشرشده</span></td>
+                      <td>
+                        <div class="action-btns">
+                          <button class="action-btn" data-edit-book="3" aria-label="ویرایش">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                          </button>
+                          <button class="action-btn delete" data-delete-book="3" aria-label="حذف">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-id="4" data-title="نگهبان شب" data-author="علی کریمی" data-price="150000" data-category="novel">
+                      <td>
+                        <div class="book-row-mini">
+                          <img src="images/books/book-4.webp?v=20260806w" alt="نگهبان شب">
+                          <div class="info">
+                            <span class="title">نگهبان شب</span>
+                            <span class="sub">علی کریمی</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td>رمان</td>
+                      <td>۱۵۰٬۰۰۰ ت</td>
+                      <td>۰</td>
+                      <td>۳۱۲</td>
+                      <td><span class="status draft">ناموجود</span></td>
+                      <td>
+                        <div class="action-btns">
+                          <button class="action-btn" data-edit-book="4" aria-label="ویرایش">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                          </button>
+                          <button class="action-btn delete" data-delete-book="4" aria-label="حذف">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-id="5" data-title="پل یادآوری" data-author="نرگس رستمی" data-price="110000" data-category="philosophy">
+                      <td>
+                        <div class="book-row-mini">
+                          <img src="images/books/book-5.webp?v=20260806w" alt="پل یادآوری">
+                          <div class="info">
+                            <span class="title">پل یادآوری</span>
+                            <span class="sub">نرگس رستمی</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td>فلسفه</td>
+                      <td>۱۱۰٬۰۰۰ ت</td>
+                      <td>۶۸</td>
+                      <td>۴۲۵</td>
+                      <td><span class="status published">منتشرشده</span></td>
+                      <td>
+                        <div class="action-btns">
+                          <button class="action-btn" data-edit-book="5" aria-label="ویرایش">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                          </button>
+                          <button class="action-btn delete" data-delete-book="5" aria-label="حذف">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-id="6" data-title="ریشه‌های باد" data-author="حسین مرادی" data-price="75000" data-category="poetry">
+                      <td>
+                        <div class="book-row-mini">
+                          <img src="images/books/book-6.webp?v=20260806w" alt="ریشه‌های باد">
+                          <div class="info">
+                            <span class="title">ریشه‌های باد</span>
+                            <span class="sub">حسین مرادی</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td>شعر</td>
+                      <td>۷۵٬۰۰۰ ت</td>
+                      <td>۱۵۰</td>
+                      <td>۱٬۲۸۰</td>
+                      <td><span class="status published">منتشرشده</span></td>
+                      <td>
+                        <div class="action-btns">
+                          <button class="action-btn" data-edit-book="6" aria-label="ویرایش">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                          </button>
+                          <button class="action-btn delete" data-delete-book="6" aria-label="حذف">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Add/Edit book form -->
+            <div class="admin-panel">
+              <div class="admin-panel-header">
+                <h3>افزودن / ویرایش کتاب</h3>
+              </div>
+              <form data-admin-form>
+                <input type="hidden" name="id">
+                <div class="admin-form-grid">
+                  <div class="form-group">
+                    <label>عنوان کتاب *</label>
+                    <input type="text" name="title" required placeholder="مثلاً: سکوت برف">
+                  </div>
+                  <div class="form-group">
+                    <label>نویسنده *</label>
+                    <input type="text" name="author" required placeholder="نام نویسنده">
+                  </div>
+                  <div class="form-group">
+                    <label>دسته‌بندی *</label>
+                    <select name="category">
+                      <option value="novel">رمان</option>
+                      <option value="poetry">شعر</option>
+                      <option value="short">داستان کوتاه</option>
+                      <option value="philosophy">فلسفه</option>
+                      <option value="history">تاریخ</option>
+                      <option value="children">کودک و نوجوان</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>قیمت (تومان) *</label>
+                    <input type="text" name="price" required placeholder="مثلاً: ۸۵٬۰۰۰" inputmode="numeric">
+                  </div>
+                  <div class="form-group">
+                    <label>شابک (ISBN)</label>
+                    <input type="text" name="isbn" placeholder="۹۷۸-...">
+                  </div>
+                  <div class="form-group">
+                    <label>تعداد صفحات</label>
+                    <input type="number" name="pages" placeholder="۳۲۸">
+                  </div>
+                  <div class="form-group">
+                    <label>موجودی</label>
+                    <input type="number" name="stock" placeholder="۱۲۰">
+                  </div>
+                  <div class="form-group">
+                    <label>وضعیت</label>
+                    <select name="status">
+                      <option value="published">منتشرشده</option>
+                      <option value="draft">پیش‌نویس</option>
+                    </select>
+                  </div>
+                  <div class="form-group full">
+                    <label>توضیحات کوتاه</label>
+                    <textarea name="description" placeholder="معرفی مختصر کتاب…"></textarea>
+                  </div>
+                </div>
+                <div style="padding: 0 1.5rem 1.5rem; display:flex; gap:0.75rem; justify-content:flex-end;">
+                  <button type="reset" class="btn btn-ghost">انصراف</button>
+                  <button type="submit" class="btn btn-primary">
+                    <span>ذخیره کتاب</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Recent orders -->
+            <div class="admin-panel">
+              <div class="admin-panel-header">
+                <h3>سفارش‌های اخیر</h3>
+                <a href="#" class="btn btn-ghost btn-sm">مشاهده همه</a>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>شماره سفارش</th>
+                      <th>مشتری</th>
+                      <th>تعداد کتاب</th>
+                      <th>مبلغ</th>
+                      <th>تاریخ</th>
+                      <th>وضعیت</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>#۱۰۲۴۸</td>
+                      <td>نگار محمدی</td>
+                      <td>۲</td>
+                      <td>۲۰۵٬۰۰۰ ت</td>
+                      <td>۱۴۰۳/۰۳/۱۲</td>
+                      <td><span class="status published">تحویل‌شده</span></td>
+                    </tr>
+                    <tr>
+                      <td>#۱۰۲۴۷</td>
+                      <td>علیرضا کریمی</td>
+                      <td>۱</td>
+                      <td>۱۲۰٬۰۰۰ ت</td>
+                      <td>۱۴۰۳/۰۳/۱۲</td>
+                      <td><span class="status draft">در حال ارسال</span></td>
+                    </tr>
+                    <tr>
+                      <td>#۱۰۲۴۶</td>
+                      <td>فاطمه رضایی</td>
+                      <td>۳</td>
+                      <td>۳۳۰٬۰۰۰ ت</td>
+                      <td>۱۴۰۳/۰۳/۱۱</td>
+                      <td><span class="status published">تحویل‌شده</span></td>
+                    </tr>
+                    <tr>
+                      <td>#۱۰۲۴۵</td>
+                      <td>محمد حسینی</td>
+                      <td>۱</td>
+                      <td>۸۵٬۰۰۰ ت</td>
+                      <td>۱۴۰۳/۰۳/۱۱</td>
+                      <td><span class="status draft">در انتظار</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <p>© <span data-current-year>۱۴۰۳</span> نشر باران. تمام حقوق محفوظ است.</p>
+        <p>پنل مدیریت  ·  نسخه نمایشی</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20260806w"></script>
+</body>
+</html>

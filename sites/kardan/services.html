@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جست‌وجو و انتخاب متخصص | کاردان</title>
+<meta name="description" content="در کاتالوگ کاردان، متخصص‌های احرازشده هر شهر را بر اساس دسته‌بندی، امتیاز و قیمت جست‌وجو و مقایسه کنید و نوبت بگیرید.">
+<meta name="theme-color" content="#0E6A52">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 1.7l2.4 1.8 3-.2 1 2.8 2.5 1.7-.8 2.9.8 2.9-2.5 1.7-1 2.8-3-.2L12 22.3l-2.4-1.8-3 .2-1-2.8L3.1 16.2l.8-2.9-.8-2.9L5.6 8.7l1-2.8 3 .2z"/><path d="M9.2 12.2l2 2 3.8-4.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><polyline points="17 2 21 6 17 10"/><path d="M21 6H8"/><polyline points="7 22 3 18 7 14"/><path d="M3 18h13"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.4L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.6L19 15z" opacity=".7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 21 11.5z"/></symbol>
+  </defs>
+</svg>
+
+<header class="header">
+  <div class="container header__in">
+    <a class="logo" href="index.html" aria-label="کاردان — صفحه اصلی">
+      <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lgh1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#149A72"/><stop offset="1" stop-color="#0A4F3F"/></linearGradient></defs>
+        <rect width="40" height="40" rx="12" fill="url(#lgh1)"/>
+        <path d="M11.5 21.5l5.7 5.7L28.5 14.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="30" cy="10" r="2.5" fill="#F0C46C"/>
+      </svg>
+      <span>کاردان<small>پلتفرم خدمات و نوبت‌دهی</small></span>
+    </a>
+    <nav class="nav" aria-label="ناوبری اصلی">
+      <a class="nav__link" href="index.html">خانه</a>
+      <a class="nav__link" href="features.html">امکانات</a>
+      <a class="nav__link nav__link--on" href="services.html">خدمات</a>
+      <a class="nav__link" href="compare.html">مقایسه<span class="cmp-badge" data-cmp-count>۰</span></a>
+      <a class="nav__link" href="account.html">حساب کاربری</a>
+      <a class="nav__link" href="about.html">درباره ما</a>
+    </nav>
+    <div class="header__actions" data-auth-area>
+      <a class="user-chip" href="account.html"><span class="user-chip__ava">ک</span><span class="user-chip__name">حساب من</span></a>
+      <button class="btn btn--ghost btn--sm btn-auth" type="button" data-auth-open>ورود | ثبت‌نام</button>
+      <a class="btn btn--primary btn--sm" href="index.html#download">دانلود اپلیکیشن</a>
+      <button class="burger" type="button" data-mnav-open aria-label="باز کردن منو"><svg class="icon icon--stroke"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav">
+  <div class="mnav__panel">
+    <div class="mnav__head">
+      <a class="logo" href="index.html">
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" style="width:34px;height:34px">
+          <rect width="40" height="40" rx="12" fill="#0E6A52"/>
+          <path d="M11.5 21.5l5.7 5.7L28.5 14.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="10" r="2.5" fill="#F0C46C"/>
+        </svg>
+        <span>کاردان</span>
+      </a>
+      <button class="icon-btn" type="button" data-mnav-close aria-label="بستن منو"><svg class="icon icon--stroke"><use href="#i-x"/></svg></button>
+    </div>
+    <a class="mnav__link" href="index.html"><svg class="icon icon--stroke"><use href="#i-home"/></svg>خانه</a>
+    <a class="mnav__link" href="features.html"><svg class="icon icon--stroke"><use href="#i-sparkles"/></svg>امکانات</a>
+    <a class="mnav__link" href="services.html"><svg class="icon icon--stroke"><use href="#i-search"/></svg>خدمات</a>
+    <a class="mnav__link" href="compare.html"><svg class="icon icon--stroke"><use href="#i-swap"/></svg>مقایسه</a>
+    <a class="mnav__link" href="account.html"><svg class="icon icon--stroke"><use href="#i-user"/></svg>حساب کاربری</a>
+    <a class="mnav__link" href="about.html"><svg class="icon icon--stroke"><use href="#i-phone"/></svg>درباره ما و تماس</a>
+    <a class="btn btn--primary btn--block" style="margin-top:16px" href="index.html#download"><svg class="icon icon--stroke"><use href="#i-download"/></svg>دانلود اپلیکیشن</a>
+  </div>
+</div>
+
+<!-- سربرگ صفحه -->
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="مسیر صفحه">
+      <a href="index.html">خانه</a>
+      <svg class="icon icon--stroke"><use href="#i-arrow"/></svg>
+      <span>جست‌وجوی خدمات</span>
+    </nav>
+    <h1>متخصص موردنظرتان را پیدا کنید</h1>
+    <p class="lead">جست‌وجو کنید، فیلتر بزنید و بهترین گزینه را برای رزرو انتخاب کنید. همه متخصص‌های نشان‌دار، احراز هویت شده‌اند.</p>
+  </div>
+</section>
+
+<!-- ابزار فیلتر -->
+<section class="section--tight" style="padding-top:10px">
+  <div class="container">
+    <div class="toolbar">
+      <div class="toolbar__row">
+        <div class="search-box">
+          <svg class="icon icon--stroke"><use href="#i-search"/></svg>
+          <input type="text" id="q" placeholder="نام متخصص، تخصص یا خدمات…" aria-label="جست‌وجو">
+        </div>
+        <select class="input" id="city" aria-label="شهر">
+          <option value="all">همه شهرها</option>
+        </select>
+        <select class="input" id="sort" aria-label="ترتیب نمایش">
+          <option value="popular">محبوب‌ترین</option>
+          <option value="rating">بالاترین امتیاز</option>
+          <option value="price-asc">ارزان‌ترین</option>
+          <option value="price-desc">گران‌ترین</option>
+          <option value="exp">باتجربه‌ترین</option>
+        </select>
+        <span class="result-count" id="result-count"></span>
+      </div>
+      <div class="chips" id="cat-chips">
+        <button class="chip chip--on" type="button" data-cat="all">همه دسته‌ها</button>
+        <button class="chip" type="button" data-cat="beauty">زیبایی و آرایش</button>
+        <button class="chip" type="button" data-cat="health">سلامت و درمان</button>
+        <button class="chip" type="button" data-cat="edu">آموزش و مهارت</button>
+        <button class="chip" type="button" data-cat="home">خانه و ساختمان</button>
+        <button class="chip" type="button" data-cat="sport">ورزش و تناسب</button>
+        <button class="chip" type="button" data-cat="auto">خودرو و حمل‌ونقل</button>
+        <button class="chip" type="button" id="verified-only"><svg class="icon icon--stroke" style="width:15px;height:15px"><use href="#i-badge"/></svg>فقط احرازشده‌ها</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cards-grid"></div>
+  </div>
+</section>
+
+<!-- سینی مقایسه -->
+<div class="tray" id="cmp-tray" aria-live="polite">
+  <div class="tray__chips"></div>
+  <span class="tray__hint"></span>
+  <a class="btn btn--gold btn--sm" href="compare.html"><svg class="icon icon--stroke"><use href="#i-swap"/></svg>مقایسه</a>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="logo" href="index.html">
+          <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+            <defs><linearGradient id="lgh2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#149A72"/><stop offset="1" stop-color="#0A4F3F"/></linearGradient></defs>
+            <rect width="40" height="40" rx="12" fill="url(#lgh2)"/>
+            <path d="M11.5 21.5l5.7 5.7L28.5 14.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="30" cy="10" r="2.5" fill="#F0C46C"/>
+          </svg>
+          <span>کاردان</span>
+        </a>
+        <p class="footer__about">کاردان پلتفرم دوطرفه اتصال کاربران به ارائه‌دهندگان خدمات است؛ با جست‌وجو، مقایسه و رزرو آنلاین، انتخاب متخصص را ساده، شفاف و مطمئن می‌کنیم.</p>
+        <div class="socials">
+          <a href="#" aria-label="اینستاگرام"><svg class="icon icon--stroke"><use href="#i-insta"/></svg></a>
+          <a href="#" aria-label="تلگرام"><svg class="icon icon--stroke"><use href="#i-send"/></svg></a>
+          <a href="#" aria-label="گفت‌وگوی آنلاین"><svg class="icon icon--stroke"><use href="#i-chat"/></svg></a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>دسترسی سریع</h4>
+        <div class="f-links">
+          <a href="index.html">صفحه اصلی</a>
+          <a href="features.html">امکانات پلتفرم</a>
+          <a href="services.html">جست‌وجوی خدمات</a>
+          <a href="compare.html">مقایسه متخصص‌ها</a>
+          <a href="account.html">حساب کاربری</a>
+          <a href="about.html">درباره ما و تماس</a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>دسته‌بندی‌ها</h4>
+        <div class="f-links">
+          <a href="services.html?cat=beauty">زیبایی و آرایش</a>
+          <a href="services.html?cat=health">سلامت و درمان</a>
+          <a href="services.html?cat=edu">آموزش و مهارت</a>
+          <a href="services.html?cat=home">خانه و ساختمان</a>
+          <a href="services.html?cat=sport">ورزش و تناسب</a>
+          <a href="services.html?cat=auto">خودرو و حمل‌ونقل</a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>در تماس باشیم</h4>
+        <ul class="f-contact">
+          <li><svg class="icon icon--stroke"><use href="#i-pin"/></svg>تهران، خیابان ولیعصر، برج نگین، طبقه <span class="num">۹</span></li>
+          <li><svg class="icon icon--stroke"><use href="#i-phone"/></svg><span class="num" dir="ltr">۰۲۱ - ۹۱ ۰۰ ۸۸ ۷۷</span></li>
+          <li><svg class="icon icon--stroke"><use href="#i-mail"/></svg><span dir="ltr">hello@kardan.app</span></li>
+          <li><svg class="icon icon--stroke"><use href="#i-clock"/></svg>شنبه تا پنج‌شنبه، <span class="num">۹</span> تا <span class="num">۱۸</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <span>© <span data-fa-year>۱۴۰۵</span> کاردان · تمامی حقوق محفوظ است</span>
+      <span>ساخته‌شده با دقت برای کاربران فارسی‌زبان</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/catalog.js" defer></script>
+</body>
+</html>

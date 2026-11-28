@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جزئیات محصول | موتور یدک</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#dc2626', 'primary-dark': '#b91c1c', dark: '#0f172a' },
+                    fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
+            <span><i class="fas fa-phone-alt ml-1"></i> ۰۲۱-۱۲۳۴۵۶۷۸</span>
+            <a href="contact.html" class="text-xs">پشتیبانی</a>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4 gap-4">
+                <a href="index.html" class="flex items-center gap-2 shrink-0">
+                    <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white"><i class="fas fa-motorcycle text-xl"></i></div>
+                    <span class="logo-text">موتور<span>یدک</span></span>
+                </a>
+                <div class="hidden md:flex flex-1 max-w-xl mx-4">
+                    <div class="relative w-full">
+                        <input type="text" placeholder="جستجو..." class="search-box pl-10">
+                        <button class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" type="button"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="cart.html" class="icon-btn"><i class="fas fa-shopping-cart"></i><span class="cart-badge" id="cartBadge" style="display:none">۰</span></a>
+                    <button id="mobileMenuBtn" class="icon-btn lg:hidden"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+            <div class="hidden lg:flex items-center gap-2 pb-3 border-t border-slate-100 pt-3">
+                <a href="index.html" class="nav-link">صفحه اصلی</a>
+                <a href="shop.html" class="nav-link active">فروشگاه</a>
+                <a href="about.html" class="nav-link">درباره ما</a>
+                <a href="contact.html" class="nav-link">تماس با ما</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu">
+        <div class="flex items-center justify-between p-4 border-b">
+            <span class="logo-text">موتور<span>یدک</span></span>
+            <button id="closeMenuBtn" class="icon-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <nav>
+            <a href="index.html" class="mobile-nav-link">صفحه اصلی</a>
+            <a href="shop.html" class="mobile-nav-link active">فروشگاه</a>
+            <a href="cart.html" class="mobile-nav-link">سبد خرید</a>
+        </nav>
+    </aside>
+
+    <div class="bg-slate-50 py-4 border-b border-slate-200">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center gap-2 text-sm text-slate-600 flex-wrap">
+                <a href="index.html" class="hover:text-primary">خانه</a>
+                <i class="fas fa-angle-left text-xs"></i>
+                <a href="shop.html" class="hover:text-primary">فروشگاه</a>
+                <i class="fas fa-angle-left text-xs"></i>
+                <span class="text-primary font-bold" id="productCrumb">محصول</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="py-8 bg-slate-50" id="productDetailRoot">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-6">
+                <div class="product-gallery">
+                    <img src="images/products/brake-pad.webp" alt="محصول" class="main-image" id="mainImage">
+                    <div class="thumb-images" id="thumbImages"></div>
+                    <div class="mt-6 p-4 bg-slate-50 rounded-xl">
+                        <h4 class="font-bold mb-3 text-sm">ویژگی‌های کلیدی:</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-600"></i> کیفیت اصلی و ضمانت اصالت</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-600"></i> ارسال سریع به سراسر کشور</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-600"></i> ۷ روز ضمانت بازگشت</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-600"></i> پشتیبانی تخصصی نصب</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="product-detail-card">
+                    <div class="detail-category" id="detailCategory">دسته</div>
+                    <h1 class="detail-title" id="detailTitle">نام محصول</h1>
+                    <div class="detail-rating" id="detailRating"></div>
+                    <div class="detail-price">
+                        <div class="price" id="productPrice" data-price="0">۰</div>
+                        <div class="text-sm text-slate-500">تومان</div>
+                        <div class="old-price" id="oldPrice"></div>
+                        <span class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-bold" id="discountBadge" style="display:none"></span>
+                    </div>
+                    <p class="text-slate-600 leading-7 mb-6 text-sm" id="productDesc"></p>
+
+                    <div class="product-meta">
+                        <div class="meta-row"><span class="label">برند:</span><span class="value" id="metaBrand">—</span></div>
+                        <div class="meta-row"><span class="label">مدل موتور:</span><span class="value" id="metaModel">—</span></div>
+                        <div class="meta-row"><span class="label">کد محصول:</span><span class="value" id="metaSku">—</span></div>
+                        <div class="meta-row"><span class="label">گارانتی:</span><span class="value">۶ ماهه شرکتی</span></div>
+                        <div class="meta-row"><span class="label">موجودی:</span><span class="value text-green-600" id="metaStock">—</span></div>
+                    </div>
+
+                    <div class="mt-6">
+                        <label class="form-label">تعداد:</label>
+                        <div class="flex items-center gap-3 mb-6 flex-wrap">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" data-action="decrease" type="button">−</button>
+                                <input type="number" value="1" min="1" max="99" class="qty-input" id="qtyInput">
+                                <button class="qty-btn" data-action="increase" type="button">+</button>
+                            </div>
+                            <div class="text-sm">
+                                <span class="text-slate-500">مجموع:</span>
+                                <span class="font-bold text-primary text-lg" id="totalPrice">۰ تومان</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 flex-wrap">
+                            <button type="button" class="btn-primary flex-1 justify-center btn-add-cart" id="addToCartDetail" data-add-cart>
+                                <i class="fas fa-cart-plus"></i> افزودن به سبد خرید
+                            </button>
+                            <button type="button" class="icon-btn" id="wishDetail" data-wishlist=""><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-slate-200 grid grid-cols-2 gap-3 text-sm">
+                        <div class="flex items-center gap-2 text-slate-600"><i class="fas fa-shipping-fast text-primary text-lg"></i><span>ارسال در ۲۴ ساعت</span></div>
+                        <div class="flex items-center gap-2 text-slate-600"><i class="fas fa-shield-alt text-primary text-lg"></i><span>ضمانت اصالت کالا</span></div>
+                        <div class="flex items-center gap-2 text-slate-600"><i class="fas fa-undo text-primary text-lg"></i><span>۷ روز ضمانت بازگشت</span></div>
+                        <div class="flex items-center gap-2 text-slate-600"><i class="fas fa-headset text-primary text-lg"></i><span>پشتیبانی ۲۴/۷</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabs-wrapper mt-8">
+                <div class="tab-headers">
+                    <div class="tab-header active" data-tab="tab-desc">توضیحات</div>
+                    <div class="tab-header" data-tab="tab-spec">مشخصات فنی</div>
+                    <div class="tab-header" data-tab="tab-reviews">نظرات</div>
+                </div>
+                <div class="tab-content active" id="tab-desc">
+                    <h3 class="font-bold text-lg mb-3">معرفی محصول</h3>
+                    <p class="text-slate-700 leading-8" id="tabDescText">این محصول با کیفیت بالا و ضمانت اصالت ارائه می‌شود.</p>
+                </div>
+                <div class="tab-content" id="tab-spec">
+                    <p class="text-slate-600 text-sm leading-7">مشخصات کامل در جدول اطلاعات محصول در بالا آمده است. تمامی قطعات دارای استاندارد کیفیت و گارانتی شرکتی هستند.</p>
+                </div>
+                <div class="tab-content" id="tab-reviews">
+                    <div class="space-y-4">
+                        <div class="border border-slate-200 rounded-xl p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="images/avatars/4.webp" alt="" class="w-10 h-10 rounded-full">
+                                <div><div class="font-bold text-sm">محمد رضایی</div><div class="text-xs text-slate-500">۱۴۰۴/۰۵/۱۲</div></div>
+                                <span class="rating-stars text-sm mr-auto">★★★★★</span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-7">کیفیت عالی و کاملاً اصل بود. ارسال هم سریع انجام شد.</p>
+                        </div>
+                        <div class="border border-slate-200 rounded-xl p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="images/avatars/5.webp" alt="" class="w-10 h-10 rounded-full">
+                                <div><div class="font-bold text-sm">سارا احمدی</div><div class="text-xs text-slate-500">۱۴۰۴/۰۴/۲۸</div></div>
+                                <span class="rating-stars text-sm mr-auto">★★★★★</span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-7">محصول مطابق توضیحات بود. بسته‌بندی خوب و قیمت مناسب.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12">
+                <h2 class="section-title text-2xl mb-6">محصولات <span>مرتبط</span></h2>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="relatedProducts"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="footer-bottom"><p>© ۱۴۰۴ موتور یدک</p></div>
+        </div>
+    </footer>
+
+    <button id="scrollTop" class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

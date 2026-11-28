@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تسویه حساب | نیمو شاپ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>.material-symbols-outlined{opacity:0;overflow:hidden;display:inline-block;width:1.2em;height:1.2em;line-height:1;font-size:1.35em;speak:never}html.icons-ready .material-symbols-outlined{opacity:1}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html"><img src="assets/logo.webp" alt="Nimo Shop" /></a>
+        <nav class="nav-pill">
+          <a href="index.html">صفحه اصلی</a>
+          <a href="girls.html">پوشاک دخترانه</a>
+          <a href="boys.html">پوشاک پسرانه</a>
+          <a href="baby.html">نوزادی</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <a class="icon-btn" href="cart.html"><span class="material-symbols-outlined">shopping_cart</span><span class="cart-badge" data-cart-count>۰</span></a>
+        <a class="btn btn-primary btn-login" href="login.html">ورود | ثبت‌نام</a>
+        <button class="icon-btn menu-toggle" type="button" data-open-menu><span class="material-symbols-outlined">menu</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav">
+    <div class="mobile-nav-backdrop"></div>
+    <div class="mobile-nav-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>منو</strong><button class="icon-btn" type="button" data-close-menu><span class="material-symbols-outlined">close</span></button></div>
+      <a href="index.html">صفحه اصلی</a>
+      <a href="cart.html">سبد خرید</a>
+      <a href="login.html">ورود | ثبت‌نام</a>
+    </div>
+  </div>
+
+  <main class="section">
+    <div class="container">
+      <h1 style="margin:0 0 1.5rem;color:var(--primary-deep)">تسویه حساب</h1>
+      <div class="cart-layout">
+        <form class="summary-card" style="position:static" onsubmit="event.preventDefault(); alert('در نسخه نهایی به درگاه پرداخت ایرانی متصل می‌شود.'); location.href='index.html'">
+          <h2 style="margin:0 0 1rem;font-size:1.15rem">اطلاعات ارسال</h2>
+          <div class="field"><label>نام گیرنده</label><input class="input" required placeholder="نام و نام خانوادگی" /></div>
+          <div class="field"><label>شماره موبایل</label><input class="input" required placeholder="۰۹۱۲۳۴۵۶۷۸۹" /></div>
+          <div class="field"><label>استان / شهر</label><input class="input" required placeholder="تهران، تهران" /></div>
+          <div class="field"><label>آدرس کامل</label><input class="input" required placeholder="خیابان، پلاک، واحد" /></div>
+          <div class="field"><label>کد پستی</label><input class="input" required placeholder="۱۲۳۴۵۶۷۸۹۰" /></div>
+
+          <h2 style="margin:1.5rem 0 1rem;font-size:1.15rem">روش پرداخت</h2>
+          <label class="trust-item" style="display:flex;align-items:center;gap:.75rem;text-align:right;cursor:pointer;margin-bottom:.75rem">
+            <input type="radio" name="pay" checked />
+            <span><strong>پرداخت آنلاین</strong><br /><span style="color:var(--muted);font-size:.85rem">درگاه‌های ایرانی (زرین‌پال / سامان / ملت)</span></span>
+          </label>
+          <label class="trust-item" style="display:flex;align-items:center;gap:.75rem;text-align:right;cursor:pointer">
+            <input type="radio" name="pay" />
+            <span><strong>پرداخت در محل</strong><br /><span style="color:var(--muted);font-size:.85rem">برای شهرهای منتخب</span></span>
+          </label>
+
+          <button class="btn btn-primary" type="submit" style="width:100%;margin-top:1.5rem">پرداخت و ثبت سفارش</button>
+        </form>
+
+        <aside class="summary-card">
+          <h2 style="margin:0 0 1rem;font-size:1.15rem">خلاصه سفارش</h2>
+          <div id="checkout-summary"></div>
+          <div class="summary-total"><span>مبلغ نهایی</span><span data-total>۰ تومان</span></div>
+          <a href="cart.html" style="display:inline-block;margin-top:1rem;color:var(--primary);font-weight:700">بازگشت به سبد خرید</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const box = document.getElementById('checkout-summary');
+      const cart = NimoDemo.getCart();
+      if (!cart.length) {
+        box.innerHTML = '<p style="color:var(--muted)">سبدی برای تسویه وجود ندارد.</p>';
+        return;
+      }
+      const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      box.innerHTML = cart.map((item) => `
+        <div class="summary-row">
+          <span>${item.title} × ${fa(item.qty)}</span>
+          <strong>${NimoDemo.formatPrice(item.price * item.qty)}</strong>
+        </div>
+      `).join('');
+      document.querySelector('[data-total]').textContent = NimoDemo.formatPrice(
+        cart.reduce((s, i) => s + i.price * i.qty, 0)
+      );
+    });
+  </script>
+</body>
+</html>

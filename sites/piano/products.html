@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محصولات | پیانو گالری</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>window.SITE_BASE='.'; window.siteUrl=function(p){if(!p)return'./';return p.replace(/\.php/g,'.html');};</script>
+</head>
+<body data-page="products">
+<header class="site-header" id="siteHeader">
+    <div class="top-bar"><div class="container top-bar-inner"><div class="top-bar-right"><span><i class="fas fa-phone"></i> ۰۲۱-۸۸۱۲۳۴۵۶</span><span><i class="fas fa-envelope"></i> info@piano-gallery.ir</span></div><div class="top-bar-left"><span><i class="fas fa-map-marker-alt"></i> تهران، خیابان ولیعصر</span></div></div></div>
+    <div class="main-header"><div class="container header-inner">
+        <a href="index.html" class="logo"><i class="fas fa-music"></i><div class="logo-text"><span class="logo-title">پیانو گالری</span><span class="logo-sub">Piano Gallery</span></div></a>
+        <form class="search-box" action="products.html" method="get"><input type="text" name="q" placeholder="جستجوی پیانو، برند، مدل..."><button type="submit"><i class="fas fa-search"></i></button></form>
+        <div class="header-actions">
+            <a href="cart.html" class="header-action" title="سبد خرید"><i class="fas fa-shopping-cart"></i><span class="badge cart-count">۰</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="منو"><i class="fas fa-bars"></i></button>
+        </div>
+    </div></div>
+    <nav class="main-nav" id="mainNav"><div class="container nav-inner">
+        <ul class="nav-list">
+            <li><a href="index.html"><i class="fas fa-home"></i> خانه</a></li>
+            <li class="has-dropdown"><a href="products.html" class="active"><i class="fas fa-store"></i> محصولات</a>
+                <div class="dropdown"><a href="products.html?cat=grand">پیانو گرند</a><a href="products.html?cat=upright">پیانو آپرات</a><a href="products.html?cat=digital">پیانو دیجیتال</a></div>
+            </li>
+            <li><a href="teachers.html"><i class="fas fa-chalkboard-teacher"></i> اساتید</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+            <li><a href="news.html"><i class="fas fa-newspaper"></i> مقالات</a></li>
+            <li><a href="contact.html"><i class="fas fa-headset"></i> تماس با ما</a></li>
+        </ul>
+        <a href="contact.html" class="nav-cta"><i class="fas fa-calendar-check"></i> مشاوره رایگان</a>
+    </div></nav>
+</header>
+<main class="main-content">
+<div class="page-header">
+    <div class="container page-header-content">
+        <h1 id="shop-title">همه محصولات</h1>
+        <div class="breadcrumb"><span><a href="index.html">خانه</a></span><span><a href="products.html">محصولات</a></span><span id="shop-crumb-cat"></span></div>
+    </div>
+</div>
+<div class="shop-layout">
+    <aside class="shop-sidebar">
+        <form id="filterForm" method="get" action="products.html">
+            <input type="hidden" name="q" id="filter-q" value="">
+            <div class="filter-section"><h4><i class="fas fa-list"></i> دسته‌بندی</h4><div class="filter-list" id="filter-cats"></div></div>
+            <div class="filter-section"><h4><i class="fas fa-tag"></i> برند</h4><div class="filter-list" id="filter-brands"></div></div>
+            <div class="filter-section">
+                <h4><i class="fas fa-coins"></i> محدوده قیمت</h4>
+                <div class="price-range">
+                    <div class="price-inputs">
+                        <input type="number" name="min_price" placeholder="حداقل">
+                        <input type="number" name="max_price" placeholder="حداکثر">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm" style="width:100%; margin-top:12px;"><i class="fas fa-filter"></i> اعمال فیلتر</button>
+                </div>
+            </div>
+        </form>
+    </aside>
+    <div class="shop-main">
+        <div class="shop-toolbar">
+            <div class="shop-count" id="shop-count"></div>
+            <div class="shop-sort">
+                <span>مرتب‌سازی:</span>
+                <select id="sort-select" onchange="(function(v){const u=new URL(location.href);if(v&&v!=='default')u.searchParams.set('sort',v);else u.searchParams.delete('sort');location.href=u.toString();})(this.value)">
+                    <option value="default">پیشفرض</option>
+                    <option value="price_asc">ارزان‌ترین</option>
+                    <option value="price_desc">گران‌ترین</option>
+                    <option value="rating">محبوب‌ترین</option>
+                    <option value="newest">جدیدترین</option>
+                </select>
+            </div>
+        </div>
+        <div class="empty-state" id="products-empty" style="display:none;"><i class="fas fa-search"></i><h3>محصولی یافت نشد</h3><p>با فیلترهای انتخابی محصولی پیدا نشد.</p><a href="products.html" class="btn btn-primary" style="margin-top:20px;">حذف فیلترها</a></div>
+        <div class="products-grid" id="products-grid"></div>
+    </div>
+</div>
+</main>
+<footer class="site-footer">
+    <div class="footer-main"><div class="container footer-grid">
+        <div class="footer-col"><h4>دسترسی سریع</h4><ul><li><a href="index.html">خانه</a></li><li><a href="products.html">محصولات</a></li><li><a href="contact.html">تماس</a></li></ul></div>
+        <div class="footer-col"><h4>تماس</h4><ul class="footer-contact"><li><i class="fas fa-phone"></i> ۰۲۱-۸۸۱۲۳۴۵۶</li></ul></div>
+    </div></div>
+    <div class="footer-bottom"><div class="container footer-bottom-inner"><p>&copy; ۱۴۰۵ پیانو گالری</p></div></div>
+</footer>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

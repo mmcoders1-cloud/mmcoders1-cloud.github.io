@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقالات و اخبار | پیانو گالری</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>window.SITE_BASE='.'; window.siteUrl=function(p){if(!p)return'./';return p.replace(/\.php/g,'.html');};</script>
+</head>
+<body data-page="news">
+<header class="site-header" id="siteHeader">
+    <div class="top-bar"><div class="container top-bar-inner"><div class="top-bar-right"><span><i class="fas fa-phone"></i> ۰۲۱-۸۸۱۲۳۴۵۶</span></div></div></div>
+    <div class="main-header"><div class="container header-inner">
+        <a href="index.html" class="logo"><i class="fas fa-music"></i><div class="logo-text"><span class="logo-title">پیانو گالری</span><span class="logo-sub">Piano Gallery</span></div></a>
+        <form class="search-box" action="products.html" method="get"><input type="text" name="q" placeholder="جستجو..."><button type="submit"><i class="fas fa-search"></i></button></form>
+        <div class="header-actions">
+            <a href="cart.html" class="header-action" title="سبد خرید"><i class="fas fa-shopping-cart"></i><span class="badge cart-count">۰</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="منو"><i class="fas fa-bars"></i></button>
+        </div>
+    </div></div>
+    <nav class="main-nav" id="mainNav"><div class="container nav-inner">
+        <ul class="nav-list">
+            <li><a href="index.html"><i class="fas fa-home"></i> خانه</a></li>
+            <li><a href="products.html"><i class="fas fa-store"></i> محصولات</a></li>
+            <li><a href="teachers.html"><i class="fas fa-chalkboard-teacher"></i> اساتید</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+            <li><a href="news.html" class="active"><i class="fas fa-newspaper"></i> مقالات</a></li>
+            <li><a href="contact.html"><i class="fas fa-headset"></i> تماس با ما</a></li>
+        </ul>
+    </div></nav>
+</header>
+<main class="main-content">
+<div class="page-header"><div class="container page-header-content"><h1>مقالات و اخبار</h1><div class="breadcrumb"><span><a href="index.html">خانه</a></span><span>مقالات</span></div></div></div>
+<section class="section"><div class="container">
+    <h2 class="section-title">آخرین مقالات</h2>
+    <p class="section-subtitle">جدیدترین مطالب آموزشی و راهنمای خرید پیانو</p>
+    <div class="news-grid" id="news-grid"></div>
+</div></section>
+<section class="section section-alt"><div class="container">
+    <div class="newsletter-box">
+        <h3>عضویت در خبرنامه</h3>
+        <p>از جدیدترین مقالات و رویدادهای موسیقی مطلع شوید</p>
+        <form class="newsletter-form"><input type="email" placeholder="ایمیل شما" required><button type="submit"><i class="fas fa-paper-plane"></i> عضویت</button></form>
+    </div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="footer-bottom"><div class="container footer-bottom-inner"><p>&copy; ۱۴۰۵ پیانو گالری</p></div></div></footer>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل هنرمند | گالری‌خانه</title>
+<meta name="description" content="پنل اختصاصی هنرمند: بارگذاری اثر، مدیریت محصولات، مشاهده سفارش‌ها و درآمد و محاسبه خودکار سهم فروش.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17171b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2317171b'/><text x='50' y='68' font-size='58' font-family='sans-serif' fill='white' text-anchor='middle'>گ</text></svg>">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="dashboard">
+<header data-header></header>
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb"><a href="index.html">خانه</a><span data-icon-inline="chevronLeft"></span><span class="muted">پنل هنرمند</span></nav>
+    <div class="row-between" style="margin-bottom:26px">
+      <div>
+        <span class="eyebrow">پنل هنرمند</span>
+        <h1 style="margin:0">سلام، نگار 👋</h1>
+        <p class="muted" style="margin:8px 0 0">خلاصه وضعیت فروش و آثار تو در گالری‌خانه</p>
+      </div>
+      <div class="row" style="gap:10px">
+        <span class="badge badge-ok">حساب تأیید شده</span>
+        <a class="btn btn-outline btn-sm" href="sell.html">راهنما</a>
+      </div>
+    </div>
+
+    <div class="dash-layout">
+      <aside class="dash-nav" aria-label="ناوبری پنل">
+        <a href="#overview" class="is-active" data-tab="overview"><span data-icon="dashboard"></span> نمای کلی</a>
+        <a href="#works" data-tab="works"><span data-icon="image"></span> آثار من</a>
+        <a href="#upload" data-tab="upload"><span data-icon="upload"></span> بارگذاری اثر</a>
+        <a href="#orders" data-tab="orders"><span data-icon="box"></span> سفارش‌ها</a>
+        <a href="#earnings" data-tab="earnings"><span data-icon="wallet"></span> درآمد و کمیسیون</a>
+        <a href="#profile" data-tab="profile"><span data-icon="user"></span> پروفایل هنرمند</a>
+        <a href="#settings" data-tab="settings"><span data-icon="settings"></span> تنظیمات</a>
+      </aside>
+
+      <div>
+        <section class="dash-panel" id="panel-overview">
+          <div class="stat-grid" id="dash-stats"></div>
+          <div class="grid grid-2" style="gap:22px;margin-top:22px">
+            <div class="card">
+              <div class="panel-head"><h3 style="margin:0">فروش شش ماه گذشته</h3><span class="tiny muted">میلیون تومان</span></div>
+              <div class="bar-chart" id="dash-chart"></div>
+            </div>
+            <div class="card">
+              <div class="panel-head"><h3 style="margin:0">تقسیم درآمد آخرین فروش</h3></div>
+              <div class="split-bar" id="dash-split"></div>
+              <div class="split-legend">
+                <span><i class="dot" style="background:var(--olive)"></i> سهم هنرمند</span>
+                <span><i class="dot" style="background:var(--accent)"></i> سهم سایت (کمیسیون)</span>
+              </div>
+              <div class="divider"></div>
+              <div class="row-between small"><span class="muted">درصد کمیسیون فعلی سایت</span><b id="dash-commission">۱۵٪</b></div>
+              <div class="notice notice-info" style="margin-top:14px"><span data-icon="info"></span>
+                <span>درصد کمیسیون توسط مدیر سایت تعیین می‌شود و پس از هر تغییر، در پنل شما به‌روز می‌شود.</span></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:22px">
+            <div class="panel-head"><h3 style="margin:0">آخرین سفارش‌ها</h3><a class="link-arrow" href="#orders" data-tab="orders">همه سفارش‌ها <span data-icon-inline="arrowLeft"></span></a></div>
+            <div class="table-wrap" id="dash-recent"></div>
+          </div>
+        </section>
+
+        <section class="dash-panel" id="panel-works" hidden>
+          <div class="panel-head"><h3 style="margin:0">آثار من</h3>
+            <div class="row" style="gap:8px"><select class="select input-sm" id="works-status" style="min-width:150px" aria-label="فیلتر وضعیت آثار">
+              <option value="">همه وضعیت‌ها</option><option value="published">منتشرشده</option>
+              <option value="pending">در انتظار تأیید</option><option value="draft">پیش‌نویس</option></select></div>
+          </div>
+          <div class="table-wrap" id="dash-works"></div>
+          <p class="tiny muted" style="margin-top:12px">آثار پس از بارگذاری، تا زمان تأیید مدیر در وضعیت «در انتظار تأیید» می‌مانند و در گالری نمایش داده نمی‌شوند.</p>
+        </section>
+
+        <section class="dash-panel" id="panel-upload" hidden>
+          <div class="card">
+            <div class="panel-head"><h3 style="margin:0">بارگذاری اثر جدید</h3></div>
+            <form class="form-grid cols-2" id="upload-form" novalidate>
+              <div class="field"><label for="uf-title">عنوان اثر *</label><input class="input" id="uf-title" required placeholder="مثلاً سکوت کوهستان"></div>
+              <div class="field"><label for="uf-year">سال خلق</label><input class="input" id="uf-year" placeholder="۱۴۰۳"></div>
+              <div class="field"><label for="uf-cat">دسته‌بندی *</label><select class="select" id="uf-cat"></select></div>
+              <div class="field"><label for="uf-price">قیمت پایه (تومان) *</label><input class="input" id="uf-price" required placeholder="۳۵۰۰۰۰۰"></div>
+              <div class="field"><label for="uf-medium">تکنیک / متریال</label><input class="input" id="uf-medium" placeholder="رنگ روغن روی بوم"></div>
+              <div class="field"><label for="uf-edition">تیراژ</label><input class="input" id="uf-edition" placeholder="نسخه محدود ۱ از ۵۰"></div>
+              <div class="field field-full"><label for="uf-desc">توضیحات اثر *</label><textarea class="textarea" id="uf-desc" required placeholder="درباره اثر، ایده و تکنیک آن بنویس…"></textarea></div>
+              <div class="field field-full">
+                <label>تصویر اثر *</label>
+                <div class="card card-flat" id="uf-drop" style="border:1.5px dashed var(--line-2);text-align:center;cursor:pointer">
+                  <div class="row" style="justify-content:center;gap:10px"><span data-icon="image" data-icon-class="ico-lg"></span>
+                  <span><b>تصویر اصلی اثر را انتخاب کن</b><br><span class="tiny muted">حداقل ۱۰۰۰ پیکسل در ضلع بزرگ‌تر</span></span></div>
+                  <input type="file" id="uf-file" accept="image/*" hidden aria-label="انتخاب تصویر اثر">
+                </div>
+                <div class="tiny muted" style="margin-top:8px" id="uf-file-name">تصویری انتخاب نشده است.</div>
+              </div>
+              <label class="check field-full"><input type="checkbox" id="uf-rights" required><span>تأیید می‌کنم این اثر کار خودم است و حق فروش آن را دارم.</span></label>
+              <div class="field-full row" style="gap:12px">
+                <button class="btn btn-primary btn-lg" type="submit">ارسال برای تأیید</button>
+                <button class="btn btn-ghost" type="reset">پاک کردن</button>
+              </div>
+              <div class="field-full" id="upload-result"></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="dash-panel" id="panel-orders" hidden>
+          <div class="panel-head"><h3 style="margin:0">سفارش‌های من</h3>
+            <div class="row" style="gap:8px"><select class="select input-sm" id="orders-status" style="min-width:150px" aria-label="فیلتر وضعیت سفارش‌ها">
+              <option value="">همه</option><option value="در حال چاپ">در حال چاپ</option>
+              <option value="ارسال شده">ارسال شده</option><option value="تحویل شده">تحویل شده</option></select></div>
+          </div>
+          <div class="table-wrap" id="dash-orders"></div>
+        </section>
+
+        <section class="dash-panel" id="panel-earnings" hidden>
+          <div class="stat-grid" id="earn-stats"></div>
+          <div class="card" style="margin-top:22px">
+            <div class="panel-head"><h3 style="margin:0">محاسبه سهم هنرمند از فروش</h3></div>
+            <div class="grid grid-2" style="gap:22px">
+              <div>
+                <div class="field"><label for="calc-amount">مبلغ فروش یک اثر (تومان)</label>
+                  <input class="input" id="calc-amount" type="number" value="5000000" min="0" step="100000"></div>
+                <div class="field" style="margin-top:16px"><label for="calc-comm">درصد کمیسیون سایت: <b id="calc-comm-label">۱۵٪</b></label>
+                  <input type="range" id="calc-comm" min="5" max="30" value="15" step="1"></div>
+                <div class="notice notice-info" style="margin-top:16px"><span data-icon="percent"></span>
+                  <span>این ابزار نمایشی است؛ درصد واقعی کمیسیون توسط مدیر سایت تعیین می‌شود.</span></div>
+              </div>
+              <div>
+                <div class="split-bar" id="calc-split" style="height:52px"></div>
+                <div class="split-legend">
+                  <span><i class="dot" style="background:var(--olive)"></i> سهم من: <b id="calc-artist">—</b></span>
+                  <span><i class="dot" style="background:var(--accent)"></i> سهم سایت: <b id="calc-site">—</b></span>
+                </div>
+                <div class="divider"></div>
+                <div class="summary-row"><span>مبلغ فروش</span><b id="calc-gross">—</b></div>
+                <div class="summary-row"><span>کارمزد درگاه و مالیات (تخمینی ۳٪)</span><b id="calc-fee">—</b></div>
+                <div class="summary-total"><span>دریافتی نهایی من</span><b id="calc-net">—</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:22px">
+            <div class="panel-head"><h3 style="margin:0">تسویه‌ها</h3></div>
+            <div class="table-wrap" id="dash-payouts"></div>
+          </div>
+        </section>
+
+        <section class="dash-panel" id="panel-profile" hidden>
+          <div class="card">
+            <div class="panel-head"><h3 style="margin:0">پروفایل عمومی هنرمند</h3></div>
+            <form class="form-grid cols-2" id="profile-form">
+              <div class="field"><label for="pf-name">نام نمایشی *</label><input class="input" id="pf-name" value="نگار رستمی" required></div>
+              <div class="field"><label for="pf-country">کشور / شهر</label><input class="input" id="pf-country" value="ایران — تهران"></div>
+              <div class="field field-full"><label for="pf-bio">بیوگرافی</label><textarea class="textarea" id="pf-bio">نقاش و تصویرساز؛ کار من مرز میان منظره و انتزاع است. بیشتر با رنگ روغن و اکریلیک روی بوم کار می‌کنم و به نور، سکوت و فضای خالی علاقه دارم.</textarea></div>
+              <div class="field"><label for="pf-tags">سبک‌ها (با کاما جدا کن)</label><input class="input" id="pf-tags" value="منظره, انتزاعی, رنگ روغن"></div>
+              <div class="field"><label for="pf-link">وب‌سایت یا اینستاگرام</label><input class="input" id="pf-link" value="instagram.com/negar.art"></div>
+              <div class="field-full row" style="gap:12px">
+                <button class="btn btn-primary" type="submit">ذخیره تغییرات</button>
+                <a class="btn btn-outline" href="artist.html?id=van-gogh">نمایش نمونه پروفایل عمومی</a>
+              </div>
+              <div class="field-full" id="profile-result"></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="dash-panel" id="panel-settings" hidden>
+          <div class="card">
+            <div class="panel-head"><h3 style="margin:0">اطلاعات پرداخت و تنظیمات</h3></div>
+            <div class="form-grid cols-2">
+              <div class="field"><label for="st-sheba">شماره شبا</label><input class="input" id="st-sheba" value="IR۸۲۰۱۷۰۰۰۰۰۰۰۰۱۲۳۴۵۶۷۸۹۰۱" dir="ltr"></div>
+              <div class="field"><label for="st-holder">نام صاحب حساب</label><input class="input" id="st-holder" value="نگار رستمی"></div>
+              <div class="field"><label for="st-cycle">دوره تسویه</label><select class="select" id="st-cycle"><option>هفتگی</option><option selected>دوماهانه</option><option>ماهانه</option></select></div>
+              <div class="field"><label for="st-alert">اعلان‌ها</label><select class="select" id="st-alert"><option selected>ایمیل + پیامک</option><option>فقط ایمیل</option><option>بدون اعلان</option></select></div>
+            </div>
+            <div class="divider"></div>
+            <div class="grid grid-2" style="gap:16px">
+              <label class="switch"><input type="checkbox" checked><span class="switch-track"></span> اعلان سفارش جدید</label>
+              <label class="switch"><input type="checkbox" checked><span class="switch-track"></span> اعلان تأیید یا رد اثر</label>
+              <label class="switch"><input type="checkbox"><span class="switch-track"></span> نمایش قیمت پیشنهادی خریداران</label>
+              <label class="switch"><input type="checkbox" checked><span class="switch-track"></span> نمایش پروفایل در فهرست هنرمندان</label>
+            </div>
+            <div class="row" style="gap:12px;margin-top:22px">
+              <button class="btn btn-primary" type="button" id="settings-save">ذخیره تنظیمات</button>
+              <a class="btn btn-outline" href="sell.html">راهنمای فروش</a>
+            </div>
+          </div>
+          <div class="notice notice-warn" style="margin-top:20px"><span data-icon="alert"></span>
+            <span>این پنل یک نمونه نمایشی است. در نسخه نهایی، داده‌ها از حساب واقعی هنرمند و ووکامرس خوانده می‌شود.</span></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<footer data-footer></footer>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>

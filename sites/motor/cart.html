@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سبد خرید | موتور یدک</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#dc2626', 'primary-dark': '#b91c1c', dark: '#0f172a' },
+                    fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span><i class="fas fa-phone-alt ml-1"></i> ۰۲۱-۱۲۳۴۵۶۷۸</span>
+            </div>
+            <a href="contact.html" class="text-xs">پشتیبانی</a>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4 gap-4">
+                <a href="index.html" class="flex items-center gap-2 shrink-0">
+                    <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white"><i class="fas fa-motorcycle text-xl"></i></div>
+                    <span class="logo-text">موتور<span>یدک</span></span>
+                </a>
+                <div class="flex items-center gap-2">
+                    <a href="cart.html" class="icon-btn"><i class="fas fa-shopping-cart"></i><span class="cart-badge" id="cartBadge" style="display:none">۰</span></a>
+                    <button id="mobileMenuBtn" class="icon-btn lg:hidden"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+            <div class="hidden lg:flex items-center gap-2 pb-3 border-t border-slate-100 pt-3">
+                <a href="index.html" class="nav-link">صفحه اصلی</a>
+                <a href="shop.html" class="nav-link">فروشگاه</a>
+                <a href="about.html" class="nav-link">درباره ما</a>
+                <a href="contact.html" class="nav-link">تماس با ما</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu">
+        <div class="flex items-center justify-between p-4 border-b">
+            <span class="logo-text">موتور<span>یدک</span></span>
+            <button id="closeMenuBtn" class="icon-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <nav>
+            <a href="index.html" class="mobile-nav-link"><i class="fas fa-home w-5 text-center"></i> صفحه اصلی</a>
+            <a href="shop.html" class="mobile-nav-link"><i class="fas fa-store w-5 text-center"></i> فروشگاه</a>
+            <a href="cart.html" class="mobile-nav-link active"><i class="fas fa-shopping-cart w-5 text-center"></i> سبد خرید</a>
+            <a href="contact.html" class="mobile-nav-link"><i class="fas fa-headset w-5 text-center"></i> تماس با ما</a>
+        </nav>
+    </aside>
+
+    <section class="about-hero !py-12">
+        <div class="container mx-auto px-4 relative z-10">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">سبد خرید شما</h1>
+            <div class="breadcrumb">
+                <a href="index.html" class="text-slate-300">خانه</a>
+                <i class="fas fa-angle-left"></i>
+                <span class="text-white">سبد خرید</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-slate-50 min-h-[60vh]">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2">
+                    <h2 class="text-xl font-bold mb-4" id="cartTitle">محصولات سبد</h2>
+                    <div id="cartItems"></div>
+                    <div class="flex flex-wrap items-center justify-between gap-3 mt-6">
+                        <a href="shop.html" class="text-primary hover:underline flex items-center gap-2 text-sm">
+                            <i class="fas fa-arrow-right"></i> ادامه خرید
+                        </a>
+                        <button type="button" id="clearCartBtn" class="text-sm text-slate-600 hover:text-red-500 flex items-center gap-2">
+                            <i class="fas fa-trash"></i> خالی کردن سبد
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-1">
+                    <div class="cart-summary">
+                        <h3 class="font-bold text-lg mb-4 pb-4 border-b border-slate-200">خلاصه سفارش</h3>
+                        <div class="summary-row"><span class="text-slate-600">جمع کل محصولات</span><span class="font-bold" id="sumSubtotal">۰ ت</span></div>
+                        <div class="summary-row"><span class="text-slate-600">تخفیف</span><span class="font-bold text-green-600" id="sumDiscount">۰ ت</span></div>
+                        <div class="summary-row"><span class="text-slate-600">هزینه ارسال</span><span class="font-bold text-green-600" id="sumShipping">رایگان</span></div>
+                        <div class="coupon-input">
+                            <input type="text" id="couponInput" placeholder="کد تخفیف (YADAK20)">
+                            <button type="button" id="applyCoupon">اعمال</button>
+                        </div>
+                        <div class="summary-total flex justify-between items-baseline">
+                            <span>مبلغ قابل پرداخت:</span>
+                            <span class="text-left">
+                                <span class="block" id="sumPayable">۰</span>
+                                <span class="text-xs font-normal text-slate-500">تومان</span>
+                            </span>
+                        </div>
+                        <button type="button" id="checkoutBtn" class="btn-primary w-full justify-center mt-6">
+                            <i class="fas fa-credit-card"></i> ادامه و پرداخت
+                        </button>
+                        <div class="mt-4 p-3 bg-green-50 rounded-lg text-xs text-green-700 flex items-center gap-2">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>این یک دمو است — پرداخت واقعی انجام نمی‌شود</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="footer-bottom"><p>© ۱۴۰۴ موتور یدک</p></div>
+        </div>
+    </footer>
+
+    <button id="scrollTop" class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

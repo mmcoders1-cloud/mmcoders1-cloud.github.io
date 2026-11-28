@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تماس با ما | گالری‌خانه</title>
+<meta name="description" content="راه‌های تماس با تیم گالری‌خانه برای پشتیبانی خرید، سفارش ابعاد خاص و همکاری هنرمندان.">
+<meta name="theme-color" content="#17171b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2317171b'/><text x='50' y='68' font-size='58' font-family='sans-serif' fill='white' text-anchor='middle'>گ</text></svg>">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="about">
+<header data-header></header>
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb"><a href="index.html">خانه</a><span data-icon-inline="chevronLeft"></span><span class="muted">تماس با ما</span></nav>
+    <div class="section-head"><span class="eyebrow">ارتباط</span><h1 style="margin:0">تماس با گالری‌خانه</h1>
+      <p class="lead">برای سفارش ابعاد خاص، همکاری یا هر پرسشی با ما در تماس باش.</p></div>
+    <div class="grid grid-2" style="gap:34px;align-items:start">
+      <div class="card card-lg">
+        <div class="panel-head"><h3 style="margin:0">فرم پیام</h3></div>
+        <form class="form-grid" id="contact-form" novalidate>
+          <div class="form-grid cols-2" style="gap:16px">
+            <div class="field"><label for="cf-name">نام *</label><input class="input" id="cf-name" required></div>
+            <div class="field"><label for="cf-mail">ایمیل *</label><input class="input" id="cf-mail" type="email" required></div>
+          </div>
+          <div class="field"><label for="cf-subject">موضوع</label>
+            <select class="select" id="cf-subject"><option>سوال درباره سفارش</option><option>ابعاد و قاب سفارشی</option><option>همکاری هنرمندان</option><option>همکاری تجاری</option><option>سایر موارد</option></select></div>
+          <div class="field"><label for="cf-msg">متن پیام *</label><textarea class="textarea" id="cf-msg" required placeholder="پیامت را بنویس…"></textarea></div>
+          <button class="btn btn-primary btn-lg" type="submit">ارسال پیام</button>
+          <div id="contact-result"></div>
+        </form>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="card"><div class="panel-head"><h3 style="margin:0">راه‌های ارتباطی</h3></div><div class="product-facts" id="contact-info" style="padding-top:0;border-top:none;margin-top:0"></div></div>
+        <div class="card card-flat"><h3>ساعات پاسخ‌گویی</h3>
+          <p class="muted" style="margin:0">شنبه تا چهارشنبه ۹:۰۰ تا ۱۸:۰۰<br>پنجشنبه ۹:۰۰ تا ۱۳:۰۰</p></div>
+        <div class="card"><h3>سوالات پرتکرار</h3><p class="muted">شاید پاسخ سوال تو در صفحه سوالات متداول باشد.</p>
+          <a class="link-arrow" href="faq.html">مشاهده سوالات متداول <span data-icon-inline="arrowLeft"></span></a></div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer data-footer></footer>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>
