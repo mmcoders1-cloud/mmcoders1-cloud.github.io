@@ -1300,36 +1300,6 @@ window.MM_PROJECTS = [
     "rank": 43
   },
   {
-    "id": "melk",
-    "folder": "melk",
-    "featured": false,
-    "category": "realestate",
-    "tags": [
-      "HTML",
-      "Listings"
-    ],
-    "title": {
-      "fa": "املاک هوشمند",
-      "en": "Smart Real Estate"
-    },
-    "summary": {
-      "fa": "سایت املاک با هیرو، پروژه‌ها و معرفی خدمات هوشمند.",
-      "en": "Real-estate site with hero, projects and smart-service pages."
-    },
-    "thumb": "portfolio/images/thumbs/melk.webp",
-    "gallery": [
-      "portfolio/images/gallery/melk-1.webp",
-      "portfolio/images/gallery/melk-2.webp",
-      "portfolio/images/gallery/melk-3.webp"
-    ],
-    "demo": "sites/melk/index.html",
-    "body": {
-      "fa": "سایت املاک با هیرو، پروژه‌ها و معرفی خدمات هوشمند. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
-      "en": "Real-estate site with hero, projects and smart-service pages. The demo is static HTML and ready to present."
-    },
-    "rank": 44
-  },
-  {
     "id": "bosfor-home",
     "folder": "bosfor-home",
     "featured": false,
@@ -1357,6 +1327,36 @@ window.MM_PROJECTS = [
     "body": {
       "fa": "دموی ۹ صفحه‌ای بنگاه معاملات ملکی ترکیه: جستجوی ملک بر اساس شهر، نوع و بودجه، صفحات املاک و جزئیات ملک، خدمات اقامت و ثبت شرکت، بلاگ و فرم مشاوره رایگان.",
       "en": "Nine-page Turkish realtor demo: property search by city, type and budget; listings and property pages; residency & company-formation services; blog and a free-consult form."
+    },
+    "rank": 44
+  },
+  {
+    "id": "melk",
+    "folder": "melk",
+    "featured": false,
+    "category": "realestate",
+    "tags": [
+      "HTML",
+      "Listings"
+    ],
+    "title": {
+      "fa": "املاک هوشمند",
+      "en": "Smart Real Estate"
+    },
+    "summary": {
+      "fa": "سایت املاک با هیرو، پروژه‌ها و معرفی خدمات هوشمند.",
+      "en": "Real-estate site with hero, projects and smart-service pages."
+    },
+    "thumb": "portfolio/images/thumbs/melk.webp",
+    "gallery": [
+      "portfolio/images/gallery/melk-1.webp",
+      "portfolio/images/gallery/melk-2.webp",
+      "portfolio/images/gallery/melk-3.webp"
+    ],
+    "demo": "sites/melk/index.html",
+    "body": {
+      "fa": "سایت املاک با هیرو، پروژه‌ها و معرفی خدمات هوشمند. دمو به‌صورت HTML استاتیک آمادهٔ ارائه است.",
+      "en": "Real-estate site with hero, projects and smart-service pages. The demo is static HTML and ready to present."
     },
     "rank": 45
   },
