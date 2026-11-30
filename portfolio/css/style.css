@@ -641,6 +641,9 @@ html[dir="rtl"] .search { padding: 0 44px 0 16px; }
 .prose p { margin: 0 0 16px; }
 
 .project-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; padding-bottom: 72px; align-items: start; }
+/* project pages are rendered by JS: reserve the fold so the footer never
+   paints above the content and nothing shifts when it is injected */
+#project-root { min-height: 100svh; }
 .project-cover,
 .gallery img,
 .gallery-item {
