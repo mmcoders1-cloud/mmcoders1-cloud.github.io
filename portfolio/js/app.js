@@ -356,7 +356,9 @@
     const gallery = (project.gallery || []).map((src) => {
       const sm = src.includes("/gallery/") ? src.replace("/gallery/", "/gallery/480/") : "";
       const srcset = sm ? ` srcset="${sm} 480w, ${src} 1600w" sizes="(max-width: 640px) 45vw, 220px"` : "";
-      return `<div class="gallery-item"><img src="${src}"${srcset} alt="${project.title[state.lang]}" loading="lazy" decoding="async" /></div>`;
+      const dims = (window.MM_GALLERY_DIMS || {})[src.split("/").pop()];
+      const size = dims ? ` width="${dims[0]}" height="${dims[1]}"` : "";
+      return `<div class="gallery-item"><img src="${src}"${srcset}${size} alt="${project.title[state.lang]}" loading="lazy" decoding="async" /></div>`;
     }).join("");
     root.innerHTML = `
       <section class="wrap page-hero">
