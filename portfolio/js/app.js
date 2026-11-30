@@ -27,10 +27,12 @@
       meta.setAttribute("content", page === "contact" ? t("contactLead") : t("metaDescription"));
     }
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      el.textContent = t(el.dataset.i18n);
+      const value = t(el.dataset.i18n);
+      if (el.textContent !== value) el.textContent = value;
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-      el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder));
+      const value = t(el.dataset.i18nPlaceholder);
+      if (el.getAttribute("placeholder") !== value) el.setAttribute("placeholder", value);
     });
   }
 
@@ -123,13 +125,23 @@
     return name.slice(0, 1);
   }
 
-  function mediaHTML(project, extraClass, index) {
+  function thumbSrcset(src) {
+    if (!src || !/^portfolio\/images\/thumbs\/[^/]+\.webp$/.test(src)) return "";
+    const sm = src.replace("/thumbs/", "/thumbs/400/");
+    const md = src.replace("/thumbs/", "/thumbs/800/");
+    return `${sm} 400w, ${md} 800w, ${src} 1600w`;
+  }
+
+  function mediaHTML(project, extraClass, index, sizes) {
     if (project.thumb) {
       const eager = typeof index === "number" && index < 3;
       const attrs = eager
         ? 'loading="eager" fetchpriority="high" decoding="async"'
         : 'loading="lazy" decoding="async"';
-      return `<img src="${project.thumb}" alt="${project.title[state.lang]}" ${attrs} />`;
+      const srcset = thumbSrcset(project.thumb);
+      const sizeAttr = sizes || "(max-width: 640px) calc(100vw - 34px), (max-width: 1100px) 45vw, 30vw";
+      const srcsetAttr = srcset ? ` srcset="${srcset}" sizes="${sizeAttr}"` : "";
+      return `<img src="${project.thumb}"${srcsetAttr} alt="${project.title[state.lang]}" ${attrs} />`;
     }
     return `<div class="card-fallback ${extraClass || ""}">${initials(project)}</div>`;
   }
@@ -190,8 +202,14 @@
     const heroTitle = document.getElementById("hero-title");
     const heroLead = document.getElementById("hero-lead");
     const countEl = document.getElementById("stat-projects");
-    if (heroTitle) heroTitle.innerHTML = heroTitleHTML();
-    if (heroLead) heroLead.textContent = t("heroLead");
+    if (heroTitle) {
+      const next = heroTitleHTML();
+      if (heroTitle.innerHTML !== next) heroTitle.innerHTML = next;
+    }
+    if (heroLead) {
+      const next = t("heroLead");
+      if (heroLead.textContent !== next) heroLead.textContent = next;
+    }
     if (countEl) animateCount(countEl, projects().length);
 
     const bento = document.getElementById("bento-counts");
@@ -335,9 +353,11 @@
       return;
     }
     document.title = `${project.title[state.lang]} — ${t("brand")}`;
-    const gallery = (project.gallery || []).map((src) =>
-      `<div class="gallery-item"><img src="${src}" alt="${project.title[state.lang]}" /></div>`
-    ).join("");
+    const gallery = (project.gallery || []).map((src) => {
+      const sm = src.includes("/gallery/") ? src.replace("/gallery/", "/gallery/480/") : "";
+      const srcset = sm ? ` srcset="${sm} 480w, ${src} 1600w" sizes="(max-width: 640px) 45vw, 220px"` : "";
+      return `<div class="gallery-item"><img src="${src}"${srcset} alt="${project.title[state.lang]}" loading="lazy" decoding="async" /></div>`;
+    }).join("");
     root.innerHTML = `
       <section class="wrap page-hero">
         <a class="kicker" href="index.html#work">${t("backWork")}</a>
@@ -349,7 +369,7 @@
       </section>
       <section class="wrap project-layout">
         <div class="project-cover" data-cat="${project.category}">
-          ${mediaHTML(project)}
+          ${mediaHTML(project, "", 0, "(max-width: 900px) calc(100vw - 34px), 46vw")}
         </div>
         <div>
           <h2 class="subhead">${t("overview")}</h2>

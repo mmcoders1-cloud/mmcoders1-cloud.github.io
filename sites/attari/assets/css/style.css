@@ -305,6 +305,14 @@ select {
   color: #fff;
 }
 
+.promo .btn-accent {
+  background: #8a5a1f;
+}
+
+.promo .btn-accent:hover {
+  background: #7d511b;
+}
+
 .btn-accent:hover {
   background: var(--accent-dark);
 }
@@ -946,13 +954,11 @@ select {
 
 /* انیمیشن اسکرول */
 .reveal {
-  opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition: transform 0.55s ease;
 }
 
 .reveal.in {
-  opacity: 1;
   transform: none;
 }
 
@@ -1029,4 +1035,9 @@ select {
     flex-direction: column;
     grid-template-columns: 1fr;
   }
+}
+
+/* Mobile: render above-the-fold content immediately (LCP) */
+@media (max-width: 900px) {
+  .reveal, .reveal.in { transform: none !important; transition: none !important; }
 }

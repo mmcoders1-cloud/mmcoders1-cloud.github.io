@@ -6,12 +6,14 @@
   <title>کریستال‌وین | طراحی و تولید در و پنجره دوجداره</title>
   <meta name="description" content="کریستال‌وین، تولیدکننده تخصصی در و پنجره دوجداره UPVC و آلومینیومی. استعلام آنلاین قیمت با وارد کردن ابعاد و انتخاب سیستم." />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Tailwind CSS (precompiled, no runtime CDN) -->
+  <link rel="stylesheet" href="assets/tailwind.css" />
 
   <!-- Vazirmatn Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/vazirmatn/v16/Dxxo8j6PP2D_kU2muijlGMWWMmk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/vazirmatn/v16/Dxxo8j6PP2D_kU2muijlHcWW.woff2" as="font" type="font/woff2" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet" />
 
   <style>
@@ -50,8 +52,8 @@
     .blob{ animation:blob 18s ease-in-out infinite; }
 
     /* ===== Reveal on scroll ===== */
-    .reveal{ opacity:0; transform:translateY(38px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
-    .reveal.show{ opacity:1; transform:none; }
+    .reveal{ transform:translateY(38px); transition:transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.show{ transform:none; }
     .reveal-delay-1{ transition-delay:.12s; }
     .reveal-delay-2{ transition-delay:.24s; }
     .reveal-delay-3{ transition-delay:.36s; }
@@ -116,6 +118,11 @@
       *{ animation:none !important; transition:none !important; }
       .reveal{ opacity:1; transform:none; }
     }
+
+    /* Mobile: render above-the-fold content immediately (LCP) */
+    @media (max-width: 900px){
+      .reveal{ transform:none !important; transition:none !important; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-cyan-200/60">
@@ -165,7 +172,7 @@
     <aside class="absolute top-0 bottom-0 left-0 w-[82%] max-w-sm bg-white shadow-2xl p-6 flex flex-col">
       <div class="flex items-center justify-between mb-8">
         <span class="font-extrabold text-lg">کریستال<span class="grad-text">وین</span></span>
-        <button id="closeMenu" class="grid place-items-center w-10 h-10 rounded-xl bg-slate-100 text-slate-600">
+        <button id="closeMenu" aria-label="بستن منو" class="grid place-items-center w-10 h-10 rounded-xl bg-slate-100 text-slate-600">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
@@ -356,7 +363,7 @@
   <section id="systems" class="py-20 sm:py-28 bg-gradient-to-b from-white to-slate-50 relative">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="reveal inline-flex items-center gap-2 rounded-full bg-cyan-50 px-4 py-1.5 text-sm font-bold text-cyan-600 mb-4">
+        <span class="reveal inline-flex items-center gap-2 rounded-full bg-cyan-50 px-4 py-1.5 text-sm font-bold text-cyan-700 mb-4">
           <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span> سیستم‌های تولیدی
         </span>
         <h2 class="reveal reveal-delay-1 text-3xl sm:text-5xl font-black text-slate-900">
@@ -414,14 +421,14 @@
                     <label class="text-sm text-slate-300 flex items-center gap-1.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18"/><path d="M6 8l-3 4 3 4M18 8l3 4-3 4"/></svg> عرض (طول افقی)</label>
                     <span id="wVal" class="text-sm font-bold text-cyan-300">۱۲۰ سانتی‌متر</span>
                   </div>
-                  <input id="width" type="range" min="40" max="400" value="120" step="5" class="w-full" />
+                  <input id="width" type="range" min="40" max="400" value="120" step="5" class="w-full" aria-label="عرض (سانتی‌متر)" />
                 </div>
                 <div>
                   <div class="flex items-center justify-between mb-2">
                     <label class="text-sm text-slate-300 flex items-center gap-1.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M8 6l4-3 4 3M8 18l4 3 4-3"/></svg> ارتفاع</label>
                     <span id="hVal" class="text-sm font-bold text-cyan-300">۱۶۰ سانتی‌متر</span>
                   </div>
-                  <input id="height" type="range" min="40" max="350" value="160" step="5" class="w-full" />
+                  <input id="height" type="range" min="40" max="350" value="160" step="5" class="w-full" aria-label="ارتفاع (سانتی‌متر)" />
                 </div>
               </div>
               <!-- Visual preview -->
@@ -444,7 +451,7 @@
               <div class="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label class="text-sm text-slate-300 mb-2 block">نوع شیشه دوجداره</label>
-                  <select id="glass" class="field w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white outline-none">
+                  <select id="glass" aria-label="نوع شیشه دوجداره" class="field w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white outline-none">
                     <option value="clear">شفاف — پایه</option>
                     <option value="reflect">رفلکس آینه‌ای</option>
                     <option value="smoked">دودی</option>
@@ -454,7 +461,7 @@
                 </div>
                 <div>
                   <label class="text-sm text-slate-300 mb-2 block">برند پروفیل</label>
-                  <select id="profile" class="field w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white outline-none">
+                  <select id="profile" aria-label="برند پروفیل" class="field w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white outline-none">
                     <option value="std">استاندارد</option>
                     <option value="vintec" selected>وین‌تک (درجه یک)</option>
                     <option value="aluplast">آیس آلمان (Aluplast)</option>
@@ -473,7 +480,7 @@
                 <span class="text-sm text-slate-300">تعداد (دستگاه):</span>
                 <div class="inline-flex items-center rounded-xl bg-slate-800/70 ring-1 ring-white/10 overflow-hidden">
                   <button data-qty="-1" class="qty-btn w-10 h-10 grid place-items-center text-xl text-cyan-300 hover:bg-white/10">−</button>
-                  <input id="qty" type="number" value="1" min="1" max="999" class="w-14 bg-transparent text-center font-bold text-white outline-none" />
+                  <input id="qty" type="number" value="1" min="1" max="999" aria-label="تعداد دستگاه" class="w-14 bg-transparent text-center font-bold text-white outline-none" />
                   <button data-qty="1" class="qty-btn w-10 h-10 grid place-items-center text-xl text-cyan-300 hover:bg-white/10">+</button>
                 </div>
               </div>
@@ -569,15 +576,15 @@
           <div class="reveal reveal-delay-2 mt-7 space-y-3">
             <a href="tel:02100000000" class="flex items-center gap-3 text-slate-200 hover:text-cyan-300 transition-colors">
               <span class="grid place-items-center w-11 h-11 rounded-xl glass-dark text-cyan-300"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-              <span><span class="block text-xs text-slate-500">تماس مستقیم</span>۰۲۱ - ۰۰۰ ۰۰ ۰۰۰</span>
+              <span><span class="block text-xs text-slate-400">تماس مستقیم</span>۰۲۱ - ۰۰۰ ۰۰ ۰۰۰</span>
             </a>
             <a href="https://wa.me/989000000000" class="flex items-center gap-3 text-slate-200 hover:text-cyan-300 transition-colors">
               <span class="grid place-items-center w-11 h-11 rounded-xl glass-dark text-emerald-300"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
-              <span><span class="block text-xs text-slate-500">واتساپ</span>۰۹۰۰ ۰۰۰ ۰۰۰۰</span>
+              <span><span class="block text-xs text-slate-400">واتساپ</span>۰۹۰۰ ۰۰۰ ۰۰۰۰</span>
             </a>
             <div class="flex items-center gap-3 text-slate-200">
               <span class="grid place-items-center w-11 h-11 rounded-xl glass-dark text-blue-300"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-              <span><span class="block text-xs text-slate-500">دفتر مرکزی</span>تهران، خیابان ولیعصر، پلاک ۱۲۳</span>
+              <span><span class="block text-xs text-slate-400">دفتر مرکزی</span>تهران، خیابان ولیعصر، پلاک ۱۲۳</span>
             </div>
           </div>
         </div>
@@ -586,16 +593,16 @@
         <form id="contactForm" class="reveal glass-dark rounded-3xl p-6 sm:p-8 ring-1 ring-white/10">
           <h3 class="font-bold text-lg text-white mb-5">فرم تماس سریع</h3>
           <div class="grid sm:grid-cols-2 gap-3">
-            <input required type="text" placeholder="نام و نام خانوادگی" class="field w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none" />
-            <input required type="tel" placeholder="شماره تماس" class="field w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none" />
+            <input required type="text" placeholder="نام و نام خانوادگی" class="field w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-400 outline-none" />
+            <input required type="tel" placeholder="شماره تماس" class="field w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-400 outline-none" />
           </div>
-          <textarea rows="3" placeholder="توضیحات شما (ابعاد، نوع پروژه و...)" class="field mt-3 w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none resize-none"></textarea>
+          <textarea rows="3" placeholder="توضیحات شما (ابعاد، نوع پروژه و...)" class="field mt-3 w-full rounded-xl bg-slate-800/70 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-400 outline-none resize-none"></textarea>
           <button type="submit" class="btn-shine w-full mt-4 rounded-xl bg-gradient-to-l from-cyan-400 to-blue-600 px-6 py-3.5 font-bold text-white shadow-lg shadow-blue-900/40">ارسال درخواست</button>
           <p id="formMsg" class="hidden text-center text-sm text-emerald-300 mt-3">✓ درخواست شما با موفقیت ثبت شد. به‌زودی تماس می‌گیریم.</p>
         </form>
       </div>
 
-      <div class="border-t border-white/10 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <div class="border-t border-white/10 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
         <div class="flex items-center gap-2.5">
           <span class="grid place-items-center w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 text-white">
             <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg>

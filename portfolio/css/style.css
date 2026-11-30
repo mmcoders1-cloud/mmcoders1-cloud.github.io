@@ -765,14 +765,14 @@ html[dir="rtl"] .search { padding: 0 44px 0 16px; }
 .footer-nav a:hover { color: var(--primary); }
 
 /* ---------- reveal / to-top ---------- */
-.reveal { opacity: 0; transform: translateY(28px); animation: rise 1s var(--ease) forwards; }
+.reveal { transform: translateY(28px); animation: rise 1s var(--ease) forwards; }
 .reveal-d1 { animation-delay: 0.12s; }
 .reveal-d2 { animation-delay: 0.24s; }
 .reveal-d3 { animation-delay: 0.38s; }
 .reveal-d4 { animation-delay: 0.52s; }
-@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes rise { to { transform: none; } }
 
-.fade-up { opacity: 0; transform: translateY(14px); }
+.fade-up { transform: translateY(14px); }
 .fade-up.in { animation: rise 0.45s var(--ease) forwards; }
 
 .issue { display: none; }
@@ -853,4 +853,9 @@ html[dir="rtl"] .search { padding: 0 44px 0 16px; }
   .fade-up, .card, .reveal { opacity: 1; transform: none; animation: none !important; }
   .hero-pill .dot, .card-live .dot, .showcase-live .dot, .footer-status .dot { animation: none !important; }
   html { scroll-behavior: auto; }
+}
+
+/* Mobile: render above-the-fold content immediately (LCP) */
+@media (max-width: 900px) {
+  .reveal, .fade-up { animation: none !important; transform: none !important; }
 }

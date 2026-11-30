@@ -154,3 +154,24 @@ cat ~/.local/state/mmcoders-git-sync.log     # لاگ push ها
 - مخزن: `mmcoders1-cloud/mmcoders1-cloud.github.io` → سایت: `https://mmcoders1-cloud.github.io/`
 - برنچ `main` محافظت‌شده است (force-push و حذف بسته است).
 - محدودیت‌ها: فایل تکی حداکثر ۱۰۰MB، حجم مخزن تا ~۱GB (سقف Pages)، پهنای‌باند ~۱۰۰GB در ماه (نرم).
+
+---
+
+# ۲) بهینه‌سازی دارایی‌ها
+
+| فایل | کار |
+|---|---|
+| `make-image-variants.py` | ساخت نسخه‌های ۴۰۰/۸۰۰ پیکسلی تامبنیل‌ها و ۴۸۰ پیکسلی گالری‌ها (WebP) برای `srcset` |
+| `build-dar-tailwind.sh` | ساخت مجدد `sites/dar/assets/tailwind.css` بدون CDN زمان‌اجرا |
+
+بعد از افزودن یا تغییر عکس‌های `portfolio/images/thumbs` یا `portfolio/images/gallery`:
+
+```bash
+python3 tools/make-image-variants.py
+```
+
+بعد از تغییر کلاس‌های Tailwind در `sites/dar/index.html`:
+
+```bash
+bash tools/build-dar-tailwind.sh
+```
