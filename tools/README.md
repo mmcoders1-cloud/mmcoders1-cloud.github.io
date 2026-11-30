@@ -161,7 +161,7 @@ cat ~/.local/state/mmcoders-git-sync.log     # لاگ push ها
 
 | فایل | کار |
 |---|---|
-| `make-image-variants.py` | ساخت نسخه‌های ۴۰۰/۸۰۰ پیکسلی تامبنیل‌ها و ۴۸۰ پیکسلی گالری‌ها (WebP) برای `srcset` |
+| `make-image-variants.py` | ساخت نسخه‌های ۴۰۰/۸۰۰ پیکسلی تامبنیل‌ها و ۴۸۰ پیکسلی گالری‌ها (WebP) برای `srcset` + ساخت `portfolio/js/gallery-dims.js` (ابعاد اصلی عکس‌های گالری برای جلوگیری از پرش چیدمان) |
 | `build-dar-tailwind.sh` | ساخت مجدد `sites/dar/assets/tailwind.css` بدون CDN زمان‌اجرا |
 
 بعد از افزودن یا تغییر عکس‌های `portfolio/images/thumbs` یا `portfolio/images/gallery`:
