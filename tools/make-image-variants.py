@@ -13,12 +13,12 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JOBS = [
-    ("portfolio/images/thumbs/*.webp", "portfolio/images/thumbs/400", 400),
-    ("portfolio/images/thumbs/*.webp", "portfolio/images/thumbs/800", 800),
-    ("portfolio/images/gallery/*.webp", "portfolio/images/gallery/480", 480),
+    ("portfolio/images/thumbs/*.webp", "portfolio/images/thumbs/400", 400, 78),
+    ("portfolio/images/thumbs/*.webp", "portfolio/images/thumbs/800", 800, 72),
+    ("portfolio/images/gallery/*.webp", "portfolio/images/gallery/480", 480, 75),
 ]
 
-for pattern, outdir, target in JOBS:
+for pattern, outdir, target, quality in JOBS:
     out = os.path.join(ROOT, outdir)
     os.makedirs(out, exist_ok=True)
     files = sorted(glob.glob(os.path.join(ROOT, pattern)))
@@ -30,7 +30,7 @@ for pattern, outdir, target in JOBS:
         im.save(
             os.path.join(out, os.path.basename(src)),
             "WEBP",
-            quality=80,
+            quality=quality,
             method=6,
             optimize=True,
         )
