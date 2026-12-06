@@ -2100,6 +2100,33 @@ window.MM_PROJECTS = [
       "en": "Industrial website demo with dedicated product, project and article pages. The demo quote form preselects the machine when opened from a product page."
     },
     "rank": 70
+  },
+  {
+    "id": "peramon-vending",
+    "folder": "peramon-vending",
+    "featured": true,
+    "category": "shop",
+    "tags": ["HTML", "JS", "Vending", "B2B"],
+    "title": {
+      "fa": "پرامون وندینگ",
+      "en": "Peramon Vending"
+    },
+    "summary": {
+      "fa": "فروشگاه دستگاه‌های وندینگ و محصولات مصرفی با نصب، پشتیبانی و استعلام قیمت.",
+      "en": "Vending machine and consumables store with installation, support and quote requests."
+    },
+    "thumb": "portfolio/images/thumbs/peramon-vending.webp",
+    "gallery": [
+      "sites/peramon-vending/assets/img/hero-1.jpg",
+      "sites/peramon-vending/assets/img/cat-machines.jpg",
+      "sites/peramon-vending/assets/img/p-combo-1.jpg"
+    ],
+    "demo": "sites/peramon-vending/index.html",
+    "body": {
+      "fa": "دموی فروشگاه وندینگ با دو گروه دستگاه و محصولات مصرفی، فیلتر و جستجو، صفحات محصول، سبد خرید، تسویه‌حساب آزمایشی و فرم استعلام قیمت.",
+      "en": "Vending store demo with machine and consumables catalogs, filtering and search, product pages, cart, simulated checkout and quote request form."
+    },
+    "rank": 71
   }
 ];
 
