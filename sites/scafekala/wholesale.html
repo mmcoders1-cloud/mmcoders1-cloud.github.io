@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عمده‌فروشی و B2B | اسکافه کالا</title>
+<meta name="description" content="تأمین عمده قهوه برای کافه‌ها: قیمت پلکانی، محاسبه‌گر زنده قیمت تمام‌شده، قرارداد ماهانه و سؤالات متداول.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%233F4C2E'/%3E%3Cpath d='M15 22h15v6a7.5 7.5 0 0 1-15 0v-6z' fill='%23F4EEE2'/%3E%3Cpath d='M30 23.5h2.5a3.5 3.5 0 0 1 0 7H30' stroke='%23F4EEE2' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="wholesale">
+<!-- نوار بالای سایت -->
+<div class="topbar">
+  <div class="container">
+    <div class="tb-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg>
+      <span>ارسال رایگان برای سفارش‌های بالای <b class="num">۱٬۵۰۰٬۰۰۰</b> تومان</span>
+    </div>
+    <div class="tb-links">
+      <a href="wholesale.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6l4 4-4 4M20 10H10a6 6 0 0 0 0 12"/></svg>فروش عمده برای کافه‌ها</a>
+      <a href="tel:+982191001234" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>۰۲۱ - ۹۱۰۰ ۱۲۳۴</a>
+    </div>
+  </div>
+</div>
+<!-- هدر -->
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="index.html" aria-label="اسکافه کالا">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22.5" stroke="#3F4C2E" stroke-width="1.6"/>
+        <path d="M15 21.5h15v6.5a7.5 7.5 0 0 1-15 0v-6.5z" fill="#5E6B49"/>
+        <path d="M30 23h2.6a3.7 3.7 0 0 1 0 7.4H30" stroke="#5E6B49" stroke-width="1.8"/>
+        <path d="M19 12.5c1.8 1.6 1.8 3.4 0 5M24 11.5c2 1.8 2 3.9 0 5.7" stroke="#9C6740" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span class="word"><b>اسکافه کالا</b><span>S CAFE KALA</span></span>
+    </a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <a href="index.html" data-nav="index">خانه</a>
+      <a href="shop.html" data-nav="shop">فروشگاه</a>
+      <a href="shop.html?cat=coffee" data-nav="coffee">دانه قهوه</a>
+      <a href="shop.html?cat=gear" data-nav="gear">تجهیزات</a>
+      <a href="wholesale.html" data-nav="wholesale">عمده‌فروشی</a>
+      <a href="magazine.html" data-nav="magazine">مجله قهوه</a>
+      <a href="about.html" data-nav="about">درباره ما</a>
+      <a href="contact.html" data-nav="contact">تماس</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="جستجو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      </button>
+      <a class="icon-btn" href="cart.html" aria-label="سبد خرید">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17.5" cy="20" r="1.6"/><path d="M3 4h2.2l2.1 11.2a1.5 1.5 0 0 0 1.5 1.3h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6"/></svg>
+        <span class="badge num" id="cartBadge">۰</span>
+      </a>
+      <button class="icon-btn burger" id="burgerBtn" aria-label="منو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- منوی موبایل -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="backdrop"></div>
+  <div class="panel">
+    <div class="drawer-head">
+      <b>منوی اسکافه کالا</b>
+      <button class="icon-btn d-close" aria-label="بستن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a href="index.html">خانه</a>
+    <a href="shop.html">فروشگاه</a>
+    <a href="shop.html?cat=coffee">دانه قهوه</a>
+    <a href="shop.html?cat=gear">تجهیزات کافه</a>
+    <a href="wholesale.html">عمده‌فروشی و B2B</a>
+    <a href="magazine.html">مجله قهوه</a>
+    <a href="about.html">درباره ما</a>
+    <a href="contact.html">تماس با ما</a>
+    <a href="cart.html">سبد خرید</a>
+  </div>
+</div>
+<!-- جستجو -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="جستجوی محصولات">
+  <div class="search-box">
+    <div class="sb-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input type="text" id="searchInput" placeholder="دنبال چه دانه‌ای هستید؟ (مثلاً: اتیوپی، شکلات، روبوستا…)">
+      <button class="sb-close" id="searchClose" aria-label="بستن جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+<main>
+<section class="w-hero">
+  <div class="container" style="padding-block:clamp(40px,6vw,72px)">
+    <nav class="breadcrumb" style="--ink-3:#9C947E;color:#9C947E"><a href="index.html" style="color:#C9C2AE">خانه</a><span class="sep">/</span><span class="cur" style="color:#F1EADA">عمده‌فروشی</span></nav>
+    <h1>تأمین عمده قهوه برای <b>کافه‌ها و کسب‌وکارها</b></h1>
+    <p>اسکافه کالا فقط یک فروشنده نیست؛ شریک تأمین شماست. قیمت پلکانی شفاف، رست پروفایلی اختصاصی، فاکتور رسمی و پشتیبانی فنی تا آخرین شات — همه در یک قرارداد ساده.</p>
+    <div class="wh-stats">
+      <div class="st"><b class="num">۳۸۰+</b><span>کافه همکار فعال</span></div>
+      <div class="st"><b class="num">۱۲ تن</b><span>رست ماهانه</span></div>
+      <div class="st"><b class="num">۵ کیلو</b><span>حداقل سفارش عمده</span></div>
+      <div class="st"><b class="num">٪۲۴</b><span>حداکثر تخفیف پلکانی</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><span class="no num">۰۱</span><span class="lbl">پلکان قیمت عمده</span></div>
+        <h2>هرچه حجم بیشتر، قیمت بهتر</h2>
+      </div>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:12px;overflow:hidden">
+      <table class="tier-table">
+        <thead><tr><th>سطح سفارش ماهانه</th><th>تخفیف عمده</th><th>خدمات همراه سطح</th></tr></thead>
+        <tbody>
+          <tr><td><b class="num">۵ تا ۲۰ کیلوگرم</b><div class="t-note">شروع همکاری عمده</div></td><td><b class="num">٪۱۲</b></td><td>نمونه‌برداری رایگان + فاکتور رسمی</td></tr>
+          <tr><td><b class="num">۲۰ تا ۵۰ کیلوگرم</b><div class="t-note">کافه‌های پرترافیک</div></td><td><b class="num">٪۱۸</b></td><td>پروفایل رست اختصاصی + بسته‌بندی با برند شما</td></tr>
+          <tr><td><b class="num">بالای ۵۰ کیلوگرم</b><div class="t-note">زنجیره‌ها و قرارداد سالانه</div></td><td><b class="num">٪۲۴</b></td><td>تمرین بارستا در محل + اولویت ارسال + قیمت قفل‌شده فصلی</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="calc reveal">
+      <div class="calc-head">
+        <div class="latin">Smart Pricing Engine · Demo</div>
+        <h2>محاسبه‌گر زنده <b>قیمت تمام‌شده قهوه</b></h2>
+        <p>پارامترها را تغییر دهید و ببینید قیمت چطور از مواد اولیه، افت رست، بسته‌بندی و حاشیه سود ساخته می‌شود؛ این همان هسته‌ی ماژولار قیمت‌گذاری است که در نسخه‌ی نهایی به پنل مدیریت ووکامرس متصل می‌شود.</p>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <div class="calc-field">
+            <div class="cf-l"><span>لات عربیکا</span><small>قیمت هر کیلو</small></div>
+            <select id="cArabica">
+              <option value="1180000">عربیکای برزیل سانتوس — ۱٬۱۸۰٬۰۰۰ تومان</option>
+              <option value="1590000">عربیکای اتیوپی سیداما — ۱٬۵۹۰٬۰۰۰ تومان</option>
+              <option value="1350000">عربیکای کلمبیا هویلا — ۱٬۳۵۰٬۰۰۰ تومان</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <div class="cf-l"><span>لات روبوستا</span><small>قیمت هر کیلو</small></div>
+            <select id="cRobusta">
+              <option value="760000">روبوستای هند چری — ۷۶۰٬۰۰۰ تومان</option>
+              <option value="680000">روبوستای ویتنام — ۶۸۰٬۰۰۰ تومان</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <div class="cf-l"><span>سهم عربیکا در ترکیب</span><b class="num" id="cRatioVal">٪۷۰</b></div>
+            <input type="range" id="cRatio" min="0" max="100" step="5" value="70">
+          </div>
+          <div class="calc-field">
+            <div class="cf-l"><span>افت وزن در رست</span><b class="num" id="cLossVal">٪۱۵</b></div>
+            <input type="range" id="cLoss" min="12" max="18" step="0.5" value="15">
+          </div>
+          <div class="calc-field">
+            <div class="cf-l"><span>هزینه عملیات هر کیلو</span><small>رست، نیروی انسانی، انرژی</small></div>
+            <input type="number" id="cOps" value="180000" step="10000" min="0">
+          </div>
+          <div class="calc-field">
+            <div class="cf-l"><span>هزینه بسته‌بندی هر کیسه ۲۵۰ گرمی</span><small>کیسه، لیبل، ولو</small></div>
+            <input type="number" id="cPack" value="45000" step="5000" min="0">
+          </div>
+          <div class="calc-field">
+            <div class="cf-l"><span>حاشیه سود خرده‌فروشی</span><b class="num" id="cMarginVal">٪۳۵</b></div>
+            <input type="range" id="cMargin" min="20" max="60" step="1" value="35">
+          </div>
+          <div class="calc-field">
+            <div class="cf-l"><span>حجم بچ سفارش</span><small>برای تعیین سطح تخفیف عمده</small></div>
+            <input type="number" id="cBatch" value="10" min="1" max="500" step="1"> 
+          </div>
+        </div>
+        <div class="calc-outputs">
+          <div class="calc-out-card"><div class="co-t">قیمت مواد اولیه هر کیلو<small>میتوان عربیکا + روبوستا</small></div><div class="co-v num" id="oMat">—</div></div>
+          <div class="calc-out-card"><div class="co-t">جبران افت رست<small>به نسبت درصد افت وزن دانه</small></div><div class="co-v num" id="oLoss">—</div></div>
+          <div class="calc-out-card"><div class="co-t">عملیات و بسته‌بندی<small>عملیات هر کیلو + ۴ × بسته‌بندی کیسه</small></div><div class="co-v num" id="oOps">—</div></div>
+          <div class="calc-out-card"><div class="co-t">قیمت تمام‌شده هر کیلو<small>هزینه واقعی تولید</small></div><div class="co-v num" id="oCost">—</div></div>
+          <div class="calc-out-card"><div class="co-t">قیمت پیشنهادی خرده — کیسه ۲۵۰ گرم<small>با حاشیه سود تعریف‌شده</small></div><div class="co-v num" id="oRetail">—</div></div>
+          <div class="calc-out-card"><div class="co-t">قیمت عمده هر کیلو<small id="oTierNote">سطح ۵ تا ۲۰ کیلو — تخفیف ٪۱۲</small></div><div class="co-v num" id="oWhole">—</div></div>
+          <div class="calc-out-card hl"><div class="co-t">سود ناخالص این بچ<small>قیمت عمده منهای قیمت تمام‌شده × حجم</small></div><div class="co-v num" id="oProfit">—</div></div>
+          <div class="calc-break" id="calcBreak"></div>
+        </div>
+      </div>
+      <div class="calc-note">* اعداد لات‌ها نمونه و برای دمو است؛ در نسخه‌ی نهایی از «تنظیمات مواد اولیه» پنل مدیریت خوانده می‌شود و تغییر قیمت مواد، به‌روزرسانی خودکار قیمت محصولات را فعال می‌کند.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><span class="no num">۰۲</span><span class="lbl">چرا همکاری عمده با اسکافه</span></div>
+        <h2>قراردادی که کافه را آسوده می‌کند</h2>
+      </div>
+    </div>
+    <div class="ed-list">
+      <div class="ed-row reveal"><span class="no num">۰۱</span><h3>قیمت پلکانی و شفاف</h3><p>سطح تخفیف با حجم ماهانه مشخص می‌شود و فرمول قیمت‌گذاری از مواد اولیه تا کیسه، شفاف است؛ بدون نوسان هفتگی و اعتبارسنجی دوباره.</p></div>
+      <div class="ed-row reveal"><span class="no num">۰۲</span><h3>فاکتور رسمی و ضمانت رست</h3><p>فاکتور با ارزش افزوده، ضمانت کیفیت هر لات و جایگزینی سریع در صورت مشکل؛ حسابداری کافه‌تان هم راحت می‌شود.</p></div>
+      <div class="ed-row reveal"><span class="no num">۰۳</span><h3>پروفایل اختصاصی و برند شما</h3><p>برای قراردادهای ماهانه، رست را روی دستگاه و منوی شما تنظیم می‌کنیم و از سطح ۲۰ کیلو، بسته‌بندی با برند کافه‌ی خودتان (Private Label) هم ممکن است.</p></div>
+      <div class="ed-row reveal"><span class="no num">۰۴</span><h3>پشتیبانی تا آخرین شات</h3><p>از تنظیم پارامترهای اولیه تا آموزش بارستا و تمرین در محل برای سطح ۳؛ هر وقت شات تغییر کرد، ما هم هستیم.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="panel" id="wFormPanel">
+        <h3>درخواست همکاری عمده</h3>
+        <div class="form-grid">
+          <div class="field"><label>نام شما <i>*</i></label><input type="text" id="wName" placeholder="نام و نام خانوادگی"><div class="f-msg">نام را وارد کنید.</div></div>
+          <div class="field"><label>نام کافه یا کسب‌وکار <i>*</i></label><input type="text" id="wCafe" placeholder="مثلاً: کافه رُشت"><div class="f-msg">نام کسب‌وکار را وارد کنید.</div></div>
+          <div class="field full"><label>شماره تماس <i>*</i></label><input type="tel" id="wPhone" dir="ltr" style="text-align:left" placeholder="۰۹…"><div class="f-msg">شماره موبایل معتبر وارد کنید.</div></div>
+          <div class="field full"><label>حجم تقریبی مصرف ماهانه</label>
+            <select id="wVolume">
+              <option>۵ تا ۲۰ کیلوگرم</option>
+              <option>۲۰ تا ۵۰ کیلوگرم</option>
+              <option>بالای ۵۰ کیلوگرم</option>
+              <option>هنوز مطمئن نیستم</option>
+            </select>
+          </div>
+          <div class="field full"><label>توضیحات</label><textarea id="wMsg" placeholder="منوی شما، دستگاه فعلی، زمان‌بندی تحویل…"></textarea></div>
+        </div>
+        <button class="btn btn--olive btn--block" type="button" id="wSubmit" style="margin-top:18px">ارسال درخواست</button>
+      </div>
+      <div>
+        <div class="note-strip" style="margin-bottom:16px">پس از ثبت درخواست، کارشناس عمده‌فروشی حداکثر تا یک روز کاری تماس می‌گیرد و بسته‌ی نمونه‌برداری برای شما ارسال می‌شود.</div>
+        <div class="faq" id="faq">
+          <div class="faq-item"><button class="faq-q" type="button">حداقل سفارش عمده چقدر است؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><div class="faq-a-in">برای لات‌های موجود، حداقل سفارش عمده <b>۵ کیلوگرم</b> است و برای طراحی ترکیب اختصاصی، حداقل ۱۰ کیلوگرم. قراردادهای تأمین ماهانه از همین سقف شروع می‌شوند.</div></div></div>
+          <div class="faq-item"><button class="faq-q" type="button">قبل از خرید عمده می‌توان نمونه گرفت؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><div class="faq-a-in">بله؛ یک کیلوگرم نمونه با هزینه‌ی ارسال برای شما ارسال می‌شود و برای قراردادهای ماهانه، بسته‌ی نمونه‌برداری کامل رایگان است.</div></div></div>
+          <div class="faq-item"><button class="faq-q" type="button">قیمت عمده چطور محاسبه می‌شود؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><div class="faq-a-in">قیمت پایه از فرمول شفاف مواد اولیه + افت رست + بسته‌بندی + حاشیه سود ساخته می‌شود (همان محاسبه‌گر بالای صفحه) و سپس تخفیف پلکانی سطح سفارش روی آن اعمال می‌شود.</div></div></div>
+          <div class="faq-item"><button class="faq-q" type="button">امکان بسته‌بندی با برند کافه‌ی ما وجود دارد؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><div class="faq-a-in">بله؛ از سطح ۲۰ کیلوگرم ماهانه، سرویس Private Label فعال است: لیبل با هویت شما، وزن دلخواه و تاریخ رست اختصاصی روی هر بسته.</div></div></div>
+          <div class="faq-item"><button class="faq-q" type="button">ارسال عمده چطور و چه زمانی انجام می‌شود؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><div class="faq-a-in">تهران با پیک اختصاصی در ۲۴ ساعت؛ سایر شهرها ۲ تا ۴ روز کاری. در قراردادهای ماهانه، تاریخ رست و ارسال از قبل تقویم‌بندی می‌شود.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- فوتر -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="f-brand">
+        <a class="logo" href="index.html">
+          <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22.5" stroke="#5E6B49" stroke-width="1.6"/>
+        <path d="M15 21.5h15v6.5a7.5 7.5 0 0 1-15 0v-6.5z" fill="#C4A26A"/>
+        <path d="M30 23h2.6a3.7 3.7 0 0 1 0 7.4H30" stroke="#C4A26A" stroke-width="1.8"/>
+        <path d="M19 12.5c1.8 1.6 1.8 3.4 0 5M24 11.5c2 1.8 2 3.9 0 5.7" stroke="#A8C084" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+          <span class="word"><b>اسکافه کالا</b><span>S CAFE KALA</span></span>
+        </a>
+        <p>مرجع تخصصی دانه قهوه، تجهیزات و ملزومات کافی‌شاپ؛ رست هفتگی در رست‌خانه اختصاصی و تأمین پایدار برای کافه‌ها در سراسر ایران.</p>
+      </div>
+      <div>
+        <h4>فروشگاه</h4>
+        <ul class="f-links">
+          <li><a href="shop.html">همه‌ی محصولات</a></li>
+          <li><a href="shop.html?cat=coffee">دانه قهوه و ترکیب‌ها</a></li>
+          <li><a href="shop.html?cat=gear">تجهیزات کافه</a></li>
+          <li><a href="wholesale.html">خرید عمده قهوه</a></li>
+          <li><a href="cart.html">سبد خرید</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>راهنما</h4>
+        <ul class="f-links">
+          <li><a href="about.html">درباره اسکافه کالا</a></li>
+          <li><a href="magazine.html">مجله قهوه</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
+          <li><a href="wholesale.html#faq">سؤالات متداول عمده</a></li>
+          <li><a href="checkout.html">تسویه حساب</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ارتباط با ما</h4>
+        <ul class="f-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>تهران، خیابان ولیعصر، بالاتر از پارک ملت، پلاک ۱۲۴، واحد ۳ — رست‌خانه و انبار</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:+982191001234" dir="ltr">۰۲۱ - ۹۱۰۰ ۱۲۳۴</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:info@scafekala.ir">info@scafekala.ir</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>شنبه تا پنجشنبه — ۹ صبح تا ۶ عصر</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© ۱۴۰۴ اسکافه کالا · scafekala.ir — همه‌ی حقوق محفوظ است.</span>
+      <span class="latin">Scafe Kala Demo · v1.0</span>
+    </div>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const fmtK = n => fmt(Math.round(n / 1000) * 1000);
+  function tier(batch){ return batch >= 50 ? { r: .24, t: 'سطح بالای ۵۰ کیلو — تخفیف ٪۲۴' } : batch >= 20 ? { r: .18, t: 'سطح ۲۰ تا ۵۰ کیلو — تخفیف ٪۱۸' } : batch >= 5 ? { r: .12, t: 'سطح ۵ تا ۲۰ کیلو — تخفیف ٪۱۲' } : { r: .08, t: 'زیر حداقل عمده — تخفیف ٪۸ (سفارش ۵ کیلو لازم است)' }; }
+  function calc(){
+    const arP = +$('cArabica').value, roP = +$('cRobusta').value;
+    const ar = +$('cRatio').value, loss = +$('cLoss').value;
+    const ops = +$('cOps').value || 0, pack = +$('cPack').value || 0;
+    const margin = +$('cMargin').value, batch = Math.max(1, +$('cBatch').value || 1);
+    const ro = 100 - ar;
+    $('cRatioVal').textContent = '٪' + faNum(ar);
+    $('cLossVal').textContent = '٪' + faNum(loss);
+    $('cMarginVal').textContent = '٪' + faNum(margin);
+    const mat = ar / 100 * arP + ro / 100 * roP;
+    const lossCost = mat * loss / (100 - loss);
+    const cost = mat / (1 - loss / 100) + ops + pack * 4;
+    const retailKg = cost * (1 + margin / 100);
+    const retail250 = retailKg / 4;
+    const t = tier(batch);
+    const wholeKg = retailKg * (1 - t.r);
+    const profit = (wholeKg - cost) * batch;
+    $('oMat').textContent = fmtK(mat) + ' تومان';
+    $('oLoss').textContent = fmtK(lossCost) + ' تومان';
+    $('oOps').textContent = fmtK(ops + pack * 4) + ' تومان';
+    $('oCost').textContent = fmtK(cost) + ' تومان';
+    $('oRetail').textContent = fmtK(retail250) + ' تومان';
+    $('oWhole').textContent = fmtK(wholeKg) + ' تومان';
+    $('oTierNote').textContent = t.t;
+    $('oProfit').textContent = fmtK(profit) + ' تومان';
+    $('calcBreak').innerHTML = `
+      <div><b>فرمول این بچ:</b> ${faNum(ar)}٪ عربیکا × ${fmtK(arP / 1000)} هزار = ${fmtK(ar / 100 * arP)} تومان</div>
+      <div><b>+</b> ${faNum(ro)}٪ روبوستا × ${fmtK(roP / 1000)} هزار = ${fmtK(ro / 100 * roP)} تومان</div>
+      <div><b>+</b> جبران افت رست ٪${faNum(loss)} = ${fmtK(lossCost)} تومان</div>
+      <div><b>+</b> عملیات ${fmtK(ops)} + بسته‌بندی ${fmtK(pack * 4)} تومان</div>
+      <div><b>=</b> قیمت تمام‌شده هر کیلو: ${fmtK(cost)} تومان → خرده: ${fmtK(retail250)} تومان / کیسه ۲۵۰ گرم</div>`;
+  }
+  ['cArabica','cRobusta','cRatio','cLoss','cOps','cPack','cMargin','cBatch'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+
+  $('wSubmit').addEventListener('click', () => {
+    let ok = true;
+    const need = (id, test) => { const el = $(id), f = el.closest('.field'); const good = test(el.value.trim()); f.classList.toggle('err', !good); if (!good) ok = false; };
+    need('wName', v => v.length >= 3);
+    need('wCafe', v => v.length >= 2);
+    need('wPhone', v => /^09\d{9}$/.test(v.replace(/\s/g, '')));
+    if (!ok){ toast('چند مورد در فرم نیاز به اصلاح دارد'); return; }
+    $('wFormPanel').innerHTML = `<div class="success-panel" style="padding:26px 12px">
+      <div class="ok-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2 style="font-size:1.2rem">درخواست شما ثبت شد</h2>
+      <p style="margin-top:8px">کارشناس عمده‌فروشی تا یک روز کاری با شما تماس می‌گیرد و بسته‌ی نمونه‌برداری ارسال می‌شود.</p>
+    </div>`;
+    toast('درخواست همکاری عمده ثبت شد ✓');
+  });
+})();
+</script>
+</body>
+</html>

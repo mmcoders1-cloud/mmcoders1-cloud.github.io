@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فروشگاه | اسکافه کالا — دانه قهوه و تجهیزات کافی‌شاپ</title>
+<meta name="description" content="خرید دانه قهوه عربیکا، روبوستا، ترکیب‌های اختصاصی و تجهیزات کافه با فیلتر دسته، نوع دانه، درجه رست و قیمت.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%233F4C2E'/%3E%3Cpath d='M15 22h15v6a7.5 7.5 0 0 1-15 0v-6z' fill='%23F4EEE2'/%3E%3Cpath d='M30 23.5h2.5a3.5 3.5 0 0 1 0 7H30' stroke='%23F4EEE2' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+<!-- نوار بالای سایت -->
+<div class="topbar">
+  <div class="container">
+    <div class="tb-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg>
+      <span>ارسال رایگان برای سفارش‌های بالای <b class="num">۱٬۵۰۰٬۰۰۰</b> تومان</span>
+    </div>
+    <div class="tb-links">
+      <a href="wholesale.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6l4 4-4 4M20 10H10a6 6 0 0 0 0 12"/></svg>فروش عمده برای کافه‌ها</a>
+      <a href="tel:+982191001234" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>۰۲۱ - ۹۱۰۰ ۱۲۳۴</a>
+    </div>
+  </div>
+</div>
+<!-- هدر -->
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="index.html" aria-label="اسکافه کالا">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22.5" stroke="#3F4C2E" stroke-width="1.6"/>
+        <path d="M15 21.5h15v6.5a7.5 7.5 0 0 1-15 0v-6.5z" fill="#5E6B49"/>
+        <path d="M30 23h2.6a3.7 3.7 0 0 1 0 7.4H30" stroke="#5E6B49" stroke-width="1.8"/>
+        <path d="M19 12.5c1.8 1.6 1.8 3.4 0 5M24 11.5c2 1.8 2 3.9 0 5.7" stroke="#9C6740" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span class="word"><b>اسکافه کالا</b><span>S CAFE KALA</span></span>
+    </a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <a href="index.html" data-nav="index">خانه</a>
+      <a href="shop.html" data-nav="shop">فروشگاه</a>
+      <a href="shop.html?cat=coffee" data-nav="coffee">دانه قهوه</a>
+      <a href="shop.html?cat=gear" data-nav="gear">تجهیزات</a>
+      <a href="wholesale.html" data-nav="wholesale">عمده‌فروشی</a>
+      <a href="magazine.html" data-nav="magazine">مجله قهوه</a>
+      <a href="about.html" data-nav="about">درباره ما</a>
+      <a href="contact.html" data-nav="contact">تماس</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="جستجو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      </button>
+      <a class="icon-btn" href="cart.html" aria-label="سبد خرید">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17.5" cy="20" r="1.6"/><path d="M3 4h2.2l2.1 11.2a1.5 1.5 0 0 0 1.5 1.3h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6"/></svg>
+        <span class="badge num" id="cartBadge">۰</span>
+      </a>
+      <button class="icon-btn burger" id="burgerBtn" aria-label="منو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- منوی موبایل -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="backdrop"></div>
+  <div class="panel">
+    <div class="drawer-head">
+      <b>منوی اسکافه کالا</b>
+      <button class="icon-btn d-close" aria-label="بستن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a href="index.html">خانه</a>
+    <a href="shop.html">فروشگاه</a>
+    <a href="shop.html?cat=coffee">دانه قهوه</a>
+    <a href="shop.html?cat=gear">تجهیزات کافه</a>
+    <a href="wholesale.html">عمده‌فروشی و B2B</a>
+    <a href="magazine.html">مجله قهوه</a>
+    <a href="about.html">درباره ما</a>
+    <a href="contact.html">تماس با ما</a>
+    <a href="cart.html">سبد خرید</a>
+  </div>
+</div>
+<!-- جستجو -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="جستجوی محصولات">
+  <div class="search-box">
+    <div class="sb-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input type="text" id="searchInput" placeholder="دنبال چه دانه‌ای هستید؟ (مثلاً: اتیوپی، شکلات، روبوستا…)">
+      <button class="sb-close" id="searchClose" aria-label="بستن جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+<main>
+<section class="page-hero">
+  <div class="container ph-in">
+    <nav class="breadcrumb" aria-label="مسیر"><a href="index.html">خانه</a><span class="sep">/</span><span class="cur">فروشگاه</span></nav>
+    <h1>فروشگاه اسکافه کالا</h1>
+    <p class="ph-sub">دانه‌های رست‌شده‌ی هفتگی و تجهیزات انتخابی بار؛ همه با توضیح شفاف منشأ، مشخصات و پارامترهای پیشنهادی دم‌آوری.</p>
+  </div>
+</section>
+
+<section class="container shop-layout">
+  <aside class="filters" id="filters" aria-label="فیلتر محصولات">
+    <button class="f-reset filters-close" id="filterClose" type="button">بستن و اعمال فیلترها</button>
+    <div class="f-group">
+      <h5>جستجو در محصولات</h5>
+      <div class="price-inputs"><input type="text" id="fSearch" placeholder="مثلاً: اتیوپی، شکلات…"></div>
+    </div>
+    <div class="f-group">
+      <h5>دسته‌بندی</h5>
+      <label class="radio"><input type="radio" name="fCat" value="all">همه‌ی محصولات</label>
+      <label class="radio"><input type="radio" name="fCat" value="coffee">دانه قهوه و ترکیب‌ها</label>
+      <label class="radio"><input type="radio" name="fCat" value="gear">تجهیزات کافه</label>
+    </div>
+    <div class="f-group">
+      <h5>نوع دانه</h5>
+      <label class="radio"><input type="radio" name="fType" value="all">همه</label>
+      <label class="radio"><input type="radio" name="fType" value="arabica">عربیکا</label>
+      <label class="radio"><input type="radio" name="fType" value="robusta">روبوستا</label>
+      <label class="radio"><input type="radio" name="fType" value="blend">ترکیبی</label>
+    </div>
+    <div class="f-group">
+      <h5>درجه رست</h5>
+      <label class="radio"><input type="radio" name="fRoast" value="all">همه</label>
+      <label class="radio"><input type="radio" name="fRoast" value="روشن">روشن</label>
+      <label class="radio"><input type="radio" name="fRoast" value="متوسط">متوسط</label>
+      <label class="radio"><input type="radio" name="fRoast" value="تیره">تیره</label>
+    </div>
+    <div class="f-group">
+      <h5>محدوده قیمت (۲۵۰ گرم)</h5>
+      <div class="price-inputs">
+        <input type="number" id="fMin" placeholder="از" min="0" step="10000">
+        <span>تا</span>
+        <input type="number" id="fMax" placeholder="تا" min="0" step="10000">
+      </div>
+    </div>
+    <button class="f-reset" id="fReset" type="button">حذف همه‌ی فیلترها</button>
+  </aside>
+
+  <div>
+    <div class="shop-toolbar">
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn btn--line btn--sm filter-toggle" id="filterToggle" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          فیلترها
+        </button>
+        <span class="count" id="countLabel"></span>
+      </div>
+      <div class="sorter">
+        <label for="sortSel">مرتب‌سازی:</label>
+        <select id="sortSel">
+          <option value="default">پیش‌فرض</option>
+          <option value="cheap">ارزان‌ترین</option>
+          <option value="exp">گران‌ترین</option>
+          <option value="pop">محبوب‌ترین</option>
+        </select>
+      </div>
+    </div>
+    <div class="prod-grid prod-grid--3" id="shopGrid"></div>
+  </div>
+</section>
+</main>
+<!-- فوتر -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="f-brand">
+        <a class="logo" href="index.html">
+          <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22.5" stroke="#5E6B49" stroke-width="1.6"/>
+        <path d="M15 21.5h15v6.5a7.5 7.5 0 0 1-15 0v-6.5z" fill="#C4A26A"/>
+        <path d="M30 23h2.6a3.7 3.7 0 0 1 0 7.4H30" stroke="#C4A26A" stroke-width="1.8"/>
+        <path d="M19 12.5c1.8 1.6 1.8 3.4 0 5M24 11.5c2 1.8 2 3.9 0 5.7" stroke="#A8C084" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+          <span class="word"><b>اسکافه کالا</b><span>S CAFE KALA</span></span>
+        </a>
+        <p>مرجع تخصصی دانه قهوه، تجهیزات و ملزومات کافی‌شاپ؛ رست هفتگی در رست‌خانه اختصاصی و تأمین پایدار برای کافه‌ها در سراسر ایران.</p>
+      </div>
+      <div>
+        <h4>فروشگاه</h4>
+        <ul class="f-links">
+          <li><a href="shop.html">همه‌ی محصولات</a></li>
+          <li><a href="shop.html?cat=coffee">دانه قهوه و ترکیب‌ها</a></li>
+          <li><a href="shop.html?cat=gear">تجهیزات کافه</a></li>
+          <li><a href="wholesale.html">خرید عمده قهوه</a></li>
+          <li><a href="cart.html">سبد خرید</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>راهنما</h4>
+        <ul class="f-links">
+          <li><a href="about.html">درباره اسکافه کالا</a></li>
+          <li><a href="magazine.html">مجله قهوه</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
+          <li><a href="wholesale.html#faq">سؤالات متداول عمده</a></li>
+          <li><a href="checkout.html">تسویه حساب</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ارتباط با ما</h4>
+        <ul class="f-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>تهران، خیابان ولیعصر، بالاتر از پارک ملت، پلاک ۱۲۴، واحد ۳ — رست‌خانه و انبار</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:+982191001234" dir="ltr">۰۲۱ - ۹۱۰۰ ۱۲۳۴</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:info@scafekala.ir">info@scafekala.ir</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>شنبه تا پنجشنبه — ۹ صبح تا ۶ عصر</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© ۱۴۰۴ اسکافه کالا · scafekala.ir — همه‌ی حقوق محفوظ است.</span>
+      <span class="latin">Scafe Kala Demo · v1.0</span>
+    </div>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function(){
+  const state = { cat: qs('cat') || 'all', type: 'all', roast: 'all', q: qs('q') || '', min: null, max: null, sort: 'default' };
+
+  function readRadios(name){ const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : 'all'; }
+  function match(p){
+    if (state.cat !== 'all' && p.cat !== state.cat) return false;
+    if (state.type !== 'all' && p.type !== state.type) return false;
+    if (state.roast !== 'all' && !(p.roast || '').includes(state.roast)) return false;
+    if (state.min !== null && p.base < state.min) return false;
+    if (state.max !== null && p.base > state.max) return false;
+    if (state.q && ![p.name, p.en, p.origin, ...p.notes].join(' ').toLowerCase().includes(state.q.toLowerCase())) return false;
+    return true;
+  }
+  function render(){
+    let list = PRODUCTS.filter(match);
+    if (state.sort === 'cheap') list = [...list].sort((a,b) => a.base - b.base);
+    if (state.sort === 'exp')   list = [...list].sort((a,b) => b.base - a.base);
+    if (state.sort === 'pop')   list = [...list].sort((a,b) => b.sold - a.sold);
+    document.getElementById('countLabel').innerHTML = `<b class="num">${faNum(list.length)}</b> محصول از <b class="num">${faNum(PRODUCTS.length)}</b> محصول`;
+    const grid = document.getElementById('shopGrid');
+    if (!list.length){
+      grid.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><h3>محصولی با این فیلترها پیدا نشد</h3><p>فیلترها را تغییر دهید یا همه‌ی محصولات را ببینید.</p><a class="btn btn--ink btn--sm" href="shop.html" style="margin-top:14px">حذف فیلترها</a></div>`;
+    } else {
+      grid.innerHTML = list.map(renderProductCard).join('');
+    }
+    bindAddButtons(grid);
+    initReveal();
+  }
+  function syncRadios(){
+    document.querySelectorAll('input[name="fCat"]').forEach(r => r.checked = r.value === state.cat);
+    document.querySelectorAll('input[name="fType"]').forEach(r => r.checked = r.value === state.type);
+    document.querySelectorAll('input[name="fRoast"]').forEach(r => r.checked = r.value === state.roast);
+    document.querySelectorAll('input[name="fCat"], input[name="fType"]').forEach(r => {
+      r.closest('label').classList.toggle('on', r.checked);
+    });
+    document.getElementById('fSearch').value = state.q;
+  }
+
+  ['fCat','fType','fRoast'].forEach(name => document.querySelectorAll(`input[name="${name}"]`).forEach(r => r.addEventListener('change', () => {
+    if (name === 'fCat') state.cat = r.value;
+    if (name === 'fType') state.type = r.value;
+    if (name === 'fRoast') state.roast = r.value;
+    r.closest('label').classList.add('on');
+    r.closest('label').parentElement.querySelectorAll('label').forEach(l => l.classList.remove('on'));
+    r.closest('label').classList.add('on');
+    render();
+  })));
+  document.getElementById('fSearch').addEventListener('input', e => { state.q = e.target.value; render(); });
+  document.getElementById('fMin').addEventListener('input', e => { state.min = e.target.value ? +e.target.value : null; render(); });
+  document.getElementById('fMax').addEventListener('input', e => { state.max = e.target.value ? +e.target.value : null; render(); });
+  document.getElementById('sortSel').addEventListener('change', e => { state.sort = e.target.value; render(); });
+  document.getElementById('fReset').addEventListener('click', () => {
+    Object.assign(state, { cat:'all', type:'all', roast:'all', q:'', min:null, max:null });
+    document.getElementById('fSearch').value = '';
+    document.getElementById('fMin').value = '';
+    document.getElementById('fMax').value = '';
+    syncRadios(); render();
+  });
+  const fPanel = document.getElementById('filters');
+  document.getElementById('filterToggle').addEventListener('click', () => fPanel.classList.add('open'));
+  document.getElementById('filterClose').addEventListener('click', () => fPanel.classList.remove('open'));
+
+  syncRadios(); render();
+})();
+</script>
+</body>
+</html>

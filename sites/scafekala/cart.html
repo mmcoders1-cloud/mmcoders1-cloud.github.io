@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سبد خرید | اسکافه کالا</title>
+<meta name="description" content="سبد خرید فروشگاه اسکافه کالا با ویرایش تعداد، کد تخفیف و محاسبه ارسال و مالیات.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%233F4C2E'/%3E%3Cpath d='M15 22h15v6a7.5 7.5 0 0 1-15 0v-6z' fill='%23F4EEE2'/%3E%3Cpath d='M30 23.5h2.5a3.5 3.5 0 0 1 0 7H30' stroke='%23F4EEE2' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cart">
+<!-- نوار بالای سایت -->
+<div class="topbar">
+  <div class="container">
+    <div class="tb-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg>
+      <span>ارسال رایگان برای سفارش‌های بالای <b class="num">۱٬۵۰۰٬۰۰۰</b> تومان</span>
+    </div>
+    <div class="tb-links">
+      <a href="wholesale.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6l4 4-4 4M20 10H10a6 6 0 0 0 0 12"/></svg>فروش عمده برای کافه‌ها</a>
+      <a href="tel:+982191001234" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>۰۲۱ - ۹۱۰۰ ۱۲۳۴</a>
+    </div>
+  </div>
+</div>
+<!-- هدر -->
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="index.html" aria-label="اسکافه کالا">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22.5" stroke="#3F4C2E" stroke-width="1.6"/>
+        <path d="M15 21.5h15v6.5a7.5 7.5 0 0 1-15 0v-6.5z" fill="#5E6B49"/>
+        <path d="M30 23h2.6a3.7 3.7 0 0 1 0 7.4H30" stroke="#5E6B49" stroke-width="1.8"/>
+        <path d="M19 12.5c1.8 1.6 1.8 3.4 0 5M24 11.5c2 1.8 2 3.9 0 5.7" stroke="#9C6740" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span class="word"><b>اسکافه کالا</b><span>S CAFE KALA</span></span>
+    </a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <a href="index.html" data-nav="index">خانه</a>
+      <a href="shop.html" data-nav="shop">فروشگاه</a>
+      <a href="shop.html?cat=coffee" data-nav="coffee">دانه قهوه</a>
+      <a href="shop.html?cat=gear" data-nav="gear">تجهیزات</a>
+      <a href="wholesale.html" data-nav="wholesale">عمده‌فروشی</a>
+      <a href="magazine.html" data-nav="magazine">مجله قهوه</a>
+      <a href="about.html" data-nav="about">درباره ما</a>
+      <a href="contact.html" data-nav="contact">تماس</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="جستجو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      </button>
+      <a class="icon-btn" href="cart.html" aria-label="سبد خرید">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17.5" cy="20" r="1.6"/><path d="M3 4h2.2l2.1 11.2a1.5 1.5 0 0 0 1.5 1.3h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6"/></svg>
+        <span class="badge num" id="cartBadge">۰</span>
+      </a>
+      <button class="icon-btn burger" id="burgerBtn" aria-label="منو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- منوی موبایل -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="backdrop"></div>
+  <div class="panel">
+    <div class="drawer-head">
+      <b>منوی اسکافه کالا</b>
+      <button class="icon-btn d-close" aria-label="بستن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a href="index.html">خانه</a>
+    <a href="shop.html">فروشگاه</a>
+    <a href="shop.html?cat=coffee">دانه قهوه</a>
+    <a href="shop.html?cat=gear">تجهیزات کافه</a>
+    <a href="wholesale.html">عمده‌فروشی و B2B</a>
+    <a href="magazine.html">مجله قهوه</a>
+    <a href="about.html">درباره ما</a>
+    <a href="contact.html">تماس با ما</a>
+    <a href="cart.html">سبد خرید</a>
+  </div>
+</div>
+<!-- جستجو -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="جستجوی محصولات">
+  <div class="search-box">
+    <div class="sb-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input type="text" id="searchInput" placeholder="دنبال چه دانه‌ای هستید؟ (مثلاً: اتیوپی، شکلات، روبوستا…)">
+      <button class="sb-close" id="searchClose" aria-label="بستن جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+<main>
+<section class="page-hero">
+  <div class="container ph-in">
+    <nav class="breadcrumb" aria-label="مسیر"><a href="index.html">خانه</a><span class="sep">/</span><span class="cur">سبد خرید</span></nav>
+    <h1>سبد خرید شما</h1>
+    <p class="ph-sub">قبل از تسویه حساب، اقلام، وزن‌ها و تعداد را نهایی کنید.</p>
+  </div>
+</section>
+
+<section class="container cart-layout">
+  <div id="cartMain"></div>
+  <aside class="summary" id="cartSummary">
+    <h3>خلاصه سفارش</h3>
+    <div class="free-ship-bar"><i id="shipBar" style="width:0%"></i></div>
+    <div class="free-ship-txt" id="shipTxt"></div>
+    <div class="sum-row"><span>جمع اقلام</span><b class="num" id="sumSub">—</b></div>
+    <div class="sum-row" id="rowDisc" style="display:none"><span>تخفیف (<span id="discLabel"></span>)</span><b class="num" id="sumDisc">—</b></div>
+    <div class="sum-row"><span>مالیات بر ارزش افزوده (٪۱۰)</span><b class="num" id="sumVat">—</b></div>
+    <div class="sum-row"><span>هزینه ارسال</span><b class="num" id="sumShip">—</b></div>
+    <div class="coupon">
+      <input type="text" id="couponInput" placeholder="کد تخفیف (انگلیسی)" aria-label="کد تخفیف">
+      <button class="btn btn--line btn--sm" id="couponBtn" type="button">اعمال</button>
+    </div>
+    <div class="coupon-msg" id="couponMsg"></div>
+    <div class="sum-row total"><span>مبلغ نهایی</span><b class="num" id="sumTotal">—</b></div>
+    <a class="btn btn--ink btn--block" href="checkout.html" id="goCheckout" style="margin-top:14px">ادامه و تسویه حساب</a>
+    <a class="btn btn--line btn--block" href="shop.html" style="margin-top:10px">ادامه خرید</a>
+    <div class="demo-hint">این یک دموی ارائه است — کدهای تخفیف تستی: <b dir="ltr">WELCOME10</b> (۱۰٪) و <b dir="ltr">B2B15</b> (۱۵٪)</div>
+  </aside>
+</section>
+</main>
+<!-- فوتر -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="f-brand">
+        <a class="logo" href="index.html">
+          <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22.5" stroke="#5E6B49" stroke-width="1.6"/>
+        <path d="M15 21.5h15v6.5a7.5 7.5 0 0 1-15 0v-6.5z" fill="#C4A26A"/>
+        <path d="M30 23h2.6a3.7 3.7 0 0 1 0 7.4H30" stroke="#C4A26A" stroke-width="1.8"/>
+        <path d="M19 12.5c1.8 1.6 1.8 3.4 0 5M24 11.5c2 1.8 2 3.9 0 5.7" stroke="#A8C084" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+          <span class="word"><b>اسکافه کالا</b><span>S CAFE KALA</span></span>
+        </a>
+        <p>مرجع تخصصی دانه قهوه، تجهیزات و ملزومات کافی‌شاپ؛ رست هفتگی در رست‌خانه اختصاصی و تأمین پایدار برای کافه‌ها در سراسر ایران.</p>
+      </div>
+      <div>
+        <h4>فروشگاه</h4>
+        <ul class="f-links">
+          <li><a href="shop.html">همه‌ی محصولات</a></li>
+          <li><a href="shop.html?cat=coffee">دانه قهوه و ترکیب‌ها</a></li>
+          <li><a href="shop.html?cat=gear">تجهیزات کافه</a></li>
+          <li><a href="wholesale.html">خرید عمده قهوه</a></li>
+          <li><a href="cart.html">سبد خرید</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>راهنما</h4>
+        <ul class="f-links">
+          <li><a href="about.html">درباره اسکافه کالا</a></li>
+          <li><a href="magazine.html">مجله قهوه</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
+          <li><a href="wholesale.html#faq">سؤالات متداول عمده</a></li>
+          <li><a href="checkout.html">تسویه حساب</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ارتباط با ما</h4>
+        <ul class="f-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>تهران، خیابان ولیعصر، بالاتر از پارک ملت، پلاک ۱۲۴، واحد ۳ — رست‌خانه و انبار</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:+982191001234" dir="ltr">۰۲۱ - ۹۱۰۰ ۱۲۳۴</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:info@scafekala.ir">info@scafekala.ir</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>شنبه تا پنجشنبه — ۹ صبح تا ۶ عصر</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© ۱۴۰۴ اسکافه کالا · scafekala.ir — همه‌ی حقوق محفوظ است.</span>
+      <span class="latin">Scafe Kala Demo · v1.0</span>
+    </div>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function(){
+  let coupon = 0, couponCode = '';
+  function money(n){ return fmt(n) + ' تومان'; }
+
+  function render(){
+    const items = Cart.get();
+    const main = document.getElementById('cartMain');
+    const sum = document.getElementById('cartSummary');
+    if (!items.length){
+      main.innerHTML = `<div class="cart-box" style="padding:60px 20px;text-align:center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:46px;height:46px;color:var(--ink-3);margin-bottom:14px"><circle cx="9" cy="20" r="1.6"/><circle cx="17.5" cy="20" r="1.6"/><path d="M3 4h2.2l2.1 11.2a1.5 1.5 0 0 0 1.5 1.3h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6"/></svg>
+        <h3 style="font-weight:800;margin-bottom:6px">سبد خرید خالی است</h3>
+        <p style="color:var(--ink-3);font-size:.9rem;margin-bottom:18px">هنوز چیزی انتخاب نکرده‌اید؛ از دانه‌های تازه‌ی رست‌خانه شروع کنید.</p>
+        <a class="btn btn--ink" href="shop.html">رفتن به فروشگاه</a>
+      </div>`;
+      sum.style.display = 'none';
+      return;
+    }
+    sum.style.display = '';
+    main.innerHTML = `<div class="cart-box">${items.map((it, idx) => {
+      const p = PRODUCT_BY_ID(it.id); if (!p) return '';
+      const unit = weightPrice(p, it.weight);
+      return `<div class="cart-row">
+        <a class="c-img" href="product.html?id=${p.id}"><img src="${p.img}" alt="${p.alt}" loading="lazy"></a>
+        <div>
+          <div class="c-name"><a href="product.html?id=${p.id}">${p.name}</a></div>
+          <div class="c-var">${it.weight !== '250' ? 'وزن: ' + WEIGHT_LABEL[it.weight] : 'بسته ۲۵۰ گرمی'}${it.grind && it.grind !== '—' ? ' · آسیاب: ' + it.grind : ''}</div>
+        </div>
+        <div class="qty">
+          <button type="button" data-q="-1" data-idx="${idx}">−</button>
+          <span class="num" style="min-width:44px;text-align:center;font-weight:800">${faNum(it.qty)}</span>
+          <button type="button" data-q="1" data-idx="${idx}">+</button>
+        </div>
+        <div class="c-price num">${money(unit * it.qty)}<small class="num">${money(unit)} × ${faNum(it.qty)}</small></div>
+        <button class="c-remove" type="button" data-rm="${idx}" aria-label="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+      </div>`;
+    }).join('')}</div>`;
+    bindTotals();
+  }
+
+  function bindTotals(){
+    const items = Cart.get();
+    const sub = items.reduce((s, it) => { const p = PRODUCT_BY_ID(it.id); return s + (p ? weightPrice(p, it.weight) * it.qty : 0); }, 0);
+    const disc = Math.round(sub * coupon / 100);
+    const goods = sub - disc;
+    const vat = Math.round(goods * VAT_RATE);
+    const ship = sub >= FREE_SHIP ? 0 : SHIP_FLAT;
+    const total = goods + vat + ship;
+    document.getElementById('sumSub').textContent = money(sub);
+    document.getElementById('sumVat').textContent = money(vat);
+    const shipEl = document.getElementById('sumShip');
+    shipEl.innerHTML = ship === 0 ? '<span class="free">رایگان</span>' : money(ship);
+    document.getElementById('rowDisc').style.display = coupon ? '' : 'none';
+    if (coupon){ document.getElementById('discLabel').textContent = '٪' + faNum(coupon); document.getElementById('sumDisc').textContent = '−' + money(disc); }
+    document.getElementById('sumTotal').textContent = money(total);
+    const pct = Math.min(100, Math.round(sub / FREE_SHIP * 100));
+    document.getElementById('shipBar').style.width = pct + '%';
+    document.getElementById('shipTxt').innerHTML = ship === 0 ? '<b>ارسال این سفارش رایگان است.</b>' : `تا ارسال رایگان <b class="num">${money(FREE_SHIP - sub)}</b> باقی مانده.`;
+  }
+
+  document.addEventListener('click', e => {
+    const qBtn = e.target.closest('[data-q]');
+    const rm = e.target.closest('[data-rm]');
+    if (qBtn){ const it = Cart.get()[+qBtn.dataset.idx]; Cart.setQty(+qBtn.dataset.idx, it.qty + (+qBtn.dataset.q)); render(); }
+    if (rm){ Cart.remove(+rm.dataset.rm); toast('محصول از سبد حذف شد'); render(); }
+  });
+  document.addEventListener('cart:change', () => {});
+
+  document.getElementById('couponBtn').addEventListener('click', () => {
+    const inp = document.getElementById('couponInput');
+    const msg = document.getElementById('couponMsg');
+    const code = inp.value.trim().toUpperCase();
+    if (COUPONS[code]){
+      coupon = COUPONS[code]; couponCode = code;
+      msg.className = 'coupon-msg ok'; msg.textContent = `کد «${code}» اعمال شد — ٪${faNum(coupon)} تخفیف روی اقلام.`;
+    } else {
+      coupon = 0;
+      msg.className = 'coupon-msg err'; msg.textContent = 'کد تخفیف معتبر نیست؛ از کدهای تستی داخل باکس راهنما استفاده کنید.';
+    }
+    bindTotals();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

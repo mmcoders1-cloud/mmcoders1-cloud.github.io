@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درباره ما | اسکافه کالا</title>
+<meta name="description" content="داستان رست‌خانه اسکافه کالا؛ از یک بار کوچک در ۱۳۹۸ تا تأمین‌کننده بیش از ۳۸۰ کافه.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%233F4C2E'/%3E%3Cpath d='M15 22h15v6a7.5 7.5 0 0 1-15 0v-6z' fill='%23F4EEE2'/%3E%3Cpath d='M30 23.5h2.5a3.5 3.5 0 0 1 0 7H30' stroke='%23F4EEE2' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+<!-- نوار بالای سایت -->
+<div class="topbar">
+  <div class="container">
+    <div class="tb-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg>
+      <span>ارسال رایگان برای سفارش‌های بالای <b class="num">۱٬۵۰۰٬۰۰۰</b> تومان</span>
+    </div>
+    <div class="tb-links">
+      <a href="wholesale.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6l4 4-4 4M20 10H10a6 6 0 0 0 0 12"/></svg>فروش عمده برای کافه‌ها</a>
+      <a href="tel:+982191001234" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>۰۲۱ - ۹۱۰۰ ۱۲۳۴</a>
+    </div>
+  </div>
+</div>
+<!-- هدر -->
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="index.html" aria-label="اسکافه کالا">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22.5" stroke="#3F4C2E" stroke-width="1.6"/>
+        <path d="M15 21.5h15v6.5a7.5 7.5 0 0 1-15 0v-6.5z" fill="#5E6B49"/>
+        <path d="M30 23h2.6a3.7 3.7 0 0 1 0 7.4H30" stroke="#5E6B49" stroke-width="1.8"/>
+        <path d="M19 12.5c1.8 1.6 1.8 3.4 0 5M24 11.5c2 1.8 2 3.9 0 5.7" stroke="#9C6740" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span class="word"><b>اسکافه کالا</b><span>S CAFE KALA</span></span>
+    </a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <a href="index.html" data-nav="index">خانه</a>
+      <a href="shop.html" data-nav="shop">فروشگاه</a>
+      <a href="shop.html?cat=coffee" data-nav="coffee">دانه قهوه</a>
+      <a href="shop.html?cat=gear" data-nav="gear">تجهیزات</a>
+      <a href="wholesale.html" data-nav="wholesale">عمده‌فروشی</a>
+      <a href="magazine.html" data-nav="magazine">مجله قهوه</a>
+      <a href="about.html" data-nav="about">درباره ما</a>
+      <a href="contact.html" data-nav="contact">تماس</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="جستجو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      </button>
+      <a class="icon-btn" href="cart.html" aria-label="سبد خرید">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17.5" cy="20" r="1.6"/><path d="M3 4h2.2l2.1 11.2a1.5 1.5 0 0 0 1.5 1.3h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6"/></svg>
+        <span class="badge num" id="cartBadge">۰</span>
+      </a>
+      <button class="icon-btn burger" id="burgerBtn" aria-label="منو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- منوی موبایل -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="backdrop"></div>
+  <div class="panel">
+    <div class="drawer-head">
+      <b>منوی اسکافه کالا</b>
+      <button class="icon-btn d-close" aria-label="بستن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a href="index.html">خانه</a>
+    <a href="shop.html">فروشگاه</a>
+    <a href="shop.html?cat=coffee">دانه قهوه</a>
+    <a href="shop.html?cat=gear">تجهیزات کافه</a>
+    <a href="wholesale.html">عمده‌فروشی و B2B</a>
+    <a href="magazine.html">مجله قهوه</a>
+    <a href="about.html">درباره ما</a>
+    <a href="contact.html">تماس با ما</a>
+    <a href="cart.html">سبد خرید</a>
+  </div>
+</div>
+<!-- جستجو -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="جستجوی محصولات">
+  <div class="search-box">
+    <div class="sb-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input type="text" id="searchInput" placeholder="دنبال چه دانه‌ای هستید؟ (مثلاً: اتیوپی، شکلات، روبوستا…)">
+      <button class="sb-close" id="searchClose" aria-label="بستن جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+<main>
+<section class="page-hero">
+  <div class="container ph-in">
+    <nav class="breadcrumb" aria-label="مسیر"><a href="index.html">خانه</a><span class="sep">/</span><span class="cur">درباره ما</span></nav>
+    <h1>داستان اسکافه کالا</h1>
+    <p class="ph-sub">ما با یک سؤال شروع شدیم: «چرا فنجانِ قهوه‌ی خوب در ایران این‌قدر سخت پیدا می‌شود؟» جواب، یک رست‌خانه شد.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-grid">
+    <div class="about-media reveal">
+      <img src="images/about-roastery.jpg" alt="داخل رست‌خانه اسکافه کالا با دستگاه رست و قفسه‌های بسته‌های قهوه">
+      <div class="am-badge"><b class="num">۱۳۹۸</b><span>شروع از یک بار کوچک</span></div>
+    </div>
+    <div class="about-copy">
+      <div class="kicker" style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><span class="no num" style="font-size:.78rem;font-weight:700;color:var(--copper)">۰۱</span><span class="lbl" style="font-size:.8rem;font-weight:600;color:var(--olive)">قصه‌ی ما</span></div>
+      <h2>از یک بار کوچک، تا رست‌خانه‌ای برای کافه‌های ایران</h2>
+      <p>سال ۱۳۹۸، ما هم مثل هزاران کافه‌ی دیگر دنبال دانه‌ی خوب بودیم؛ دانه‌ای که هم تازه رست شده باشد، هم قیمتش منطقی باشد و هم کسی بگوید «این لات از کجاست؟». بعد از دو سال خرید و تست از هر فروشنده‌ی ممکن، تصمیم گرفتیم خودمان ماجرا را در دست بگیریم: اول یک دستگاه رست کوچک، بعد تأمین مستقیم از واردکننده‌های دارای مجوز، و امروز رست‌خانه‌ای که هفته‌ای بیش از سه تن دانه رست می‌کند.</p>
+      <p>اسکافه کالا امروز دو کار می‌کند: برای عاشقان قهوه، دانه‌های تازه با مشخصات شفاف می‌فروشد؛ و برای کافه‌ها، تأمین پایدار با قیمت عمده، پروفایل رست اختصاصی و پشتیبانی فنی می‌سازد. تارگت ما ساده است: هر فنجانی که با دانه‌ی اسکافه دم می‌شود، باید قابل تکرار باشد.</p>
+      <p>شعار داخلی ما از روز اول همین بوده: «قهوه‌ی خوب اتفاقی نمی‌افتد؛ طراحی می‌شود.» — از انتخاب لات تا پارامتر شات، ما هر حلقه را طراحی و مستند می‌کنیم.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><span class="no num">۰۲</span><span class="lbl">مسیر ما</span></div>
+        <h2>شش سال، چهار ایستگاه</h2>
+      </div>
+    </div>
+    <div class="timeline" style="max-width:760px">
+      <div class="tl-item"><span class="tl-year num">۱۳۹۸</span><h4>یک بار کوچک و یک شکایت تکراری</h4><p>شروع با کافه‌ی شخصی؛ دائماً بین کیفیت و قیمت دانه‌های موجود در بازار گیر می‌کردیم و تصمیم گرفتیم تأمین را خودمان بسازیم.</p></div>
+      <div class="tl-item"><span class="tl-year num">۱۴۰۰</span><h4>اولین دستگاه رست</h4><p>با یک رستر ۵ کیلویی، رست هفتگی برای خودمان و سه کافه‌ی دوست شروع شد؛ همه‌چیز با دفترچه‌ی دستی و تست فنجانی روزانه.</p></div>
+      <div class="tl-item"><span class="tl-year num">۱۴۰۲</span><h4>صد کافه‌ی همکار</h4><p>قراردادهای تأمین ماهانه شکل گرفت؛ پروفایل رست اختصاصی و قیمت پلکانی، تفکیک ما از فروش‌های سنتی شد.</p></div>
+      <div class="tl-item"><span class="tl-year num">۱۴۰۴</span><h4>فروشگاه آنلاین scafekala.ir</h4><p>همان استانداردها حالا برای همه در دسترس است: رست هفتگی، توضیح شفاف منشأ و سیستم قیمت‌گذاری هوشمند که پایه‌ی این فروشگاه است.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><span class="no num">۰۳</span><span class="lbl">ارزش‌های ما</span></div>
+        <h2>سه چیزی که از آن کوتاه نمی‌آییم</h2>
+      </div>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal"><span class="v-no num">— ۰۱</span><h4>شفافیت کامل مبدأ</h4><p>منشأ، ارتفاع، فرآیند و واریته‌ی هر لات روی صفحه‌ی محصول نوشته می‌شود؛ اگر ندانیم، می‌گوییم نمی‌دانیم. در قهوه، شفافیت اعتبار است.</p></div>
+      <div class="value-card reveal"><span class="v-no num">— ۰۲</span><h4>تازگی، همیشه</h4><p>هیچ بسته‌ای از رست قدیمی فروخته نمی‌شود؛ تاریخ رست روی هر بسته درج است و موجودی‌های قدیمی به جای قفسه، به فروش ویژه‌ی کارگاهی می‌روند.</p></div>
+      <div class="value-card reveal"><span class="v-no num">— ۰۳</span><h4>همراهی فنی</h4><p>می‌فروشیم اما قبلش مشاوره می‌دهیم؛ از پارامتر شات تا نگهداری دستگاه، پشتیبانی ما با تحویل بسته تمام نمی‌شود.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><span class="no num">۰۴</span><span class="lbl">فرآیند کار</span></div>
+        <h2>از گیلاس تا فنجان، چهار حلقه</h2>
+      </div>
+    </div>
+    <div class="ed-list">
+      <div class="ed-row reveal"><span class="no num">۰۱</span><h3>نمونه‌برداری و انتخاب لات</h3><p>هر لات قبل از خرید، نمونه‌برداری و کاپینگ می‌شود؛ امتیاز طعم، رطوبت و چگالی دانه ثبت و در پرونده‌ی لات نگه‌داری می‌شود.</p></div>
+      <div class="ed-row reveal"><span class="no num">۰۲</span><h3>پروفایل رست اختصاصی</h3><p>برای هر لات، منحنی رست جداگانه طراحی می‌شود؛ رست تند و جلو برای فیلتر، رست آرام و طولانی‌تر برای اسپرسو و شیر.</p></div>
+      <div class="ed-row reveal"><span class="no num">۰۳</span><h3>کنترل کیفیت بعد از رست</h3><p>هر بچ، ۲۴ ساعت بعد از رست دوباره کاپینگ می‌شود؛ اگر فنجان با استاندارد فاصله داشت، بچ به مشتری نمی‌رسد.</p></div>
+      <div class="ed-row reveal"><span class="no num">۰۴</span><h3>بسته‌بندی و ارسال سریع</h3><p>بسته‌ها با ولو یک‌طرفه و پلمپ حرارتی، همان روز سفارش بسته‌بندی و تحویل پیک یا تیپاکس می‌شوند؛ تاریخ رست روی لیبل.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="banner reveal">
+      <div class="banner-in">
+        <div class="banner-copy">
+          <div class="latin">Work With Us</div>
+          <h2>کافه‌ی شما، <b>دانه‌ی اختصاصی خودش</b> را دارد؟</h2>
+          <p>بیایید درباره‌ی حجم مصرف، منو و پارامترهای دستگاه‌تان حرف بزنیم؛ پیشنهاد فنی تأمین برای کافه‌ها رایگان است.</p>
+          <a class="btn btn--cream" href="wholesale.html">شروع همکاری عمده</a>
+        </div>
+        <div class="banner-media"><img src="images/lifestyle-cupping.jpg" alt="جلسه کاپینگ و کنترل کیفیت قهوه در رست‌خانه" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- فوتر -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="f-brand">
+        <a class="logo" href="index.html">
+          <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22.5" stroke="#5E6B49" stroke-width="1.6"/>
+        <path d="M15 21.5h15v6.5a7.5 7.5 0 0 1-15 0v-6.5z" fill="#C4A26A"/>
+        <path d="M30 23h2.6a3.7 3.7 0 0 1 0 7.4H30" stroke="#C4A26A" stroke-width="1.8"/>
+        <path d="M19 12.5c1.8 1.6 1.8 3.4 0 5M24 11.5c2 1.8 2 3.9 0 5.7" stroke="#A8C084" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+          <span class="word"><b>اسکافه کالا</b><span>S CAFE KALA</span></span>
+        </a>
+        <p>مرجع تخصصی دانه قهوه، تجهیزات و ملزومات کافی‌شاپ؛ رست هفتگی در رست‌خانه اختصاصی و تأمین پایدار برای کافه‌ها در سراسر ایران.</p>
+      </div>
+      <div>
+        <h4>فروشگاه</h4>
+        <ul class="f-links">
+          <li><a href="shop.html">همه‌ی محصولات</a></li>
+          <li><a href="shop.html?cat=coffee">دانه قهوه و ترکیب‌ها</a></li>
+          <li><a href="shop.html?cat=gear">تجهیزات کافه</a></li>
+          <li><a href="wholesale.html">خرید عمده قهوه</a></li>
+          <li><a href="cart.html">سبد خرید</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>راهنما</h4>
+        <ul class="f-links">
+          <li><a href="about.html">درباره اسکافه کالا</a></li>
+          <li><a href="magazine.html">مجله قهوه</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
+          <li><a href="wholesale.html#faq">سؤالات متداول عمده</a></li>
+          <li><a href="checkout.html">تسویه حساب</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ارتباط با ما</h4>
+        <ul class="f-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>تهران، خیابان ولیعصر، بالاتر از پارک ملت، پلاک ۱۲۴، واحد ۳ — رست‌خانه و انبار</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:+982191001234" dir="ltr">۰۲۱ - ۹۱۰۰ ۱۲۳۴</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:info@scafekala.ir">info@scafekala.ir</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>شنبه تا پنجشنبه — ۹ صبح تا ۶ عصر</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© ۱۴۰۴ اسکافه کالا · scafekala.ir — همه‌ی حقوق محفوظ است.</span>
+      <span class="latin">Scafe Kala Demo · v1.0</span>
+    </div>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

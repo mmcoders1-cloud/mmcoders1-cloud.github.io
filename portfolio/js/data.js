@@ -2019,6 +2019,33 @@ window.MM_PROJECTS = [
       "en": "Social campaign demo: campaign intro, participation steps and a form."
     },
     "rank": 67
+  },
+  {
+    "id": "scafekala",
+    "folder": "scafekala",
+    "featured": true,
+    "category": "shop",
+    "tags": ["HTML", "JS", "Coffee", "B2B"],
+    "title": {
+      "fa": "اسکافه کالا",
+      "en": "S Cafe Kala"
+    },
+    "summary": {
+      "fa": "فروشگاه تخصصی قهوه و تجهیزات دم‌آوری با بخش عمده‌فروشی.",
+      "en": "Specialty coffee and brewing equipment shop with a wholesale section."
+    },
+    "thumb": "portfolio/images/thumbs/scafekala.webp",
+    "gallery": [
+      "sites/scafekala/images/hero.jpg",
+      "sites/scafekala/images/lifestyle-roast.jpg",
+      "sites/scafekala/images/wholesale-cafe.jpg"
+    ],
+    "demo": "sites/scafekala/index.html",
+    "body": {
+      "fa": "دموی فروشگاه قهوه با فیلتر محصولات، انتخاب وزن و آسیاب، سبد خرید، تسویه‌حساب آزمایشی و محاسبه‌گر قیمت عمده‌فروشی.",
+      "en": "Coffee shop demo with product filters, weight and grind options, a cart, simulated checkout and a wholesale pricing calculator."
+    },
+    "rank": 68
   }
 ];
 

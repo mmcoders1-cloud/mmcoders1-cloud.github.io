@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحه محصول | اسکافه کالا</title>
+<meta name="description" content="مشخصات کامل دانه قهوه، انتخاب وزن و آسیاب، قیمت‌گذاری وزنی و افزودن به سبد خرید.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%233F4C2E'/%3E%3Cpath d='M15 22h15v6a7.5 7.5 0 0 1-15 0v-6z' fill='%23F4EEE2'/%3E%3Cpath d='M30 23.5h2.5a3.5 3.5 0 0 1 0 7H30' stroke='%23F4EEE2' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="product">
+<!-- نوار بالای سایت -->
+<div class="topbar">
+  <div class="container">
+    <div class="tb-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg>
+      <span>ارسال رایگان برای سفارش‌های بالای <b class="num">۱٬۵۰۰٬۰۰۰</b> تومان</span>
+    </div>
+    <div class="tb-links">
+      <a href="wholesale.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6l4 4-4 4M20 10H10a6 6 0 0 0 0 12"/></svg>فروش عمده برای کافه‌ها</a>
+      <a href="tel:+982191001234" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>۰۲۱ - ۹۱۰۰ ۱۲۳۴</a>
+    </div>
+  </div>
+</div>
+<!-- هدر -->
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="index.html" aria-label="اسکافه کالا">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22.5" stroke="#3F4C2E" stroke-width="1.6"/>
+        <path d="M15 21.5h15v6.5a7.5 7.5 0 0 1-15 0v-6.5z" fill="#5E6B49"/>
+        <path d="M30 23h2.6a3.7 3.7 0 0 1 0 7.4H30" stroke="#5E6B49" stroke-width="1.8"/>
+        <path d="M19 12.5c1.8 1.6 1.8 3.4 0 5M24 11.5c2 1.8 2 3.9 0 5.7" stroke="#9C6740" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span class="word"><b>اسکافه کالا</b><span>S CAFE KALA</span></span>
+    </a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <a href="index.html" data-nav="index">خانه</a>
+      <a href="shop.html" data-nav="shop">فروشگاه</a>
+      <a href="shop.html?cat=coffee" data-nav="coffee">دانه قهوه</a>
+      <a href="shop.html?cat=gear" data-nav="gear">تجهیزات</a>
+      <a href="wholesale.html" data-nav="wholesale">عمده‌فروشی</a>
+      <a href="magazine.html" data-nav="magazine">مجله قهوه</a>
+      <a href="about.html" data-nav="about">درباره ما</a>
+      <a href="contact.html" data-nav="contact">تماس</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="جستجو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      </button>
+      <a class="icon-btn" href="cart.html" aria-label="سبد خرید">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17.5" cy="20" r="1.6"/><path d="M3 4h2.2l2.1 11.2a1.5 1.5 0 0 0 1.5 1.3h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6"/></svg>
+        <span class="badge num" id="cartBadge">۰</span>
+      </a>
+      <button class="icon-btn burger" id="burgerBtn" aria-label="منو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- منوی موبایل -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="backdrop"></div>
+  <div class="panel">
+    <div class="drawer-head">
+      <b>منوی اسکافه کالا</b>
+      <button class="icon-btn d-close" aria-label="بستن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a href="index.html">خانه</a>
+    <a href="shop.html">فروشگاه</a>
+    <a href="shop.html?cat=coffee">دانه قهوه</a>
+    <a href="shop.html?cat=gear">تجهیزات کافه</a>
+    <a href="wholesale.html">عمده‌فروشی و B2B</a>
+    <a href="magazine.html">مجله قهوه</a>
+    <a href="about.html">درباره ما</a>
+    <a href="contact.html">تماس با ما</a>
+    <a href="cart.html">سبد خرید</a>
+  </div>
+</div>
+<!-- جستجو -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="جستجوی محصولات">
+  <div class="search-box">
+    <div class="sb-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input type="text" id="searchInput" placeholder="دنبال چه دانه‌ای هستید؟ (مثلاً: اتیوپی، شکلات، روبوستا…)">
+      <button class="sb-close" id="searchClose" aria-label="بستن جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+<main>
+<section class="container" style="padding-top:26px">
+  <nav class="breadcrumb" id="crumbs" aria-label="مسیر"></nav>
+</section>
+
+<section class="container product-layout" id="productLayout">
+  <div class="gallery">
+    <div class="g-main"><img id="gMain" src="" alt=""></div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+  <div class="pd-info" id="pdInfo"></div>
+</section>
+
+<section class="container">
+  <div class="tabs">
+    <div class="tab-nav" role="tablist">
+      <button class="on" data-tab="spec" type="button">مشخصات کامل</button>
+      <button data-tab="brew" type="button">روش دم‌آوری پیشنهادی</button>
+      <button data-tab="ship" type="button">ارسال، مرجوعی و نگهداری</button>
+    </div>
+    <div class="tab-body">
+      <div class="tab-pane on" id="tab-spec"><table class="spec-table"><tbody id="specRows"></tbody></table></div>
+      <div class="tab-pane" id="tab-brew"><div id="brewBody"></div></div>
+      <div class="tab-pane" id="tab-ship">
+        <p style="margin-bottom:12px"><b>ارسال:</b> سفارش‌های تهران با پیک اختصاصی در همان روز یا روز بعد تحویل می‌شوند؛ سایر شهرها بین ۲ تا ۴ روز کاری با تیپاکس یا پست پیشتاز. سفارش‌های بالای ۱٬۵۰۰٬۰۰۰ تومان ارسال رایگان دارند.</p>
+        <p style="margin-bottom:12px"><b>مرجوعی:</b> تا ۷ روز پس از دریافت، به شرط باز نشدن پلمپ بسته. اگر مشکلی در کیفیت رست دیدید، با پشتیبانی تماس بگیرید؛ جایگزینی بدون معطلی انجام می‌شود.</p>
+        <p><b>نگهداری:</b> بسته را در جای خنک و تاریک، دور از نور و رطوبت نگه دارید؛ یخچال توصیه نمی‌شود. بهترین تجربه طعم، بین روز دهم تا سی‌ام پس از تاریخ رست درج‌شده روی بسته است.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="sec-head">
+    <div>
+      <div class="kicker"><span class="no num">۰۱</span><span class="lbl">مکمل‌های این انتخاب</span></div>
+      <h2>محصولات مرتبط</h2>
+    </div>
+    <a class="more" href="shop.html">مشاهده همه <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+  </div>
+  <div class="prod-grid" id="relatedGrid"></div>
+</section>
+</main>
+<!-- فوتر -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="f-brand">
+        <a class="logo" href="index.html">
+          <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22.5" stroke="#5E6B49" stroke-width="1.6"/>
+        <path d="M15 21.5h15v6.5a7.5 7.5 0 0 1-15 0v-6.5z" fill="#C4A26A"/>
+        <path d="M30 23h2.6a3.7 3.7 0 0 1 0 7.4H30" stroke="#C4A26A" stroke-width="1.8"/>
+        <path d="M19 12.5c1.8 1.6 1.8 3.4 0 5M24 11.5c2 1.8 2 3.9 0 5.7" stroke="#A8C084" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+          <span class="word"><b>اسکافه کالا</b><span>S CAFE KALA</span></span>
+        </a>
+        <p>مرجع تخصصی دانه قهوه، تجهیزات و ملزومات کافی‌شاپ؛ رست هفتگی در رست‌خانه اختصاصی و تأمین پایدار برای کافه‌ها در سراسر ایران.</p>
+      </div>
+      <div>
+        <h4>فروشگاه</h4>
+        <ul class="f-links">
+          <li><a href="shop.html">همه‌ی محصولات</a></li>
+          <li><a href="shop.html?cat=coffee">دانه قهوه و ترکیب‌ها</a></li>
+          <li><a href="shop.html?cat=gear">تجهیزات کافه</a></li>
+          <li><a href="wholesale.html">خرید عمده قهوه</a></li>
+          <li><a href="cart.html">سبد خرید</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>راهنما</h4>
+        <ul class="f-links">
+          <li><a href="about.html">درباره اسکافه کالا</a></li>
+          <li><a href="magazine.html">مجله قهوه</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
+          <li><a href="wholesale.html#faq">سؤالات متداول عمده</a></li>
+          <li><a href="checkout.html">تسویه حساب</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ارتباط با ما</h4>
+        <ul class="f-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>تهران، خیابان ولیعصر، بالاتر از پارک ملت، پلاک ۱۲۴، واحد ۳ — رست‌خانه و انبار</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:+982191001234" dir="ltr">۰۲۱ - ۹۱۰۰ ۱۲۳۴</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:info@scafekala.ir">info@scafekala.ir</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>شنبه تا پنجشنبه — ۹ صبح تا ۶ عصر</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© ۱۴۰۴ اسکافه کالا · scafekala.ir — همه‌ی حقوق محفوظ است.</span>
+      <span class="latin">Scafe Kala Demo · v1.0</span>
+    </div>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function(){
+  const p = PRODUCT_BY_ID(qs('id'));
+  const info = document.getElementById('pdInfo');
+  if (!p){
+    document.getElementById('productLayout').innerHTML = `<div class="empty-state" style="grid-column:1/-1"><h3>این محصول در دمو موجود نیست</h3><p>از فروشگاه، محصولات فعال را ببینید.</p><a class="btn btn--ink" href="shop.html" style="margin-top:14px">رفتن به فروشگاه</a></div>`;
+    document.getElementById('crumbs').innerHTML = `<a href="index.html">خانه</a><span class="sep">/</span><a href="shop.html">فروشگاه</a><span class="sep">/</span><span class="cur">محصول یافت نشد</span>`;
+    return;
+  }
+  const isCoffee = p.cat === 'coffee';
+  const stars = Array.from({length:5}, (_, i) => `<svg class="${i < Math.round(p.rating) ? '' : 'off'}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>`).join('');
+  const badge = { new: '<span class="chip chip--copper">جدید</span>', hot: '<span class="chip">پرفروش</span>', sale: '<span class="chip chip--copper">٪ تخفیف</span>' }[p.badge] || '';
+  const roastChip = isCoffee && p.roast ? `<span class="chip chip--line">${p.roast}</span>` : '';
+  const catLabel = isCoffee ? 'دانه قهوه' : 'تجهیزات کافه';
+
+  document.title = `${p.name} | اسکافه کالا`;
+  document.getElementById('crumbs').innerHTML = `<a href="index.html">خانه</a><span class="sep">/</span><a href="shop.html">فروشگاه</a><span class="sep">/</span><a href="shop.html?cat=${p.cat}">${catLabel}</a><span class="sep">/</span><span class="cur">${p.name}</span>`;
+
+  /* گالری */
+  const gal = isCoffee
+    ? [p.img, 'images/lifestyle-beans.jpg', 'images/lifestyle-barista.jpg', 'images/m-pour.jpg']
+    : [p.img, 'images/hero.jpg', 'images/wholesale-cafe.jpg'];
+  document.getElementById('gMain').src = gal[0];
+  document.getElementById('gMain').alt = p.alt;
+  document.getElementById('thumbs').innerHTML = gal.map((src, i) => `<button type="button" class="${i===0?'on':''}" data-src="${src}"><img src="${src}" alt="نمای ${faNum(i+1)} از ${p.name}" loading="lazy"></button>`).join('');
+  document.getElementById('thumbs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-src]'); if (!b) return;
+    document.getElementById('gMain').src = b.dataset.src;
+    document.getElementById('thumbs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  });
+
+  /* انتخاب‌ها */
+  const weightPills = isCoffee ? `
+    <div class="opt-group">
+      <div class="og-label">وزن بسته‌بندی <span>قیمت با تغییر وزن به‌روز می‌شود</span></div>
+      <div class="pill-group" id="wtGroup">
+        ${['250','1000','5000'].map(k => `<span><input type="radio" name="wt" value="${k}" id="wt-${k}" ${k==='250'?'checked':''}><label for="wt-${k}">${WEIGHT_LABEL[k]}<small class="num" data-wprice="${k}"></small></label></span>`).join('')}
+      </div>
+    </div>` : '';
+  const grindPills = isCoffee ? `
+    <div class="opt-group">
+      <div class="og-label">نوع آسیاب <span>برای دستگاه شما تنظیم می‌شود</span></div>
+      <div class="pill-group">
+        ${GRINDS.map((g, i) => `<span><input type="radio" name="gr" value="${g}" id="gr-${i}" ${i===0?'checked':''}><label for="gr-${i}">${g}</label></span>`).join('')}
+      </div>
+    </div>` : '';
+  const wholesaleHint = isCoffee ? `
+    <div class="pb-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6l4 4-4 4M20 10H10a6 6 0 0 0 0 12"/></svg>
+      <span>قیمت عمده از <b class="num">۵ کیلوگرم</b> فعال می‌شود — تا <b class="num">٪۲۴</b> تخفیف پلکانی. <a href="wholesale.html" style="text-decoration:underline">جزئیات عمده</a></span>
+    </div>` : '';
+
+  info.innerHTML = `
+    <div class="p-cat">${badge}<span class="chip">${catLabel}</span>${roastChip}<span class="chip chip--line">${p.origin.split('،')[0]}</span></div>
+    <h1>${p.name}</h1>
+    <div class="p-en-l latin">${p.en}</div>
+    <div class="rating"><span class="stars">${stars}</span><span class="num">${faNum(p.rating)} از ۵ · ${faNum(p.sold)} فروش موفق</span></div>
+    <div class="price-box">
+      <div class="pb-row">
+        <div class="pb-price num" id="pdPrice"></div>
+        <div class="pb-per" id="pdPer"></div>
+      </div>
+      <div id="pdOld" style="margin-top:4px"></div>
+      ${wholesaleHint}
+    </div>
+    ${weightPills}
+    ${grindPills}
+    <div class="buy-row">
+      <div class="qty">
+        <button type="button" id="qMinus">−</button>
+        <input type="text" id="qVal" value="۱" inputmode="numeric" aria-label="تعداد">
+        <button type="button" id="qPlus">+</button>
+      </div>
+      <button class="btn btn--olive" id="pdAdd" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17.5" cy="20" r="1.6"/><path d="M3 4h2.2l2.1 11.2a1.5 1.5 0 0 0 1.5 1.3h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6"/></svg>
+        افزودن به سبد خرید
+      </button>
+    </div>
+    <div class="pd-meta-list">
+      ${[['منشأ', p.origin], [isCoffee ? 'منطقه و ارتفاع' : 'مشخصات فنی', p.region], [isCoffee ? 'فرآیند پرداخت' : 'پروفایل', p.process], [isCoffee ? 'واریته' : 'نوع', p.variety], [isCoffee ? 'بدنه' : 'ساخت', p.body], [isCoffee ? 'اسیدیته' : 'عملکرد', p.acidity]].map(([k, v]) => `<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>${k}:</b> ${v}</span></div>`).join('')}
+    </div>`;
+
+  /* قیمت داینامیک */
+  let curW = '250';
+  function refreshPrice(){
+    const price = weightPrice(p, curW);
+    const per = curW === '250' ? 'برای هر بسته‌ی ۲۵۰ گرمی' : curW === '1000' ? 'برای هر کیلوگرم' : 'برای هر کارتن ۵ کیلویی';
+    document.getElementById('pdPrice').innerHTML = `${fmt(price)} <small>تومان</small>`;
+    document.getElementById('pdPer').textContent = per;
+    const old = weightOld(p, curW);
+    document.getElementById('pdOld').innerHTML = old ? `<s class="num" style="color:var(--ink-3);font-size:.9rem">${fmt(old)} تومان</s> <span class="chip chip--copper num">٪${faNum(Math.round((1 - price / old) * 100))} تخفیف</span>` : '';
+    document.querySelectorAll('[data-wprice]').forEach(el => { el.textContent = fmt(weightPrice(p, el.dataset.wprice)) + ' تومان'; });
+  }
+  refreshPrice();
+  document.querySelectorAll('input[name="wt"]').forEach(r => r.addEventListener('change', () => { curW = r.value; refreshPrice(); }));
+
+  /* تعداد */
+  let qty = 1;
+  const qVal = document.getElementById('qVal');
+  const setQ = v => { qty = Math.max(1, Math.min(99, v)); qVal.textContent = faNum(qty); };
+  document.getElementById('qPlus').addEventListener('click', () => setQ(qty + 1));
+  document.getElementById('qMinus').addEventListener('click', () => setQ(qty - 1));
+
+  document.getElementById('pdAdd').addEventListener('click', () => {
+    const w = isCoffee ? curW : '250';
+    const g = isCoffee ? (document.querySelector('input[name="gr"]:checked') || { value: 'دانه کامل' }).value : '—';
+    Cart.add(p.id, w, g, qty);
+    toast(`${faNum(qty)} × «${p.name}» به سبد اضافه شد`, { text: 'مشاهده سبد', href: 'cart.html' });
+  });
+
+  /* تب‌ها */
+  document.querySelectorAll('.tab-nav button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-nav button').forEach(b => b.classList.toggle('on', b === btn));
+    document.querySelectorAll('.tab-pane').forEach(t => t.classList.toggle('on', t.id === 'tab-' + btn.dataset.tab));
+  }));
+
+  /* مشخصات + دم‌آوری */
+  const specRows = isCoffee ? [
+    ['نام لات', p.name], ['منشأ', p.origin], ['منطقه و ارتفاع', p.region], ['فرآیند پرداخت', p.process],
+    ['واریته', p.variety], ['درجه رست', p.roast], ['بدنه', p.body], ['اسیدیته', p.acidity],
+    ['نوت‌های طعمی', p.notes.join(' · ')], ['بسته‌بندی', 'ولو یک‌طرفه + پلمپ حرارتی (۲۵۰ گرم / ۱ کیلو / ۵ کیلو)'],
+  ] : [
+    ['نام محصول', p.name], ['گارانتی', p.origin], ['مشخصات', p.region], ['پروفایل عملکرد', p.process],
+    ['نوع', p.variety], ['ساخت', p.body], ['عملکرد', p.acidity],
+    ['داخل بسته', 'دستگاه + دفترچه راه‌اندازی + چک‌لیست سرویس'], ['خدمات', 'آموزش راه‌اندازی آنلاین + سرویس در محل'],
+  ];
+  document.getElementById('specRows').innerHTML = specRows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+  document.getElementById('brewBody').innerHTML = `
+    <p style="margin-bottom:12px">${p.tips}</p>
+    ${isCoffee ? `<ul style="list-style:none;padding:0">
+      <li style="padding-inline-start:20px;position:relative;margin-bottom:8px"><span style="position:absolute;inset-inline-start:0;top:.7em;width:8px;height:8px;background:var(--olive-tint);border:1.5px solid var(--olive);border-radius:2px;transform:rotate(45deg)"></span>اسپرسو: نسبت ۱ به ۲، استخراج ۲۶ تا ۳۰ ثانیه — از پارامترهای روی بسته شروع کنید.</li>
+      <li style="padding-inline-start:20px;position:relative;margin-bottom:8px"><span style="position:absolute;inset-inline-start:0;top:.7em;width:8px;height:8px;background:var(--olive-tint);border:1.5px solid var(--olive);border-radius:2px;transform:rotate(45deg)"></span>V60 / چمکس: نسبت ۱ به ۱۵ تا ۱ به ۱۶ با آب ۹۲ تا ۹۴ درجه.</li>
+      <li style="padding-inline-start:20px;position:relative"><span style="position:absolute;inset-inline-start:0;top:.7em;width:8px;height:8px;background:var(--olive-tint);border:1.5px solid var(--olive);border-radius:2px;transform:rotate(45deg)"></span>موکا پات: آسیاب متوسط، شعله‌ی ملایم و برداشت سریع برای جلوگیری از تلخی.</li>
+    </ul>` : `<p>برای راه‌اندازی اولیه، جلسه‌ی آموزش آنلاین رایگان دارید؛ با پشتیبانی تماس بگیرید تا پارامترهای شروع را با شما تنظیم کنیم.</p>`}`;
+
+  /* مرتبط‌ها */
+  const rel = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4);
+  document.getElementById('relatedGrid').innerHTML = rel.map(renderProductCard).join('');
+  bindAddButtons(document);
+  initReveal();
+
+  /* اسکیمای محصول */
+  const ld = document.createElement('script'); ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, image: p.img, description: p.desc, brand: { '@type': 'Brand', name: 'اسکافه کالا' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: p.rating, reviewCount: Math.max(12, Math.round(p.sold / 8)) }, offers: { '@type': 'Offer', priceCurrency: 'IRT', price: p.base, availability: 'https://schema.org/InStock' } });
+  document.head.appendChild(ld);
+})();
+</script>
+</body>
+</html>
