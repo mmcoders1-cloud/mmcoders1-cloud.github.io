@@ -4,7 +4,7 @@
 
 **[Open the live site → mmcoders1-cloud.github.io](https://mmcoders1-cloud.github.io/)**
 
-72 standalone, clickable demos — online shops, booking systems, platforms and dashboards, corporate & industrial sites, real estate and product landings.
+73 standalone, clickable demos — online shops, booking systems, platforms and dashboards, corporate & industrial sites, real estate and product landings.
 
 <img src="portfolio/images/thumbs/attari.webp" width="480" alt="Attari herbal-shop demo" />
 
@@ -18,7 +18,7 @@
 
 **[مشاهدهٔ سایت لایو → mmcoders1-cloud.github.io](https://mmcoders1-cloud.github.io/)**
 
-۷۲ دموی مستقل و قابل کلیک — فروشگاه آنلاین، رزرو و نوبت‌دهی، پلتفرم و داشبورد، سایت شرکتی و صنعتی، املاک و لندینگ محصول.
+۷۳ دموی مستقل و قابل کلیک — فروشگاه آنلاین، رزرو و نوبت‌دهی، پلتفرم و داشبورد، سایت شرکتی و صنعتی، املاک و لندینگ محصول.
 
 </div>
 
@@ -33,7 +33,7 @@
 | Path | What | توضیح |
 |---|---|---|
 | `index.html` + `portfolio/` | Portfolio shell: grid, filters, search, project pages (fa/en) | پوستهٔ سایت پرتفولیو |
-| `sites/<name>/` | 72 standalone demos, each opens from `sites/<name>/index.html` | ۷۲ دموی مستقل؛ هرکدام مستقیم باز می‌شود |
+| `sites/<name>/` | 73 standalone demos, each opens from `sites/<name>/index.html` | ۷۳ دموی مستقل؛ هرکدام مستقیم باز می‌شود |
 | `portfolio/js/data.js` | Demo registry: titles, categories, ranks (fa/en) | فهرست دموها با رتبه‌بندی |
 
 ## Stack / تکنولوژی

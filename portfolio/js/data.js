@@ -2154,6 +2154,33 @@ window.MM_PROJECTS = [
       "en": "Full enterprise CRM demo with mock login, management dashboard, projects, clients, tasks, documents, messages, finance, reports and settings."
     },
     "rank": 72
+  },
+  {
+    "id": "platts-demo",
+    "folder": "platts-demo",
+    "featured": true,
+    "category": "corporate",
+    "tags": ["HTML", "JS", "Energy", "Reports"],
+    "title": {
+      "fa": "سپهر انرژی",
+      "en": "Sepehr Energy"
+    },
+    "summary": {
+      "fa": "وب‌سایت معرفی و سفارش گزارش‌های تخصصی پلتس برای بازارهای انرژی و کالا.",
+      "en": "Website for browsing and requesting Platts reports on energy and commodity markets."
+    },
+    "thumb": "portfolio/images/thumbs/platts-demo.webp",
+    "gallery": [
+      "sites/platts-demo/assets/img/hero-refinery.jpg",
+      "sites/platts-demo/assets/img/report-docs.jpg",
+      "sites/platts-demo/assets/img/trading-desk.jpg"
+    ],
+    "demo": "sites/platts-demo/index.html",
+    "body": {
+      "fa": "دموی سایت سپهر انرژی با پنج دستهٔ بازار، ده صفحهٔ گزارش با داده‌های نمونه، راهنمای ثبت سفارش و فرم تماس.",
+      "en": "Sepehr Energy demo with five market categories, ten report pages with sample data, an ordering guide and a contact form."
+    },
+    "rank": 73
   }
 ];
 
