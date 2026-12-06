@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الگوهای گردش کار — پروانه CRM</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 26C18 12 8 8 4 10c-1 8 4 18 16 20 2.4.4 4-.4 4-4z' fill='%2357c3d4'/%3E%3Cpath d='M24 26c6-14 16-18 20-16 1 8-4 18-16 20-2.4.4-4-.4-4-4z' fill='%238fdbe8'/%3E%3C/svg%3E">
+</head>
+<body class="app" data-page="workflow" data-crumb="الگوهای گردش کار">
+<div id="chrome-root"></div>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h2>الگوهای گردش کار و مراحل فرآیندها</h2>
+      <div class="ph-sub">تعریف مسیر استاندارد هر نوع پرونده؛ هر پروژه روی یک الگو سوار می‌شود</div>
+    </div>
+    <div class="end"><button class="btn" id="newt">+ الگوی جدید</button></div>
+  </div>
+
+  <div id="tpls" style="display:flex;flex-direction:column;gap:16px"></div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-h"><h3>تنظیمات مشترک مراحل</h3><div class="end"><span class="badge b-gray">مشترک بین الگوها</span></div></div>
+    <div class="card-b tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>مرحله</th><th>مهلت استاندارد</th><th>مسئول پیش‌فرض</th><th>نیاز به تایید مدیر</th><th>اقدام</th></tr></thead>
+        <tbody id="stagecfg"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var D = window.PV_DATA;
+
+  document.getElementById('tpls').innerHTML = D.templates.map(function (t, ti) {
+    return '<div class="card" data-searchable>' +
+      '<div class="card-h"><h3>' + t.t + '</h3><div class="end"><span class="badge b-teal">' + window.faNum(t.use) + ' پروژه فعال روی این الگو</span>' +
+      '<button class="btn btn-sm btn-ghost editt" data-t="' + t.t + '">ویرایش مراحل</button></div></div>' +
+      '<div class="card-b"><p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">' + t.desc + '</p>' +
+      '<div class="stepper-v">' + t.steps.map(function (s, i) {
+        return '<div class="stepv done"><span class="sv-n">' + window.faNum(i + 1) + '</span><div class="sv-t">' + s + '</div>' +
+          '<div class="sv-s">مهلت استاندارد ' + window.faNum(3 + (i % 4)) + ' روز کاری — پس از تکمیل، صورت‌جلسه ثبت می‌شود</div></div>';
+      }).join('') + '</div></div></div>';
+  }).join('');
+
+  document.getElementById('stagecfg').innerHTML = D.stages.map(function (s, i) {
+    return '<tr data-searchable><td style="font-weight:600">' + window.faNum(i + 1) + '. ' + s + '</td>' +
+      '<td><input value="' + window.faNum(3 + (i % 4)) + ' روز کاری" style="border:1px solid var(--line);border-radius:8px;padding:4px 10px;width:120px"></td>' +
+      '<td>دفتر فنی</td>' +
+      '<td><span class="switch"><input type="checkbox" ' + (i > 3 ? 'checked' : '') + ' data-sw="' + s + '"><span class="sl"></span></span></td>' +
+      '<td><button class="btn btn-sm btn-ghost cfg-save" data-s="' + s + '">ذخیره</button></td></tr>';
+  }).join('');
+
+  document.getElementById('page-content').addEventListener('click', function (e) {
+    if (e.target.closest('.editt')) {
+      window.toast('ویرایش ترتیب مراحل الگو «' + e.target.closest('.editt').getAttribute('data-t') + '» در نسخه اصلی با کنترل نسخه (Versioning) انجام می‌شود.');
+      return;
+    }
+    if (e.target.closest('.cfg-save')) {
+      window.toast('تنظیمات مرحله «' + e.target.closest('.cfg-save').getAttribute('data-s') + '» ذخیره شد.');
+      return;
+    }
+  });
+  document.getElementById('page-content').addEventListener('change', function (e) {
+    var sw = e.target.closest('[data-sw]');
+    if (sw) window.toast('نیاز به تایید مدیر برای «' + sw.getAttribute('data-sw') + '» ' + (sw.checked ? 'فعال' : 'غیرفعال') + ' شد.');
+  });
+
+  document.getElementById('newt').addEventListener('click', function () {
+    var m = window.openModal('تعریف الگوی گردش کار جدید',
+      '<div class="field"><label>نام الگو</label><input id="wt-t" placeholder="مثلاً: اخذ موافقت‌نامه محیط زیست"></div>' +
+      '<div class="field"><label>شرح کاربرد</label><textarea placeholder="این الگو برای چه نوع پرونده‌ای استفاده می‌شود؟"></textarea></div>' +
+      '<div class="field"><label>مراحل (هر مرحله در یک سطر)</label><textarea id="wt-s" placeholder="دریافت مدارک\nبررسی کارشناسی\nتایید نهایی"></textarea></div>',
+      '<button class="btn btn-ghost" data-close>انصراف</button><button class="btn" id="wt-ok">ثبت الگو</button>');
+    m.querySelector('#wt-ok').addEventListener('click', function () {
+      if (!m.querySelector('#wt-t').value.trim()) { window.toast('نام الگو را وارد کنید.', 'err'); return; }
+      window.closeModal(); window.toast('الگوی جدید ثبت شد؛ اکنون قابل انتخاب در ایجاد پروژه است.');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بانک اطلاعات کارفرمایان — پروانه CRM</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 26C18 12 8 8 4 10c-1 8 4 18 16 20 2.4.4 4-.4 4-4z' fill='%2357c3d4'/%3E%3Cpath d='M24 26c6-14 16-18 20-16 1 8-4 18-16 20-2.4.4-4-.4-4-4z' fill='%238fdbe8'/%3E%3C/svg%3E">
+</head>
+<body class="app" data-page="clients" data-crumb="کارفرمایان و مخاطبان">
+<div id="chrome-root"></div>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h2>بانک اطلاعات کارفرمایان و مخاطبان</h2>
+      <div class="ph-sub">مرکز متمرکز اطلاعات حقوقی، تماس و سوابق همکاری کارفرمایان گروه</div>
+    </div>
+    <div class="end">
+      <button class="btn btn-ghost" id="excl">خروجی اکسل</button>
+      <button class="btn" id="newc">+ افزودن کارفرما</button>
+    </div>
+  </div>
+
+  <div class="grid-2" id="cgrid"></div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var D = window.PV_DATA;
+  document.getElementById('cgrid').innerHTML = D.clients.map(function (c) {
+    var projs = D.projects.filter(function (p) { return p.clientId === c.id; });
+    return '<div class="card" data-searchable>' +
+      '<div style="display:flex;gap:14px;align-items:flex-start;padding:16px 18px 10px">' +
+      '<img src="' + window.img(c.img) + '" alt="' + c.t + '" style="width:96px;height:96px;object-fit:cover;border-radius:14px;flex:none">' +
+      '<div style="min-width:0;flex:1">' +
+      '<div style="font-size:15.5px;font-weight:700">' + c.t + '</div>' +
+      '<div style="font-size:12px;color:var(--muted)">' + c.type + '</div>' +
+      '<div style="margin-top:8px;display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:#3c5a63">' +
+      '<span>' + window.ic('phone', 14) + ' ' + c.tel + '</span>' +
+      '<span>' + window.ic('mail', 14) + ' ' + c.mail + '</span>' +
+      '<span>' + window.ic('building', 14) + ' ' + c.addr + '</span></div></div></div>' +
+      '<div style="border-top:1px solid var(--line-2);padding:12px 18px 16px">' +
+      '<div class="who" style="margin-bottom:10px"><img src="' + window.img(c.avatar) + '" class="avatar" alt="">' +
+      '<div><div class="wn">رابط کارفرما: ' + c.person + '</div><div class="ws">تماس از طریق سامانه پیام‌رسانی ثبت می‌شود</div></div></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+      '<span class="badge b-teal">' + window.faNum(projs.length) + ' پروژه مرتبط</span>' +
+      projs.map(function (p) { return '<a class="badge b-gray" href="project-detail.html?id=' + p.id + '">' + p.t + '</a>'; }).join('') +
+      '<button class="btn btn-ghost btn-sm editc" data-c="' + c.t + '" style="margin-inline-start:auto">ویرایش</button>' +
+      '<a class="btn btn-sm" href="messages.html">ارسال پیام</a>' +
+      '</div></div></div>';
+  }).join('');
+
+  document.getElementById('excl').addEventListener('click', function () {
+    window.downloadCSV('clients.csv', [['عنوان کارفرما', 'زمینه فعالیت', 'رابط', 'تلفن', 'ایمیل', 'نشانی']]
+      .concat(D.clients.map(function (c) { return [c.t, c.type, c.person, c.tel, c.mail, c.addr]; })));
+  });
+
+  function addModal() {
+    var m = window.openModal('افزودن کارفرمای جدید',
+      '<div class="form-row"><div class="field"><label>نام سازمان / شخص</label><input id="nc-t" placeholder="مثلاً: شرکت انبوه‌سازی مهرگان"></div>' +
+      '<div class="field"><label>زمینه فعالیت</label><input placeholder="انبوه‌سازی، پیمانکاری…"></div></div>' +
+      '<div class="form-row"><div class="field"><label>نام رابط</label><input placeholder="نام و نام خانوادگی"></div>' +
+      '<div class="field"><label>تلفن تماس</label><input placeholder="۰۲۱-xxxxxxxx"></div></div>' +
+      '<div class="field"><label>نشانی</label><input placeholder="نشانی دفتر کارفرما"></div>' +
+      '<p style="font-size:12px;color:var(--muted)">پس از ثبت، اطلاعات تماس در بانک اطلاعاتی متمرکز سرور داخلی ذخیره می‌شود (در نسخه نمایشی روی نمونه آزمایشی).</p>',
+      '<button class="btn btn-ghost" data-close>انصراف</button><button class="btn" id="nc-ok">ثبت کارفرما</button>');
+    m.querySelector('#nc-ok').addEventListener('click', function () {
+      if (!m.querySelector('#nc-t').value.trim()) { window.toast('نام سازمان را وارد کنید.', 'err'); return; }
+      window.closeModal(); window.toast('کارفرمای جدید به بانک اطلاعات افزوده شد.');
+    });
+  }
+  document.getElementById('newc').addEventListener('click', addModal);
+  document.getElementById('page-content').addEventListener('click', function (e) {
+    var b = e.target.closest('.editc');
+    if (b) window.toast('ویرایش اطلاعات «' + b.getAttribute('data-c') + '» در نسخه نمایشی فعال نیست — در نسخه اصلی با کنترل دسترسی انجام می‌شود.');
+  });
+})();
+</script>
+</body>
+</html>

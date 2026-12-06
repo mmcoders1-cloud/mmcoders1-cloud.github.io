@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرکز اسناد و پیوست‌ها — پروانه CRM</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 26C18 12 8 8 4 10c-1 8 4 18 16 20 2.4.4 4-.4 4-4z' fill='%2357c3d4'/%3E%3Cpath d='M24 26c6-14 16-18 20-16 1 8-4 18-16 20-2.4.4-4-.4-4-4z' fill='%238fdbe8'/%3E%3C/svg%3E">
+</head>
+<body class="app" data-page="documents" data-crumb="اسناد و پیوست‌ها">
+<div id="chrome-root"></div>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h2>مرکز اسناد و پیوست‌های پروژه‌ها</h2>
+      <div class="ph-sub">آرشیو اسناد روی سرور داخلی — نسخه‌بندی و ثبت تاریخچه بارگذاری</div>
+    </div>
+    <div class="end"><button class="btn" id="upl">+ بارگذاری سند</button></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-h">
+      <div class="chips" id="pfilters">
+        <button class="chip on" data-p="*">همه پرونده‌ها</button>
+      </div>
+      <div class="end"><span class="badge b-gray" id="doc-count"></span></div>
+    </div>
+    <div class="card-b">
+      <div class="docgrid" id="dgrid"></div>
+      <div class="empty" id="d-none" style="display:none">سندی برای این پرونده ثبت نشده است.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h3>ساختار پوشه‌بندی</h3></div>
+    <div class="card-b tree">
+      <ul>
+        <li><div class="tn">اسناد سامانه <span class="cnt">۸ فایل</span></div>
+          <ul>
+            <li><div class="tn">پروژه‌های جاری <span class="cnt">۷ فایل</span></div>
+              <ul>
+                <li><div class="tn">ساختمان اداری پاروان <span class="cnt">۲ فایل</span></div></li>
+                <li><div class="tn">مجتمع تجاری آفتاب <span class="cnt">۱ فایل</span></div></li>
+                <li><div class="tn">پروژه مسکونی ارغوان <span class="cnt">۱ فایل</span></div></li>
+                <li><div class="tn">ساختمان اداری سهروردی <span class="cnt">۱ فایل</span></div></li>
+                <li><div class="tn">مجتمع مسکونی سبلان <span class="cnt">۲ فایل</span></div></li>
+              </ul>
+            </li>
+            <li><div class="tn">پروژه‌های خاتمه‌یافته <span class="cnt">۱ فایل</span></div>
+              <ul><li><div class="tn">بازسازی بنای مرکزی پروانه <span class="cnt">۱ فایل</span></div></li></ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var D = window.PV_DATA;
+  var cur = '*';
+  var projName = {}; D.projects.forEach(function (p) { projName[p.id] = p.t; });
+
+  document.getElementById('pfilters').insertAdjacentHTML('beforeend',
+    D.projects.map(function (p) { return '<button class="chip" data-p="' + p.id + '">' + p.t + '</button>'; }).join(''));
+
+  function draw() {
+    var list = D.docs.filter(function (d) { return cur === '*' || d.proj === cur; });
+    document.getElementById('doc-count').textContent = window.faNum(list.length) + ' سند';
+    document.getElementById('dgrid').innerHTML = list.map(function (d) {
+      return '<div class="doc" data-searchable>' +
+        '<img class="d-img" src="' + window.img(d.img) + '" alt="' + d.name + '" data-prev="' + d.img + '" data-nm="' + d.name + '">' +
+        '<div class="d-b"><div class="d-n">' + d.name + '</div>' +
+        '<div class="d-m">' + projName[d.proj] + '</div>' +
+        '<div class="d-m">' + d.size + ' — ' + d.by + ' — ' + d.date + '</div>' +
+        '<div class="d-a"><a class="btn btn-ghost btn-sm" href="assets/img/' + d.img + '.jpg" download="' + encodeURIComponent(d.name) + '.jpg">' + window.ic('dl', 13) + ' دانلود</a>' +
+        '<button class="btn btn-ghost btn-sm" data-prev="' + d.img + '" data-nm="' + d.name + '">' + window.ic('eye', 13) + ' پیش‌نمایش</button></div>' +
+        '</div></div>';
+    }).join('');
+    document.getElementById('d-none').style.display = list.length ? 'none' : 'block';
+  }
+  draw();
+
+  document.getElementById('pfilters').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    document.querySelectorAll('#pfilters .chip').forEach(function (c) { c.classList.remove('on'); });
+    b.classList.add('on'); cur = b.getAttribute('data-p'); draw();
+  });
+
+  document.getElementById('page-content').addEventListener('click', function (e) {
+    if (e.target.closest('[data-prev]')) {
+      var b = e.target.closest('[data-prev]');
+      window.lightbox(b.getAttribute('data-prev'), b.getAttribute('data-nm'));
+    }
+  });
+
+  document.getElementById('upl').addEventListener('click', function () {
+    var m = window.openModal('بارگذاری سند جدید',
+      '<div class="field"><label>پرونده مقصد</label><select><option>' +
+      D.projects.map(function (p) { return '<option>' + p.t + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label>عنوان سند</label><input placeholder="مثلاً: صورت‌جلسه تجهیز کارگاه"></div>' +
+      '<div class="field"><label>فایل</label><input type="file" disabled><div class="hint">در نسخه نمایشی، بارگذاری واقعی غیرفعال است؛ در نسخه اصلی فایل‌ها روی سرور داخلی با نسخه‌بندی ذخیره می‌شوند.</div></div>',
+      '<button class="btn btn-ghost" data-close>انصراف</button><button class="btn" id="up-ok">بارگذاری</button>');
+    m.querySelector('#up-ok').addEventListener('click', function () {
+      window.closeModal(); window.toast('سند در صف بارگذاری قرار گرفت و پس از ذخیره، در همین فهرست نمایش داده می‌شود.');
+    });
+  });
+})();
+</script>
+</body>
+</html>

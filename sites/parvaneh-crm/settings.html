@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پشتیبان‌گیری و تنظیمات — پروانه CRM</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 26C18 12 8 8 4 10c-1 8 4 18 16 20 2.4.4 4-.4 4-4z' fill='%2357c3d4'/%3E%3Cpath d='M24 26c6-14 16-18 20-16 1 8-4 18-16 20-2.4.4-4-.4-4-4z' fill='%238fdbe8'/%3E%3C/svg%3E">
+</head>
+<body class="app" data-page="settings" data-crumb="پشتیبان‌گیری و تنظیمات">
+<div id="chrome-root"></div>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h2>پشتیبان‌گیری، امنیت و تنظیمات سامانه</h2>
+      <div class="ph-sub">پشتیبان‌گیری روی سرور داخلی — سیاست سازمانی: نسخه کامل هر ۴۸ ساعت</div>
+    </div>
+    <div class="end"><button class="btn" id="bk">تهیه نسخه پشتیبان اکنون</button></div>
+  </div>
+
+  <div id="backup" style="scroll-margin-top:80px">
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-h"><h3>نسخه‌های پشتیبان اخیر</h3><div class="end"><span class="badge b-gray">محل ذخیره: سرور داخلی — دیسک پشتیبان</span></div></div>
+    <div class="card-b tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>نام نسخه</th><th>نوع</th><th>حجم</th><th>زمان تهیه</th><th>اقدام</th></tr></thead>
+        <tbody>
+          <tr data-searchable><td class="num">parvaneh-full-14050912.bak</td><td><span class="badge b-teal">کامل</span></td><td>۳۱۲ مگابایت</td><td>۱۴۰۵/۰۹/۱۲ — ۰۲:۰۰</td><td><a class="btn btn-sm btn-ghost" href="settings.html" onclick="window.toast('در نسخه نمایشی، دریافت نسخه پشتیبان شبیه‌سازی می‌شود.');return false;">دریافت</a></td></tr>
+          <tr data-searchable><td class="num">parvaneh-full-14050910.bak</td><td><span class="badge b-teal">کامل</span></td><td>۳۰۸ مگابایت</td><td>۱۴۰۵/۰۹/۱۰ — ۰۲:۰۰</td><td><a class="btn btn-sm btn-ghost" href="settings.html" onclick="window.toast('در نسخه نمایشی، دریافت نسخه پشتیبان شبیه‌سازی می‌شود.');return false;">دریافت</a></td></tr>
+          <tr data-searchable><td class="num">parvaneh-inc-14050914.bak</td><td><span class="badge b-blue">افزایشی</span></td><td>۱۸ مگابایت</td><td>۱۴۰۵/۰۹/۱۴ — ۰۲:۰۰</td><td><a class="btn btn-sm btn-ghost" href="settings.html" onclick="window.toast('در نسخه نمایشی، دریافت نسخه پشتیبان شبیه‌سازی می‌شود.');return false;">دریافت</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-h"><h3>زمان‌بندی پشتیبان‌گیری</h3></div>
+      <div class="card-b">
+        <div class="switch-row"><div style="flex:1"><div class="sr-t">پشتیبان کامل خودکار</div><div class="sr-s">هر ۴۸ ساعت، ساعت ۰۲:۰۰ بامداد — مطابق سیاست سازمانی</div></div>
+          <label class="switch"><input type="checkbox" checked data-st="پشتیبان کامل خودکار"><span class="sl"></span></label></div>
+        <div class="switch-row"><div style="flex:1"><div class="sr-t">پشتیبان افزایشی روزانه</div><div class="sr-s">فقط تغییرات روز قبل، هر شب ساعت ۰۲:۰۰</div></div>
+          <label class="switch"><input type="checkbox" checked data-st="پشتیبان افزایشی"><span class="sl"></span></label></div>
+        <div class="switch-row"><div style="flex:1"><div class="sr-t">نگهداری ۳۰ نسخه اخیر</div><div class="sr-s">نسخه‌های قدیمی‌تر به‌صورت خودکار حذف می‌شوند</div></div>
+          <label class="switch"><input type="checkbox" checked data-st="نگهداری نسخه‌ها"><span class="sl"></span></label></div>
+        <div class="switch-row"><div style="flex:1"><div class="sr-t">هشدار در صورت وقفه پشتیبان‌گیری</div><div class="sr-s">اگر بیش از ۷۲ ساعت از آخرین نسخه بگذرد، به مدیر اطلاع داده می‌شود</div></div>
+          <label class="switch"><input type="checkbox" checked data-st="هشدار وقفه"><span class="sl"></span></label></div>
+      </div>
+    </div>
+
+    <div class="card" id="security" style="scroll-margin-top:80px">
+      <div class="card-h"><h3>امنیت اطلاعات</h3></div>
+      <div class="card-b">
+        <div class="switch-row"><div style="flex:1"><div class="sr-t">ورود دومرحله‌ای (کد پیامکی)</div><div class="sr-s">برای همه کاربران الزامی است — مانند صفحه ورود این نسخه</div></div>
+          <label class="switch"><input type="checkbox" checked data-st="ورود دومرحله‌ای"><span class="sl"></span></label></div>
+        <div class="switch-row"><div style="flex:1"><div class="sr-t">قفل حساب پس از ۵ ورود ناموفق</div><div class="sr-s">رفع قفل فقط توسط مدیر سامانه انجام می‌شود</div></div>
+          <label class="switch"><input type="checkbox" checked data-st="قفل حساب"><span class="sl"></span></label></div>
+        <div class="switch-row"><div style="flex:1"><div class="sr-t">ثبت لاگ فعالیت‌ها</div><div class="sr-s">همه تغییرات پرونده‌ها با کاربر و زمان ثبت می‌شود</div></div>
+          <label class="switch"><input type="checkbox" checked data-st="ثبت لاگ"><span class="sl"></span></label></div>
+        <div class="switch-row"><div style="flex:1"><div class="sr-t">انقضای نشست پس از ۳۰ دقیقه بی‌کاری</div><div class="sr-s">متناسب با بهره‌برداری از طریق شبکه داخلی</div></div>
+          <label class="switch"><input type="checkbox" checked data-st="انقضای نشست"><span class="sl"></span></label></div>
+        <p style="font-size:11.5px;color:var(--muted);margin-top:10px" id="privacy">حریم خصوصی: اطلاعات کارفرمایان و اسناد پروژه‌ها فقط روی زیرساخت شبکه داخلی گروه مهندسی پروانه نگهداری می‌شود و هیچ داده‌ای از سامانه خارج نمی‌گردد.</p>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  document.getElementById('bk').addEventListener('click', function () {
+    var m = window.openModal('تهیه نسخه پشتیبان کامل',
+      '<div style="text-align:center;padding:16px 0">' +
+      '<div class="track" style="max-width:320px;margin:0 auto 14px"><div class="fill" id="bkg" style="width:0%;transition:width .2s"></div></div>' +
+      '<div id="bkt" style="font-size:13px;color:var(--muted)">در حال آماده‌سازی…</div></div>',
+      '<button class="btn btn-ghost" data-close>بستن</button>');
+    var g = m.querySelector('#bkg'), t = m.querySelector('#bkt'), v = 0;
+    var iv = setInterval(function () {
+      v += 8 + Math.random() * 10;
+      if (v >= 100) {
+        v = 100; clearInterval(iv);
+        t.textContent = 'نسخه پشتیبان کامل با موفقیت روی سرور داخلی ذخیره شد (نمونه).';
+        window.toast('پشتیبان‌گیری کامل شد.');
+      }
+      g.style.width = v + '%';
+    }, 220);
+  });
+  document.getElementById('page-content').addEventListener('change', function (e) {
+    var sw = e.target.closest('[data-st]');
+    if (sw) window.toast('«' + sw.getAttribute('data-st') + '» ' + (sw.checked ? 'فعال' : 'غیرفعال') + ' شد.');
+  });
+})();
+</script>
+</body>
+</html>

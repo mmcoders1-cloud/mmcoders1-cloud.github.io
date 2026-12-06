@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطلاعات مالی پروژه‌ها — پروانه CRM</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 26C18 12 8 8 4 10c-1 8 4 18 16 20 2.4.4 4-.4 4-4z' fill='%2357c3d4'/%3E%3Cpath d='M24 26c6-14 16-18 20-16 1 8-4 18-16 20-2.4.4-4-.4-4-4z' fill='%238fdbe8'/%3E%3C/svg%3E">
+</head>
+<body class="app" data-page="finance" data-crumb="اطلاعات مالی پروژه‌ها">
+<div id="chrome-root"></div>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h2>بخش مدیریتی و اطلاعات مالی پروژه‌ها</h2>
+      <div class="ph-sub">بودجه، صورت‌وضعیت‌ها و فاکتورها — دسترسی محدود به نقش مالی و مدیر سامانه</div>
+    </div>
+    <div class="end">
+      <button class="btn btn-ghost" id="fin-excel">خروجی اکسل</button>
+      <button class="btn" id="fin-new">+ ثبت فاکتور</button>
+    </div>
+  </div>
+
+  <div class="finstat">
+    <div class="fin-card"><div class="f-t">مجموع بودجه مصوب پروژه‌ها</div><div class="f-n" id="fb-1">—</div><div class="f-s">۶ پرونده فعال و خاتمه‌یافته</div></div>
+    <div class="fin-card"><div class="f-t">هزینه قطعی‌شده</div><div class="f-n" id="fb-2">—</div><div class="f-s">بر اساس صورت‌وضعیت‌های تاییدشده</div></div>
+    <div class="fin-card"><div class="f-t">جمع فاکتورهای ثبت‌شده</div><div class="f-n" id="fb-3">—</div><div class="f-s" id="fb-3s">—</div></div>
+    <div class="fin-card"><div class="f-t">مانده قابل پرداخت</div><div class="f-n" id="fb-4">—</div><div class="f-s">فاکتورهای تاییدشده بدون پرداخت</div></div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:16px">
+    <div class="card">
+      <div class="card-h"><h3>بودجه و مصرف به تفکیک پروژه</h3></div>
+      <div class="card-b" id="fbars"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>وضعیت فاکتورها</h3></div>
+      <div class="card-b donut-wrap">
+        <svg width="150" height="150" viewBox="0 0 42 42" id="fdonut"></svg>
+        <ul class="legend" id="flegend" style="flex:1;min-width:180px"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h3>فاکتورها و صورت‌وضعیت‌ها</h3><div class="end"><span class="badge b-gray">۸ رکورد آخر</span></div></div>
+    <div class="card-b tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>شماره</th><th>پروژه</th><th>کارفرما</th><th>مبلغ</th><th>تاریخ ثبت</th><th>وضعیت</th><th>اقدام</th></tr></thead>
+        <tbody id="fin-body"></tbody>
+        <tfoot id="fin-total"></tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var D = window.PV_DATA;
+  var projName = {}; D.projects.forEach(function (p) { projName[p.id] = p.t; });
+
+  var sumB = D.projects.reduce(function (s, p) { return s + p.budget; }, 0);
+  var sumS = D.projects.reduce(function (s, p) { return s + p.spent; }, 0);
+  var sumInv = D.invoices.reduce(function (s, f) { return s + f.amount; }, 0);
+  var unpaid = D.invoices.filter(function (f) { return f.st !== 'پرداخت‌شده'; });
+  var sumUnpaid = unpaid.reduce(function (s, f) { return s + f.amount; }, 0);
+
+  document.getElementById('fb-1').textContent = window.faMoneyShort(sumB);
+  document.getElementById('fb-2').textContent = window.faMoneyShort(sumS);
+  document.getElementById('fb-3').textContent = window.faMoneyShort(sumInv);
+  document.getElementById('fb-3s').textContent = window.faNum(D.invoices.length) + ' فاکتور — از آغاز سال تاکنون';
+  document.getElementById('fb-4').textContent = window.faMoneyShort(sumUnpaid);
+
+  /* بودجه/مصرف */
+  document.getElementById('fbars').innerHTML = D.projects.map(function (p) {
+    var used = Math.round(p.spent / p.budget * 100);
+    return '<div class="hbar" data-searchable><span class="hb-t">' + p.t + '</span>' +
+      '<div class="track" style="flex:1"><div class="fill ' + (used >= 90 ? 'green' : used > 60 ? 'amber' : '') + '" style="width:' + used + '%"></div></div>' +
+      '<span class="hb-v">' + window.faNum(used) + '٪ مصرف — ' + window.faMoneyShort(p.budget) + '</span></div>';
+  }).join('');
+
+  /* دونات وضعیت فاکتور */
+  var groups = [
+    { t: 'پرداخت‌شده', n: 0, c: '#279a63' },
+    { t: 'تاییدشده', n: 0, c: '#57c3d4' },
+    { t: 'در انتظار تایید', n: 0, c: '#e0a63a' }
+  ];
+  D.invoices.forEach(function (f) {
+    groups.forEach(function (g) { if (g.t === f.st) g.n++; });
+  });
+  var total = D.invoices.length, off = 0, seg = '';
+  groups.forEach(function (g) {
+    if (!g.n) return;
+    var frac = g.n / total * 100;
+    seg += '<circle r="15.9" cx="21" cy="21" fill="transparent" stroke="' + g.c + '" stroke-width="6" stroke-dasharray="' + frac + ' ' + (100 - frac) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 21 21)"/>';
+    off += frac;
+  });
+  document.getElementById('fdonut').innerHTML = seg +
+    '<text x="21" y="20" text-anchor="middle" style="font-size:7px;font-weight:700" fill="#12262b">' + window.faNum(total) + '</text>' +
+    '<text x="21" y="27" text-anchor="middle" style="font-size:3.2px" fill="#6e8a94">فاکتور</text>';
+  document.getElementById('flegend').innerHTML = groups.map(function (g) {
+    return '<li><span class="sw" style="background:' + g.c + '"></span>' + g.t + '<b>' + window.faNum(g.n) + '</b></li>';
+  }).join('');
+
+  /* جدول */
+  document.getElementById('fin-body').innerHTML = D.invoices.map(function (f) {
+    var act = f.st === 'در انتظار تایید'
+      ? '<button class="btn btn-sm approve" data-no="' + f.no + '">تایید</button>'
+      : f.st === 'تاییدشده'
+        ? '<button class="btn btn-sm btn-ghost pay" data-no="' + f.no + '">ثبت پرداخت</button>'
+        : '<span style="font-size:12px;color:var(--muted)">تسویه کامل</span>';
+    return '<tr data-searchable><td class="num">' + f.no + '</td><td>' + projName[f.proj] + '</td><td>' + f.client + '</td>' +
+      '<td class="money">' + window.faMoney(f.amount) + '</td><td>' + f.date + '</td>' +
+      '<td><span class="badge ' + f.cls + '">' + f.st + '</span></td><td>' + act + '</td></tr>';
+  }).join('');
+  document.getElementById('fin-total').innerHTML =
+    '<td colspan="3" style="font-weight:700">جمع فاکتورهای ثبت‌شده</td>' +
+    '<td class="money">' + window.faMoney(sumInv) + '</td><td colspan="3"></td>';
+
+  document.getElementById('page-content').addEventListener('click', function (e) {
+    var a = e.target.closest('.approve');
+    if (a) window.toast('فاکتور شماره ' + a.getAttribute('data-no') + ' تایید و برای اطلاع کارفرما ثبت شد (نمونه).');
+    var pay = e.target.closest('.pay');
+    if (pay) window.toast('پرداخت فاکتور ' + pay.getAttribute('data-no') + ' در دفتر مالی ثبت شد (نمونه).');
+  });
+
+  document.getElementById('fin-excel').addEventListener('click', function () {
+    var rows = [['فهرست فاکتورها — گروه مهندسی پروانه'], [],
+      ['شماره', 'پروژه', 'کارفرما', 'مبلغ (تومان)', 'تاریخ ثبت', 'وضعیت']];
+    D.invoices.forEach(function (f) {
+      rows.push([f.no, projName[f.proj], f.client, f.amount, f.date, f.st]);
+    });
+    rows.push([], ['جمع', '', '', sumInv, '', '']);
+    downloadCSV('فاکتورهای-پروژه‌ها.csv', rows);
+  });
+
+  document.getElementById('fin-new').addEventListener('click', function () {
+    var m = window.openModal('ثبت فاکتور جدید',
+      '<div class="form-row"><div class="field"><label>پروژه</label><select>' +
+      D.projects.map(function (p) { return '<option>' + p.t + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label>شماره فاکتور</label><input placeholder="۱۲۴۲"></div></div>' +
+      '<div class="form-row"><div class="field"><label>مبلغ (تومان)</label><input id="fn-a" inputmode="numeric" placeholder="۸۵۰٬۰۰۰٬۰۰۰"></div>' +
+      '<div class="field"><label>تاریخ ثبت</label><input placeholder="۱۴۰۵/۰۹/۱۵"></div></div>' +
+      '<p style="font-size:12px;color:var(--muted)">پس از ثبت، فاکتور در وضعیت «در انتظار تایید» قرار می‌گیرد و یادآور مالی ایجاد می‌شود.</p>',
+      '<button class="btn btn-ghost" data-close>انصراف</button><button class="btn" id="fn-ok">ثبت فاکتور</button>');
+    m.querySelector('#fn-ok').addEventListener('click', function () {
+      if (!m.querySelector('#fn-a').value.trim()) { window.toast('مبلغ فاکتور را وارد کنید.', 'err'); return; }
+      window.closeModal(); window.toast('فاکتور ثبت شد و در وضعیت «در انتظار تایید» قرار گرفت.');
+    });
+  });
+})();
+</script>
+</body>
+</html>

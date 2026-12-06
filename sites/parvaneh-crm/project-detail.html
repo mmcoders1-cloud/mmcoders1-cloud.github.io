@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جزئیات پرونده — پروانه CRM</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 26C18 12 8 8 4 10c-1 8 4 18 16 20 2.4.4 4-.4 4-4z' fill='%2357c3d4'/%3E%3Cpath d='M24 26c6-14 16-18 20-16 1 8-4 18-16 20-2.4.4-4-.4-4-4z' fill='%238fdbe8'/%3E%3C/svg%3E">
+</head>
+<body class="app" data-page="projects" data-crumb="پروژه‌ها / جزئیات پرونده">
+<div id="chrome-root"></div>
+
+<div id="page-content">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+    <a class="btn-link" href="projects.html">→ بازگشت به فهرست پروژه‌ها</a>
+  </div>
+
+  <div class="banner">
+    <img id="d-img" src="assets/img/proj-parvan.jpg" alt="تصویر پروژه">
+    <div class="bn-cap">
+      <h2 id="d-t">ساختمان اداری پاروان</h2>
+      <p id="d-cap">کارفرما: گروه ساختمانی آریان — مدیر پروژه: حسین کاظمی</p>
+    </div>
+  </div>
+
+  <div class="kpis" style="grid-template-columns:repeat(4,1fr)" id="dkpis"></div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="ov">نمای کلی</button>
+    <button class="tab" data-t="wf">مراحل گردش کار</button>
+    <button class="tab" data-t="tk">وظایف مرتبط</button>
+    <button class="tab" data-t="dc">اسناد و پیوست‌ها</button>
+    <button class="tab" data-t="fn">اطلاعات مالی</button>
+    <button class="tab" data-t="lg">رویدادهای پرونده</button>
+  </div>
+
+  <!-- نمای کلی -->
+  <section class="tabpane on" id="pane-ov">
+    <div class="grid-side">
+      <div class="card">
+        <div class="card-h"><h3>خلاصه وضعیت پرونده</h3><span class="badge" id="d-badge">…</span></div>
+        <div class="card-b dlist" id="d-info"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>اقدام سریع</h3></div>
+        <div class="card-b" style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn" id="adv-stage">ثبت رویداد و پیشبرد مرحله جاری</button>
+          <a class="btn btn-ghost" href="messages.html" style="justify-content:flex-start">ارسال پیام به کارفرما</a>
+          <a class="btn btn-ghost" href="documents.html" style="justify-content:flex-start">بارگذاری سند در پرونده</a>
+          <a class="btn btn-ghost" href="finance.html" style="justify-content:flex-start">مشاهده صورتحساب مالی</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- گردش کار -->
+  <section class="tabpane" id="pane-wf">
+    <div class="grid-side">
+      <div class="card">
+        <div class="card-h"><h3>مراحل الگوی «صدور پروانه ساختمان»</h3></div>
+        <div class="card-b"><div class="stages" id="d-stages"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>تاریخچه مراحل</h3></div>
+        <div class="card-b stepper-v" id="d-hist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- وظایف -->
+  <section class="tabpane" id="pane-tk">
+    <div class="card"><div class="card-h"><h3>وظایف این پروژه</h3><div class="end"><button class="btn btn-sm" id="pt-new">+ وظیفه جدید</button></div></div>
+      <div class="card-b" id="d-tasks"></div></div>
+  </section>
+
+  <!-- اسناد -->
+  <section class="tabpane" id="pane-dc">
+    <div class="docgrid" id="d-docs"></div>
+  </section>
+
+  <!-- مالی -->
+  <section class="tabpane" id="pane-fn">
+    <div class="card">
+      <div class="card-h"><h3>فاکتورها و صورت‌وضعیت‌های این پروژه</h3><div class="end"><a class="btn btn-sm btn-ghost" href="finance.html">صفحه کامل مالی</a></div></div>
+      <div class="card-b tbl-wrap"><table class="tbl"><thead><tr><th>شماره</th><th>مبلغ</th><th>تاریخ ثبت</th><th>وضعیت</th></tr></thead><tbody id="d-fin"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- رویدادها -->
+  <section class="tabpane" id="pane-lg">
+    <div class="card"><div class="card-b stepper-v" id="d-log" style="padding-top:18px"></div></div>
+  </section>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var D = window.PV_DATA;
+  var id = new URLSearchParams(location.search).get('id') || 'parvan';
+  var p = D.projects.filter(function (x) { return x.id === id; })[0] || D.projects[0];
+  document.title = p.t + ' — پروانه CRM';
+  document.body.setAttribute('data-crumb', 'پروژه‌ها / ' + p.t);
+
+  document.getElementById('d-img').src = window.img(p.img);
+  document.getElementById('d-t').textContent = p.t;
+  document.getElementById('d-cap').textContent = 'کارفرما: ' + p.client + ' — مدیر پروژه: ' + p.mgr;
+  var badge = document.getElementById('d-badge');
+  badge.className = 'badge ' + p.cls; badge.textContent = p.status;
+
+  /* KPI جزئیات */
+  var remain = p.budget - p.spent;
+  var stIdx = p.stages.indexOf(1);
+  document.getElementById('dkpis').innerHTML = [
+    { t: 'بودجه مصوب', n: window.faMoneyShort(p.budget), s: 'قرارداد ' + p.start },
+    { t: 'هزینه قطعی‌شده', n: window.faMoneyShort(p.spent), s: window.faNum(Math.round(p.spent / p.budget * 100)) + '٪ از بودجه' },
+    { t: 'مانده بودجه', n: window.faMoneyShort(remain), s: remain < 0 ? 'نیازمند بازنگری' : 'در پوشش پرداخت‌ها' },
+    { t: 'مرحله جاری', n: window.faNum(stIdx + 1) + ' از ۸', s: stIdx > -1 ? D.stages[stIdx] : 'پرونده بسته شد' }
+  ].map(function (k) {
+    return '<div class="kpi"><div class="k-t">' + k.t + '</div><div class="k-n" style="font-size:19px">' + k.n + '</div><div class="k-s">' + k.s + '</div></div>';
+  }).join('');
+
+  /* نمای کلی */
+  document.getElementById('d-info').innerHTML = [
+    ['نام پروژه', p.t], ['کارفرما', p.client], ['مدیر پروژه', p.mgr],
+    ['تاریخ شروع', p.start], ['مهلت خاتمه', p.deadline],
+    ['بودجه مصوب', window.faMoney(p.budget)], ['وضعیت کلی', p.status + ' — پیشرفت کل ' + window.faNum(window.projPct(p)) + '٪'],
+    ['استقرار اطلاعات', 'ذخیره متمرکز روی سرور داخلی؛ دسترسی نقش‌محور']
+  ].map(function (r) { return '<div class="dl"><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('');
+
+  /* مراحل */
+  document.getElementById('d-stages').innerHTML = D.stages.map(function (st, i) {
+    var s = p.stages[i];
+    var cls = s === 2 ? 'done' : s === 1 ? 'active' : '';
+    var inner = s === 2 ? '<div class="st-s"><span class="badge b-green">تکمیل‌شده</span></div>'
+      : s === 1 ? '<div class="st-s"><div class="prog-mini"><div class="track"><div class="fill" style="width:' + p.stagePct + '%"></div></div><span class="pct">' + window.faNum(p.stagePct) + '٪</span></div></div>'
+      : '<div class="st-s"><span class="badge b-gray">در انتظار</span></div>';
+    return '<div class="stage ' + cls + '"><span class="st-n">' + window.faNum(i + 1) + '</span><div class="st-t">' + st + '</div>' + inner + '</div>';
+  }).join('');
+
+  document.getElementById('d-hist').innerHTML = D.stages.slice(0, Math.max(stIdx + 1, 1)).map(function (st, i) {
+    var s = p.stages[i];
+    return '<div class="stepv ' + (s === 2 ? 'done' : s === 1 ? 'active' : '') + '"><span class="sv-n">' + window.faNum(i + 1) + '</span><div class="sv-t">' + st + '</div><div class="sv-s">' + (s === 2 ? 'تکمیل و صورت‌جلسه شد' : s === 1 ? 'در حال پیگیری — ' + window.faNum(p.stagePct) + '٪ پیشرفت' : 'در انتظار نوبت') + '</div></div>';
+  }).join('');
+
+  /* وظایف پروژه */
+  var ts = D.tasks.filter(function (t) { return t.proj === p.id; });
+  document.getElementById('d-tasks').innerHTML = ts.length ? ts.map(function (t) {
+    return '<div class="task ' + (t.done ? 'done' : '') + '"><div class="cb">✓</div><div><div class="t-t">' + t.t + '</div><div class="t-m"><span>' + t.who + '</span><span>' + t.due + '</span><a href="tasks.html">مدیریت وظایف</a></div></div><div class="end"><span class="badge ' + t.prc + '">' + t.pr + '</span></div></div>';
+  }).join('') : '<div class="empty">برای این پروژه وظیفه فعالی ثبت نشده است.</div>';
+
+  /* اسناد پروژه */
+  document.getElementById('d-docs').innerHTML = D.docs.filter(function (d) { return d.proj === p.id; }).map(function (d) {
+    return '<div class="doc"><img class="d-img" src="' + window.img(d.img) + '" alt="' + d.name + '" data-img="' + d.img + '" data-name="' + d.name + '">' +
+      '<div class="d-b"><div class="d-n">' + d.name + '</div><div class="d-m">' + d.size + ' — ' + d.by + ' — ' + d.date + '</div>' +
+      '<div class="d-a"><a class="btn btn-ghost btn-sm" href="assets/img/' + d.img + '.jpg" download="' + encodeURIComponent(d.name) + '.jpg">دانلود</a><button class="btn btn-ghost btn-sm" data-prev="' + d.img + '" data-nm="' + d.name + '">پیش‌نمایش</button></div></div></div>';
+  }).join('') || '<div class="empty">سندی برای این پروژه بارگذاری نشده است.</div>';
+
+  /* مالی پروژه */
+  var inv = D.invoices.filter(function (f) { return f.proj === p.id; });
+  document.getElementById('d-fin').innerHTML = inv.length ? inv.map(function (f) {
+    return '<tr><td class="num">' + f.no + '</td><td class="money">' + window.faMoney(f.amount) + '</td><td>' + f.date + '</td><td><span class="badge ' + f.cls + '">' + f.st + '</span></td></tr>';
+  }).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--muted)">فاکتوری برای این پروژه ثبت نشده است.</td></tr>';
+
+  /* رویدادها */
+  var logs = [];
+  D.stages.forEach(function (st, i) {
+    if (p.stages[i] === 2) logs.push({ t: st, s: 'تکمیل‌شده — صورت‌جلسه ثبت شد', c: 'done' });
+    else if (p.stages[i] === 1) logs.push({ t: st, s: 'آغاز مرحله — پیشرفت فعلی ' + window.faNum(p.stagePct) + '٪', c: 'active' });
+  });
+  logs.push({ t: 'ایجاد پرونده', s: 'ثبت اولیه در سامانه — ' + p.start, c: 'done' });
+  document.getElementById('d-log').innerHTML = logs.map(function (l) {
+    return '<div class="stepv ' + l.c + '"><span class="sv-n">●</span><div class="sv-t">' + l.t + '</div><div class="sv-s">' + l.s + '</div></div>';
+  }).join('');
+
+  /* تب‌ها */
+  document.getElementById('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab'); if (!b) return;
+    document.querySelectorAll('#tabs .tab').forEach(function (t) { t.classList.remove('on'); });
+    document.querySelectorAll('.tabpane').forEach(function (t) { t.classList.remove('on'); });
+    b.classList.add('on');
+    document.getElementById('pane-' + b.getAttribute('data-t')).classList.add('on');
+  });
+
+  /* پیش‌نمایش اسناد */
+  document.getElementById('page-content').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-prev]');
+    if (b) window.lightbox(b.getAttribute('data-prev'), b.getAttribute('data-nm'));
+  });
+
+  /* پیشبرد مرحله */
+  document.getElementById('adv-stage').addEventListener('click', function () {
+    window.confirmDlg('ثبت رویداد پرونده',
+      'رویداد «تکمیل اقدامات مرحله جاری» ثبت و مرحله بعدی فعال می‌شود. در نسخه نمایشی، این تغییر روی نمونه آزمایشی اعمال می‌شود.',
+      'ثبت رویداد', function () { window.toast('رویداد ثبت شد؛ مرحله بعدی گردش کار فعال گردید.'); });
+  });
+
+  document.getElementById('pt-new').addEventListener('click', function () {
+    var m = window.openModal('وظیفه جدید برای ' + p.t,
+      '<div class="field"><label>عنوان وظیفه</label><input id="tk-t" placeholder="مثلاً: پیگیری پاسخ استعلام"></div>' +
+      '<div class="form-row"><div class="field"><label>مسئول</label><select><option>حسین کاظمی</option><option>سارا احمدی</option><option>مریم شریفی</option><option>علی موسوی</option></select></div>' +
+      '<div class="field"><label>موعد انجام</label><input placeholder="۱۴۰۵/۰۹/۲۵"></div></div>',
+      '<button class="btn btn-ghost" data-close>انصراف</button><button class="btn" id="tk-ok">ثبت وظیفه</button>');
+    m.querySelector('#tk-ok').addEventListener('click', function () {
+      if (!m.querySelector('#tk-t').value.trim()) { window.toast('عنوان وظیفه را وارد کنید.', 'err'); return; }
+      window.closeModal(); window.toast('وظیفه ثبت شد و یادآور آن در تقویم پیگیری‌ها قرار گرفت.');
+    });
+  });
+})();
+</script>
+</body>
+</html>

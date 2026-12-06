@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پروژه‌ها و پرونده‌های اجرایی — پروانه CRM</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 26C18 12 8 8 4 10c-1 8 4 18 16 20 2.4.4 4-.4 4-4z' fill='%2357c3d4'/%3E%3Cpath d='M24 26c6-14 16-18 20-16 1 8-4 18-16 20-2.4.4-4-.4-4-4z' fill='%238fdbe8'/%3E%3C/svg%3E">
+</head>
+<body class="app" data-page="projects" data-crumb="پروژه‌ها و پرونده‌ها">
+<div id="chrome-root"></div>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h2>پروژه‌ها و پرونده‌های اجرایی</h2>
+      <div class="ph-sub">پیگیری پرونده‌های فعال گروه بر اساس مراحل الگوی گردش کار «صدور پروانه ساختمان»</div>
+    </div>
+    <div class="end">
+      <button class="btn btn-ghost" id="exproj">خروجی اکسل</button>
+      <button class="btn" id="newproj">+ پروژه جدید</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <div class="chips" id="filters">
+        <button class="chip on" data-f="*">همه</button>
+        <button class="chip" data-f="در حال پیش‌بینی">در حال پیش‌بینی</button>
+        <button class="chip" data-f="قابل اقدام">قابل اقدام</button>
+        <button class="chip" data-f="متوقف">متوقف</button>
+        <button class="chip" data-f="تکمیل‌شده">تکمیل‌شده</button>
+      </div>
+      <div class="end"><div class="gsearch" style="width:220px"><input id="pq" type="search" placeholder="جستجو در پروژه‌ها…"></div></div>
+    </div>
+    <div class="card-b">
+      <div class="projgrid" id="grid"></div>
+      <div class="empty" id="nores" style="display:none">پروژه‌ای مطابق جستجوی شما یافت نشد.</div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var D = window.PV_DATA;
+  var grid = document.getElementById('grid');
+  var curF = '*';
+
+  function card(p) {
+    return '<article class="pcard" data-searchable data-status="' + p.status + '">' +
+      '<a href="project-detail.html?id=' + p.id + '"><img class="p-img" src="' + window.img(p.img) + '" alt="' + p.t + '"></a>' +
+      '<div class="p-b">' +
+      '<div style="display:flex;align-items:center;gap:8px"><a class="p-t" href="project-detail.html?id=' + p.id + '">' + p.t + '</a><span class="badge ' + p.cls + '" style="margin-inline-start:auto">' + p.status + '</span></div>' +
+      '<div class="p-meta"><img src="' + window.img(p.avatar) + '" alt="">مدیر پروژه: ' + p.mgr + '</div>' +
+      '<div class="p-meta">' + window.ic('building', 14) + ' کارفرما: ' + p.client + '</div>' +
+      '<div class="prog-mini"><div class="track"><div class="fill ' + (window.projPct(p) === 100 ? 'green' : p.status === 'متوقف' ? 'amber' : '') + '" style="width:' + window.projPct(p) + '%"></div></div><span class="pct">' + window.faNum(window.projPct(p)) + '٪</span></div>' +
+      '<div class="p-f"><span class="badge b-gray">' + window.ic('cal', 13) + ' مهلت: ' + p.deadline + '</span>' +
+      '<a class="btn btn-ghost btn-sm" href="project-detail.html?id=' + p.id + '" style="margin-inline-start:auto">مشاهده پرونده</a></div>' +
+      '</div></article>';
+  }
+  function render() {
+    var list = D.projects.filter(function (p) {
+      return curF === '*' || p.status === curF || (curF === 'قابل اقدام' && p.actionable);
+    });
+    grid.innerHTML = list.map(card).join('');
+    document.getElementById('nores').style.display = list.length ? 'none' : 'block';
+  }
+  document.getElementById('filters').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    document.querySelectorAll('#filters .chip').forEach(function (c) { c.classList.remove('on'); });
+    b.classList.add('on'); curF = b.getAttribute('data-f'); render();
+  });
+  document.getElementById('pq').addEventListener('input', function () {
+    var q = this.value.trim();
+    var n = 0;
+    document.querySelectorAll('#grid [data-searchable]').forEach(function (el) {
+      var hit = !q || el.textContent.indexOf(q) > -1;
+      el.style.display = hit ? '' : 'none'; if (hit) n++;
+    });
+    document.getElementById('nores').style.display = n ? 'none' : 'block';
+  });
+  render();
+
+  document.getElementById('exproj').addEventListener('click', function () {
+    window.downloadCSV('projects-list.csv',
+      [['عنوان پروژه', 'کارفرما', 'مدیر پروژه', 'وضعیت', 'درصد پیشرفت', 'مهلت', 'بودجه (تومان)']]
+        .concat(D.projects.map(function (p) {
+          return [p.t, p.client, p.mgr, p.status, window.projPct(p) + '%', p.deadline, p.budget];
+        })));
+  });
+  document.getElementById('newproj').addEventListener('click', function () {
+    var m = window.openModal('ایجاد پروژه جدید',
+      '<div class="field"><label>عنوان پروژه</label><input id="np-t" placeholder="مثلاً: ساختمان اداری نور"></div>' +
+      '<div class="form-row"><div class="field"><label>کارفرما</label><select><option>گروه ساختمانی آریان</option><option>هلدینگ ساختمانی کاوه</option><option>شرکت مهندسی ستارگان</option><option>گروه توسعه نیکان</option></select></div>' +
+      '<div class="field"><label>مدیر پروژه</label><select><option>حسین کاظمی</option><option>مریم شریفی</option><option>سارا احمدی</option><option>علی موسوی</option></select></div></div>' +
+      '<div class="form-row"><div class="field"><label>الگوی گردش کار</label><select><option>صدور پروانه ساختمان (۸ مرحله)</option><option>اجرا و ساخت (۷ مرحله)</option><option>طراحی و مهندسی (۵ مرحله)</option></select></div>' +
+      '<div class="field"><label>مهلت تخمینی</label><input placeholder="۱۴۰۵/۱۲/۲۰"></div></div>',
+      '<button class="btn btn-ghost" data-close>انصراف</button><button class="btn" id="np-ok">ثبت پروژه</button>');
+    m.querySelector('#np-ok').addEventListener('click', function () {
+      if (!m.querySelector('#np-t').value.trim()) { window.toast('عنوان پروژه را وارد کنید.', 'err'); return; }
+      window.closeModal(); window.toast('پروژه جدید ثبت شد و در مسیر گردش کار قرار گرفت.');
+    });
+  });
+})();
+</script>
+</body>
+</html>

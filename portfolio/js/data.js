@@ -2127,6 +2127,33 @@ window.MM_PROJECTS = [
       "en": "Vending store demo with machine and consumables catalogs, filtering and search, product pages, cart, simulated checkout and quote request form."
     },
     "rank": 71
+  },
+  {
+    "id": "parvaneh-crm",
+    "folder": "parvaneh-crm",
+    "featured": true,
+    "category": "platform",
+    "tags": ["HTML", "JS", "CRM", "Dashboard"],
+    "title": {
+      "fa": "پروانه CRM",
+      "en": "Parvaneh CRM"
+    },
+    "summary": {
+      "fa": "سامانه مدیریت ارتباطات و گردش کار پروژه‌ها با داشبورد، پرونده‌ها و دسترسی نقش‌محور.",
+      "en": "Project CRM and workflow platform with dashboards, case files and role-based access."
+    },
+    "thumb": "portfolio/images/thumbs/parvaneh-crm.webp",
+    "gallery": [
+      "sites/parvaneh-crm/assets/img/banner-office.jpg",
+      "sites/parvaneh-crm/assets/img/proj-parvan.jpg",
+      "sites/parvaneh-crm/assets/img/doc-blueprint-1.jpg"
+    ],
+    "demo": "sites/parvaneh-crm/index.html",
+    "body": {
+      "fa": "دموی کامل CRM سازمانی با ورود نمایشی، داشبورد مدیریتی، پروژه‌ها، کارفرمایان، وظایف، اسناد، پیام‌ها، امور مالی، گزارش‌ها و تنظیمات.",
+      "en": "Full enterprise CRM demo with mock login, management dashboard, projects, clients, tasks, documents, messages, finance, reports and settings."
+    },
+    "rank": 72
   }
 ];
 

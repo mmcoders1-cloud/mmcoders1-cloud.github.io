@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود به سامانه — پروانه CRM</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 26C18 12 8 8 4 10c-1 8 4 18 16 20 2.4.4 4-.4 4-4z' fill='%2357c3d4'/%3E%3Cpath d='M24 26c6-14 16-18 20-16 1 8-4 18-16 20-2.4.4-4-.4-4-4z' fill='%238fdbe8'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="auth">
+
+  <!-- ستون معرفی برند -->
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="logo-row">
+        <svg viewBox="0 0 48 48" style="width:46px;height:46px" aria-hidden="true">
+          <path d="M24 26C18 12 8 8 4 10c-1 8 4 18 16 20 2.4.4 4-.4 4-4z" fill="#57c3d4"/>
+          <path d="M24 26c6-14 16-18 20-16 1 8-4 18-16 20-2.4.4-4-.4-4-4z" fill="#8fdbe8"/>
+          <path d="M24 27v13" stroke="#57c3d4" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <div class="auth-brand">PARVANEH<small>ENGINEERING GROUP</small></div>
+      </div>
+      <p class="auth-tag">مدیریت یکپارچه،<br><span>مسیرِ هر پروژه.</span></p>
+      <p class="auth-desc">گروه مهندسی پروانه — سامانه مدیریت ارتباطات و گردش کار پروژه‌ها. استقرار روی سرور داخلی، اطلاعات متمرکز و دسترسی نقش‌محور برای اعضای مجاز گروه.</p>
+      <div class="auth-steps" id="steps">
+        <div class="as" id="st1">۱</div>
+        <div class="ln"></div>
+        <div class="as on" id="st2">۲</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ستون فرم ورود -->
+  <section class="auth-panel">
+    <form class="auth-form" id="login-form" novalidate>
+      <h2>ورود به فضای کاری</h2>
+      <p class="af-s">با نام کاربری و رمز عبور اختصاصی وارد سامانه شوید. این نسخه، پیش‌نمایش نمایشی سامانه تکمیل‌شده است.</p>
+
+      <div class="field">
+        <label for="u">نام کاربری</label>
+        <input id="u" name="u" type="text" value="admin" autocomplete="username">
+      </div>
+
+      <div class="field">
+        <label for="p">رمز عبور</label>
+        <div class="pw-wrap">
+          <input id="p" name="p" type="password" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" class="eye" id="eye">نمایش</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="otp">کد یکبارمصرف پیامکی</label>
+        <input id="otp" name="otp" type="text" inputmode="numeric" maxlength="6" placeholder="- - - - - -">
+        <div class="hint">نسخه نمایشی — کد معتبر: <b>۱۵۸۴۷۲</b> (در نسخه اصلی کد به همراه ارسال می‌شود)</div>
+      </div>
+
+      <button class="btn" type="submit" id="btn" style="width:100%;padding:11px">ورود به سامانه</button>
+
+      <div class="auth-foot">
+        <a href="support.html#forgot">رمز عبورم را فراموش کرده‌ام</a>
+        <a href="support.html#guide">راهنمای ورود اولیه</a>
+      </div>
+
+      <div class="auth-meta">
+        <span>پروانه CRM — نسخه ۴.۰.۱ (پیش‌نمایش)</span>
+        <a href="support.html">پشتیبانی سامانه</a>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var f = document.getElementById('login-form');
+  var eye = document.getElementById('eye'), p = document.getElementById('p');
+  eye.addEventListener('click', function () {
+    var show = p.type === 'password';
+    p.type = show ? 'text' : 'password';
+    eye.textContent = show ? 'پنهان' : 'نمایش';
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var u = document.getElementById('u').value.trim();
+    var pw = p.value;
+    var otp = document.getElementById('otp').value.trim();
+    if (!u) { window.toast('نام کاربری را وارد کنید.', 'err'); return; }
+    if (pw.length < 4) { window.toast('رمز عبور وارد نشده است.', 'err'); return; }
+    if (otp !== '158472' && otp !== '۱۵۸۴۷۲') {
+      window.toast('کد یکبارمصرف صحیح نیست. کد نمایشی: ۱۵۸۴۷۲', 'err');
+      return;
+    }
+    var btn = document.getElementById('btn');
+    btn.disabled = true; btn.textContent = 'در حال ورود…';
+    setTimeout(function () { location.href = 'dashboard.html'; }, 700);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کاربران، واحدها و سطوح دسترسی — پروانه CRM</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 26C18 12 8 8 4 10c-1 8 4 18 16 20 2.4.4 4-.4 4-4z' fill='%2357c3d4'/%3E%3Cpath d='M24 26c6-14 16-18 20-16 1 8-4 18-16 20-2.4.4-4-.4-4-4z' fill='%238fdbe8'/%3E%3C/svg%3E">
+</head>
+<body class="app" data-page="users" data-crumb="کاربران و دسترسی">
+<div id="chrome-root"></div>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h2>کاربران، واحدهای سازمانی و سطوح دسترسی</h2>
+      <div class="ph-sub">مدیریت اعضای مجاز سامانه روی سرور داخلی — احراز هویت دومرحله‌ای فعال</div>
+    </div>
+    <div class="end"><button class="btn" id="nu">+ کاربر جدید</button></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="us">کاربران سامانه</button>
+    <button class="tab" data-t="ou">واحدهای سازمانی</button>
+    <button class="tab" data-t="pm">ماتریس سطوح دسترسی</button>
+  </div>
+
+  <!-- کاربران -->
+  <section class="tabpane on" id="pane-us">
+    <div class="card">
+      <div class="card-h"><h3>اعضای مجاز به ورود</h3><div class="end"><span class="badge b-teal" id="u-count"></span></div></div>
+      <div class="card-b tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>کاربر</th><th>نقش سازمانی</th><th>واحد</th><th>راه تماس</th><th>آخرین ورود</th><th>وضعیت</th></tr></thead>
+          <tbody id="u-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- واحدها -->
+  <section class="tabpane" id="pane-ou">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-h"><h3>چارت سازمانی واحدها</h3></div>
+        <div class="card-b tree">
+          <ul>
+            <li><div class="tn">گروه مهندسی پروانه <span class="cnt">۵ کاربر فعال</span></div>
+          <ul>
+            <li><div class="tn">مدیریت <span class="cnt">۱</span></div></li>
+                <li><div class="tn">دفتر فنی و مجوزها <span class="cnt">۲</span></div></li>
+                <li><div class="tn">اجرا و کارگاه‌ها <span class="cnt">۱</span></div></li>
+                <li><div class="tn">مالی و اداری <span class="cnt">۱</span></div></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>افزودن واحد سازمانی</h3></div>
+        <div class="card-b">
+          <div class="field"><label>نام واحد</label><input id="ou-n" placeholder="مثلاً: تدارکات و قراردادها"></div>
+          <div class="field"><label>زیرمجموعه</label><select><option>گروه مهندسی پروانه</option><option>دفتر فنی و مجوزها</option><option>اجرا و کارگاه‌ها</option><option>مالی و اداری</option></select></div>
+          <button class="btn" id="ou-add">ثبت واحد</button>
+          <p style="font-size:12px;color:var(--muted);margin-top:10px">واحدها مبنای گروه‌بندی کاربران و تعیین سطح دسترسی پیش‌فرض هستند.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- دسترسی -->
+  <section class="tabpane" id="pane-pm">
+    <div class="card">
+      <div class="card-h"><h3>ماتریس نقش‌ها و مجوزها</h3><div class="end"><button class="btn btn-sm" id="pm-save">ذخیره ماتریس</button></div></div>
+      <div class="card-b tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>مجوز</th><th id="pm-cols"></th></tr></thead>
+          <tbody id="pm-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var D = window.PV_DATA;
+  document.getElementById('u-count').textContent = window.faNum(D.users.length) + ' کاربر فعال';
+
+  document.getElementById('u-body').innerHTML = D.users.map(function (u) {
+    return '<tr data-searchable><td><div class="who"><img src="' + window.img(u.avatar) + '" class="avatar" alt="">' +
+      '<div><div class="wn">' + u.t + '</div><div class="ws">' + u.mail + '</div></div></div></td>' +
+      '<td>' + u.role + '</td><td><span class="badge b-gray">' + u.unit + '</span></td>' +
+      '<td>' + u.tel + '</td><td>' + u.last + '</td>' +
+      '<td><label class="switch"><input type="checkbox" ' + (u.status === 'active' ? 'checked' : '') + ' data-u="' + u.t + '"><span class="sl"></span></label></td></tr>';
+  }).join('');
+
+  document.getElementById('pm-cols').innerHTML = D.permCols.map(function (c) {
+    return '<th style="text-align:center">' + c + '</th>';
+  }).join('');
+  document.getElementById('pm-body').innerHTML = D.permRows.map(function (r) {
+    return '<tr data-searchable><td style="font-weight:600">' + r.t + '</td>' +
+      r.p.map(function (v, i) {
+        return '<td style="text-align:center"><label class="switch"><input type="checkbox" ' + (v ? 'checked' : '') + '><span class="sl"></span></label></td>';
+      }).join('') + '</tr>';
+  }).join('');
+
+  /* تب‌ها */
+  document.getElementById('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab'); if (!b) return;
+    document.querySelectorAll('#tabs .tab').forEach(function (t) { t.classList.remove('on'); });
+    document.querySelectorAll('.tabpane').forEach(function (t) { t.classList.remove('on'); });
+    b.classList.add('on');
+    document.getElementById('pane-' + b.getAttribute('data-t')).classList.add('on');
+  });
+
+  /* رفتارها */
+  document.getElementById('page-content').addEventListener('change', function (e) {
+    var u = e.target.closest('[data-u]');
+    if (u) window.toast('وضعیت حساب «' + u.getAttribute('data-u') + '» ' + (u.checked ? 'فعال' : 'غیرفعال') + ' شد (نمونه).');
+  });
+  document.getElementById('pm-save').addEventListener('click', function () {
+    window.toast('ماتریس دسترسی ذخیره شد؛ از ورود بعدی برای همه کاربران اعمال می‌شود.');
+  });
+  document.getElementById('ou-add').addEventListener('click', function () {
+    var n = document.getElementById('ou-n');
+    if (!n.value.trim()) { window.toast('نام واحد را وارد کنید.', 'err'); return; }
+    window.toast('واحد «' + n.value.trim() + '» ثبت شد.');
+    n.value = '';
+  });
+  document.getElementById('nu').addEventListener('click', function () {
+    var m = window.openModal('افزودن کاربر جدید',
+      '<div class="form-row"><div class="field"><label>نام و نام خانوادگی</label><input id="nu-t" placeholder="مثلاً: رضا فرهادی"></div>' +
+      '<div class="field"><label>نقش سازمانی</label><input id="nu-r" placeholder="مثلاً: کارشناس تدارکات"></div></div>' +
+      '<div class="form-row"><div class="field"><label>واحد</label><select><option>مدیریت</option><option>دفتر فنی و مجوزها</option><option>اجرا و کارگاه‌ها</option><option>مالی و اداری</option></select></div>' +
+      '<div class="field"><label>نقش سامانه (سطح دسترسی)</label><select><option>مدیر سامانه</option><option selected>کارشناس</option><option>مالی</option></select></div></div>' +
+      '<div class="field"><label>ایمیل سازمانی</label><input placeholder="name@parvaneh.local"></div>' +
+      '<p style="font-size:12px;color:var(--muted)">رمز اولیه پیامک می‌شود و در ورود اول، کاربر ملزم به تغییر آن است (نمونه).</p>',
+      '<button class="btn btn-ghost" data-close>انصراف</button><button class="btn" id="nu-ok">ثبت کاربر</button>');
+    m.querySelector('#nu-ok').addEventListener('click', function () {
+      if (!m.querySelector('#nu-t').value.trim()) { window.toast('نام کاربر را وارد کنید.', 'err'); return; }
+      window.closeModal(); window.toast('کاربر جدید ثبت شد و دعوت‌نامه ورود برایش ارسال گردید (نمونه).');
+    });
+  });
+})();
+</script>
+</body>
+</html>

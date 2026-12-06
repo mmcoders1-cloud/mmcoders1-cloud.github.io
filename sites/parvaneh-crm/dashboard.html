@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>داشبورد — پروانه CRM</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 26C18 12 8 8 4 10c-1 8 4 18 16 20 2.4.4 4-.4 4-4z' fill='%2357c3d4'/%3E%3Cpath d='M24 26c6-14 16-18 20-16 1 8-4 18-16 20-2.4.4-4-.4-4-4z' fill='%238fdbe8'/%3E%3C/svg%3E">
+</head>
+<body class="app" data-page="dashboard" data-crumb="داشبورد">
+<div id="chrome-root"></div>
+
+<div id="page-content">
+  <div class="alert">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v5c0 5 3.5 8.5 7 10 3.5-1.5 7-5 7-10V6z"/><path d="M12 8v5M12 16.5v.5"/></svg>
+    <div>
+      <div class="a-t">آخرین نسخه پشتیبان کامل، ۳ روز پیش تهیه شده است.</div>
+      <div class="a-s">بر اساس سیاست پشتیبان‌گیری سازمانی، هر ۴۸ ساعت یک نسخه کامل روی سرور داخلی ذخیره می‌شود.</div>
+    </div>
+    <div class="end">
+      <a class="btn btn-sm btn-ghost" href="settings.html#backup">تنظیمات پشتیبان‌گیری</a>
+      <button class="btn btn-sm" id="bk-now">پشتیبان‌گیری اکنون</button>
+    </div>
+  </div>
+
+  <div class="page-head">
+    <div>
+      <h2>سلام، مدیر سامانه</h2>
+      <div class="ph-sub" id="today-line">…</div>
+    </div>
+    <div class="end">
+      <a class="btn btn-ghost" href="projects.html">همه پروژه‌ها</a>
+      <button class="btn" id="newproj">+ پروژه جدید</button>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid-side">
+    <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+
+      <div class="card">
+        <div class="card-h">
+          <h3>مسیر گردش‌کار پروژه‌ها</h3>
+          <div class="end">
+            <select id="projpick" class="chip" style="padding:6px 12px;outline:0;cursor:pointer"></select>
+          </div>
+        </div>
+        <div class="card-b">
+          <div class="stages" id="stages"></div>
+          <p style="font-size:11.5px;color:var(--muted);margin-top:12px">اطلاعات این بخش از الگوی گردش کار «صدور پروانه ساختمان» خوانده می‌شود و با ثبت هر رویداد در پرونده، به‌روزرسانی می‌گردد.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-h"><h3>آخرین پرونده‌ها</h3><div class="end"><a class="btn-link" href="projects.html">مشاهده همه</a></div></div>
+          <div class="card-b" id="latest" style="display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>صف اقدامات</h3><div class="end"><a class="btn-link" href="tasks.html">وظایف من</a></div></div>
+          <div class="card-b" id="actions" style="display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card">
+        <div class="card-h"><h3>یادآورها</h3><div class="end"><a class="btn-link" href="tasks.html">پیگیری‌ها</a></div></div>
+        <div class="card-b" id="reminders" style="padding-top:6px"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>نیازمند توجه</h3></div>
+        <div class="card-b" id="attention" style="display:flex;flex-direction:column;gap:10px"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>دسترسی سریع</h3></div>
+        <div class="card-b" style="display:flex;flex-direction:column;gap:8px">
+          <a class="btn btn-ghost btn-sm" href="messages.html" style="justify-content:flex-start">پنل ارتباطات و آماده‌سازی پیام</a>
+          <a class="btn btn-ghost btn-sm" href="reports.html" style="justify-content:flex-start">گزارش مدیریتی و خروجی اکسل</a>
+          <a class="btn btn-ghost btn-sm" href="clients.html" style="justify-content:flex-start">بانک اطلاعات کارفرمایان</a>
+          <a class="btn btn-ghost btn-sm" href="documents.html" style="justify-content:flex-start">مرکز اسناد و پیوست‌ها</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var D = window.PV_DATA;
+
+  document.getElementById('today-line').textContent =
+    'امروز ' + window.todayFa() + ' — وضعیت همه پروژه‌های فعال گروه در یک نگاه';
+
+  /* KPI */
+  var total = D.projects.length;
+  var nFore = D.projects.filter(function (p) { return p.status === 'در حال پیش‌بینی'; }).length;
+  var nAct  = D.projects.filter(function (p) { return p.actionable; }).length;
+  var nStop = D.projects.filter(function (p) { return p.status === 'متوقف'; }).length;
+  var nDone = D.projects.filter(function (p) { return p.status === 'تکمیل‌شده'; }).length;
+  var avg = D.projects.reduce(function (s, p) { return s + window.projPct(p); }, 0) / total;
+  var kpis = [
+    { t: 'کل پروژه‌ها', n: window.faNum(total), s: 'در سمت دبیرخانه پروانه', cls: '' },
+    { t: 'در حال پیش‌بینی', n: window.faNum(nFore), s: 'پروژه‌های در جریان', cls: '' },
+    { t: 'قابل اقدام', n: window.faNum(nAct), s: 'دارای مرحله فعال', cls: '' },
+    { t: 'متوقف', n: window.faNum(nStop), s: 'نیازمند بررسی کارفرما', cls: '' },
+    { t: 'تکمیل‌شده', n: window.faNum(nDone), s: 'تحویل شده به کارفرما', cls: '' },
+    { t: 'میانگین پیشرفت', n: window.faNum(Math.round(avg)) + '٪', s: 'از کل پروژه‌های گروه', cls: 'accent' }
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map(function (k) {
+    return '<div class="kpi ' + k.cls + '"><div class="k-t">' + k.t + '</div><div class="k-n">' + k.n + '</div><div class="k-s">' + k.s + '</div></div>';
+  }).join('');
+
+  /* مسیر گردش‌کار */
+  var sel = document.getElementById('projpick');
+  sel.innerHTML = D.projects.map(function (p) {
+    return '<option value="' + p.id + '">' + p.t + '</option>';
+  }).join('');
+  function drawStages() {
+    var p = D.projects.filter(function (x) { return x.id === sel.value; })[0];
+    document.getElementById('stages').innerHTML = D.stages.map(function (st, i) {
+      var s = p.stages[i];
+      var cls = s === 2 ? 'done' : s === 1 ? 'active' : '';
+      var inner = s === 2 ? '<div class="st-s"><span class="badge b-green">تکمیل‌شده</span></div>'
+        : s === 1 ? '<div class="st-s"><div class="prog-mini"><div class="track"><div class="fill" style="width:' + p.stagePct + '%"></div></div><span class="pct">' + window.faNum(p.stagePct) + '٪</span></div></div>'
+        : '<div class="st-s"><span class="badge b-gray">در انتظار</span></div>';
+      return '<div class="stage ' + cls + '"><span class="st-n">' + window.faNum(i + 1) + '</span><div class="st-t">' + st + '</div>' + inner + '</div>';
+    }).join('');
+  }
+  sel.addEventListener('change', drawStages);
+  drawStages();
+
+  /* آخرین پرونده‌ها */
+  document.getElementById('latest').innerHTML = D.projects.slice(0, 4).map(function (p) {
+    return '<a href="project-detail.html?id=' + p.id + '" style="display:flex;align-items:center;gap:10px;color:inherit">' +
+      '<img src="' + window.img(p.img) + '" alt="" style="width:64px;height:46px;object-fit:cover;border-radius:9px">' +
+      '<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + p.t + '</div>' +
+      '<div style="font-size:11.5px;color:var(--muted)">' + p.client + ' — مرحله ' + window.faNum(p.stages.indexOf(1) + 1 || 8) + ' از ۸</div></div>' +
+      '<span class="badge ' + p.cls + '">' + p.status + '</span></a>';
+  }).join('');
+
+  /* صف اقدامات */
+  var acts = D.tasks.filter(function (t) { return !t.done; }).slice(0, 4);
+  document.getElementById('actions').innerHTML = acts.map(function (t) {
+    return '<div style="display:flex;align-items:center;gap:10px">' +
+      '<img src="' + window.img(t.avatar) + '" alt="" class="avatar">' +
+      '<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;line-height:1.6">' + t.t + '</div>' +
+      '<div style="font-size:11.5px;color:var(--muted)">' + t.due + ' — ' + t.who + '</div></div>' +
+      '<span class="badge ' + t.prc + '">' + t.pr + '</span></div>';
+  }).join('') + '<a class="btn-link" href="tasks.html" style="align-self:flex-start">نمایش همه وظایف ←</a>';
+
+  /* یادآورها */
+  document.getElementById('reminders').innerHTML = D.reminders.map(function (r) {
+    return '<div class="remind"><div class="r-ic">' + r.ic + '</div><div><div class="r-t">' + r.t + '</div><div class="r-s">' + r.s + '</div></div></div>';
+  }).join('');
+
+  /* نیازمند توجه */
+  var stopped = D.projects.filter(function (p) { return p.status === 'متوقف'; });
+  var over = D.tasks.filter(function (t) { return t.g === 'over' && !t.done; });
+  document.getElementById('attention').innerHTML =
+    stopped.map(function (p) {
+      return '<div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="font-weight:600;font-size:13px"><a href="project-detail.html?id=' + p.id + '">' + p.t + '</a></div><div style="font-size:11.5px;color:var(--muted)">متوقف از ۱۴۰۵/۰۸/۲۹ — انتظار مصوبه تغییر دامنه</div></div><span class="badge b-amber">متوقف</span></div>';
+    }).join('') +
+    over.map(function (t) {
+      return '<div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="font-weight:600;font-size:13px">' + t.t + '</div><div style="font-size:11.5px;color:var(--muted)">موعد: ' + t.due + ' — ' + t.who + '</div></div><span class="badge b-red">متأخر</span></div>';
+    }).join('');
+
+  /* دکمه‌ها */
+  document.getElementById('bk-now').addEventListener('click', function () {
+    window.toast('دستور تهیه نسخه پشتیبان صادر شد؛ وضعیت در «پشتیبان‌گیری و تنظیمات» قابل پیگیری است.');
+    setTimeout(function () { location.href = 'settings.html#backup'; }, 900);
+  });
+  document.getElementById('newproj').addEventListener('click', function () {
+    var m = window.openModal('ایجاد پروژه جدید',
+      '<div class="field"><label>عنوان پروژه</label><input id="np-t" placeholder="مثلاً: ساختمان اداری نور"></div>' +
+      '<div class="form-row"><div class="field"><label>کارفرما</label><select id="np-c"><option>گروه ساختمانی آریان</option><option>هلدینگ ساختمانی کاوه</option><option>شرکت مهندسی ستارگان</option><option>گروه توسعه نیکان</option></select></div>' +
+      '<div class="field"><label>مدیر پروژه</label><select><option>حسین کاظمی</option><option>مریم شریفی</option><option>سارا احمدی</option><option>علی موسوی</option></select></div></div>' +
+      '<div class="field"><label>الگوی گردش کار</label><select><option>صدور پروانه ساختمان (۸ مرحله)</option><option>اجرا و ساخت (۷ مرحله)</option><option>طراحی و مهندسی (۵ مرحله)</option></select></div>' +
+      '<p style="font-size:12px;color:var(--muted)">در نسخه نمایشی، ثبت پروژه روی نمونه آزمایشی اعمال می‌شود.</p>',
+      '<button class="btn btn-ghost" data-close>انصراف</button><button class="btn" id="np-ok">ثبت پروژه</button>');
+    m.querySelector('#np-ok').addEventListener('click', function () {
+      if (!m.querySelector('#np-t').value.trim()) { window.toast('عنوان پروژه را وارد کنید.', 'err'); return; }
+      window.closeModal();
+      window.toast('پروژه جدید ثبت شد و پرونده آن در مسیر گردش کار «صدور پروانه ساختمان» آغاز شد.');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وظایف و پیگیری‌ها — پروانه CRM</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 26C18 12 8 8 4 10c-1 8 4 18 16 20 2.4.4 4-.4 4-4z' fill='%2357c3d4'/%3E%3Cpath d='M24 26c6-14 16-18 20-16 1 8-4 18-16 20-2.4.4-4-.4-4-4z' fill='%238fdbe8'/%3E%3C/svg%3E">
+</head>
+<body class="app" data-page="tasks" data-crumb="وظایف و پیگیری‌ها">
+<div id="chrome-root"></div>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h2>وظایف و پیگیری‌ها</h2>
+      <div class="ph-sub" id="t-sub">تقسیم کار تیمی بر اساس پرونده‌های جاری — با یادآور خودکار</div>
+    </div>
+    <div class="end"><button class="btn" id="nt">+ وظیفه جدید</button></div>
+  </div>
+
+  <div class="grid-side">
+    <div id="tlist" style="min-width:0"></div>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card">
+        <div class="card-h"><h3>یادآوری‌ها</h3></div>
+        <div class="card-b" id="rems" style="padding-top:6px"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>وضعیت کار تیم</h3></div>
+        <div class="card-b" id="teamstat"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var D = window.PV_DATA;
+  var groups = [
+    { id: 'over', t: 'متأخر' },
+    { id: 'today', t: 'امروز' },
+    { id: 'week', t: 'این هفته' },
+    { id: 'later', t: 'بعداً' }
+  ];
+  var projName = {};
+  D.projects.forEach(function (p) { projName[p.id] = p.t; });
+
+  function draw() {
+    document.getElementById('tlist').innerHTML = groups.map(function (g) {
+      var list = D.tasks.filter(function (t) { return t.g === g.id; });
+      if (!list.length) return '';
+      return '<div class="taskg"><div class="tg-h">' + g.t + '<span class="cnt">' + window.faNum(list.length) + ' مورد</span></div>' +
+        list.map(function (t) {
+          return '<div class="task ' + (t.done ? 'done' : '') + '" data-searchable>' +
+            '<button class="cb" data-id="' + t.t + '" aria-label="تغییر وضعیت">✓</button>' +
+            '<div style="min-width:0"><div class="t-t">' + t.t + '</div>' +
+            '<div class="t-m"><span>' + t.due + '</span>' +
+            (t.proj ? '<a href="project-detail.html?id=' + t.proj + '">' + projName[t.proj] + '</a>' : '<span>کل پروژه‌ها</span>') +
+            '<span>' + t.who + '</span></div></div>' +
+            '<div class="end"><span class="badge ' + t.prc + '">' + t.pr + '</span>' +
+            '<img src="' + window.img(t.avatar) + '" class="avatar" alt="' + t.who + '"></div></div>';
+        }).join('') + '</div>';
+    }).join('') || '<div class="empty">وظیفه‌ای ثبت نشده است.</div>';
+  }
+  draw();
+
+  document.getElementById('tlist').addEventListener('click', function (e) {
+    var b = e.target.closest('.cb'); if (!b) return;
+    var t = D.tasks.filter(function (x) { return x.t === b.getAttribute('data-id'); })[0];
+    t.done = !t.done;
+    draw();
+    window.toast(t.done ? 'وظیفه «' + t.t.slice(0, 30) + '…» بسته شد.' : 'وظیفه مجدداً بازگشایی شد.');
+    updateCounts();
+  });
+
+  function updateCounts() {
+    var done = D.tasks.filter(function (t) { return t.done; }).length;
+    document.getElementById('t-sub').textContent =
+      window.faNum(done) + ' وظیفه بسته‌شده از ' + window.faNum(D.tasks.length) + ' وظیفه ثبت‌شده در این دوره';
+    /* به‌روزرسانی شمارنده منوی کناری */
+    var c = document.querySelectorAll('.nav .cnt');
+    if (c[1]) c[1].textContent = window.faNum(D.tasks.filter(function (t) { return !t.done; }).length);
+  }
+  updateCounts();
+
+  document.getElementById('rems').innerHTML = D.reminders.map(function (r) {
+    return '<div class="remind"><div class="r-ic">' + r.ic + '</div><div><div class="r-t">' + r.t + '</div><div class="r-s">' + r.s + '</div></div></div>';
+  }).join('');
+
+  /* وضعیت کار تیم */
+  var st = {};
+  D.users.forEach(function (u) { st[u.t] = { a: 0, d: 0 }; });
+  D.tasks.forEach(function (t) { if (st[t.who]) { st[t.who].a++; if (t.done) st[t.who].d++; } });
+  document.getElementById('teamstat').innerHTML = D.users.map(function (u) {
+    var s = st[u.t];
+    return '<div style="display:flex;align-items:center;gap:9px;padding:7px 0">' +
+      '<img src="' + window.img(u.avatar) + '" class="avatar" alt="">' +
+      '<div style="flex:1"><div style="font-size:13px;font-weight:600">' + u.t + '</div>' +
+      '<div style="font-size:11px;color:var(--muted)">' + u.role + '</div></div>' +
+      '<span class="badge b-teal">' + window.faNum(s.a - s.d) + ' باز</span></div>';
+  }).join('');
+
+  document.getElementById('nt').addEventListener('click', function () {
+    var m = window.openModal('ثبت وظیفه جدید',
+      '<div class="field"><label>عنوان وظیفه</label><input id="nt-t" placeholder="مثلاً: تماس با کارفرما درباره صورت‌جلسه"></div>' +
+      '<div class="form-row"><div class="field"><label>پرونده مرتبط</label><select id="nt-p"><option value="">— بدون پرونده —</option>' +
+      D.projects.map(function (p) { return '<option value="' + p.id + '">' + p.t + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label>مسئول</label><select>' + D.users.map(function (u) { return '<option>' + u.t + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="form-row"><div class="field"><label>موعد انجام</label><input id="nt-d" placeholder="۱۴۰۵/۰۹/۲۰"></div>' +
+      '<div class="field"><label>اولویت</label><select><option>فوری</option><option selected>بالا</option><option>متوسط</option></select></div></div>',
+      '<button class="btn btn-ghost" data-close>انصراف</button><button class="btn" id="nt-ok">ثبت وظیفه</button>');
+    m.querySelector('#nt-ok').addEventListener('click', function () {
+      var title = m.querySelector('#nt-t').value.trim();
+      if (!title) { window.toast('عنوان وظیفه را وارد کنید.', 'err'); return; }
+      var pr = 'بالا';
+      D.tasks.unshift({ g: 'today', t: title, proj: m.querySelector('#nt-p').value || null,
+        who: D.users[0].t, avatar: D.users[0].avatar, due: m.querySelector('#nt-d').value || 'امروز', pr: pr, prc: 'b-amber', done: false });
+      window.closeModal(); draw(); updateCounts();
+      window.toast('وظیفه جدید ثبت و یادآور آن ایجاد شد.');
+    });
+  });
+})();
+</script>
+</body>
+</html>

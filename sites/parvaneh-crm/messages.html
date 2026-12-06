@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل ارتباطات — پروانه CRM</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 26C18 12 8 8 4 10c-1 8 4 18 16 20 2.4.4 4-.4 4-4z' fill='%2357c3d4'/%3E%3Cpath d='M24 26c6-14 16-18 20-16 1 8-4 18-16 20-2.4.4-4-.4-4-4z' fill='%238fdbe8'/%3E%3C/svg%3E">
+</head>
+<body class="app" data-page="messages" data-crumb="ارتباطات و پیام‌ها">
+<div id="chrome-root"></div>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h2>پنل ارتباطات و آماده‌سازی پیام</h2>
+      <div class="ph-sub">مکاتبات داخلی و با کارفرمایان — آرشیو متمرکز روی سرور</div>
+    </div>
+    <div class="end"><button class="btn" id="compose">+ پیام جدید</button></div>
+  </div>
+
+  <div class="msgs">
+    <!-- پوشه‌ها -->
+    <div class="card msg-folders" id="folders" style="padding:10px">
+      <button class="mf on" data-f="inbox">صندوق ورودی <span class="cnt" style="margin-inline-start:auto" id="c-inbox"></span></button>
+      <button class="mf" data-f="sent">ارسال‌شده</button>
+      <button class="mf" data-f="drafts">پیش‌نویس</button>
+      <button class="mf" data-f="notes">یادآورها</button>
+      <button class="mf" id="open-tasks" type="button">پیگیری‌های فعال ←</button>
+    </div>
+
+    <!-- فهرست پیام‌ها -->
+    <div class="card" style="overflow:hidden" id="mlist"></div>
+
+    <!-- نامه خوان -->
+    <div class="card msg-read force" id="mread" style="min-height:420px"></div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var D = window.PV_DATA;
+  var cur = 'inbox', curId = null;
+  document.getElementById('c-inbox').textContent = window.faNum(D.msgs.inbox.length);
+
+  function drawList() {
+    var list = D.msgs[cur];
+    document.getElementById('mlist').innerHTML =
+      '<div style="padding:10px 14px;border-bottom:1px solid var(--line-2);font-size:12.5px;color:var(--muted);font-weight:600">' +
+      ({ inbox: 'صندوق ورودی', sent: 'پیام‌های ارسال‌شده', drafts: 'پیش‌نویس‌ها', notes: 'یادآورهای سامانه' }[cur]) +
+      ' — ' + window.faNum(list.length) + ' مورد</div>' +
+      list.map(function (m) {
+        return '<button class="msg-item ' + (m.id === curId ? 'on' : '') + '" data-id="' + m.id + '">' +
+          '<div class="mi-top"><img src="' + window.img(m.avatar) + '" class="avatar" alt=""><span class="mi-from">' + m.from + '</span>' +
+          '<span class="mi-date">' + m.date + '</span></div>' +
+          '<div class="mi-sub">' + m.sub + '</div><div class="mi-p">' + m.body.replace(/<br>/g, ' ') + '</div></button>';
+      }).join('');
+    document.getElementById('c-inbox').textContent = window.faNum(D.msgs.inbox.length);
+  }
+
+  function drawRead() {
+    var box = document.getElementById('mread');
+    var m = D.msgs[cur].filter(function (x) { return x.id === curId; })[0] || D.msgs[cur][0];
+    if (!m) { box.innerHTML = '<div class="empty">پیامی برای نمایش وجود ندارد.</div>'; return; }
+    curId = m.id;
+    box.innerHTML =
+      '<div class="mr-h"><div class="mr-sub">' + m.sub + '</div>' +
+      '<div class="mr-meta"><span class="who"><img src="' + window.img(m.avatar) + '" class="avatar" alt=""><span>' + m.from + '</span></span>' +
+      '<span class="badge b-gray">' + m.tag + '</span><span>' + m.date + '</span></div></div>' +
+      '<div class="mr-b">' + m.body + '</div>' +
+      (m.att ? '<div class="mr-att">' + window.ic('file', 15) + ' پیوست: <a href="assets/img/' + m.attImg + '.jpg" download="' + encodeURIComponent(m.att) + '.jpg">' + m.att + '</a><span style="margin-inline-start:auto;font-size:11px;color:var(--muted)">تصویر پیوست — قابل دانلود</span></div>' : '') +
+      '<div style="padding:0 18px 16px;display:flex;gap:8px">' +
+      '<button class="btn btn-sm" id="reply">پاسخ</button>' +
+      '<a class="btn btn-sm btn-ghost" href="clients.html">مشخصات فرستنده</a>' +
+      '<button class="btn btn-sm btn-danger" id="del">حذف پیام</button></div>';
+
+    box.querySelector('#reply').addEventListener('click', compose);
+    box.querySelector('#del').addEventListener('click', function () {
+      window.confirmDlg('حذف پیام', 'پیام «' + m.sub + '» حذف شود؟ این اقدام در نسخه نمایشی فقط نمونه است.', 'حذف', function () {
+        window.toast('پیام به سبد بازیافت انتقال یافت (نمونه).');
+      });
+    });
+    drawList();
+  }
+
+  document.getElementById('folders').addEventListener('click', function (e) {
+    var f = e.target.closest('.mf'); if (!f) return;
+    if (f.id === 'open-tasks') { location.href = 'tasks.html'; return; }
+    document.querySelectorAll('#folders .mf').forEach(function (x) { x.classList.remove('on'); });
+    f.classList.add('on');
+    cur = f.getAttribute('data-f'); curId = null;
+    drawList(); drawRead();
+  });
+
+  function compose() {
+    var m = window.openModal('آماده‌سازی پیام جدید',
+      '<div class="form-row"><div class="field"><label>گیرنده</label><select id="cm-to">' +
+      '<option disabled selected>انتخاب گیرنده…</option>' +
+      D.clients.map(function (c) { return '<option>' + c.person + ' (' + c.t + ')</option>'; }).join('') +
+      D.users.map(function (u) { return '<option>' + u.t + ' (داخلی)</option>'; }).join('') +
+      '</select></div><div class="field"><label>پرونده مرتبط</label><select><option>— بدون پرونده —</option>' +
+      D.projects.map(function (p) { return '<option>' + p.t + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="field"><label>موضوع</label><input id="cm-s" placeholder="موضوع پیام"></div>' +
+      '<div class="field"><label>متن پیام</label><textarea id="cm-b" placeholder="متن پیام را بنویسید…"></textarea></div>' +
+      '<div class="field"><label>پیوست</label><input type="file" disabled><div class="hint">در نسخه اصلی، پیوست‌ها روی سرور داخلی ذخیره و در پرونده پروژه آرشیو می‌شوند.</div></div>',
+      '<button class="btn btn-ghost" data-close>انصراف</button><button class="btn" id="cm-send">' + window.ic('send', 14) + ' ارسال پیام</button>');
+    m.querySelector('#cm-send').addEventListener('click', function () {
+      var to = m.querySelector('#cm-to').value;
+      var s = m.querySelector('#cm-s').value.trim();
+      var b = m.querySelector('#cm-b').value.trim();
+      if (to.indexOf('انتخاب') === 0) { window.toast('گیرنده پیام را انتخاب کنید.', 'err'); return; }
+      if (!s) { window.toast('موضوع پیام را وارد کنید.', 'err'); return; }
+      if (!b) { window.toast('متن پیام را وارد کنید.', 'err'); return; }
+      window.closeModal();
+      window.toast('پیام به «' + to.split(' ')[0] + '» ارسال شد و در آرشیو ثبت گردید.');
+    });
+  }
+  document.getElementById('compose').addEventListener('click', compose);
+
+  drawList(); drawRead();
+})();
+</script>
+</body>
+</html>

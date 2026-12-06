@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش‌گیری مدیریتی — پروانه CRM</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 26C18 12 8 8 4 10c-1 8 4 18 16 20 2.4.4 4-.4 4-4z' fill='%2357c3d4'/%3E%3Cpath d='M24 26c6-14 16-18 20-16 1 8-4 18-16 20-2.4.4-4-.4-4-4z' fill='%238fdbe8'/%3E%3C/svg%3E">
+</head>
+<body class="app" data-page="reports" data-crumb="گزارش‌گیری مدیریتی">
+<div id="chrome-root"></div>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h2>گزارش وضعیت پروژه‌ها</h2>
+      <div class="ph-sub" id="r-date"></div>
+    </div>
+    <div class="end">
+      <button class="btn btn-ghost" id="print">چاپ گزارش</button>
+      <button class="btn" id="excel">خروجی اکسل</button>
+    </div>
+  </div>
+
+  <div class="finstat">
+    <div class="fin-card"><div class="f-t">تعداد پروژه‌های جاری</div><div class="f-n" id="rs-1">—</div><div class="f-s">بدون احتساب تکمیل‌شده‌ها</div></div>
+    <div class="fin-card"><div class="f-t">مجموع بودجه مصوب</div><div class="f-n" id="rs-2">—</div><div class="f-s">همه پرونده‌های سال جاری</div></div>
+    <div class="fin-card"><div class="f-t">هزینه قطعی‌شده</div><div class="f-n" id="rs-3">—</div><div class="f-s">مجموع صورت‌وضعیت‌ها</div></div>
+    <div class="fin-card"><div class="f-t">فاکتور در انتظار تایید</div><div class="f-n" id="rs-4">—</div><div class="f-s">قابل اقدام توسط مدیر مالی</div></div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:16px">
+    <div class="card">
+      <div class="card-h"><h3>توزیع وضعیت پرونده‌ها</h3></div>
+      <div class="card-b donut-wrap">
+        <svg width="150" height="150" viewBox="0 0 42 42" id="donut"></svg>
+        <ul class="legend" id="legend" style="flex:1;min-width:180px"></ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>پیشرفت مراحل — پروژه‌های در جریان</h3></div>
+      <div class="card-b" id="bars"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h3>جدول وضعیت تفصیلی</h3><div class="end"><span class="badge b-gray">مبنای خروجی اکسل</span></div></div>
+    <div class="card-b tbl-wrap">
+      <table class="tbl" id="rtable">
+        <thead><tr><th>پروژه</th><th>کارفرما</th><th>مدیر پروژه</th><th>وضعیت</th><th>پیشرفت</th><th>بودجه</th><th>هزینه</th><th>مانده بودجه</th></tr></thead>
+        <tbody></tbody>
+        <tfoot><tr id="rtotal"></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var D = window.PV_DATA;
+  document.getElementById('r-date').textContent = 'تهیه‌شده در ' + window.todayFa() + ' — بر اساس داده‌های متمرکز سامانه';
+
+  var active = D.projects.filter(function (p) { return p.status !== 'تکمیل‌شده'; });
+  var sumB = D.projects.reduce(function (s, p) { return s + p.budget; }, 0);
+  var sumS = D.projects.reduce(function (s, p) { return s + p.spent; }, 0);
+  var pend = D.invoices.filter(function (f) { return f.st === 'در انتظار تایید'; });
+  var pendSum = pend.reduce(function (s, f) { return s + f.amount; }, 0);
+
+  document.getElementById('rs-1').textContent = window.faNum(active.length) + ' پروژه';
+  document.getElementById('rs-2').textContent = window.faMoneyShort(sumB);
+  document.getElementById('rs-3').textContent = window.faMoneyShort(sumS);
+  document.getElementById('rs-4').textContent = window.faNum(pend.length) + ' فاکتور — ' + window.faMoneyShort(pendSum);
+
+  /* دونات */
+  var groups = [
+    { t: 'در حال پیش‌بینی', n: 0, c: '#57c3d4' },
+    { t: 'قابل اقدام', n: 0, c: '#2b8ba0' },
+    { t: 'متوقف', n: 0, c: '#e0a63a' },
+    { t: 'تکمیل‌شده', n: 0, c: '#279a63' }
+  ];
+  D.projects.forEach(function (p) {
+    var g = groups.filter(function (x) { return x.t === p.status; })[0];
+    if (g) g.n++; else groups[0].n++;
+  });
+  var total = D.projects.length, off = 0, seg = '';
+  groups.forEach(function (g) {
+    if (!g.n) return;
+    var frac = g.n / total * 100;
+    seg += '<circle r="15.9" cx="21" cy="21" fill="transparent" stroke="' + g.c + '" stroke-width="6" stroke-dasharray="' + frac + ' ' + (100 - frac) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 21 21)"/>';
+    off += frac;
+  });
+  document.getElementById('donut').innerHTML = seg +
+    '<text x="21" y="20" text-anchor="middle" style="font-size:7px;font-weight:700" fill="#12262b">' + window.faNum(total) + '</text>' +
+    '<text x="21" y="27" text-anchor="middle" style="font-size:3.2px" fill="#6e8a94">کل پرونده‌ها</text>';
+  document.getElementById('legend').innerHTML = groups.map(function (g) {
+    return '<li><span class="sw" style="background:' + g.c + '"></span>' + g.t + '<b>' + window.faNum(g.n) + '</b></li>';
+  }).join('');
+
+  /* میله‌های پیشرفت */
+  document.getElementById('bars').innerHTML = active.map(function (p) {
+    var pp = window.projPct(p);
+    return '<div class="hbar" data-searchable><span class="hb-t">' + p.t + '</span>' +
+      '<div class="track" style="flex:1"><div class="fill ' + (p.status === 'متوقف' ? 'amber' : '') + '" style="width:' + pp + '%"></div></div>' +
+      '<span class="hb-v">' + window.faNum(pp) + '٪</span></div>';
+  }).join('');
+
+  /* جدول تفصیلی */
+  var tbody = document.querySelector('#rtable tbody');
+  tbody.innerHTML = D.projects.map(function (p) {
+    var rem = p.budget - p.spent;
+    return '<tr data-searchable><td><a href="project-detail.html?id=' + p.id + '" style="font-weight:600">' + p.t + '</a></td>' +
+      '<td>' + p.client + '</td><td>' + p.mgr + '</td>' +
+      '<td><span class="badge ' + p.cls + '">' + p.status + '</span></td>' +
+      '<td><div class="prog-mini"><div class="track"><div class="fill" style="width:' + window.projPct(p) + '%"></div></div><span class="pct">' + window.faNum(window.projPct(p)) + '٪</span></div></td>' +
+      '<td class="money">' + window.faMoney(p.budget) + '</td>' +
+      '<td class="money">' + window.faMoney(p.spent) + '</td>' +
+      '<td class="money pos">' + window.faMoney(rem) + '</td></tr>';
+  }).join('');
+  document.getElementById('rtotal').innerHTML =
+    '<td style="font-weight:700">جمع کل (' + window.faNum(D.projects.length) + ' پروژه)</td><td colspan="4"></td>' +
+    '<td class="money">' + window.faMoney(sumB) + '</td><td class="money">' + window.faMoney(sumS) + '</td>' +
+    '<td class="money pos">' + window.faMoney(sumB - sumS) + '</td>';
+
+  /* خروجی اکسل — CSV واقعی */
+  document.getElementById('excel').addEventListener('click', function () {
+    var rows = [['گزارش وضعیت پروژه‌ها — گروه مهندسی پروانه'],
+      ['تاریخ گزارش', document.getElementById('r-date').textContent],
+      [],
+      ['پروژه', 'کارفرما', 'مدیر پروژه', 'وضعیت', 'پیشرفت', 'بودجه (تومان)', 'هزینه (تومان)', 'مانده بودجه (تومان)']];
+    D.projects.forEach(function (p) {
+      rows.push([p.t, p.client, p.mgr, p.status, window.projPct(p) + '%', p.budget, p.spent, p.budget - p.spent]);
+    });
+    rows.push([], ['جمع کل', '', '', '', '', sumB, sumS, sumB - sumS]);
+    downloadCSV('گزارش-وضعیت-پروژه‌ها.csv', rows);
+  });
+
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>
