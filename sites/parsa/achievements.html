@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دستاوردهای آموزشی زبان‌آموزان | آموزشگاه پارسا</title>
+<meta name="description" content="ویدئوهای یادگیری زبان‌آموزان آموزشگاه پارسا همراه با مدت زمان آموزش هر یک؛ از نمایش‌وگفت کودکان تا ارائه نوجوانان.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <nav class="crumbs" aria-label="مسیر"><a href="index.html">خانه</a> / <span>دستاوردها</span></nav>
+  <div class="page-title">
+    <span class="kicker">دستاوردهای آموزشی</span>
+    <h1>ویدئوهای زبان‌آموزان، همراه با مدت آموزش</h1>
+    <p class="sub">برای انتشار هر ویدئو، رضایت کتبی خانواده گرفته می‌شود. کنار هر ویدئو مدت زمان آموزش زبان‌آموز از شروع دوره درج شده است تا تصویر واقعیِ روند یادگیری دیده شود.</p>
+  </div>
+  <div class="grid-2" id="ach-grid" style="margin-top:26px;padding-bottom:56px"></div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+window.pageInit=function(){
+  document.getElementById('ach-grid').innerHTML=ACHIEVEMENTS.map(v=>`
+    <div class="card video-card">
+      <div class="ph">
+        <img src="assets/img/${v.poster}" alt="${v.title}" loading="lazy">
+        <button class="play" aria-label="پخش ویدئو ${v.title}" onclick="Parsa.openVideo('${v.id}')"><b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></b></button>
+        <span class="dur">مدت آموزش: ${v.study}</span>
+      </div>
+      <div class="body">
+        <div class="meta"><span>${v.course}</span></div>
+        <h3>${v.title}</h3>
+      </div>
+    </div>`).join('');
+};
+</script>
+</body>
+</html>

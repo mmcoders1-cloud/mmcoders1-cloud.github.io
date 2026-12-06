@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحه دوره | آموزشگاه زبان پارسا</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <nav class="crumbs" aria-label="مسیر"><a href="index.html">خانه</a> / <a href="courses.html">دوره‌ها</a> / <span id="crumb-name">دوره</span></nav>
+  <div id="course-root" style="padding-bottom:56px"></div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+window.pageInit=function(){
+  const c=courseById(param('id'))||COURSES[0];
+  document.title=c.title+' | آموزشگاه پارسا';
+  document.getElementById('crumb-name').textContent=c.title;
+  const vids=ACHIEVEMENTS.filter(v=>c.vids.includes(v.id));
+  document.getElementById('course-root').innerHTML=`
+  <div class="course-hero">
+    <div>
+      <div class="badges" style="margin-bottom:10px"><span class="badge">${c.age}</span><span class="badge warm">${c.term}</span><span class="badge terra">حداکثر ۱۰ نفر</span></div>
+      <h1>${c.title}</h1>
+      <p class="sub">${c.sub}</p>
+      <p style="color:#3C4750;margin-top:12px">${c.desc}</p>
+      <div class="facts">
+        <div class="fact"><b>گروه سنی</b><span>${c.age}</span></div>
+        <div class="fact"><b>طول دوره</b><span>${c.term}</span></div>
+        <div class="fact"><b>سطح‌بندی</b><span>با آزمون تعیین سطح</span></div>
+        <div class="fact"><b>گزارش والدین</b><span>ماهانه از پنل</span></div>
+      </div>
+      <div class="callbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F0A02B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13 1 .37 2 .72 2.9a2 2 0 0 1-.45 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.35 1.9.6 2.9.72A2 2 0 0 1 22 16.9z"/></svg>
+        <div><b>برای وقت آزمون تعیین سطح با آموزشگاه تماس بگیرید</b><span class="en">${SITE.phone}</span></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <a class="btn amber" href="contact.html">درخواست ثبت‌نام</a>
+        <a class="btn ghost" href="shop.html">کتاب‌های مربوطه در فروشگاه</a>
+      </div>
+    </div>
+    <div class="ph"><img src="assets/img/${c.img}" alt="${c.title}"></div>
+  </div>
+
+  <section class="section tight">
+    <div class="section-head">
+      <div>
+        <span class="kicker">نمونه نتایج آموزشی</span>
+        <h2 style="font-size:1.3rem">صدای زبان‌آموزان همین دوره</h2>
+      </div>
+      <a class="more" href="achievements.html">همه ویدئوها ←</a>
+    </div>
+    <div class="result-videos">
+      ${vids.map(v=>`
+      <div class="card video-card">
+        <div class="ph">
+          <img src="assets/img/${v.poster}" alt="${v.title}" loading="lazy">
+          <button class="play" aria-label="پخش ویدئو" onclick="Parsa.openVideo('${v.id}')"><b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></b></button>
+          <span class="dur">${v.study}</span>
+        </div>
+        <div class="body"><h3 style="font-size:.98rem">${v.title}</h3></div>
+      </div>`).join('')}
+    </div>
+  </section>
+
+  <section class="section tight">
+    <span class="kicker">سرفصل‌ها و روش کار</span>
+    <div class="grid-3" style="margin-top:16px">
+      ${c.results.map(r=>`<div class="feature"><div class="num">✓</div><b>${r}</b></div>`).join('')}
+    </div>
+  </section>`;
+};
+</script>
+</body>
+</html>

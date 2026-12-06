@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فروشگاه | آموزشگاه زبان پارسا</title>
+<meta name="description" content="خرید آنلاین کتاب‌های ترم، فلش‌کارت، بازی‌های آموزشی و ابزارهای یادگیری آموزشگاه زبان پارسا؛ تحویل حضوری در آموزشگاه.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <nav class="crumbs" aria-label="مسیر"><a href="index.html">خانه</a> / <span>فروشگاه</span></nav>
+  <div class="page-title">
+    <span class="kicker">فروشگاه آموزشگاه</span>
+    <h1>کتاب و ابزارهای یادگیری</h1>
+    <p class="sub">همه محصولات انتخابی تیم آموزشی برای دوره‌های پارسا هستند؛ سفارش‌ها حضوری در آموزشگاه تحویل داده می‌شود و پرداخت به‌صورت آنلاین انجام می‌گیرد.</p>
+  </div>
+
+  <div class="filter-bar" id="filter-bar" style="margin-top:26px" role="group" aria-label="دسته‌بندی محصولات"></div>
+  <p class="count-note" id="count-note"></p>
+  <div class="grid-4" id="shop-grid" style="padding-bottom:56px"></div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+window.pageInit=function(){
+  const cats=['همه محصولات',...new Set(PRODUCTS.map(p=>p.cat))];
+  let active='همه محصولات';
+  const bar=document.getElementById('filter-bar');
+  const grid=document.getElementById('shop-grid');
+  const note=document.getElementById('count-note');
+
+  function render(){
+    const list=active==='همه محصولات'?PRODUCTS:PRODUCTS.filter(p=>p.cat===active);
+    grid.innerHTML=list.map(shopCard).join('');
+    note.textContent=`${toFa(list.length)} محصول نمایش داده می‌شود — تحویل همه سفارش‌ها حضوری در آموزشگاه است.`;
+  }
+  bar.innerHTML=cats.map(c=>`<button class="chip ${c===active?'active':''}" data-cat="${c}">${c}</button>`).join('');
+  bar.addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b) return;
+    active=b.dataset.cat;
+    bar.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));
+    render();
+  });
+  render();
+};
+</script>
+</body>
+</html>

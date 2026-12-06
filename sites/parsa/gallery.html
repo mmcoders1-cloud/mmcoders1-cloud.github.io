@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گالری تصاویر | آموزشگاه زبان پارسا</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <nav class="crumbs" aria-label="مسیر"><a href="index.html">خانه</a> / <span>گالری</span></nav>
+  <div class="page-title">
+    <span class="kicker">گالری</span>
+    <h1>فضای آموزشگاه در یک نگاه</h1>
+    <p class="sub">کلاس‌ها، گوشه مطالعه و لحظه‌های یادگیری؛ برای بزرگ‌کردن هر عکس روی آن کلیک کنید.</p>
+  </div>
+  <div class="gal-grid" id="gal-page" style="margin-top:26px;padding-bottom:56px"></div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+window.pageInit=function(){
+  document.getElementById('gal-page').innerHTML=GALLERY.map((g,i)=>`
+    <figure class="gal-item" onclick="Parsa.openGallery(GALLERY,${i})" role="button" tabindex="0" aria-label="${g.cap}">
+      <img src="assets/img/${g.img}" alt="${g.cap}" loading="lazy"><figcaption>${g.cap}</figcaption>
+    </figure>`).join('');
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تماس با آموزشگاه | آموزشگاه زبان پارسا</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <nav class="crumbs" aria-label="مسیر"><a href="index.html">خانه</a> / <span>تماس</span></nav>
+  <div class="page-title">
+    <span class="kicker">تماس با ما</span>
+    <h1>سؤالی درباره دوره‌ها یا ثبت‌نام دارید؟</h1>
+    <p class="sub">تیم پذیرش در ساعات کاری پاسخ‌گوی تماس است؛ یا فرم زیر را پر کنید تا در اسرع وقت با شما تماس بگیریم.</p>
+  </div>
+
+  <div class="contact-grid" style="margin-top:26px;padding-bottom:56px">
+    <div class="contact-card">
+      <h3>اطلاعات آموزشگاه</h3>
+      <div class="line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13 1 .37 2 .72 2.9a2 2 0 0 1-.45 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.35 1.9.6 2.9.72A2 2 0 0 1 22 16.9z"/></svg>
+        <div><b>تلفن آموزشگاه</b><span class="en">۰۲۱ − ۹۱۰۰ ۴۵۲۳</span></div>
+      </div>
+      <div class="line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3l-4 4-4-4"/></svg>
+        <div><b>ایمیل</b><span class="en">info@parsa-institute.ir</span></div>
+      </div>
+      <div class="line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div><b>نشانی</b><span>${SITE.address}</span></div>
+      </div>
+      <div class="line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <div><b>ساعات کاری</b><span>${SITE.hours}</span></div>
+      </div>
+      <div class="map-fake" aria-hidden="true">
+        <svg viewBox="0 0 400 200">
+          <rect width="400" height="200" fill="#EAF0EB"/>
+          <path d="M0 60 L400 40" stroke="#C7D3C9" stroke-width="14" fill="none"/>
+          <path d="M0 130 L400 150" stroke="#C7D3C9" stroke-width="10" fill="none"/>
+          <path d="M120 0 L140 200" stroke="#C7D3C9" stroke-width="12" fill="none"/>
+          <path d="M290 0 L270 200" stroke="#C7D3C9" stroke-width="8" fill="none"/>
+          <circle cx="205" cy="95" r="26" fill="#0E5C55" opacity=".18"/>
+          <circle cx="205" cy="95" r="10" fill="#0E5C55"/>
+          <text x="205" y="70" font-size="13" text-anchor="middle" fill="#093F3A" font-family="Vazirmatn,Tahoma">آموزشگاه پارسا</text>
+        </svg>
+      </div>
+    </div>
+
+    <form class="form contact-card" id="contact-form" novalidate>
+      <h3>فرم درخواست تماس</h3>
+      <div class="form-ok" id="cf-ok">پیام شما ثبت شد؛ تیم پذیرش در ساعات کاری با شما تماس می‌گیرد. (دمو)</div>
+      <div class="row2">
+        <div><label for="c-name">نام والدین *</label><input id="c-name" type="text" placeholder="نام و نام خانوادگی"><span class="err" id="ce-name">نام را وارد کنید.</span></div>
+        <div><label for="c-tel">شماره همراه *</label><input id="c-tel" type="tel" inputmode="numeric" placeholder="۰۹۱۲۰۰۰۰۰۰۰"><span class="err" id="ce-tel">شماره همراه معتبر وارد کنید.</span></div>
+      </div>
+      <div>
+        <label for="c-topic">موضوع تماس</label>
+        <select id="c-topic">
+          <option>آزمون تعیین سطح و ثبت‌نام</option>
+          <option>مشاوره انتخاب دوره</option>
+          <option>سؤال درباره فروشگاه و کتاب‌ها</option>
+          <option>سایر موضوعات</option>
+        </select>
+      </div>
+      <div><label for="c-msg">پیام شما</label><textarea id="c-msg" rows="4" placeholder="مثلاً: پسرم ۸ ساله است و دبیرستان نمی‌رود؛ برای شروع چه دوره‌ای مناسب است؟"></textarea></div>
+      <button class="btn primary" type="submit">ثبت درخواست تماس</button>
+      <span class="hint">در نسخه نهایی، این فرم به سامانه پیامک و پنل مدیریت سایت متصل می‌شود.</span>
+    </form>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+window.pageInit=function(){
+  document.getElementById('contact-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=document.getElementById('c-name').value.trim();
+    const tel=document.getElementById('c-tel').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');
+    document.getElementById('ce-name').style.display=name?'none':'block';
+    document.getElementById('ce-tel').style.display=(tel.length===11&&tel.startsWith('09'))?'none':'block';
+    if(name&&tel.length===11&&tel.startsWith('09')){
+      document.getElementById('cf-ok').classList.add('show');
+      e.target.reset();
+      Parsa.toast('درخواست تماس ثبت شد <b>(دمو)</b>');
+    }
+  });
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطلب | آموزشگاه زبان پارسا</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <nav class="crumbs" aria-label="مسیر"><a href="index.html">خانه</a> / <span id="crumb-type">مطلب</span></nav>
+  <article class="article" id="article-root" style="padding-bottom:56px"></article>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+window.pageInit=function(){
+  const a=postById(param('id'))||NEWS[0];
+  document.title=a.title+' | آموزشگاه پارسا';
+  document.getElementById('crumb-type').textContent=a.type==='news'?'اخبار':'مقالات';
+  const related=(a.type==='news'?NEWS:ARTICLES).filter(x=>x.id!==a.id).slice(0,2);
+  document.getElementById('article-root').innerHTML=`
+    <div class="meta"><b>${a.type==='news'?'اطلاعیه':'مقاله والدین'}</b><span>${a.date}</span><span>آموزشگاه زبان پارسا</span></div>
+    <h1>${a.title}</h1>
+    <div class="ph"><img src="assets/img/${a.img}" alt="${a.title}"></div>
+    <div class="notice">${a.sum}</div>
+    ${a.body}
+    <div style="margin-top:34px;border-top:2px solid var(--line);padding-top:22px">
+      <span class="kicker">مطالب مرتبط</span>
+      <div class="grid-2" style="margin-top:12px">
+        ${related.map(r=>`
+        <a class="card" href="article.html?id=${r.id}">
+          <div class="ph"><img src="assets/img/${r.img}" alt="${r.title}" loading="lazy"></div>
+          <div class="body"><h3 style="font-size:1rem">${r.title}</h3><div class="foot"><span class="more-link">ادامه ←</span></div></div>
+        </a>`).join('')}
+      </div>
+    </div>`;
+};
+</script>
+</body>
+</html>

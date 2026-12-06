@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقالات آموزشی والدین | آموزشگاه زبان پارسا</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <nav class="crumbs" aria-label="مسیر"><a href="index.html">خانه</a> / <span>مقالات</span></nav>
+  <div class="page-title">
+    <span class="kicker">مقالات</span>
+    <h1>راهنمای والدین برای یادگیری در خانه</h1>
+    <p class="sub">تجربه‌های عملی تیم آموزشی برای ادامه مسیر زبان در خانه؛ از خواندن کتاب تا بازی‌های واژگانی.</p>
+  </div>
+  <div class="list-page" id="art-list" style="margin-top:24px;padding-bottom:56px"></div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+window.pageInit=function(){
+  document.getElementById('art-list').innerHTML=ARTICLES.map(a=>`
+    <a class="list-item" href="article.html?id=${a.id}">
+      <div class="ph"><img src="assets/img/${a.img}" alt="${a.title}" loading="lazy"></div>
+      <div class="body">
+        <span class="meta">مقاله والدین — ${a.date}</span>
+        <h3>${a.title}</h3>
+        <p>${a.sum}</p>
+      </div>
+    </a>`).join('');
+};
+</script>
+</body>
+</html>

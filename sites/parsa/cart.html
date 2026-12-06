@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سبد خرید | آموزشگاه زبان پارسا</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <nav class="crumbs" aria-label="مسیر"><a href="index.html">خانه</a> / <span>سبد خرید</span></nav>
+  <div class="page-title"><span class="kicker">سبد خرید</span><h1>سفارش شما</h1></div>
+  <div id="cart-root" style="padding-bottom:56px"></div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+window.pageInit=function(){
+  const root=document.getElementById('cart-root');
+  const cart=Parsa.getCart();
+  if(!cart.length){
+    root.innerHTML=`
+    <div class="empty-cart">
+      <h3>سبد خرید شما خالی است</h3>
+      <p>کتاب‌ها و ابزارهای یادگیری ترم را از فروشگاه انتخاب کنید.</p>
+      <a class="btn amber" href="shop.html">رفتن به فروشگاه</a>
+    </div>`;
+    return;
+  }
+  const items=cart.map(i=>{
+    const p=productById(i.id); if(!p) return '';
+    return `
+    <div class="cart-item" data-id="${p.id}">
+      <img src="assets/img/${p.img}" alt="${p.name}">
+      <div>
+        <h3>${p.name}</h3>
+        <div class="unit">قیمت واحد: ${priceFa(p.price)} تومان</div>
+        <button class="remove">حذف از سبد</button>
+      </div>
+      <div class="side">
+        <span class="qty">
+          <button class="q-plus" aria-label="افزودن">+</button>
+          <b>${toFa(i.qty)}</b>
+          <button class="q-minus" aria-label="کاهش">−</button>
+        </span>
+        <span class="sum">${priceFa(p.price*i.qty)} تومان</span>
+      </div>
+    </div>`;
+  }).join('');
+  root.innerHTML=`
+  <div class="cart-layout">
+    <div>${items}</div>
+    <aside class="summary">
+      <h3>خلاصه سفارش</h3>
+      <div class="row"><span>تعداد اقلام</span><b>${toFa(Parsa.cartCount())} عدد</b></div>
+      <div class="row"><span>هزینه ارسال</span><b>تحویل حضوری — رایگان</b></div>
+      <div class="row total"><span>مبلغ قابل پرداخت</span><span>${priceFa(Parsa.cartTotal())} تومان</span></div>
+      <a class="btn primary" href="checkout.html">ادامه و پرداخت</a>
+      <a class="btn ghost" href="shop.html" style="margin-top:10px">افزودن محصول دیگر</a>
+    </aside>
+  </div>`;
+
+  root.addEventListener('click',e=>{
+    const row=e.target.closest('.cart-item'); if(!row) return;
+    const id=row.dataset.id; const c=Parsa.getCart(); const it=c.find(x=>x.id===id);
+    if(!it) return;
+    if(e.target.classList.contains('remove')){ Parsa.setCart(c.filter(x=>x.id!==id)); location.reload(); return; }
+    if(e.target.classList.contains('q-plus')) it.qty=Math.min(it.qty+1,9);
+    if(e.target.classList.contains('q-minus')) it.qty=Math.max(it.qty-1,1);
+    Parsa.setCart(c); location.reload();
+  });
+};
+</script>
+</body>
+</html>

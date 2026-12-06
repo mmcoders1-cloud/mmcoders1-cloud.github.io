@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دوره‌های آموزشی | آموزشگاه زبان پارسا</title>
+<meta name="description" content="معرفی دوره‌های زبان انگلیسی کودکان و نوجوانان آموزشگاه پارسا؛ فونیکس، کودکان، نوجوانان و تقویت مکالمه.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <nav class="crumbs" aria-label="مسیر"><a href="index.html">خانه</a> / <span>دوره‌ها</span></nav>
+  <div class="page-title">
+    <span class="kicker">دوره‌های آموزشی</span>
+    <h1>مسیر یادگیری از فونیکس تا مکالمه</h1>
+    <p class="sub">هر زبان‌آموز پیش از شروع، آزمون تعیین سطح می‌دهد و بر اساس نتیجه، در دوره مناسب قرار می‌گیرد. ظرفیت هر کلاس حداکثر ۱۰ نفر است.</p>
+  </div>
+  <div class="grid-2" id="courses-grid" style="margin-top:26px;padding-bottom:56px"></div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+window.pageInit=function(){
+  document.getElementById('courses-grid').innerHTML=COURSES.map(c=>`
+    <a class="card" href="course.html?id=${c.id}">
+      <div class="ph"><img src="assets/img/${c.img}" alt="${c.title}" loading="lazy"></div>
+      <div class="body">
+        <div class="meta"><span>${c.age}</span><span>${c.term}</span></div>
+        <h3>${c.title}</h3>
+        <p>${c.sub}</p>
+        <div class="foot"><span class="more-link">توضیحات دوره و نتایج آموزشی ←</span></div>
+      </div>
+    </a>`).join('');
+};
+</script>
+</body>
+</html>

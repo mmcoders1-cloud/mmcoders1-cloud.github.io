@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ثبت سفارش و پرداخت | آموزشگاه زبان پارسا</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <nav class="crumbs" aria-label="مسیر"><a href="index.html">خانه</a> / <a href="cart.html">سبد خرید</a> / <span>ثبت سفارش</span></nav>
+  <div class="page-title"><span class="kicker">مرحله آخر</span><h1>مشخصات سفارش و پرداخت</h1></div>
+  <div id="checkout-root" style="padding-bottom:56px"></div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+window.pageInit=function(){
+  const root=document.getElementById('checkout-root');
+  if(!Parsa.getCart().length){
+    root.innerHTML=`<div class="empty-cart"><h3>سبد خرید خالی است</h3><p>برای ثبت سفارش ابتدا محصول انتخاب کنید.</p><a class="btn amber" href="shop.html">رفتن به فروشگاه</a></div>`;
+    return;
+  }
+  root.innerHTML=`
+  <div class="cart-layout">
+    <form class="form" id="co-form" novalidate>
+      <div class="form-ok" id="co-ok"></div>
+      <div class="row2">
+        <div><label for="f-name">نام و نام خانوادگی والدین *</label><input id="f-name" type="text" placeholder="مثلاً: مریم حسینی"><span class="err" id="e-name">نام را وارد کنید.</span></div>
+        <div><label for="f-tel">شماره همراه *</label><input id="f-tel" type="tel" inputmode="numeric" placeholder="۰۹۱۲۰۰۰۰۰۰۰"><span class="err" id="e-tel">شماره همراه ۱۱ رقمی معتبر وارد کنید.</span></div>
+      </div>
+      <div>
+        <label for="f-student">نام زبان‌آموز و کد دانش‌آموزی</label>
+        <input id="f-student" type="text" placeholder="مثلاً: آرتین — کد ۱۰۴۲ (اختیاری)">
+        <span class="hint">با ثبت کد دانش‌آموزی، سفارش به پروفایل زبان‌آموز در پنل متصل می‌شود.</span>
+      </div>
+      <div>
+        <label for="f-note">یادداشت برای آموزشگاه</label>
+        <textarea id="f-note" rows="3" placeholder="مثلاً: روزهای بعد از ساعت ۱۷ برای تحویل مراجعه می‌کنم"></textarea>
+      </div>
+      <div>
+        <label>روش دریافت</label>
+        <div style="background:var(--paper-2);border:2px solid var(--ink);border-radius:11px;padding:12px 16px;font-weight:600">تحویل حضوری در آموزشگاه — رایگان</div>
+        <span class="hint">ارسال پستی و فایل دانلودی در راه‌اندازی اولیه ارائه نمی‌شود.</span>
+      </div>
+      <div>
+        <label>روش پرداخت</label>
+        <div style="background:var(--paper-2);border:2px solid var(--ink);border-radius:11px;padding:12px 16px;font-weight:600;display:flex;justify-content:space-between;align-items:center">
+          <span>پرداخت آنلاین از طریق درگاه بانکی</span>
+          <span class="badge warm">شبیه‌سازی برای دمو</span>
+        </div>
+      </div>
+      <button class="btn primary" type="submit">پرداخت ${priceFa(Parsa.cartTotal())} تومان</button>
+    </form>
+    <aside class="summary">
+      <h3>سبد شما</h3>
+      ${Parsa.getCart().map(i=>{const p=productById(i.id);return `<div class="row"><span>${p.name} × ${toFa(i.qty)}</span><b>${priceFa(p.price*i.qty)}</b></div>`}).join('')}
+      <div class="row"><span>هزینه ارسال</span><b>رایگان (تحویل حضوری)</b></div>
+      <div class="row total"><span>قابل پرداخت</span><span>${priceFa(Parsa.cartTotal())} تومان</span></div>
+    </aside>
+  </div>`;
+
+  document.getElementById('co-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=document.getElementById('f-name').value.trim();
+    const tel=document.getElementById('f-tel').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');
+    let ok=true;
+    document.getElementById('e-name').style.display=name?'none':'block';
+    document.getElementById('e-tel').style.display=(tel.length===11&&tel.startsWith('09'))?'none':'block';
+    ok=name&&tel.length===11&&tel.startsWith('09');
+    if(!ok) return;
+    const order={
+      code:'PS-'+Math.floor(100000+Math.random()*900000),
+      name, tel, total:Parsa.cartTotal(),
+      items:Parsa.getCart().map(i=>({id:i.id,qty:i.qty})),
+      date:new Date().toISOString()
+    };
+    localStorage.setItem('parsa_last_order',JSON.stringify(order));
+    location.href='payment.html';
+  });
+};
+</script>
+</body>
+</html>

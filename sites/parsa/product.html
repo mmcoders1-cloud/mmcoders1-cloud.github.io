@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحه محصول | آموزشگاه زبان پارسا</title>
+<meta name="description" content="مشخصات، قیمت و خرید آنلاین محصولات آموزشی آموزشگاه زبان پارسا با تحویل حضوری.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <nav class="crumbs" aria-label="مسیر"><a href="index.html">خانه</a> / <a href="shop.html">فروشگاه</a> / <span id="crumb-name">محصول</span></nav>
+  <div id="product-root" style="padding-bottom:40px"></div>
+
+  <section style="padding-bottom:60px" id="related-sec">
+    <div class="section-head">
+      <div>
+        <span class="kicker">پیشنهاد تیم آموزشی</span>
+        <h2 style="font-size:1.4rem">محصولات مرتبط دیگر</h2>
+      </div>
+      <a class="more" href="shop.html">همه محصولات ←</a>
+    </div>
+    <div class="grid-4" id="related"></div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+window.pageInit=function(){
+  const p=productById(param('id'))||PRODUCTS[0];
+  document.title=p.name+' | فروشگاه آموزشگاه پارسا';
+  document.getElementById('crumb-name').textContent=p.name;
+  let qty=1;
+  document.getElementById('product-root').innerHTML=`
+  <div class="product-page">
+    <div class="pimg"><img src="assets/img/${p.img}" alt="${p.name}"></div>
+    <div class="pinfo">
+      <div class="badges"><span class="badge">${p.cat}</span><span class="badge warm">${p.tag}</span><span class="badge terra">موجود در آموزشگاه</span></div>
+      <h1>${p.name}</h1>
+      <p style="color:var(--ink-soft)">${p.desc}</p>
+      <div class="pricebox"><span class="p">${priceFa(p.price)}</span><span class="u">تومان / هر عدد</span></div>
+      <div class="p-actions">
+        <span class="qty">
+          <button id="q-plus" aria-label="افزودن به تعداد">+</button>
+          <b id="q-val">۱</b>
+          <button id="q-minus" aria-label="کاهش تعداد">−</button>
+        </span>
+        <button class="btn primary" id="add-cart">افزودن به سبد خرید</button>
+        <a class="btn ghost" href="cart.html">مشاهده سبد</a>
+      </div>
+      <div class="delivery-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+        <span><b>تحویل حضوری:</b> این محصول در آموزشگاه آماده‌سازی و هنگام مراجعه تحویل داده می‌شود. ارسال پستی و فروش فایل دانلودی در راه‌اندازی اولیه فعال نیست.</span>
+      </div>
+      <div style="margin-top:22px">
+        <div class="spec-wrap"><table class="spec">
+          ${Object.entries(p.specs).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}
+        </table></div>
+      </div>
+    </div>
+  </div>`;
+
+  const others=PRODUCTS.filter(x=>x.id!==p.id).slice(0,4);
+  document.getElementById('related').innerHTML=others.map(shopCard).join('');
+
+  const val=document.getElementById('q-val');
+  document.getElementById('q-plus').addEventListener('click',()=>{qty=Math.min(qty+1,9);val.textContent=toFa(qty);});
+  document.getElementById('q-minus').addEventListener('click',()=>{qty=Math.max(qty-1,1);val.textContent=toFa(qty);});
+  document.getElementById('add-cart').addEventListener('click',()=>Parsa.addToCart(p.id,qty));
+};
+</script>
+</body>
+</html>

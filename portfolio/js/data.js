@@ -2046,6 +2046,33 @@ window.MM_PROJECTS = [
       "en": "Coffee shop demo with product filters, weight and grind options, a cart, simulated checkout and a wholesale pricing calculator."
     },
     "rank": 68
+  },
+  {
+    "id": "parsa",
+    "folder": "parsa",
+    "featured": true,
+    "category": "shop",
+    "tags": ["HTML", "JS", "Education", "Shop"],
+    "title": {
+      "fa": "آموزشگاه زبان پارسا",
+      "en": "Parsa Language Institute"
+    },
+    "summary": {
+      "fa": "وب‌سایت آموزشگاه زبان با معرفی دوره‌ها، فروشگاه محصولات آموزشی و پورتال والدین.",
+      "en": "Language school website with a course catalog, an educational shop and a parent portal."
+    },
+    "thumb": "portfolio/images/thumbs/parsa.webp",
+    "gallery": [
+      "sites/parsa/assets/img/g-reception.png",
+      "sites/parsa/assets/img/g-classroom.png",
+      "sites/parsa/assets/img/p-coursebook.png"
+    ],
+    "demo": "sites/parsa/index.html",
+    "body": {
+      "fa": "دموی آموزشگاه زبان با صفحات معرفی دوره‌ها، فروشگاه کتاب و ابزار آموزشی، سبد خرید، پرداخت آزمایشی و صفحه ورود نمایشی والدین.",
+      "en": "Language school demo with course pages, a shop for books and learning materials, a cart, simulated payment and a mock parent login."
+    },
+    "rank": 69
   }
 ];
 

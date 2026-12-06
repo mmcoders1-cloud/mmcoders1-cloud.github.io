@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود به پورتال والدین | آموزشگاه زبان پارسا</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <div class="portal-wrap">
+    <div class="side">
+      <img src="assets/img/portal-side.png" alt="زبان‌آموزان پارسا در کتابخانه آموزشگاه">
+      <div class="veil"></div>
+      <div class="cap">
+        <b style="font-size:1.15rem;font-weight:900">پورتال والدین پارسا</b>
+        <p style="font-size:.86rem;margin-top:4px;color:#E3DCCE">آزمون تعیین سطح، نمره، حضور و غیاب، برنامه کلاس و پرداخت شهریه — همه در یک حساب.</p>
+      </div>
+    </div>
+    <div class="form-side">
+      <h1>ورود به پورتال</h1>
+      <p class="lead">نام کاربری و گذرواژه‌ای که هنگام ثبت‌نام دریافت کرده‌اید را وارد کنید.</p>
+      <div class="portal-demo-note"><b>نکته دمو:</b> در نسخه واقعی، این دکمه مستقیماً به صفحه ورود پورتال فعلی آموزشگاه متصل می‌شود. در این پیش‌نمایش، ورود آزمایشی است.</div>
+      <form class="form" id="portal-form" novalidate>
+        <div><label for="p-user">نام کاربری یا شماره همراه</label><input id="p-user" type="text" placeholder="مثلاً: ۰۹۱۲۳۴۵۶۷۸۹"><span class="err" id="pe-user">نام کاربری را وارد کنید.</span></div>
+        <div><label for="p-pass">گذرواژه</label><input id="p-pass" type="password" placeholder="••••••••"><span class="err" id="pe-pass">گذرواژه را وارد کنید.</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem"><input type="checkbox" style="width:auto"> مرا به خاطر بسپار</label>
+          <a href="portal.html" style="font-size:.85rem;color:var(--teal);font-weight:700">فراموشی گذرواژه؟</a>
+        </div>
+        <button class="btn primary" type="submit">ورود</button>
+        <div class="form-ok" id="p-ok">در نسخه واقعی، پس از تأیید حساب به داشبورد پورتال والدین می‌روید. این فقط پیش‌نمایش دمو است.</div>
+        <p class="hint">حساب ندارید؟ با آموزشگاه تماس بگیرید: <span class="en">۰۲۱ − ۹۱۰۰ ۴۵۲۳</span></p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+window.pageInit=function(){
+  document.getElementById('portal-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const u=document.getElementById('p-user').value.trim();
+    const p=document.getElementById('p-pass').value.trim();
+    document.getElementById('pe-user').style.display=u?'none':'block';
+    document.getElementById('pe-pass').style.display=p?'none':'block';
+    if(u&&p) document.getElementById('p-ok').classList.add('show');
+  });
+};
+</script>
+</body>
+</html>

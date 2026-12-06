@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اخبار و اطلاعیه‌ها | آموزشگاه زبان پارسا</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <nav class="crumbs" aria-label="مسیر"><a href="index.html">خانه</a> / <span>اخبار و اطلاعیه‌ها</span></nav>
+  <div class="page-title">
+    <span class="kicker">اخبار و اطلاعیه‌ها</span>
+    <h1>تازه‌های آموزشگاه</h1>
+    <p class="sub">از ثبت‌نام ترم جدید تا نتایج مسابقه‌ها؛ مهم‌ترین اطلاعیه‌ها هم در پنل والدین و هم اینجا منتشر می‌شود.</p>
+  </div>
+  <div class="list-page" id="news-list" style="margin-top:24px;padding-bottom:56px"></div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+window.pageInit=function(){
+  document.getElementById('news-list').innerHTML=NEWS.map(n=>`
+    <a class="list-item" href="article.html?id=${n.id}">
+      <div class="ph"><img src="assets/img/${n.img}" alt="${n.title}" loading="lazy"></div>
+      <div class="body">
+        <span class="meta">اطلاعیه — ${n.date}</span>
+        <h3>${n.title}</h3>
+        <p>${n.sum}</p>
+      </div>
+    </a>`).join('');
+};
+</script>
+</body>
+</html>

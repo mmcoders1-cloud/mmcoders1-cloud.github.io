@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درگاه پرداخت آزمایشی | دمو پروژه پارسا</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <div id="gateway-root" style="padding-bottom:60px"></div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+window.pageInit=function(){
+  const order=JSON.parse(localStorage.getItem('parsa_last_order')||'null');
+  const root=document.getElementById('gateway-root');
+  if(!order){ location.href='checkout.html'; return; }
+  root.innerHTML=`
+  <div class="gateway">
+    <div class="ghead"><b>درگاه پرداخت آزمایشی</b><span class="en" style="font-size:.8rem">Demo Gateway</span></div>
+    <div class="gbody">
+      <div class="amount"><b>${priceFa(order.total)} تومان</b><span>مبلغ قابل پرداخت برای سفارش ${order.code}</span></div>
+      <form class="form" id="pay-form" novalidate>
+        <div><label for="g-card">شماره کارت</label><input id="g-card" class="en" type="text" value="6104 3378 1234 5678" inputmode="numeric"><span class="hint">در این دمو، شماره کارت نمونه از پیش پر شده است.</span></div>
+        <div class="row2">
+          <div><label for="g-cvv">CVV2</label><input id="g-cvv" class="en" type="text" value="123" inputmode="numeric"></div>
+          <div><label for="g-exp">تاریخ انقضا</label><input id="g-exp" class="en" type="text" value="09/08"></div>
+        </div>
+        <div><label for="g-pin">رمز دوم (پویا)</label><input id="g-pin" class="en" type="text" value="924571" inputmode="numeric"></div>
+        <button class="btn primary" type="submit" style="width:100%">پرداخت و ثبت سفارش</button>
+        <a class="btn ghost" href="checkout.html" style="width:100%;margin-top:10px">انصراف و بازگشت</a>
+      </form>
+      <div class="secure">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        این صفحه بخشی از پیش‌نمایش دمو است و هیچ پرداخت واقعی انجام نمی‌شود.
+      </div>
+    </div>
+  </div>`;
+  document.getElementById('pay-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const b=e.target.querySelector('button[type=submit]');
+    b.disabled=true; b.textContent='در حال اتصال به بانک…';
+    setTimeout(()=>{ location.href='success.html'; },900);
+  });
+};
+</script>
+</body>
+</html>
