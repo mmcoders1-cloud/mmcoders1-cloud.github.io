@@ -2073,6 +2073,33 @@ window.MM_PROJECTS = [
       "en": "Language school demo with course pages, a shop for books and learning materials, a cart, simulated payment and a mock parent login."
     },
     "rank": 69
+  },
+  {
+    "id": "takta",
+    "folder": "takta",
+    "featured": true,
+    "category": "corporate",
+    "tags": ["HTML", "JS", "Industrial", "B2B"],
+    "title": {
+      "fa": "گروه صنعتی تکتا",
+      "en": "Takta Industrial Group"
+    },
+    "summary": {
+      "fa": "سایت شرکت صنعتی با کاتالوگ ماشین‌آلات، معرفی خدمات و پروژه‌ها و فرم استعلام قیمت.",
+      "en": "Industrial company website with a machinery catalog, services, project case studies and a quote request form."
+    },
+    "thumb": "portfolio/images/thumbs/takta.webp",
+    "gallery": [
+      "sites/takta/assets/img/hero.jpg",
+      "sites/takta/assets/img/product-cnc.jpg",
+      "sites/takta/assets/img/project-1.jpg"
+    ],
+    "demo": "sites/takta/index.html",
+    "body": {
+      "fa": "دموی وب‌سایت صنعتی با صفحات اختصاصی محصولات، پروژه‌ها و مقالات. فرم آزمایشی استعلام قیمت با انتخاب خودکار محصول از صفحهٔ دستگاه باز می‌شود.",
+      "en": "Industrial website demo with dedicated product, project and article pages. The demo quote form preselects the machine when opened from a product page."
+    },
+    "rank": 70
   }
 ];
 
