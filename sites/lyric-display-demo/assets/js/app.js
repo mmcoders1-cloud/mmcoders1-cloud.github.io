@@ -584,6 +584,7 @@ function applyLanguage() {
   languageButton.textContent = tr('English', 'فارسی');
   languageButton.lang = tr('en', 'fa');
   languageButton.dir = tr('ltr', 'rtl');
+  el.btnCloseSettings.setAttribute('aria-label', tr('بستن تنظیمات', 'Close settings'));
   $('barPrev').textContent = '−' + digits(10);
   $('barNext').textContent = '+' + digits(10);
   $('guideLink').href = tr('guide.html', 'guide-en.html');
