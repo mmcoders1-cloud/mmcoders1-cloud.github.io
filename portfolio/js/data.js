@@ -2204,8 +2204,8 @@ window.MM_PROJECTS = [
     ],
     "demo": "sites/lyric-display-demo/index.html",
     "body": {
-      "fa": "دموی نمایش متن همگام با پخش شبیه‌سازی‌شده، با حالت جایگزین برای آهنگ بدون متن یا قطع اتصال و صفحهٔ راهنما.",
-      "en": "Lyrics synced to simulated playback, with fallback states for missing lyrics or a dropped connection and a setup guide."
+      "fa": "پخش دو قطعهٔ آرشیوی ایرانی با متن فارسی همگام، چیدمان واکنش‌گرا برای موبایل و صفحهٔ راهنما.",
+      "en": "Two archival Iranian recordings with synced Persian lyrics, a responsive mobile layout and a setup guide."
     },
     "rank": 74
   }
