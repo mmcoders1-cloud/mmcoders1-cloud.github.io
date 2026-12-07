@@ -73,6 +73,7 @@ const state = {
   t: 0,
   connected: true,
   activeLine: -1,
+  visibleLine: -1,
   reconnectTimer: null,
 };
 
@@ -88,7 +89,7 @@ const el = {
   timeCur: $('timeCur'), timeDur: $('timeDur'),
   lyricsZone: $('lyricsZone'), viewport: $('lyricsViewport'),
   lines: $('lyricsLines'), fallback: $('lyricsFallback'),
-  lyricsMode: $('lyricsMode'), lyricsFile: $('lyricsFile'),
+  lyricsMode: $('lyricsMode'), lyricsFile: $('lyricsFile'), nextLyric: $('btnNextLyric'),
   demoBar: $('demoBar'), chipsWrap: $('chipsWrap'),
   btnDisconnect: $('btnDisconnect'),
   btnSettings: $('btnSettings'), btnFullscreen: $('btnFullscreen'),
@@ -150,11 +151,11 @@ function buildLyrics() {
   el.lines.innerHTML = '';
   el.lines.classList.add('no-anim');
   state.activeLine = -1;
-  el.lyricsMode.textContent = loadedLyrics.has(state.idx)
-    ? 'همگام با زمان پخش'
-    : lyrics.length ? 'گزیدهٔ همگام' : 'آمادهٔ دریافت متن';
+  state.visibleLine = -1;
+  el.nextLyric.hidden = !lyrics.length;
 
   if (!lyrics.length) {
+    el.lyricsMode.textContent = 'آمادهٔ دریافت متن';
     el.viewport.style.display = 'none';
     el.fallback.style.display = 'flex';
     return;
@@ -175,12 +176,12 @@ function buildLyrics() {
 
 /* ---------- جای‌گذاری عمودی لیریک روی خط فعال ---------- */
 function positionLyrics(instant) {
-  if (state.activeLine < 0) {
+  if (state.visibleLine < 0) {
     el.lines.style.transform = 'translate3d(0,0,0)';
     return;
   }
   const nodes = el.lines.children;
-  const node = nodes[clamp(state.activeLine, 0, nodes.length - 1)];
+  const node = nodes[state.visibleLine];
   if (!node) return;
   const vh = el.viewport.clientHeight;
   const y = node.offsetTop + node.offsetHeight / 2 - vh * 0.45;
@@ -198,23 +199,48 @@ function currentLineIndex(t) {
     const mid = (lo + hi) >> 1;
     if (lyrics[mid][0] <= tt) { res = mid; lo = mid + 1; } else { hi = mid - 1; }
   }
-  const end = lyrics[res]?.[2];
-  return end !== undefined && tt >= end ? -1 : res;
+  return res;
 }
 
 /* ---------- همگام‌سازی لیریک ---------- */
 function syncLyrics() {
-  const idx = currentLineIndex(state.t);
-  if (idx === state.activeLine) return;
+  const lyrics = currentLyrics();
+  if (!lyrics.length) return;
+  const position = currentLineIndex(state.t);
+  const end = lyrics[position]?.[2];
+  const active = end !== undefined && state.t + S.offset >= end ? -1 : position;
+  const visible = Math.max(0, position);
+  const next = lyrics[position + 1];
+  if (active >= 0) {
+    el.lyricsMode.textContent = loadedLyrics.has(state.idx) ? 'همگام با پخش' : 'گزیدهٔ همگام';
+  } else if (next) {
+    const remaining = Math.max(0, next[0] - state.t - S.offset);
+    el.lyricsMode.textContent = 'خط بعد: ' + fmtTime(Math.ceil(remaining));
+  } else {
+    el.lyricsMode.textContent = 'پایان گزیدهٔ همگام';
+  }
+  if (active === state.activeLine && visible === state.visibleLine) return;
   const nodes = el.lines.children;
   for (let i = 0; i < nodes.length; i++) {
     const n = nodes[i];
-    n.classList.toggle('active', i === idx);
-    n.classList.toggle('past', idx >= 0 && i < idx);
+    n.classList.toggle('active', i === active);
+    n.classList.toggle('past', i < visible || (position >= 0 && active < 0 && i === visible));
   }
-  state.activeLine = idx;
-  positionLyrics(false);
+  state.activeLine = active;
+  if (visible !== state.visibleLine) {
+    state.visibleLine = visible;
+    positionLyrics(false);
+  }
 }
+
+el.nextLyric.addEventListener('click', () => {
+  const lyrics = currentLyrics();
+  if (!lyrics.length || !Number.isFinite(el.audio.duration)) return;
+  const next = lyrics[currentLineIndex(el.audio.currentTime) + 1] || lyrics[0];
+  el.audio.currentTime = clamp(next[0] - S.offset + 0.02, 0, el.audio.duration);
+  if (!state.connected) setConnected(true);
+  if (el.audio.paused) playAudio();
+});
 
 /* ---------- به‌روزرسانی پیشرفت و زمان ---------- */
 function updateProgress() {
@@ -355,6 +381,7 @@ SET_CONTROLS.forEach(([rid, key, vid, fmtV]) => {
     S[key] = parseFloat($(rid).value);
     $(vid).textContent = fmtV(S[key]);
     applySettings();
+    syncLyrics();
     saveSettings();
   });
 });
@@ -367,6 +394,7 @@ $('btnReset').addEventListener('click', () => {
   S = Object.assign({}, DEFAULTS);
   fillSettingsUI();
   applySettings();
+  syncLyrics();
   saveSettings();
 });
 
@@ -420,7 +448,7 @@ el.lyricsFile.addEventListener('change', async () => {
 /* ---------- کلیدهای میانبر ---------- */
 document.addEventListener('keydown', (e) => {
   const tag = (e.target && e.target.tagName) || '';
-  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.code === 'Space' && (tag === 'BUTTON' || tag === 'A'))) return;
   switch (e.code) {
     case 'Space':      e.preventDefault(); togglePlay(); break;
     case 'ArrowRight': seekBy(5); break;
