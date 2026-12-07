@@ -10,18 +10,16 @@ const TRACKS = [
     artist: 'مجید رضوی',
     album: 'تک‌آهنگ · ۱۴۰۵',
     audio: 'assets/audio/majid-razavi-dokhtare-khoob.mp3',
-    source: 'https://rozmusic.com/مجید-رضوی-دختر-خوب.html',
     cover: 'assets/img/cover-1.jpg',
-    excerpt: 'دختر خوب من تو همه جوره خوبی',
+    lyrics: [],
   },
   {
     title: 'شدی نورم',
     artist: 'نوان',
     album: 'تک‌آهنگ · ۱۴۰۵',
     audio: 'assets/audio/novan-shodi-nooram.mp3',
-    source: 'https://rozmusic.com/نوان-شدی-نورم.html',
     cover: 'assets/img/cover-2.jpg',
-    excerpt: 'تو شدی نورم جز تورو نمیبینه چشام انگار کورم',
+    lyrics: [],
   },
 ];
 
@@ -81,7 +79,7 @@ const el = {
   timeCur: $('timeCur'), timeDur: $('timeDur'),
   lyricsZone: $('lyricsZone'), viewport: $('lyricsViewport'),
   lines: $('lyricsLines'), fallback: $('lyricsFallback'),
-  lyricsExcerpt: $('lyricsExcerpt'), lyricsSource: $('lyricsSource'), lyricsMode: $('lyricsMode'),
+  lyricsMode: $('lyricsMode'), lyricsFile: $('lyricsFile'),
   demoBar: $('demoBar'), chipsWrap: $('chipsWrap'),
   btnDisconnect: $('btnDisconnect'),
   btnSettings: $('btnSettings'), btnFullscreen: $('btnFullscreen'),
@@ -122,29 +120,46 @@ function buildChips() {
 }
 
 /* ---------- ساخت خطوط لیریک ---------- */
+const loadedLyrics = new Map();
+const currentLyrics = () => loadedLyrics.get(state.idx) || TRACKS[state.idx].lyrics;
+
+function parseLrc(text) {
+  const offset = Number(text.match(/^\s*\[offset:([+-]?\d+)\]/im)?.[1] || 0) / 1000;
+  return text.split(/\r?\n/).flatMap((line) => {
+    const stamps = [...line.matchAll(/\[(\d+):([0-5]\d)(?:[.:](\d{1,3}))?\]/g)];
+    const last = stamps.at(-1);
+    const lyric = last ? line.slice(last.index + last[0].length).trim() : '';
+    if (!lyric) return [];
+    return stamps.map(([, minutes, seconds, fraction]) => [
+      Math.max(0, Number(minutes) * 60 + Number(seconds) + Number('0.' + (fraction || 0)) + offset), lyric,
+    ]);
+  }).sort((first, second) => first[0] - second[0]);
+}
+
 function buildLyrics() {
-  const tr = TRACKS[state.idx];
+  const lyrics = currentLyrics();
   el.lines.innerHTML = '';
   el.lines.classList.add('no-anim');
   state.activeLine = -1;
-  el.lyricsExcerpt.textContent = tr.excerpt || '';
-  el.lyricsSource.href = tr.source;
-  el.lyricsMode.textContent = tr.lyrics ? 'همگام با زمان پخش' : 'گزیدهٔ متن';
+  el.lyricsMode.textContent = loadedLyrics.has(state.idx)
+    ? 'همگام با زمان پخش'
+    : lyrics.length ? 'گزیدهٔ همگام' : 'آمادهٔ دریافت متن';
 
-  if (!tr.lyrics) {
+  if (!lyrics.length) {
     el.viewport.style.display = 'none';
     el.fallback.style.display = 'flex';
     return;
   }
   el.viewport.style.display = 'block';
   el.fallback.style.display = 'none';
-  tr.lyrics.forEach(([t, text]) => {
+  lyrics.forEach(([t, text]) => {
     const d = document.createElement('div');
     d.className = 'lyr';
     d.dataset.t = t;
     d.textContent = text;
     el.lines.appendChild(d);
   });
+  syncLyrics();
   positionLyrics(true);
   requestAnimationFrame(() => el.lines.classList.remove('no-anim'));
 }
@@ -167,15 +182,15 @@ function positionLyrics(instant) {
 
 /* ---------- پیدا کردن خط فعلی بر اساس زمان ---------- */
 function currentLineIndex(t) {
-  const tr = TRACKS[state.idx];
-  if (!tr.lyrics) return -1;
+  const lyrics = currentLyrics();
   const tt = t + S.offset;
-  let lo = 0, hi = tr.lyrics.length - 1, res = -1;
+  let lo = 0, hi = lyrics.length - 1, res = -1;
   while (lo <= hi) {
     const mid = (lo + hi) >> 1;
-    if (tr.lyrics[mid][0] <= tt) { res = mid; lo = mid + 1; } else { hi = mid - 1; }
+    if (lyrics[mid][0] <= tt) { res = mid; lo = mid + 1; } else { hi = mid - 1; }
   }
-  return res;
+  const end = lyrics[res]?.[2];
+  return end !== undefined && tt >= end ? -1 : res;
 }
 
 /* ---------- همگام‌سازی لیریک ---------- */
@@ -211,7 +226,7 @@ function refreshPlayback() {
   el.pauseIcon.style.display = playing ? 'block' : 'none';
   el.playBtn.setAttribute('aria-label', playing ? 'توقف' : 'پخش');
   if (!state.connected) return;
-  if (el.audio.error) setStatus('صدا بارگیری نشد؛ از لینک رزموزیک استفاده کنید', true);
+  if (el.audio.error) setStatus('فایل صدا بارگیری نشد؛ صفحه را تازه کنید', true);
   else setStatus(playing ? 'در حال پخش' : 'برای شنیدن آهنگ، پخش را بزنید', false);
 }
 function setConnected(on) {
@@ -376,6 +391,22 @@ el.playBtn.addEventListener('click', togglePlay);
 $('barPrev').addEventListener('click', () => seekBy(-10));
 $('barNext').addEventListener('click', () => seekBy(10));
 el.btnDisconnect.addEventListener('click', () => setConnected(!state.connected));
+$('btnLyricsFile').addEventListener('click', () => el.lyricsFile.click());
+el.lyricsFile.addEventListener('change', async () => {
+  const file = el.lyricsFile.files[0];
+  const trackIndex = state.idx;
+  el.lyricsFile.value = '';
+  if (!file) return;
+  try {
+    if (file.size > 1024 * 1024) throw new Error();
+    const lyrics = parseLrc(await file.text());
+    if (!lyrics.length) throw new Error();
+    loadedLyrics.set(trackIndex, lyrics);
+    if (state.idx === trackIndex) buildLyrics();
+  } catch {
+    if (state.idx === trackIndex) setStatus('فایل LRC معتبر نیست یا خط زمان‌بندی‌شده ندارد', true);
+  }
+});
 
 /* ---------- کلیدهای میانبر ---------- */
 document.addEventListener('keydown', (e) => {

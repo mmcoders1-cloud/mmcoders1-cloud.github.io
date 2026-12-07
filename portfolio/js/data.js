@@ -2204,8 +2204,8 @@ window.MM_PROJECTS = [
     ],
     "demo": "sites/lyric-display-demo/index.html",
     "body": {
-      "fa": "پخش دو قطعهٔ پاپ ایرانی از فایل‌های همراه دمو، با گزیدهٔ متن، لینک متن کامل و چیدمان واکنش‌گرا.",
-      "en": "Two bundled Iranian pop tracks with lyric excerpts, links to the full lyrics and a responsive layout."
+      "fa": "پخش دو قطعهٔ پاپ ایرانی با گزیدهٔ متن همگام، پشتیبانی از فایل LRC و چیدمان واکنش‌گرا.",
+      "en": "Two Iranian pop tracks with synced lyric excerpts, local LRC import and a responsive layout."
     },
     "rank": 74
   }

@@ -83,14 +83,13 @@
   <section class="zone-lyrics" id="lyricsZone">
     <div class="lyrics-label">
       <b>لیریک زنده</b>
-      <span id="lyricsMode">گزیدهٔ متن</span>
+      <span id="lyricsMode">همگام با زمان پخش</span>
     </div>
     <div class="lyrics-viewport" id="lyricsViewport">
       <div class="lyrics-lines" id="lyricsLines"></div>
     </div>
     <div class="lyrics-fallback" id="lyricsFallback" style="display:none">
-      <div class="fb-title" id="lyricsExcerpt"></div>
-      <a class="link-guide" id="lyricsSource" target="_blank" rel="noopener noreferrer">متن کامل و پخش در رزموزیک</a>
+      <div class="fb-title">برای نمایش متن، فایل LRC آهنگ را انتخاب کنید.</div>
     </div>
   </section>
 
@@ -108,6 +107,8 @@
   <button class="btn-sm" id="btnDisconnect" title="شبیه‌سازی قطع اتصال">قطع اتصال</button>
   <span class="db-sep"></span>
   <button class="btn-sm" id="btnSettings" title="تنظیمات (S)">تنظیمات</button>
+  <button class="btn-sm" id="btnLyricsFile">افزودن متن LRC</button>
+  <input type="file" id="lyricsFile" accept=".lrc,text/plain" hidden>
   <button class="btn-sm" id="btnFullscreen" title="تمام‌صفحه (F)">تمام‌صفحه</button>
   <a class="link-guide" href="guide.html">راهنما</a>
   <span class="db-note">این نوار فقط برای دمو است و در نسخهٔ نهایی حذف می‌شود</span>
@@ -171,6 +172,6 @@
 </aside>
 
 <audio id="audioPlayer" preload="metadata"></audio>
-<script src="assets/js/app.js?v=4"></script>
+<script src="assets/js/app.js?v=5"></script>
 </body>
 </html>
