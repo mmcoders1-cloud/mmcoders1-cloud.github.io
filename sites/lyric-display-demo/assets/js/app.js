@@ -1,6 +1,6 @@
 /* =========================================================
    نمایشگر لیریک — منطق دمو (کاملاً آفلاین)
-   پخش شبیه‌سازی‌شده + همگام‌سازی لیریک + حالت‌های جایگزین
+   پخش صوت + همگام‌سازی لیریک + حالت‌های جایگزین
    ========================================================= */
 'use strict';
 
@@ -22,16 +22,16 @@ const TRACKS = [
       [44.89, 'دور از تو نیست اندیشه‌ام'],
       [49.18, 'در راه تو کی ارزشی دارد این جان ما'],
       [55.76, 'پاینده باد خاک ایران ما'],
-      [96.69, 'سنگ کوهت درّ و گوهر است'],
-      [101.03, 'خاک دشتت بهتر از زر است'],
-      [105.42, 'مهرت از دل کی برون کنم'],
-      [109.83, 'برگو بی‌مهر تو چون کنم'],
-      [118.62, 'تا گردش جهان و دور آسمان به‌پاست'],
-      [127.45, 'نور ایزدی همیشه رهنمای ماست'],
-      [134.04, 'مهر تو چون شد پیشه‌ام'],
-      [138.57, 'دور از تو نیست اندیشه‌ام'],
-      [143.06, 'در راه تو کی ارزشی دارد این جان ما'],
-      [149.51, 'پاینده باد خاک ایران ما'],
+      [76.69, 'سنگ کوهت درّ و گوهر است'],
+      [81.03, 'خاک دشتت بهتر از زر است'],
+      [85.42, 'مهرت از دل کی برون کنم'],
+      [89.83, 'برگو بی‌مهر تو چون کنم'],
+      [98.62, 'تا گردش جهان و دور آسمان به‌پاست'],
+      [107.45, 'نور ایزدی همیشه رهنمای ماست'],
+      [114.04, 'مهر تو چون شد پیشه‌ام'],
+      [118.57, 'دور از تو نیست اندیشه‌ام'],
+      [123.06, 'در راه تو کی ارزشی دارد این جان ما'],
+      [129.51, 'پاینده باد خاک ایران ما'],
     ],
   },
   {
@@ -92,7 +92,6 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const state = {
   idx: 0,
   t: 0,
-  playing: true,
   connected: true,
   activeLine: -1,
   reconnectTimer: null,
@@ -103,7 +102,7 @@ const el = {
   bgA: $('bgA'), bgB: $('bgB'),
   stage: $('stage'),
   title: $('trackTitle'), artist: $('trackArtist'), album: $('trackAlbum'),
-  artistPhoto: $('artistPhoto'), cover: $('coverImg'), coverRefl: $('coverRefl'),
+  audio: $('audioPlayer'), cover: $('coverImg'), coverRefl: $('coverRefl'),
   liveDot: $('liveDot'), liveText: $('liveText'), statusLine: $('statusLine'),
   playBtn: $('btnPlay'), playIcon: $('playIcon'), pauseIcon: $('pauseIcon'),
   progressFill: $('progressFill'), progressBar: $('progressBar'),
@@ -218,78 +217,74 @@ function syncLyrics() {
 
 /* ---------- به‌روزرسانی پیشرفت و زمان ---------- */
 function updateProgress() {
-  const tr = TRACKS[state.idx];
-  const pct = clamp((state.t / tr.duration) * 100, 0, 100);
+  const duration = Number.isFinite(el.audio.duration) ? el.audio.duration : 0;
+  const pct = duration ? clamp((state.t / duration) * 100, 0, 100) : 0;
   el.progressFill.style.width = pct + '%';
   el.timeCur.textContent = fmtTime(state.t);
-  el.timeDur.textContent = fmtTime(tr.duration);
+  el.timeDur.textContent = duration ? fmtTime(duration) : '—';
 }
 
-/* ---------- وضعیت‌ها (متصل / قطع / توقف) ---------- */
 function setStatus(text, warn) {
   el.statusLine.textContent = text;
   el.statusLine.classList.toggle('warn', !!warn);
 }
-function refreshPlayIcon() {
-  el.playIcon.style.display = state.playing && state.connected ? 'none' : 'block';
-  el.pauseIcon.style.display = state.playing && state.connected ? 'block' : 'none';
+function refreshPlayback() {
+  const playing = !el.audio.paused && !el.audio.ended;
+  el.playIcon.style.display = playing ? 'none' : 'block';
+  el.pauseIcon.style.display = playing ? 'block' : 'none';
+  el.playBtn.setAttribute('aria-label', playing ? 'توقف' : 'پخش');
+  if (!state.connected) return;
+  if (el.audio.error) setStatus('فایل صوتی بارگیری نشد', true);
+  else setStatus(playing ? 'در حال پخش' : 'برای شنیدن آهنگ، پخش را بزنید', false);
 }
 function setConnected(on) {
   state.connected = on;
   document.body.classList.toggle('off', !on);
   el.liveDot.classList.toggle('warn', !on);
-  el.liveText.textContent = on ? 'متصل' : 'قطع موقت';
-  if (el.btnDisconnect) {
-    el.btnDisconnect.textContent = on ? 'قطع اتصال' : 'اتصال دوباره';
-    el.btnDisconnect.classList.toggle('toggle-on', !on);
+  el.liveText.textContent = on ? 'آماده' : 'قطع موقت';
+  el.btnDisconnect.textContent = on ? 'شبیه‌سازی قطع' : 'اتصال دوباره';
+  el.btnDisconnect.classList.toggle('toggle-on', !on);
+  clearTimeout(state.reconnectTimer);
+  if (!on) {
+    el.audio.pause();
+    setStatus('قطع اتصال شبیه‌سازی شد؛ پخش متوقف است', true);
+    state.reconnectTimer = setTimeout(() => setConnected(true), 7000);
   }
-  if (on) {
-    setStatus(state.playing ? 'در حال پخش — همگام با اسپاتیفای' : 'متوقف شده', false);
-    clearTimeout(state.reconnectTimer);
-  } else {
-    state.playing = false;
-    refreshPlayIcon();
-    setStatus('اتصال قطع شد — آخرین اطلاعات و کاور نمایش داده می‌شود', true);
-    // اتصال دوبارهٔ خودکار برای نمایش پایداری حالت جایگزین
-    clearTimeout(state.reconnectTimer);
-    state.reconnectTimer = setTimeout(() => { setConnected(true); state.playing = true; refreshPlayIcon(); }, 7000);
-  }
+  refreshPlayback();
 }
-
-/* ---------- کنترل پخش ---------- */
+function playAudio() {
+  el.audio.play().catch((error) => {
+    if (error.name !== 'AbortError') setStatus('پخش شروع نشد؛ دوباره روی پخش بزنید', true);
+  });
+}
 function togglePlay() {
-  if (!state.connected) { setConnected(true); state.playing = true; refreshPlayIcon(); return; }
-  state.playing = !state.playing;
-  refreshPlayIcon();
-  setStatus(state.playing ? 'در حال پخش — همگام با اسپاتیفای' : 'متوقف شده', false);
+  if (!state.connected) setConnected(true);
+  if (el.audio.paused || el.audio.ended) playAudio();
+  else el.audio.pause();
 }
-function seekBy(sec) {
-  const tr = TRACKS[state.idx];
-  state.t = clamp(state.t + sec, 0, tr.duration);
-  updateProgress();
-  syncLyrics();
-  positionLyrics(false);
+function seekBy(seconds) {
+  if (Number.isFinite(el.audio.duration)) {
+    el.audio.currentTime = clamp(el.audio.currentTime + seconds, 0, el.audio.duration);
+  }
 }
-function seekToRatio(r) {
-  const tr = TRACKS[state.idx];
-  state.t = clamp(r * tr.duration, 0, tr.duration - 0.2);
-  updateProgress();
-  syncLyrics();
-  positionLyrics(false);
+function seekToRatio(ratio) {
+  if (Number.isFinite(el.audio.duration)) el.audio.currentTime = ratio * el.audio.duration;
 }
 
 /* ---------- تعویض آهنگ ---------- */
-function setTrack(i) {
+function setTrack(i, autoplay = !el.audio.paused) {
+  el.audio.pause();
+  setConnected(true);
   state.idx = (i + TRACKS.length) % TRACKS.length;
   const tr = TRACKS[state.idx];
   state.t = 0;
+  el.audio.src = tr.audio;
 
   el.title.textContent = tr.title;
   el.artist.textContent = tr.artist;
-  el.album.textContent = tr.album + ' · ' + tr.year;
+  el.album.textContent = tr.album;
   el.cover.src = tr.cover;
   el.coverRefl.src = tr.cover;
-  el.artistPhoto.src = tr.artistImg;
 
   // کراس‌فید پس‌زمینه
   const showEl = bgFlip ? el.bgA : el.bgB;
@@ -302,19 +297,19 @@ function setTrack(i) {
   buildLyrics();
   buildChips();
   updateProgress();
-  setStatus(state.playing ? 'در حال پخش — همگام با اسپاتیفای' : 'متوقف شده', false);
+  refreshPlayback();
+  if (autoplay) playAudio();
 }
 
-/* ---------- حلقهٔ زمان ---------- */
-setInterval(() => {
-  if (state.playing && state.connected) {
-    const tr = TRACKS[state.idx];
-    state.t += 0.25;
-    if (state.t >= tr.duration) { setTrack(state.idx + 1); return; }
+['timeupdate', 'loadedmetadata', 'seeking', 'seeked'].forEach((event) => {
+  el.audio.addEventListener(event, () => {
+    state.t = el.audio.currentTime;
     updateProgress();
     syncLyrics();
-  }
-}, 250);
+  });
+});
+['play', 'pause', 'error'].forEach((event) => el.audio.addEventListener(event, refreshPlayback));
+el.audio.addEventListener('ended', () => setTrack(state.idx + 1, true));
 
 /* ---------- نوار پیشرفت: کلیک و درگ ---------- */
 let dragging = false;
@@ -329,6 +324,8 @@ el.progressBar.addEventListener('pointerdown', (e) => {
 });
 el.progressBar.addEventListener('pointermove', (e) => { if (dragging) seekToRatio(barRatio(e)); });
 el.progressBar.addEventListener('pointerup', () => { dragging = false; });
+el.progressBar.addEventListener('lostpointercapture', () => { dragging = false; });
+window.addEventListener('resize', () => positionLyrics(true));
 
 /* ---------- پنل تنظیمات ---------- */
 const SET_CONTROLS = [
@@ -380,8 +377,18 @@ el.backdrop.addEventListener('click', closeSettings);
 
 /* ---------- تمام‌صفحه ---------- */
 function toggleFullscreen() {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else document.documentElement.requestFullscreen().catch(() => {});
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  } else if (document.fullscreenEnabled) {
+    document.documentElement.requestFullscreen().catch(toggleFocusMode);
+  } else {
+    toggleFocusMode();
+  }
+}
+function toggleFocusMode() {
+  const focused = document.body.classList.toggle('focus-mode');
+  el.btnFullscreen.textContent = focused ? 'خروج از نمایش' : 'تمام‌صفحه';
+  positionLyrics(true);
 }
 el.btnFullscreen.addEventListener('click', toggleFullscreen);
 
@@ -425,5 +432,3 @@ wake();
 fillSettingsUI();
 applySettings();
 setTrack(0);
-state.playing = true;
-refreshPlayIcon();
