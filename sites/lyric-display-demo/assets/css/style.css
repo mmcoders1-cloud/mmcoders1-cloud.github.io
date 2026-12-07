@@ -269,8 +269,7 @@ body.guide::after{ display:none; }
   body{ overflow:auto; }
   .stage{ position:relative; grid-template-columns:minmax(0,1fr) minmax(0,2fr);
     inset:auto; gap:16px;
-    padding:max(18px, env(safe-area-inset-top)) 14px
-      calc(170px + env(safe-area-inset-bottom)); direction:ltr; }
+    padding:max(18px, env(safe-area-inset-top)) 14px 10px; direction:ltr; }
   .zone-info{ align-items:center; text-align:center; }
   .progress-block{ width:min(100%,430px); }
   .zone-cover{ order:-1; }
@@ -280,13 +279,14 @@ body.guide::after{ display:none; }
   .lyr{ font-size:clamp(16px,calc(var(--lyric-size) * .68),38px); }
   .bg{ inset:0; }
   .curve,.safe-guide.show{ display:none; }
-  .demo-bar{ bottom:max(8px, env(safe-area-inset-bottom)); width:max-content; max-width:calc(100% - 16px); }
-  body.idle .demo-bar{ opacity:1; pointer-events:auto; transform:translateX(-50%); }
+  .demo-bar{ position:relative; inset:auto; transform:none; width:max-content;
+    max-width:calc(100% - 16px); margin:0 auto max(8px, env(safe-area-inset-bottom)); }
+  body.idle .demo-bar{ opacity:1; pointer-events:auto; transform:none; }
   .demo-bar button,.demo-bar a{ min-height:40px; }
   .demo-bar a{ display:inline-flex; align-items:center; }
   .db-sep{ display:none; }
   .db-note{ display:none; }
-  .focus-mode .stage{ grid-template-columns:1fr; min-height:100dvh; align-content:start; }
+  .focus-mode .stage{ grid-template-columns:1fr; align-content:start; }
   .focus-mode .zone-cover{ display:none; }
   .focus-mode .zone-lyrics{ height:50dvh; }
 }
