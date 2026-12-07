@@ -263,7 +263,8 @@ function positionLyrics(instant) {
   const node = nodes[state.visibleLine];
   if (!node) return;
   const vh = el.viewport.clientHeight;
-  const y = node.offsetTop + node.offsetHeight / 2 - vh * 0.45;
+  const anchor = Math.max(node.offsetHeight / 2 + vh * 0.09, vh * 0.32);
+  const y = Math.max(0, node.offsetTop + node.offsetHeight / 2 - anchor);
   if (instant) el.lines.classList.add('no-anim');
   el.lines.style.transform = 'translate3d(0,' + (-y) + 'px,0)';
   if (instant) requestAnimationFrame(() => el.lines.classList.remove('no-anim'));
@@ -306,6 +307,7 @@ function syncLyrics() {
   for (let i = 0; i < nodes.length; i++) {
     const n = nodes[i];
     n.classList.toggle('active', i === active);
+    n.classList.toggle('current', position < 0 && i === 0);
     n.classList.toggle('past', i < visible || (position >= 0 && active < 0 && i === visible));
   }
   state.activeLine = active;
@@ -444,7 +446,6 @@ el.progressBar.addEventListener('pointerdown', (e) => {
 el.progressBar.addEventListener('pointermove', (e) => { if (dragging) seekToRatio(barRatio(e)); });
 el.progressBar.addEventListener('pointerup', () => { dragging = false; });
 el.progressBar.addEventListener('lostpointercapture', () => { dragging = false; });
-window.addEventListener('resize', () => positionLyrics(true));
 
 /* ---------- پنل تنظیمات ---------- */
 const SET_CONTROLS = [
@@ -606,7 +607,9 @@ languageButton.addEventListener('click', () => {
   saveSettings();
   applyLanguage();
 });
-window.addEventListener('resize', () => positionLyrics(true));
+const lyricLayoutObserver = new ResizeObserver(() => positionLyrics(true));
+lyricLayoutObserver.observe(el.viewport);
+lyricLayoutObserver.observe(el.lines);
 applyLanguage();
 applySettings();
 setTrack(0);

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نمایشگر لیریک زنده — دمو</title>
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body>
 
@@ -26,6 +26,7 @@
 </div>
 
 <!-- ================== صحنهٔ اصلی ================== -->
+<div class="player-layout">
 <main class="stage" id="stage">
 
   <!-- بخش اطلاعات آهنگ — سمت چپ -->
@@ -83,8 +84,10 @@
   <!-- بخش لیریک زنده — سمت راست -->
   <section class="zone-lyrics" id="lyricsZone">
     <div class="lyrics-label">
-      <b data-en="Live lyrics">لیریک زنده</b>
-      <span id="lyricsMode">همگام با زمان پخش</span>
+      <div class="lyrics-heading">
+        <b data-en="Live lyrics">لیریک زنده</b>
+        <span id="lyricsMode">همگام با زمان پخش</span>
+      </div>
       <button class="btn-sm" type="button" id="btnNextLyric" hidden data-en="Skip to next line">برو به خط بعد</button>
     </div>
     <div class="lyrics-viewport" id="lyricsViewport">
@@ -100,21 +103,20 @@
 <!-- ================== نوار کنترل دمو ================== -->
 <nav class="demo-bar" id="demoBar">
   <div class="db-group" id="chipsWrap"></div>
-  <span class="db-sep"></span>
   <div class="db-group">
     <button class="btn-sm" id="barPrev" title="۱۰ ثانیه عقب" data-en-title="Back 10 seconds">−۱۰</button>
     <button class="btn-sm" id="barNext" title="۱۰ ثانیه جلو" data-en-title="Forward 10 seconds">+۱۰</button>
   </div>
-  <span class="db-sep"></span>
-  <button class="btn-sm" id="btnDisconnect" title="شبیه‌سازی قطع اتصال" data-en-title="Simulate disconnection">قطع اتصال</button>
-  <span class="db-sep"></span>
-  <button class="btn-sm" id="btnSettings" title="تنظیمات (S)" data-en-title="Settings (S)" data-en="Settings">تنظیمات</button>
-  <button class="btn-sm" id="btnLyricsFile" data-en="Load LRC">افزودن متن LRC</button>
-  <input type="file" id="lyricsFile" accept=".lrc,text/plain" hidden>
-  <button class="btn-sm" id="btnFullscreen" title="تمام‌صفحه (F)" data-en-title="Fullscreen (F)">تمام‌صفحه</button>
-  <a id="guideLink" class="link-guide" href="guide.html" data-en="Guide">راهنما</a>
-  <span class="db-note" data-en="Controls shown for this demo">این نوار فقط برای دمو است و در نسخهٔ نهایی حذف می‌شود</span>
+  <div class="db-actions">
+    <button class="btn-sm" id="btnDisconnect" title="شبیه‌سازی قطع اتصال" data-en-title="Simulate disconnection">قطع اتصال</button>
+    <button class="btn-sm" id="btnSettings" title="تنظیمات (S)" data-en-title="Settings (S)" data-en="Settings">تنظیمات</button>
+    <button class="btn-sm" id="btnLyricsFile" data-en="Load LRC">افزودن متن LRC</button>
+    <input type="file" id="lyricsFile" accept=".lrc,text/plain" hidden>
+    <button class="btn-sm" id="btnFullscreen" title="تمام‌صفحه (F)" data-en-title="Fullscreen (F)">تمام‌صفحه</button>
+    <a id="guideLink" class="link-guide" href="guide.html" data-en="Guide">راهنما</a>
+  </div>
 </nav>
+</div>
 
 <!-- ================== پنل تنظیمات ================== -->
 <div class="settings-backdrop" id="settingsBackdrop"></div>
@@ -174,6 +176,6 @@
 </aside>
 
 <audio id="audioPlayer" preload="metadata"></audio>
-<script src="assets/js/app.js?v=12"></script>
+<script src="assets/js/app.js?v=13"></script>
 </body>
 </html>
