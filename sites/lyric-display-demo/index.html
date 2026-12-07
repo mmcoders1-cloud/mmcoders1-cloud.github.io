@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نمایشگر لیریک زنده — دمو</title>
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
 
@@ -31,16 +31,16 @@
   <!-- بخش اطلاعات آهنگ — سمت چپ -->
   <section class="zone-info">
     <div class="platform-row">
-      <span class="platform-name">آرشیو موسیقی ایرانی</span>
+      <span class="platform-name">موسیقی ایرانی</span>
       <span class="live-dot" id="liveDot"></span>
       <span class="live-text" id="liveText">آماده</span>
     </div>
 
-    <h1 class="track-title" id="trackTitle">ای ایران</h1>
+    <h1 class="track-title" id="trackTitle">دختر خوب</h1>
 
     <div class="artist-row">
       <div>
-        <div class="track-artist" id="trackArtist">اجرای آوازی آرشیوی</div>
+        <div class="track-artist" id="trackArtist">مجید رضوی</div>
         <div class="track-album" id="trackAlbum"></div>
       </div>
     </div>
@@ -83,15 +83,14 @@
   <section class="zone-lyrics" id="lyricsZone">
     <div class="lyrics-label">
       <b>لیریک زنده</b>
-      <span>همگام با زمان پخش</span>
+      <span id="lyricsMode">گزیدهٔ متن</span>
     </div>
     <div class="lyrics-viewport" id="lyricsViewport">
       <div class="lyrics-lines" id="lyricsLines"></div>
     </div>
     <div class="lyrics-fallback" id="lyricsFallback" style="display:none">
-      <div class="fb-title">لیریک هم‌زمان برای این آهنگ پیدا نشد</div>
-      <div class="fb-sub">پخش ادامه دارد و نام آهنگ، کاور و وضعیت پخش با کیفیت کامل نمایش داده می‌شود.</div>
-      <div class="fb-tag">FALLBACK · بدون قفل‌شدن صفحه</div>
+      <div class="fb-title" id="lyricsExcerpt"></div>
+      <a class="link-guide" id="lyricsSource" target="_blank" rel="noopener noreferrer">متن کامل و پخش در رزموزیک</a>
     </div>
   </section>
 
@@ -172,6 +171,6 @@
 </aside>
 
 <audio id="audioPlayer" preload="metadata"></audio>
-<script src="assets/js/app.js?v=2"></script>
+<script src="assets/js/app.js?v=3"></script>
 </body>
 </html>

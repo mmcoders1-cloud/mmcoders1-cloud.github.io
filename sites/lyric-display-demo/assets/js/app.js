@@ -1,55 +1,27 @@
 /* =========================================================
-   نمایشگر لیریک — منطق دمو (کاملاً آفلاین)
+   نمایشگر لیریک — منطق دمو
    پخش صوت + همگام‌سازی لیریک + حالت‌های جایگزین
    ========================================================= */
 'use strict';
 
 const TRACKS = [
   {
-    title: 'ای ایران',
-    artist: 'اجرای آوازی آرشیوی',
-    album: 'سرودهٔ حسین گل‌گلاب · آهنگسازی روح‌الله خالقی',
-    audio: 'assets/audio/ey-iran.mp3',
+    title: 'دختر خوب',
+    artist: 'مجید رضوی',
+    album: 'تک‌آهنگ · ۱۴۰۵',
+    audio: 'https://dl.rozmusic.com/Music/1405/09/11/Majid%20Razavi%20-%20Dokhtare%20Khoob%20%28128%29.mp3',
+    source: 'https://rozmusic.com/مجید-رضوی-دختر-خوب.html',
     cover: 'assets/img/cover-1.jpg',
-    lyrics: [
-      [2.93, 'ای ایران، ای مرز پرگهر'],
-      [7.08, 'ای خاکت سرچشمهٔ هنر'],
-      [11.77, 'دور از تو اندیشهٔ بدان'],
-      [16.07, 'پاینده مانی تو جاودان'],
-      [24.84, 'ای دشمن ار تو سنگ خاره‌ای، من آهنم'],
-      [33.84, 'جان من فدای خاک پاک میهنم'],
-      [40.34, 'مهر تو چون شد پیشه‌ام'],
-      [44.89, 'دور از تو نیست اندیشه‌ام'],
-      [49.18, 'در راه تو کی ارزشی دارد این جان ما'],
-      [55.76, 'پاینده باد خاک ایران ما'],
-      [76.69, 'سنگ کوهت درّ و گوهر است'],
-      [81.03, 'خاک دشتت بهتر از زر است'],
-      [85.42, 'مهرت از دل کی برون کنم'],
-      [89.83, 'برگو بی‌مهر تو چون کنم'],
-      [98.62, 'تا گردش جهان و دور آسمان به‌پاست'],
-      [107.45, 'نور ایزدی همیشه رهنمای ماست'],
-      [114.04, 'مهر تو چون شد پیشه‌ام'],
-      [118.57, 'دور از تو نیست اندیشه‌ام'],
-      [123.06, 'در راه تو کی ارزشی دارد این جان ما'],
-      [129.51, 'پاینده باد خاک ایران ما'],
-    ],
+    excerpt: 'دختر خوب من تو همه جوره خوبی',
   },
   {
-    title: 'سرود شاهنشاهی ایران',
-    artist: 'اجرای آوازی آرشیوی',
-    album: 'ضبط تاریخی · آهنگسازی داوود نجمی‌مقدم',
-    audio: 'assets/audio/iran-historical-anthem.mp3',
+    title: 'شدی نورم',
+    artist: 'نوان',
+    album: 'تک‌آهنگ · ۱۴۰۵',
+    audio: 'https://dl.rozmusic.com/Music/1405/06/20/Novan%20-%20Shodi%20Nooram%20%28128%29.mp3',
+    source: 'https://rozmusic.com/نوان-شدی-نورم.html',
     cover: 'assets/img/cover-2.jpg',
-    lyrics: [
-      [2.85, 'شاهنشه ما زنده بادا'],
-      [8.70, 'پاید کشور به فرّش جاودان'],
-      [13.14, 'کز پهلوی شد ملک ایران'],
-      [19.02, 'صد ره بهتر ز عهد باستان'],
-      [24.18, 'از دشمنان بودی پریشان'],
-      [29.37, 'در سایه‌اش آسوده ایران'],
-      [34.66, 'ایرانیان پیوسته شادان'],
-      [39.88, 'همواره یزدان بود او را نگهبان'],
-    ],
+    excerpt: 'تو شدی نورم جز تورو نمیبینه چشام انگار کورم',
   },
 ];
 
@@ -109,6 +81,7 @@ const el = {
   timeCur: $('timeCur'), timeDur: $('timeDur'),
   lyricsZone: $('lyricsZone'), viewport: $('lyricsViewport'),
   lines: $('lyricsLines'), fallback: $('lyricsFallback'),
+  lyricsExcerpt: $('lyricsExcerpt'), lyricsSource: $('lyricsSource'), lyricsMode: $('lyricsMode'),
   demoBar: $('demoBar'), chipsWrap: $('chipsWrap'),
   btnDisconnect: $('btnDisconnect'),
   btnSettings: $('btnSettings'), btnFullscreen: $('btnFullscreen'),
@@ -141,7 +114,8 @@ function buildChips() {
   TRACKS.forEach((tr, i) => {
     const b = document.createElement('button');
     b.className = 'chip' + (i === state.idx ? ' on' : '');
-    b.textContent = toFa(i + 1) + '. ' + tr.title + (tr.lyrics ? '' : ' (بدون لیریک)');
+    b.textContent = toFa(i + 1) + '. ' + tr.title;
+    b.setAttribute('aria-pressed', String(i === state.idx));
     b.addEventListener('click', () => setTrack(i));
     el.chipsWrap.appendChild(b);
   });
@@ -153,6 +127,9 @@ function buildLyrics() {
   el.lines.innerHTML = '';
   el.lines.classList.add('no-anim');
   state.activeLine = -1;
+  el.lyricsExcerpt.textContent = tr.excerpt || '';
+  el.lyricsSource.href = tr.source;
+  el.lyricsMode.textContent = tr.lyrics ? 'همگام با زمان پخش' : 'گزیدهٔ متن';
 
   if (!tr.lyrics) {
     el.viewport.style.display = 'none';
@@ -234,7 +211,7 @@ function refreshPlayback() {
   el.pauseIcon.style.display = playing ? 'block' : 'none';
   el.playBtn.setAttribute('aria-label', playing ? 'توقف' : 'پخش');
   if (!state.connected) return;
-  if (el.audio.error) setStatus('فایل صوتی بارگیری نشد', true);
+  if (el.audio.error) setStatus('صدا بارگیری نشد؛ از لینک رزموزیک استفاده کنید', true);
   else setStatus(playing ? 'در حال پخش' : 'برای شنیدن آهنگ، پخش را بزنید', false);
 }
 function setConnected(on) {
