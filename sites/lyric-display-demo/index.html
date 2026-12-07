@@ -2,9 +2,9 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نمایشگر لیریک زنده — دمو</title>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 
@@ -31,24 +31,17 @@
   <!-- بخش اطلاعات آهنگ — سمت چپ -->
   <section class="zone-info">
     <div class="platform-row">
-      <svg class="platform-logo" viewBox="0 0 24 24" aria-label="اسپاتیفای">
-        <circle cx="12" cy="12" r="12" fill="#1db954"/>
-        <path d="M6.6 9.7c3.7-1.15 7.9-.75 11.1 1.25" fill="none" stroke="#0b0c0e" stroke-width="2" stroke-linecap="round"/>
-        <path d="M7.3 12.7c3-.9 6.5-.5 9.2 1.1" fill="none" stroke="#0b0c0e" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M8 15.5c2.4-.65 5-.35 7.2.9" fill="none" stroke="#0b0c0e" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      <span class="platform-name">اسپاتیفای</span>
+      <span class="platform-name">آرشیو موسیقی ایرانی</span>
       <span class="live-dot" id="liveDot"></span>
-      <span class="live-text" id="liveText">متصل</span>
+      <span class="live-text" id="liveText">آماده</span>
     </div>
 
-    <h1 class="track-title" id="trackTitle">شبِ بی‌ستاره</h1>
+    <h1 class="track-title" id="trackTitle">ای ایران</h1>
 
     <div class="artist-row">
-      <img class="artist-photo" id="artistPhoto" src="assets/img/artist-1.jpg" alt="عکس خواننده">
       <div>
-        <div class="track-artist" id="trackArtist">آرش نوری</div>
-        <div class="track-album" id="trackAlbum">آلبوم «مه در کوچه» · ۱۴۰۴</div>
+        <div class="track-artist" id="trackArtist">اجرای آوازی آرشیوی</div>
+        <div class="track-album" id="trackAlbum"></div>
       </div>
     </div>
 
@@ -57,8 +50,8 @@
         <svg viewBox="0 0 24 24"><path d="M6 6h2.4v12H6zM20 6l-9.4 6L20 18z"/></svg>
       </button>
       <button class="btn-ctl btn-play" id="btnPlay" title="پخش / توقف">
-        <svg viewBox="0 0 24 24" id="pauseIcon"><path d="M7 5h4.2v14H7zM12.8 5H17v14h-4.2z"/></svg>
-        <svg viewBox="0 0 24 24" id="playIcon" style="display:none"><path d="M8 5v14l11-7z"/></svg>
+        <svg viewBox="0 0 24 24" id="pauseIcon" style="display:none"><path d="M7 5h4.2v14H7zM12.8 5H17v14h-4.2z"/></svg>
+        <svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg>
       </button>
       <button class="btn-ctl" id="btnNext" title="آهنگ بعدی">
         <svg viewBox="0 0 24 24"><path d="M15.6 6H18v12h-2.4zM4 6l9.4 6L4 18z"/></svg>
@@ -71,17 +64,17 @@
       </div>
       <div class="times">
         <span id="timeCur">۰:۰۰</span>
-        <span id="timeDur">۳:۴۷</span>
+        <span id="timeDur">—</span>
       </div>
     </div>
 
-    <div class="status-line" id="statusLine">در حال پخش — همگام با اسپاتیفای</div>
+    <div class="status-line" id="statusLine" role="status">برای شنیدن آهنگ، پخش را بزنید</div>
   </section>
 
   <!-- کاور آلبوم — بخش میانی -->
   <section class="zone-cover">
     <figure class="cover-wrap">
-      <img id="coverImg" src="assets/img/cover-1.jpg" alt="کاور آلبوم در حال پخش">
+      <img id="coverImg" src="assets/img/cover-1.jpg" alt="" aria-hidden="true">
       <img id="coverRefl" src="assets/img/cover-1.jpg" alt="" aria-hidden="true">
     </figure>
   </section>
@@ -178,6 +171,7 @@
   </div>
 </aside>
 
-<script src="assets/js/app.js"></script>
+<audio id="audioPlayer" preload="metadata"></audio>
+<script src="assets/js/app.js?v=2"></script>
 </body>
 </html>

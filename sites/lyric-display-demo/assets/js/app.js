@@ -182,7 +182,7 @@ function positionLyrics(instant) {
   const node = nodes[clamp(state.activeLine, 0, nodes.length - 1)];
   if (!node) return;
   const vh = el.viewport.clientHeight;
-  const y = clamp(node.offsetTop - vh * 0.40, 0, Math.max(0, el.lines.scrollHeight - vh + 40));
+  const y = node.offsetTop + node.offsetHeight / 2 - vh * 0.45;
   if (instant) el.lines.classList.add('no-anim');
   el.lines.style.transform = 'translate3d(0,' + (-y) + 'px,0)';
   if (instant) requestAnimationFrame(() => el.lines.classList.remove('no-anim'));
