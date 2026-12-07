@@ -9,6 +9,7 @@ const TRACKS = [
     title: 'ستاره میشی',
     artist: 'بهنام بانی',
     album: 'تک‌آهنگ · ۱۴۰۴',
+    en: ['Setareh Mishi', 'Behnam Bani', 'Single'],
     audio: 'assets/audio/behnam-bani-setareh-mishi.mp3',
     cover: 'assets/img/cover-1.jpg',
     lyrics: [
@@ -42,6 +43,7 @@ const TRACKS = [
     title: 'دلارام',
     artist: 'پازل بند و حمید هیراد',
     album: 'تک‌آهنگ',
+    en: ['Delaram', 'Puzzle Band & Hamid Hiraad', 'Single'],
     audio: 'assets/audio/puzzle-band-hamid-hiraad-delaram.mp3',
     cover: 'assets/img/cover-2.jpg',
     lyrics: [
@@ -92,7 +94,7 @@ const DEFAULTS = {
   szL: 140, szR: 140, szT: 80, szB: 80,
   scale: 100, lyric: 30, offset: 0,
   guides: false, curve: true, bgblur: true,
-  accent: 'green',
+  accent: 'green', language: 'fa',
 };
 const ACCENTS = {
   green: { a: '#1db954', s: 'rgba(29,185,84,.16)' },
@@ -110,15 +112,26 @@ function saveSettings() {
 }
 
 let S = loadSettings();
+const requestedLanguage = new URLSearchParams(location.search).get('lang');
+if (requestedLanguage === 'en' || requestedLanguage === 'fa') {
+  S.language = requestedLanguage;
+  saveSettings();
+  const url = new URL(location.href);
+  url.searchParams.delete('lang');
+  try { history.replaceState(null, '', url); } catch {}
+}
+let language = S.language === 'en' ? 'en' : 'fa';
+const tr = (fa, en) => language === 'en' ? en : fa;
 
 /* ---------- ابزارها ---------- */
 const $ = (id) => document.getElementById(id);
 const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-const toFa = (s) => String(s).replace(/\d/g, (d) => FA_DIGITS[+d]);
+const digits = (value) => language === 'fa'
+  ? String(value).replace(/\d/g, (digit) => FA_DIGITS[+digit]) : String(value);
 const fmtTime = (t) => {
   t = Math.max(0, Math.floor(t));
   const m = Math.floor(t / 60), s = t % 60;
-  return toFa(m + ':' + String(s).padStart(2, '0'));
+  return digits(m + ':' + String(s).padStart(2, '0'));
 };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -172,12 +185,21 @@ function applySettings() {
 }
 
 /* ---------- ساخت چیپ‌های آهنگ در نوار دمو ---------- */
+function showTrackDetails() {
+  const track = TRACKS[state.idx];
+  const details = language === 'en' ? track.en : [track.title, track.artist, track.album];
+  [el.title, el.artist, el.album].forEach((node, index) => {
+    node.textContent = details[index];
+    node.lang = language;
+  });
+}
+
 function buildChips() {
   el.chipsWrap.innerHTML = '';
-  TRACKS.forEach((tr, i) => {
+  TRACKS.forEach((track, i) => {
     const b = document.createElement('button');
     b.className = 'chip' + (i === state.idx ? ' on' : '');
-    b.textContent = toFa(i + 1) + '. ' + tr.title;
+    b.textContent = digits(i + 1) + '. ' + tr(track.title, track.en[0]);
     b.setAttribute('aria-pressed', String(i === state.idx));
     b.addEventListener('click', () => setTrack(i));
     el.chipsWrap.appendChild(b);
@@ -210,7 +232,7 @@ function buildLyrics() {
   el.nextLyric.hidden = !lyrics.length;
 
   if (!lyrics.length) {
-    el.lyricsMode.textContent = 'آمادهٔ دریافت متن';
+    el.lyricsMode.textContent = tr('آمادهٔ دریافت متن', 'Waiting for lyrics');
     el.viewport.style.display = 'none';
     el.fallback.style.display = 'flex';
     return;
@@ -220,6 +242,8 @@ function buildLyrics() {
   lyrics.forEach(([t, text]) => {
     const d = document.createElement('div');
     d.className = 'lyr';
+    d.dir = 'auto';
+    if (!loadedLyrics.has(state.idx)) d.lang = 'fa';
     d.dataset.t = t;
     d.textContent = text;
     el.lines.appendChild(d);
@@ -260,19 +284,22 @@ function currentLineIndex(t) {
 /* ---------- همگام‌سازی لیریک ---------- */
 function syncLyrics() {
   const lyrics = currentLyrics();
-  if (!lyrics.length) return;
+  if (!lyrics.length) {
+    el.lyricsMode.textContent = tr('آمادهٔ دریافت متن', 'Waiting for lyrics');
+    return;
+  }
   const position = currentLineIndex(state.t);
   const end = lyrics[position]?.[2];
   const active = end !== undefined && state.t + S.offset >= end ? -1 : position;
   const visible = Math.max(0, position);
   const next = lyrics[position + 1];
   if (active >= 0) {
-    el.lyricsMode.textContent = 'همگام با پخش';
+    el.lyricsMode.textContent = tr('همگام با پخش', 'Synced to playback');
   } else if (next) {
     const remaining = Math.max(0, next[0] - state.t - S.offset);
-    el.lyricsMode.textContent = 'خط بعد: ' + fmtTime(Math.ceil(remaining));
+    el.lyricsMode.textContent = tr('خط بعد: ', 'Next line: ') + fmtTime(Math.ceil(remaining));
   } else {
-    el.lyricsMode.textContent = 'پایان متن';
+    el.lyricsMode.textContent = tr('پایان متن', 'End of lyrics');
   }
   if (active === state.activeLine && visible === state.visibleLine) return;
   const nodes = el.lines.children;
@@ -306,37 +333,48 @@ function updateProgress() {
   el.timeDur.textContent = duration ? fmtTime(duration) : '—';
 }
 
-function setStatus(text, warn) {
-  el.statusLine.textContent = text;
+let statusMessage = ['برای شنیدن آهنگ، پخش را بزنید', 'Press play to listen'];
+function setStatus(fa, en, warn) {
+  statusMessage = [fa, en];
+  el.statusLine.textContent = tr(...statusMessage);
   el.statusLine.classList.toggle('warn', !!warn);
 }
-function refreshPlayback() {
+function updatePlayLabel() {
   const playing = !el.audio.paused && !el.audio.ended;
   el.playIcon.style.display = playing ? 'none' : 'block';
   el.pauseIcon.style.display = playing ? 'block' : 'none';
-  el.playBtn.setAttribute('aria-label', playing ? 'توقف' : 'پخش');
+  el.playBtn.setAttribute('aria-label', playing ? tr('توقف', 'Pause') : tr('پخش', 'Play'));
+  return playing;
+}
+function refreshPlayback() {
+  const playing = updatePlayLabel();
   if (!state.connected) return;
-  if (el.audio.error) setStatus('فایل صدا بارگیری نشد؛ صفحه را تازه کنید', true);
-  else setStatus(playing ? 'در حال پخش' : 'برای شنیدن آهنگ، پخش را بزنید', false);
+  if (el.audio.error) setStatus('فایل صدا بارگیری نشد؛ صفحه را تازه کنید', 'Audio could not load. Refresh the page.', true);
+  else if (playing) setStatus('در حال پخش', 'Now playing', false);
+  else setStatus('برای شنیدن آهنگ، پخش را بزنید', 'Press play to listen', false);
+}
+function updateConnectionLabels() {
+  el.liveText.textContent = state.connected ? tr('آماده', 'Ready') : tr('قطع موقت', 'Disconnected');
+  el.btnDisconnect.textContent = state.connected ? tr('شبیه‌سازی قطع', 'Simulate disconnect') : tr('اتصال دوباره', 'Reconnect');
+  el.btnDisconnect.title = el.btnDisconnect.textContent;
 }
 function setConnected(on) {
   state.connected = on;
   document.body.classList.toggle('off', !on);
   el.liveDot.classList.toggle('warn', !on);
-  el.liveText.textContent = on ? 'آماده' : 'قطع موقت';
-  el.btnDisconnect.textContent = on ? 'شبیه‌سازی قطع' : 'اتصال دوباره';
+  updateConnectionLabels();
   el.btnDisconnect.classList.toggle('toggle-on', !on);
   clearTimeout(state.reconnectTimer);
   if (!on) {
     el.audio.pause();
-    setStatus('قطع اتصال شبیه‌سازی شد؛ پخش متوقف است', true);
+    setStatus('قطع اتصال شبیه‌سازی شد؛ پخش متوقف است', 'Connection interrupted. Playback is paused.', true);
     state.reconnectTimer = setTimeout(() => setConnected(true), 7000);
   }
   refreshPlayback();
 }
 function playAudio() {
   el.audio.play().catch((error) => {
-    if (error.name !== 'AbortError') setStatus('پخش شروع نشد؛ دوباره روی پخش بزنید', true);
+    if (error.name !== 'AbortError') setStatus('پخش شروع نشد؛ دوباره روی پخش بزنید', 'Playback could not start. Try pressing play again.', true);
   });
 }
 function togglePlay() {
@@ -362,9 +400,7 @@ function setTrack(i, autoplay = !el.audio.paused) {
   state.t = 0;
   el.audio.src = tr.audio;
 
-  el.title.textContent = tr.title;
-  el.artist.textContent = tr.artist;
-  el.album.textContent = tr.album;
+  showTrackDetails();
   el.cover.src = tr.cover;
   el.coverRefl.src = tr.cover;
 
@@ -397,7 +433,8 @@ el.audio.addEventListener('ended', () => setTrack(state.idx + 1, true));
 let dragging = false;
 function barRatio(e) {
   const rect = el.progressBar.getBoundingClientRect();
-  return clamp((e.clientX - rect.left) / rect.width, 0, 1);
+  const fraction = (e.clientX - rect.left) / rect.width;
+  return clamp(language === 'fa' ? 1 - fraction : fraction, 0, 1);
 }
 el.progressBar.addEventListener('pointerdown', (e) => {
   dragging = true;
@@ -411,13 +448,13 @@ window.addEventListener('resize', () => positionLyrics(true));
 
 /* ---------- پنل تنظیمات ---------- */
 const SET_CONTROLS = [
-  ['rngSzL', 'szL', 'valSzL', (v) => toFa(v) + ' px'],
-  ['rngSzR', 'szR', 'valSzR', (v) => toFa(v) + ' px'],
-  ['rngSzT', 'szT', 'valSzT', (v) => toFa(v) + ' px'],
-  ['rngSzB', 'szB', 'valSzB', (v) => toFa(v) + ' px'],
-  ['rngScale', 'scale', 'valScale', (v) => toFa(v) + '٪'],
-  ['rngLyric', 'lyric', 'valLyric', (v) => toFa(v) + ' px'],
-  ['rngOffset', 'offset', 'valOffset', (v) => (v > 0 ? '+' : '') + toFa(v.toFixed(1)) + ' ثانیه'],
+  ['rngSzL', 'szL', 'valSzL', (v) => digits(v) + ' px'],
+  ['rngSzR', 'szR', 'valSzR', (v) => digits(v) + ' px'],
+  ['rngSzT', 'szT', 'valSzT', (v) => digits(v) + ' px'],
+  ['rngSzB', 'szB', 'valSzB', (v) => digits(v) + ' px'],
+  ['rngScale', 'scale', 'valScale', (v) => digits(v) + tr('٪', '%')],
+  ['rngLyric', 'lyric', 'valLyric', (v) => digits(v) + ' px'],
+  ['rngOffset', 'offset', 'valOffset', (v) => (v > 0 ? '+' : '') + digits(v.toFixed(1)) + tr(' ثانیه', ' s')],
 ];
 function fillSettingsUI() {
   SET_CONTROLS.forEach(([rid, key, vid, fmtV]) => {
@@ -446,7 +483,7 @@ $('chkBgblur').addEventListener('change', () => { S.bgblur = $('chkBgblur').chec
 $('segAccentGreen').addEventListener('click', () => { S.accent = 'green'; fillSettingsUI(); applySettings(); saveSettings(); });
 $('segAccentAmber').addEventListener('click', () => { S.accent = 'amber'; fillSettingsUI(); applySettings(); saveSettings(); });
 $('btnReset').addEventListener('click', () => {
-  S = Object.assign({}, DEFAULTS);
+  S = Object.assign({}, DEFAULTS, {language});
   fillSettingsUI();
   applySettings();
   syncLyrics();
@@ -470,10 +507,15 @@ function toggleFullscreen() {
   }
 }
 function toggleFocusMode() {
-  const focused = document.body.classList.toggle('focus-mode');
-  el.btnFullscreen.textContent = focused ? 'خروج از نمایش' : 'تمام‌صفحه';
+  document.body.classList.toggle('focus-mode');
+  updateFullscreenLabel();
   positionLyrics(true);
 }
+function updateFullscreenLabel() {
+  const focused = document.fullscreenElement || document.body.classList.contains('focus-mode');
+  el.btnFullscreen.textContent = focused ? tr('خروج از نمایش', 'Exit fullscreen') : tr('تمام‌صفحه', 'Fullscreen');
+}
+document.addEventListener('fullscreenchange', updateFullscreenLabel);
 el.btnFullscreen.addEventListener('click', toggleFullscreen);
 
 /* ---------- دکمه‌های نوار دمو ---------- */
@@ -496,7 +538,7 @@ el.lyricsFile.addEventListener('change', async () => {
     loadedLyrics.set(trackIndex, lyrics);
     if (state.idx === trackIndex) buildLyrics();
   } catch {
-    if (state.idx === trackIndex) setStatus('فایل LRC معتبر نیست یا خط زمان‌بندی‌شده ندارد', true);
+    if (state.idx === trackIndex) setStatus('فایل LRC معتبر نیست یا خط زمان‌بندی‌شده ندارد', 'The LRC file has no valid timed lines.', true);
   }
 });
 
@@ -506,8 +548,8 @@ document.addEventListener('keydown', (e) => {
   if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.code === 'Space' && (tag === 'BUTTON' || tag === 'A'))) return;
   switch (e.code) {
     case 'Space':      e.preventDefault(); togglePlay(); break;
-    case 'ArrowRight': seekBy(5); break;
-    case 'ArrowLeft':  seekBy(-5); break;
+    case 'ArrowRight': seekBy(language === 'fa' ? -5 : 5); break;
+    case 'ArrowLeft':  seekBy(language === 'fa' ? 5 : -5); break;
     case 'KeyN':       setTrack(state.idx + 1); break;
     case 'KeyP':       setTrack(state.idx - 1); break;
     case 'KeyF':       toggleFullscreen(); break;
@@ -529,6 +571,40 @@ function wake() {
 wake();
 
 /* ---------- شروع ---------- */
-fillSettingsUI();
+const translatedText = [...document.querySelectorAll('[data-en]')].map(node => [node, node.textContent, node.dataset.en]);
+const translatedTitles = [...document.querySelectorAll('[data-en-title]')].map(node => [node, node.title, node.dataset.enTitle]);
+const languageButton = $('btnLanguage');
+function applyLanguage() {
+  const root = document.documentElement;
+  root.lang = language;
+  root.dir = tr('rtl', 'ltr');
+  document.title = tr('نمایشگر لیریک زنده — دمو', 'Live Lyrics Display — Demo');
+  translatedText.forEach(([node, fa, en]) => { node.textContent = tr(fa, en); });
+  translatedTitles.forEach(([node, fa, en]) => { node.title = tr(fa, en); });
+  languageButton.textContent = tr('English', 'فارسی');
+  languageButton.lang = tr('en', 'fa');
+  languageButton.dir = tr('ltr', 'rtl');
+  $('barPrev').textContent = '−' + digits(10);
+  $('barNext').textContent = '+' + digits(10);
+  $('guideLink').href = tr('guide.html', 'guide-en.html');
+  $('settingsGuideLink').href = tr('guide.html#settings', 'guide-en.html#settings');
+  showTrackDetails();
+  buildChips();
+  fillSettingsUI();
+  updateProgress();
+  updatePlayLabel();
+  updateConnectionLabels();
+  updateFullscreenLabel();
+  el.statusLine.textContent = tr(...statusMessage);
+  syncLyrics();
+  positionLyrics(true);
+}
+languageButton.addEventListener('click', () => {
+  language = tr('en', 'fa');
+  S.language = language;
+  saveSettings();
+  applyLanguage();
+});
+applyLanguage();
 applySettings();
 setTrack(0);
