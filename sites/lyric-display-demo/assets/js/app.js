@@ -17,14 +17,15 @@ const TRACKS = [
     ],
   },
   {
-    title: 'شدی نورم',
-    artist: 'نوان',
-    album: 'تک‌آهنگ · ۱۴۰۵',
-    audio: 'assets/audio/novan-shodi-nooram.mp3',
+    title: 'دلارام',
+    artist: 'پازل بند و حمید هیراد',
+    album: 'تک‌آهنگ',
+    audio: 'assets/audio/puzzle-band-hamid-hiraad-delaram.mp3',
     cover: 'assets/img/cover-2.jpg',
     lyrics: [
-      [41.66, 'دوست دارم', 43.98],
-      [43.98, 'حتی وقتی قهرم باهات', 46.86],
+      [11.32, 'برد آرام دلم', 13.34],
+      [13.34, 'یار دلارام کو', 16.36],
+      [16.36, 'آنکه آرام برد', 18.34],
     ],
   },
 ];
