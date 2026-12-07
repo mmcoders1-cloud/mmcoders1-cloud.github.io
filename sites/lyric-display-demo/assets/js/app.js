@@ -605,6 +605,7 @@ languageButton.addEventListener('click', () => {
   saveSettings();
   applyLanguage();
 });
+window.addEventListener('resize', () => positionLyrics(true));
 applyLanguage();
 applySettings();
 setTrack(0);
