@@ -2181,6 +2181,33 @@ window.MM_PROJECTS = [
       "en": "Sepehr Energy demo with five market categories, ten report pages with sample data, an ordering guide and a contact form."
     },
     "rank": 73
+  },
+  {
+    "id": "lyric-display-demo",
+    "folder": "lyric-display-demo",
+    "featured": true,
+    "category": "platform",
+    "tags": ["HTML", "JS", "Music", "Lyrics"],
+    "title": {
+      "fa": "نمایشگر لیریک زنده",
+      "en": "Live Lyrics Display"
+    },
+    "summary": {
+      "fa": "نمایشگر تمام‌صفحهٔ متن آهنگ برای مانیتور دوم، با تنظیم فونت و حاشیه.",
+      "en": "Full-screen lyrics display for a second monitor, with adjustable fonts and margins."
+    },
+    "thumb": "portfolio/images/thumbs/lyric-display-demo.webp",
+    "gallery": [
+      "sites/lyric-display-demo/assets/img/cover-1.jpg",
+      "sites/lyric-display-demo/assets/img/cover-2.jpg",
+      "sites/lyric-display-demo/assets/img/cover-3.jpg"
+    ],
+    "demo": "sites/lyric-display-demo/index.html",
+    "body": {
+      "fa": "دموی نمایش متن همگام با پخش شبیه‌سازی‌شده، با حالت جایگزین برای آهنگ بدون متن یا قطع اتصال و صفحهٔ راهنما.",
+      "en": "Lyrics synced to simulated playback, with fallback states for missing lyrics or a dropped connection and a setup guide."
+    },
+    "rank": 74
   }
 ];
 

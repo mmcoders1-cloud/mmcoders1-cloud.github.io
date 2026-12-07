@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نمایشگر لیریک زنده — دمو</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- پس‌زمینهٔ محو کاور (فقط داخل ناحیهٔ صاف نمایشگر) -->
+<div class="bg" aria-hidden="true">
+  <img class="bg-img show" id="bgA" src="assets/img/cover-1.jpg" alt="">
+  <img class="bg-img" id="bgB" src="assets/img/cover-1.jpg" alt="">
+</div>
+
+<!-- شبیه‌سازی انحنای لبه‌ها -->
+<div class="curve curve-l" aria-hidden="true"></div>
+<div class="curve curve-r" aria-hidden="true"></div>
+<div class="curve curve-t" aria-hidden="true"></div>
+<div class="curve curve-b" aria-hidden="true"></div>
+
+<!-- راهنمای منطقهٔ ایمن (از پنل تنظیمات) -->
+<div class="safe-guide" id="safeGuide" aria-hidden="true">
+  <span class="sg-label">ناحیهٔ انحنا — بدون محتوا</span>
+</div>
+
+<!-- ================== صحنهٔ اصلی ================== -->
+<main class="stage" id="stage">
+
+  <!-- بخش اطلاعات آهنگ — سمت چپ -->
+  <section class="zone-info">
+    <div class="platform-row">
+      <svg class="platform-logo" viewBox="0 0 24 24" aria-label="اسپاتیفای">
+        <circle cx="12" cy="12" r="12" fill="#1db954"/>
+        <path d="M6.6 9.7c3.7-1.15 7.9-.75 11.1 1.25" fill="none" stroke="#0b0c0e" stroke-width="2" stroke-linecap="round"/>
+        <path d="M7.3 12.7c3-.9 6.5-.5 9.2 1.1" fill="none" stroke="#0b0c0e" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M8 15.5c2.4-.65 5-.35 7.2.9" fill="none" stroke="#0b0c0e" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="platform-name">اسپاتیفای</span>
+      <span class="live-dot" id="liveDot"></span>
+      <span class="live-text" id="liveText">متصل</span>
+    </div>
+
+    <h1 class="track-title" id="trackTitle">شبِ بی‌ستاره</h1>
+
+    <div class="artist-row">
+      <img class="artist-photo" id="artistPhoto" src="assets/img/artist-1.jpg" alt="عکس خواننده">
+      <div>
+        <div class="track-artist" id="trackArtist">آرش نوری</div>
+        <div class="track-album" id="trackAlbum">آلبوم «مه در کوچه» · ۱۴۰۴</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-ctl" id="btnPrev" title="آهنگ قبلی">
+        <svg viewBox="0 0 24 24"><path d="M6 6h2.4v12H6zM20 6l-9.4 6L20 18z"/></svg>
+      </button>
+      <button class="btn-ctl btn-play" id="btnPlay" title="پخش / توقف">
+        <svg viewBox="0 0 24 24" id="pauseIcon"><path d="M7 5h4.2v14H7zM12.8 5H17v14h-4.2z"/></svg>
+        <svg viewBox="0 0 24 24" id="playIcon" style="display:none"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button class="btn-ctl" id="btnNext" title="آهنگ بعدی">
+        <svg viewBox="0 0 24 24"><path d="M15.6 6H18v12h-2.4zM4 6l9.4 6L4 18z"/></svg>
+      </button>
+    </div>
+
+    <div class="progress-block">
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="times">
+        <span id="timeCur">۰:۰۰</span>
+        <span id="timeDur">۳:۴۷</span>
+      </div>
+    </div>
+
+    <div class="status-line" id="statusLine">در حال پخش — همگام با اسپاتیفای</div>
+  </section>
+
+  <!-- کاور آلبوم — بخش میانی -->
+  <section class="zone-cover">
+    <figure class="cover-wrap">
+      <img id="coverImg" src="assets/img/cover-1.jpg" alt="کاور آلبوم در حال پخش">
+      <img id="coverRefl" src="assets/img/cover-1.jpg" alt="" aria-hidden="true">
+    </figure>
+  </section>
+
+  <!-- بخش لیریک زنده — سمت راست -->
+  <section class="zone-lyrics" id="lyricsZone">
+    <div class="lyrics-label">
+      <b>لیریک زنده</b>
+      <span>همگام با زمان پخش</span>
+    </div>
+    <div class="lyrics-viewport" id="lyricsViewport">
+      <div class="lyrics-lines" id="lyricsLines"></div>
+    </div>
+    <div class="lyrics-fallback" id="lyricsFallback" style="display:none">
+      <div class="fb-title">لیریک هم‌زمان برای این آهنگ پیدا نشد</div>
+      <div class="fb-sub">پخش ادامه دارد و نام آهنگ، کاور و وضعیت پخش با کیفیت کامل نمایش داده می‌شود.</div>
+      <div class="fb-tag">FALLBACK · بدون قفل‌شدن صفحه</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================== نوار کنترل دمو ================== -->
+<nav class="demo-bar" id="demoBar">
+  <div class="db-group" id="chipsWrap"></div>
+  <span class="db-sep"></span>
+  <div class="db-group">
+    <button class="btn-sm" id="barPrev" title="۱۰ ثانیه عقب">−۱۰</button>
+    <button class="btn-sm" id="barNext" title="۱۰ ثانیه جلو">+۱۰</button>
+  </div>
+  <span class="db-sep"></span>
+  <button class="btn-sm" id="btnDisconnect" title="شبیه‌سازی قطع اتصال">قطع اتصال</button>
+  <span class="db-sep"></span>
+  <button class="btn-sm" id="btnSettings" title="تنظیمات (S)">تنظیمات</button>
+  <button class="btn-sm" id="btnFullscreen" title="تمام‌صفحه (F)">تمام‌صفحه</button>
+  <a class="link-guide" href="guide.html">راهنما</a>
+  <span class="db-note">این نوار فقط برای دمو است و در نسخهٔ نهایی حذف می‌شود</span>
+</nav>
+
+<!-- ================== پنل تنظیمات ================== -->
+<div class="settings-backdrop" id="settingsBackdrop"></div>
+<aside class="settings" id="settings">
+  <button class="settings-close" id="btnCloseSettings" title="بستن (Esc)">✕</button>
+  <div class="settings-inner">
+    <h2>تنظیمات نمایشگر</h2>
+    <p class="st-sub">برای متناسب‌کردن صفحه با رزولوشن و انحنای نمایشگر شما. همهٔ مقادیر به‌صورت خودکار ذخیره می‌شوند.</p>
+
+    <div class="st-row">
+      <div class="st-head"><span>حاشیهٔ ایمن چپ</span><span class="st-val" id="valSzL">۱۴۰ px</span></div>
+      <input type="range" id="rngSzL" min="0" max="360" step="2" value="140">
+    </div>
+    <div class="st-row">
+      <div class="st-head"><span>حاشیهٔ ایمن راست</span><span class="st-val" id="valSzR">۱۴۰ px</span></div>
+      <input type="range" id="rngSzR" min="0" max="360" step="2" value="140">
+    </div>
+    <div class="st-row">
+      <div class="st-head"><span>حاشیهٔ ایمن بالا</span><span class="st-val" id="valSzT">۸۰ px</span></div>
+      <input type="range" id="rngSzT" min="0" max="220" step="2" value="80">
+    </div>
+    <div class="st-row">
+      <div class="st-head"><span>حاشیهٔ ایمن پایین</span><span class="st-val" id="valSzB">۸۰ px</span></div>
+      <input type="range" id="rngSzB" min="0" max="220" step="2" value="80">
+    </div>
+
+    <div class="st-row">
+      <div class="st-head"><span>اندازهٔ کلی محتوا</span><span class="st-val" id="valScale">۱۰۰٪</span></div>
+      <input type="range" id="rngScale" min="80" max="130" step="1" value="100">
+    </div>
+    <div class="st-row">
+      <div class="st-head"><span>اندازهٔ فونت لیریک</span><span class="st-val" id="valLyric">۳۰ px</span></div>
+      <input type="range" id="rngLyric" min="18" max="64" step="1" value="30">
+    </div>
+    <div class="st-row">
+      <div class="st-head"><span>تأخیر همگام‌سازی لیریک</span><span class="st-val" id="valOffset">۰ ثانیه</span></div>
+      <input type="range" id="rngOffset" min="-5" max="5" step="0.1" value="0">
+    </div>
+
+    <label class="st-check"><input type="checkbox" id="chkGuides"> نمایش خطوط منطقهٔ ایمن</label>
+    <label class="st-check"><input type="checkbox" id="chkCurve" checked> شبیه‌سازی انحنای لبه‌ها</label>
+    <label class="st-check"><input type="checkbox" id="chkBgblur" checked> پس‌زمینهٔ محو کاور</label>
+
+    <div class="st-row">
+      <div class="st-head"><span>رنگ تأکیدی</span></div>
+      <div class="st-seg">
+        <button id="segAccentGreen" class="on">سبز اسپاتیفای</button>
+        <button id="segAccentAmber">کهربایی</button>
+      </div>
+    </div>
+
+    <div class="st-actions">
+      <button id="btnReset">بازنشانی پیش‌فرض</button>
+    </div>
+    <a class="st-link" href="guide.html#settings">راهنمای کامل تنظیمات و منطقهٔ ایمن →</a>
+  </div>
+</aside>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
