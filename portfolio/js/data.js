@@ -2204,8 +2204,8 @@ window.MM_PROJECTS = [
     ],
     "demo": "sites/lyric-display-demo/index.html",
     "body": {
-      "fa": "پخش دو قطعهٔ پاپ ایرانی از رزموزیک با گزیدهٔ متن و لینک متن کامل، چیدمان واکنش‌گرا و صفحهٔ راهنما.",
-      "en": "Two Iranian pop tracks streamed from RozMusic with lyric excerpts, links to the full lyrics, responsive layout and a setup guide."
+      "fa": "پخش دو قطعهٔ پاپ ایرانی از فایل‌های همراه دمو، با گزیدهٔ متن، لینک متن کامل و چیدمان واکنش‌گرا.",
+      "en": "Two bundled Iranian pop tracks with lyric excerpts, links to the full lyrics and a responsive layout."
     },
     "rank": 74
   }
