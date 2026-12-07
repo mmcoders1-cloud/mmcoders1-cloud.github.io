@@ -11,7 +11,13 @@ const TRACKS = [
     album: 'تک‌آهنگ · ۱۴۰۵',
     audio: 'assets/audio/majid-razavi-dokhtare-khoob.mp3',
     cover: 'assets/img/cover-1.jpg',
-    lyrics: [],
+    lyrics: [
+      [16.12, 'دختر خوب من', 18.58],
+      [18.58, 'تو همه جوره خوبی', 21.48],
+      [26.58, 'دختر خوب من', 28.88],
+      [111.70, 'دختر خوب من', 113.66],
+      [113.66, 'تو همه جوره خوبی', 116.92],
+    ],
   },
   {
     title: 'شدی نورم',
@@ -19,7 +25,10 @@ const TRACKS = [
     album: 'تک‌آهنگ · ۱۴۰۵',
     audio: 'assets/audio/novan-shodi-nooram.mp3',
     cover: 'assets/img/cover-2.jpg',
-    lyrics: [],
+    lyrics: [
+      [41.66, 'دوست دارم', 43.98],
+      [43.98, 'حتی وقتی قهرم باهات', 46.86],
+    ],
   },
 ];
 
