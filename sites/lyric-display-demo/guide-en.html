@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Lyrics Display — Guide</title>
+<link rel="stylesheet" href="assets/css/style.css?v=5">
+</head>
+<body class="guide">
+<div class="guide-wrap">
+  <div class="guide-top">
+    <a href="index.html?lang=en">← Back to the display</a>
+    <a href="guide.html" lang="fa" dir="rtl">فارسی</a>
+    <span class="gt-note">Audio files included</span>
+  </div>
+
+  <h1>Live Lyrics Display Guide</h1>
+  <p class="guide-lead">The demo shows track details, cover art and synced lyrics on wide or curved displays. The full demo folder includes the audio, fonts and images needed to run it offline.</p>
+
+  <h2 id="quickstart">1. Quick start</h2>
+  <ol>
+    <li>Extract the demo folder and open <code>index.html</code> in a browser.</li>
+    <li>Choose Setareh Mishi or Delaram and press Play.</li>
+    <li>Use the language button to switch the entire display between English and Persian. Each lyric line follows its own reading direction.</li>
+    <li>Press <code>F</code> or choose Fullscreen when using a second display.</li>
+    <li>The controls fade out after a few seconds on desktop and stay visible on mobile.</li>
+  </ol>
+
+  <h2 id="demo">2. Demo controls</h2>
+  <ul>
+    <li><b>Playback:</b> Select a track, click or drag the progress bar, or skip to the next timed lyric line.</li>
+    <li><b>Load LRC:</b> Replace the current track's lyrics with a timed file. The file stays on your device and is used until the page is closed or reloaded.</li>
+    <li><b>Simulate disconnect:</b> Pause the music and keep the track details and cover visible. Choose Reconnect to restore the player.</li>
+  </ul>
+
+  <h2 id="shortcuts">3. Keyboard shortcuts</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Key</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><code>Space</code></td><td>Play or pause</td></tr>
+        <tr><td><code>→ / ←</code></td><td>Seek forward or back five seconds in English mode</td></tr>
+        <tr><td><code>N / P</code></td><td>Next or previous track</td></tr>
+        <tr><td><code>F</code></td><td>Toggle fullscreen</td></tr>
+        <tr><td><code>S</code></td><td>Open or close settings</td></tr>
+        <tr><td><code>Esc</code></td><td>Close settings</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="settings">4. Display settings and safe area</h2>
+  <ul>
+    <li><b>Safe margins:</b> Adjust the distance from each physical edge so content stays clear of the curved area.</li>
+    <li><b>Safe area guides:</b> Show the boundary while adjusting the margins.</li>
+    <li><b>Curved edges and cover blur:</b> Toggle the simulated curve and blurred background.</li>
+    <li><b>Content scale, lyric font size and timing offset:</b> Adjust readability and sync. The browser saves these settings automatically.</li>
+  </ul>
+
+  <h2 id="fallback">5. When lyrics are unavailable</h2>
+  <p>The player can continue to show the track details and cover art. Use Load LRC to supply timed lyrics for the selected track.</p>
+
+  <h2 id="files">6. Files</h2>
+  <pre><code>lyric-display-demo/
+├── index.html    Player
+├── guide.html    Persian guide
+├── guide-en.html English guide
+├── README.txt    Offline instructions
+└── assets/       Styles, scripts, audio, fonts and covers</code></pre>
+
+  <h2 id="next">7. Planned for the full version</h2>
+  <ul>
+    <li>Live playback metadata from Spotify.</li>
+    <li>A synced lyrics source with a local cache.</li>
+    <li>Automatic startup and fullscreen on a second display.</li>
+    <li>Final layout calibration on the target screen.</li>
+  </ul>
+</div>
+</body>
+</html>
