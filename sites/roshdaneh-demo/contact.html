@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تماس با ما | آکادمی رشدانه</title>
+<meta name="description" content="راه‌های ارتباط با آکادمی رشدانه: تلفن، ایمیل، آدرس دفتر و فرم پیام.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contact">
+<a class="skip" href="#main">پرش به محتوا</a>
+<div id="app-header"></div>
+
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <div class="crumb"><a href="index.html">خانه</a><span class="sep">/</span><span class="cur">تماس با ما</span></div>
+      <h1>تماس با ما</h1>
+      <p>برای پرسش درباره دوره‌ها، مشاوره یا پشتیبانی خرید، از هر راهی که راحت‌تر است با ما در تماس باشید؛ حداکثر تا یک روز کاری پاسخ می‌دهیم.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:0">
+    <div class="container contact-grid">
+      <div>
+        <div class="info-tile">
+          <span class="fic" data-ico="pin"></span>
+          <div><b>آدرس دفتر</b><span style="font-size:13px;color:var(--muted);direction:rtl;display:block">تهران، خیابان ولیعصر، بالاتر از پارک ساعی، پلاک ۲۱۸۰، طبقه سوم</span></div>
+        </div>
+        <div class="info-tile">
+          <span class="fic" data-ico="phone"></span>
+          <div><b>تلفن پشتیبانی</b><p style="direction:rtl">۰۲۱-۹۱۰۰۲۲۳۳ (داخلی ۲)</p><button data-demo="tel">کلیک برای تماس</button></div>
+        </div>
+        <div class="info-tile">
+          <span class="fic" data-ico="mail"></span>
+          <div><b>ایمیل</b><p style="direction:rtl">info@roshdaneh.ir</p><button data-demo="mail">کلیک برای ارسال ایمیل</button></div>
+        </div>
+        <div class="info-tile">
+          <span class="fic" data-ico="clock"></span>
+          <div><b>ساعات پاسخ‌گویی</b><p style="direction:rtl;text-align:right">شنبه تا چهارشنبه ۹ تا ۱۸ — پنجشنبه ۹ تا ۱۳</p></div>
+        </div>
+        <div class="map-card">
+          <div class="map-fake">
+            <span class="pin"><span data-ico="pin" data-cls=""></span></span>
+            <span>دفتر رشدانه — ولیعصر، بالاتر از پارک ساعی</span>
+          </div>
+          <div style="padding:12px 16px;font-size:12.5px;color:var(--muted)">در نسخه اصلی، نقشه تعاملی گوگل مپس یا نشان در همین بخش قرار می‌گیرد.</div>
+        </div>
+      </div>
+      <div>
+        <form id="contact-form" style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px" novalidate>
+          <h2 style="font-size:18px;font-weight:900;margin-bottom:16px">فرم ارسال پیام</h2>
+          <div class="form-row">
+            <div class="field"><label>نام و نام خانوادگی <span class="req">*</span></label><input name="name" placeholder="نام شما"><div class="err-msg">نام را وارد کنید</div></div>
+            <div class="field"><label>ایمیل یا موبایل <span class="req">*</span></label><input name="email" placeholder="مثلاً ali@gmail.com" style="direction:ltr;text-align:left"><div class="err-msg">ایمیل معتبر وارد کنید</div></div>
+          </div>
+          <div class="field"><label>موضوع <span class="req">*</span></label>
+            <select name="subject">
+              <option>پرسش درباره دوره‌ها</option>
+              <option>پرسش درباره مشاوره</option>
+              <option>پشتیبانی خرید و پرداخت</option>
+              <option>همکاری و تدریس</option>
+              <option>سایر موضوعات</option>
+            </select>
+          </div>
+          <div class="field"><label>متن پیام <span class="req">*</span></label><textarea name="message" placeholder="پیام خود را بنویسید..."></textarea><div class="err-msg">متن پیام حداقل ۱۰ حرف باشد</div></div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">ارسال پیام</button>
+        </form>
+        <div id="contact-ok" class="bk-confirm" style="display:none">
+          <div class="ok-mark"><span data-ico="check"></span></div>
+          <h2 style="font-size:19px;font-weight:900">پیام شما ثبت شد</h2>
+          <p style="color:var(--muted);font-size:14px;margin:6px 0 4px">در نسخه اصلی، پاسخ حداکثر تا یک روز کاری به ایمیل یا موبایل شما ارسال می‌شود.</p>
+          <div class="track-code" id="contact-code"></div>
+          <p style="font-size:12.5px;color:var(--muted)">کد پیگیری پیام</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="app-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

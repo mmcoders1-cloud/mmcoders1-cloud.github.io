@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فروشگاه تخصصی لاستیک رام‌تایر | خرید آنلاین لاستیک خودرو با ضمانت اصالت</title>
+<meta name="description" content="رام‌تایر، فروشگاه تخصصی لاستیک: خرید آنلاین لاستیک سدان، شاسی‌بلند، برفی و کامیونی از برندهای میشلن، بریجستون، کانتیننتال و اشنایدر با ضمانت اصالت، نصب تخصصی و امکان پرداخت مرحله‌ای.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=1.0">
+</head>
+<body>
+
+<!-- ======================= HEADER ======================= -->
+<header class="site-header">
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-meta">
+        <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h13v13H1z" fill="none"/><path d="M14 8h4l3 3v6h-7"/><circle cx="6" cy="19" r="1.8"/><circle cx="18" cy="19" r="1.8"/></svg> ارسال به سراسر ایران</span>
+        <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2.1z"/></svg> مشاوره تخصصی سایز: ۰۲۱-۹۱۰۰۵۰۵۰</span>
+      </div>
+      <nav class="topbar-links">
+        <a href="auth.html">پیگیری سفارش</a>
+        <a href="size-guide.html">راهنمای انتخاب سایز</a>
+        <a href="faq.html">سوالات متداول</a>
+        <a href="contact.html">تماس با ما</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container header-main">
+    <a class="logo" href="index.html" aria-label="رام‌تایر">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="20" fill="#191a1c"/>
+        <circle cx="24" cy="24" r="20" stroke="#f26a1b" stroke-width="3"/>
+        <circle cx="24" cy="24" r="15" stroke="#f26a1b" stroke-width="2" stroke-dasharray="3 4" fill="none"/>
+        <circle cx="24" cy="24" r="10" fill="#ffffff"/>
+        <circle cx="24" cy="24" r="5" stroke="#191a1c" stroke-width="2.5" fill="none"/>
+      </svg>
+      <span class="logo-text"><b>رام<span>‌تایر</span></b><small>RAMTIRE · TIRE SHOP</small></span>
+    </a>
+
+    <form class="header-search" action="shop.html" role="search">
+      <input type="search" name="q" placeholder="جستجوی لاستیک؛ مثلاً 205/55R16 یا میشلن…" aria-label="جستجوی لاستیک">
+      <button type="submit" aria-label="جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+    </form>
+
+    <div class="header-actions">
+      <a class="action" href="auth.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="lbl">ورود / ثبت‌نام</span>
+      </a>
+      <a class="action" href="cart.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.4"/><circle cx="19" cy="21" r="1.4"/><path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21.5 7H6"/><path d="M10 11h5"/></svg>
+        <span class="lbl">سبد خرید</span>
+        <span class="cart-count" id="cartCount" style="display:none">۰</span>
+      </a>
+    </div>
+  </div>
+
+  <nav class="main-nav" aria-label="منوی اصلی">
+    <div class="container" style="position:relative">
+      <button class="nav-toggle" id="navToggle" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        منوی فروشگاه
+      </button>
+      <ul>
+        <li class="active"><a href="index.html">صفحه اصلی</a></li>
+        <li class="has-mega">
+          <a href="shop.html">دسته‌بندی لاستیک <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="mega">
+            <div class="mega-col">
+              <span class="mega-title">بر اساس نوع خودرو</span>
+              <ul>
+                <li><a href="shop.html?cat=sedan">لاستیک سدان</a></li>
+                <li><a href="shop.html?cat=suv">لاستیک شاسی‌بلند و کراس</a></li>
+                <li><a href="shop.html?cat=winter">لاستیک برفی</a></li>
+                <li><a href="shop.html?cat=truck">لاستیک کامیونی و باری</a></li>
+                <li><a href="shop.html?cat=runflat">لاستیک ران‌فلت (RunFlat)</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <span class="mega-title">پرفروش‌ترین سایزها</span>
+              <ul>
+                <li><a href="shop.html?w=185&amp;a=65&amp;d=15">سایز 185/65R15</a></li>
+                <li><a href="shop.html?w=195&amp;a=65&amp;d=15">سایز 195/65R15</a></li>
+                <li><a href="shop.html?w=195&amp;a=50&amp;d=16">سایز 195/50R16</a></li>
+                <li><a href="shop.html?w=205&amp;a=55&amp;d=16">سایز 205/55R16</a></li>
+                <li><a href="shop.html?w=225&amp;a=45&amp;d=17">سایز 225/45R17</a></li>
+                <li><a href="shop.html?w=235&amp;a=55&amp;d=19">سایز 235/55R19</a></li>
+              </ul>
+            </div>
+            <div class="mega-feat">
+              <img src="assets/img/categories/cat-suv.jpg" alt="لاستیک شاسی‌بلند">
+              <div class="feat-cap"><b>کالکشن شاسی‌بلند</b><span>مدل‌های مخصوص SUV با ضمانت اصالت</span></div>
+            </div>
+          </div>
+        </li>
+        <li class="has-mega">
+          <a href="shop.html">برندها <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="mega">
+            <div class="mega-col">
+              <span class="mega-title">برندهای اروپایی</span>
+              <ul>
+                <li><a href="shop.html?brand=michelin">لاستیک میشلن (Michelin)</a></li>
+                <li><a href="shop.html?brand=bridgestone">لاستیک بریجستون (Bridgestone)</a></li>
+                <li><a href="shop.html?brand=continental">لاستیک کانتیننتال (Continental)</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <span class="mega-title">برندهای آسیایی و داخلی</span>
+              <ul>
+                <li><a href="shop.html?brand=yokohama">لاستیک یوکوهاما (Yokohama)</a></li>
+                <li><a href="shop.html?brand=hankook">لاستیک هانکوک (Hankook)</a></li>
+                <li><a href="shop.html?brand=schneider">لاستیک اشنایدر (تولید داخل)</a></li>
+                <li><a href="shop.html?brand=doublestar">لاستیک دابل‌استار</a></li>
+              </ul>
+            </div>
+            <div class="mega-feat">
+              <img src="assets/img/products/p-primacy.jpg" alt="لاستیک میشلن">
+              <div class="feat-cap"><b>میشلن پرایمسی ۴</b><span>پرفروش‌ترین سایز 205/55R16</span></div>
+            </div>
+          </div>
+        </li>
+        <li class="has-drop">
+          <a href="index.html#services">خدمات <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="dropdown">
+            <li><a href="about.html#services">نصب و بالانس تخصصی</a></li>
+            <li><a href="about.html#services">تنظیم فرمان</a></li>
+            <li><a href="size-guide.html">راهنمای خواندن سایز لاستیک</a></li>
+            <li><a href="faq.html#payment">پرداخت مرحله‌ای و بیعانه</a></li>
+          </ul>
+        </li>
+        <li><a href="blog.html">وبلاگ</a></li>
+        <li><a href="about.html">درباره ما</a></li>
+        <li><a href="contact.html">تماس با ما</a></li>
+      </ul>
+      <div class="nav-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> پشتیبانی: شنبه تا پنجشنبه <b>۹ تا ۲۰</b></div>
+    </div>
+  </nav>
+
+  <div id="mobileNav" class="mobile-nav">
+    <ul>
+      <li><a href="index.html">صفحه اصلی</a></li>
+      <li><a href="shop.html?cat=sedan">لاستیک سدان</a></li>
+      <li><a href="shop.html?cat=suv">لاستیک شاسی‌بلند</a></li>
+      <li><a href="shop.html?cat=winter">لاستیک برفی</a></li>
+      <li><a href="shop.html?cat=truck">لاستیک کامیونی</a></li>
+      <li><a href="shop.html?cat=runflat">لاستیک ران‌فلت</a></li>
+      <li class="sub"><a href="shop.html?brand=michelin">میشلن</a></li>
+      <li class="sub"><a href="shop.html?brand=bridgestone">بریجستون</a></li>
+      <li class="sub"><a href="shop.html?brand=continental">کانتیننتال</a></li>
+      <li class="sub"><a href="shop.html?brand=yokohama">یوکوهاما</a></li>
+      <li class="sub"><a href="shop.html?brand=hankook">هانکوک</a></li>
+      <li class="sub"><a href="shop.html?brand=schneider">اشنایدر</a></li>
+      <li><a href="size-guide.html">راهنمای سایز</a></li>
+      <li><a href="blog.html">وبلاگ</a></li>
+      <li><a href="about.html">درباره ما</a></li>
+      <li><a href="contact.html">تماس با ما</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ======================= HERO ======================= -->
+<div class="hero">
+  <div class="slide active">
+    <img class="slide-img" src="assets/img/banners/hero-1.jpg" alt="لاستیک خودرو در استودیو رام‌تایر">
+    <div class="container"><div class="slide-cap">
+      <span class="s-tag">فروشگاه تخصصی لاستیک</span>
+      <h2>لاستیک اصل، قیمت شفاف، ارسال فوری</h2>
+      <p>بیش از ۲۰ مدل لاستیک از برندهای معتبر دنیا با ضمانت اصالت، درج سال تولید روی هر کالا و نصب تخصصی در مرکز خدماتی رام‌تایر.</p>
+      <div><a class="btn btn-orange" href="shop.html">مشاهده محصولات</a> <a class="btn btn-outline" href="size-guide.html">مشاوره انتخاب سایز</a></div>
+    </div></div>
+  </div>
+  <div class="slide">
+    <img class="slide-img" src="assets/img/banners/hero-2.jpg" alt="لاستیک روی جاده بارانی در غروب">
+    <div class="container"><div class="slide-cap">
+      <span class="s-tag">پرداخت مرحله‌ای</span>
+      <h2>همین امروز لاستیک بگیر، هزینه‌اش را قسطی بپرداز</h2>
+      <p>با پرداخت ۴۰ درصد بیعانه و تسویه باقی مبلغ در ۳ قسط ماهانه — بدون ضامن، فقط با کارت ملی. مخصوص سفارش‌های بالای ۵ میلیون تومان.</p>
+      <div><a class="btn btn-orange" href="faq.html#payment">شرایط پرداخت مرحله‌ای</a> <a class="btn btn-outline" href="contact.html">درخواست مشاوره</a></div>
+    </div></div>
+  </div>
+  <button class="hero-arrow prev" aria-label="اسلاید قبلی"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="hero-arrow next" aria-label="اسلاید بعدی"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="hero-dots"><button class="active" aria-label="اسلاید ۱"></button><button aria-label="اسلاید ۲"></button></div>
+</div>
+
+<!-- ======================= SIZE SEARCH ======================= -->
+<section class="size-search">
+  <div class="container">
+    <div class="widget">
+      <div class="ss-tabs">
+        <button class="ss-tab active" data-tab="size">جستجو بر اساس سایز لاستیک</button>
+        <button class="ss-tab" data-tab="car">جستجو بر اساس نام خودرو</button>
+      </div>
+      <div class="ss-panel active" id="tab-size">
+        <form class="ss-form" id="sizeForm">
+          <div class="field"><label for="ssW">عرض لاستیک</label>
+            <select id="ssW"><option value="">انتخاب کنید</option><option>185</option><option>195</option><option>205</option><option>215</option><option>225</option><option>235</option><option>315</option></select>
+          </div>
+          <div class="field"><label for="ssA">نسبت منظر (Profile)</label>
+            <select id="ssA"><option value="">انتخاب کنید</option><option>40</option><option>45</option><option>50</option><option>55</option><option>60</option><option>65</option><option>80</option></select>
+          </div>
+          <div class="field"><label for="ssD">قطر رینگ</label>
+            <select id="ssD"><option value="">انتخاب کنید</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>22.5</option></select>
+          </div>
+          <div class="field"><label>&nbsp;</label>
+            <button type="submit" class="btn btn-orange btn-block">جستجوی سایز</button>
+          </div>
+        </form>
+      </div>
+      <div class="ss-panel" id="tab-car">
+        <form class="ss-form" id="carForm">
+          <div class="field ss-car"><label for="ssCar">نام خودرو</label>
+            <select id="ssCar"><option value="">انتخاب خودرو (مثلاً پژو ۲۰۶، سمند، سانتافه…)</option></select>
+          </div>
+          <div class="field"><label for="ssBrand">برند (اختیاری)</label>
+            <select id="ssBrand"><option value="">همه برندها</option></select>
+          </div>
+          <div class="field"><label>&nbsp;</label>
+            <button type="submit" class="btn btn-orange btn-block">جستجوی خودرو</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CATEGORIES ======================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="t"><h2>خرید بر اساس دسته‌بندی</h2></div>
+      <a class="more" href="shop.html">مشاهده همه محصولات <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-tile" href="shop.html?cat=sedan">
+        <img src="assets/img/categories/cat-sedan.jpg" alt="لاستیک سدان">
+        <div class="cap"><b>لاستیک سدان</b><span>۱۲ مدل | سایزهای ۱۵ تا ۱۸ اینچ</span></div>
+      </a>
+      <a class="cat-tile" href="shop.html?cat=suv">
+        <img src="assets/img/categories/cat-suv.jpg" alt="لاستیک شاسی‌بلند">
+        <div class="cap"><b>شاسی‌بلند و کراس</b><span>۴ مدل | سایزهای ۱۷ تا ۱۹ اینچ</span></div>
+      </a>
+      <a class="cat-tile" href="shop.html?cat=winter">
+        <img src="assets/img/categories/cat-winter.jpg" alt="لاستیک برفی">
+        <div class="cap"><b>لاستیک برفی</b><span>۲ مدل | با نماد استاندارد سه‌قله</span></div>
+      </a>
+      <a class="cat-tile" href="shop.html?cat=truck">
+        <img src="assets/img/categories/cat-truck.jpg" alt="لاستیک کامیونی">
+        <div class="cap"><b>کامیونی و باری</b><span>۲ مدل | سایزهای ۱۲۰۰R20 و 22.5</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FEATURED PRODUCTS ======================= -->
+<section class="section bg-white" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head">
+      <div class="t"><h2>محصولات پرفروش</h2></div>
+      <a class="more" href="shop.html">همه محصولات <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    </div>
+    <div class="products-grid" id="featuredProducts"></div>
+  </div>
+</section>
+
+<!-- ======================= SERVICES ======================= -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="svc-strip">
+      <div class="svc-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a5 5 0 0 0-6.6 6.6L3 18l3 3 5.1-5.1a5 5 0 0 0 6.6-6.6L14.5 12 12 9.5z"/></svg></span>
+        <div><b>نصب و بالانس تخصصی</b><span>دستگاه اروپایی، ضمانت اجرا</span></div>
+      </div>
+      <div class="svc-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <div><b>ضمانت اصالت کالا</b><span>درج سال تولید روی هر کالا</span></div>
+      </div>
+      <div class="svc-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M7 15h4"/></svg></span>
+        <div><b>پرداخت مرحله‌ای</b><span>بیعانه ۴۰٪ + ۳ قسط بدون ضامن</span></div>
+      </div>
+      <div class="svc-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h13v13H1z"/><path d="M14 8h4l3 3v6h-7"/><circle cx="6" cy="19" r="1.8"/><circle cx="18" cy="19" r="1.8"/></svg></span>
+        <div><b>ارسال سریع</b><span>تهران ۲۴ ساعته | شهرستان ۲ تا ۴ روز</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WIDE BANNER ======================= -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="wide-banner">
+      <img src="assets/img/services/svc-align.jpg" alt="تنظیم فرمان و بالانس در مرکز خدماتی رام‌تایر">
+      <div class="cap">
+        <h3>با خرید ۴ لاستیک، نصب و تنظیم فرمان رایگان</h3>
+        <p>نوبت‌دهی آنلاین مراکز خدماتی رام‌تایر؛ نصب تخصصی، بالانس دیجیتال و تنظیم فرمان با دستگاه‌های اروپایی در کمتر از یک ساعت.</p>
+        <a class="btn btn-orange" href="contact.html#appointment">رزرو نوبت نصب</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= NEW PRODUCTS ======================= -->
+<section class="section bg-white" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head">
+      <div class="t"><h2>جدیدترین محصولات</h2></div>
+      <a class="more" href="shop.html">همه محصولات <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    </div>
+    <div class="products-grid" id="newProducts"></div>
+  </div>
+</section>
+
+<!-- ======================= BRANDS ======================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="t"><h2>خرید بر اساس برند</h2></div>
+    </div>
+    <div class="brands-strip">
+      <a class="brand-item" href="shop.html?brand=michelin"><b>میشلن</b><span>MICHELIN</span></a>
+      <a class="brand-item" href="shop.html?brand=bridgestone"><b>بریجستون</b><span>BRIDGESTONE</span></a>
+      <a class="brand-item" href="shop.html?brand=continental"><b>کانتیننتال</b><span>CONTINENTAL</span></a>
+      <a class="brand-item" href="shop.html?brand=yokohama"><b>یوکوهاما</b><span>YOKOHAMA</span></a>
+      <a class="brand-item" href="shop.html?brand=hankook"><b>هانکوک</b><span>HANKOOK</span></a>
+      <a class="brand-item" href="shop.html?brand=schneider"><b>اشنایدر</b><span>SCHNEIDER</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BLOG ======================= -->
+<section class="section bg-white" style="border-top:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head">
+      <div class="t"><h2>مطالب تخصصی لاستیک</h2></div>
+      <a class="more" href="blog.html">همه مطالب <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    </div>
+    <div class="blog-grid" id="homeBlog"></div>
+  </div>
+</section>
+
+<!-- ======================= SEO TEXT ======================= -->
+<section class="section">
+  <div class="container">
+    <div class="seo-block">
+      <h2>خرید لاستیک خودرو از رام‌تایر؛ مطمئن، شفاف و تخصصی</h2>
+      <p>انتخاب لاستیک مناسب، مستقیماً بر ایمنی، مصرف سوخت و راحتی رانندگی اثر می‌گذارد. فروشگاه آنلاین رام‌تایر با تمرکز کامل بر بازار لاستیک ایران، امکان مقایسه دقیق برندها و سایزها را برای شما فراهم کرده است؛ از سایزهای پرتیراژ ۱۸۵/۶۵R15 و ۲۰۵/۵۵R16 گرفته تا سایزهای تخصصی ران‌فلت خودروهای آلمانی و لاستیک‌های کامیونی ۲۲٫۵ اینچ. در صفحه هر کالا، سال تولید، موجودی واقعی انبار، تأییدیه‌های فنی و تاریخ آخرین به‌روزرسانی قیمت به‌صورت شفاف درج می‌شود تا با اطمینان کامل تصمیم بگیرید.</p>
+      <p>برای راحتی انتخاب، می‌توانید از جستجوی هوشمند بالای صفحه بر اساس سایز لاستیک یا نام خودرو استفاده کنید؛ کارشناسان ما خودروهای سازگار با هر سایز را بررسی و ثبت کرده‌اند. همه لاستیک‌های رام‌تایر دارای ضمانت اصالت کالا هستند و امکان نصب تخصصی، بالانس و تنظیم فرمان در مرکز خدماتی ما فراهم است. اگر بودجه محدودی دارید، گزینه پرداخت مرحله‌ای با بیعانه ۴۰ درصد و سه قسط ماهانه بدون ضامن نیز فعال است.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="f-logo">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="20" fill="#222326"/>
+            <circle cx="24" cy="24" r="20" stroke="#f26a1b" stroke-width="3"/>
+            <circle cx="24" cy="24" r="15" stroke="#f26a1b" stroke-width="2" stroke-dasharray="3 4" fill="none"/>
+            <circle cx="24" cy="24" r="10" fill="#ffffff"/>
+            <circle cx="24" cy="24" r="5" stroke="#191a1c" stroke-width="2.5" fill="none"/>
+          </svg>
+          <b>رام<span>‌تایر</span></b>
+        </div>
+        <p class="f-desc">رام‌تایر فروشگاه تخصصی لاستیک خودرو است؛ عرضه لاستیک سدان، شاسی‌بلند، برفی و کامیونی از برندهای معتبر دنیا با ضمانت اصالت، درج سال تولید و قیمت شفاف، همراه با مرکز خدماتی نصب، بالانس و تنظیم فرمان.</p>
+        <div class="f-badges">
+          <span class="f-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> پرداخت امن</span>
+          <span class="f-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg> ضمانت اصالت</span>
+        </div>
+        <form class="f-newsletter" data-demo-form>
+          <label for="nlMail">عضویت در خبرنامه؛ از تخفیف‌های هفتگی باخبر شوید</label>
+          <div class="row">
+            <input type="email" id="nlMail" placeholder="آدرس ایمیل شما">
+            <button class="btn btn-orange btn-sm" type="submit">عضویت</button>
+          </div>
+        </form>
+      </div>
+      <div>
+        <h3 class="f-title">دسته‌بندی‌ها</h3>
+        <ul class="f-list">
+          <li><a href="shop.html?cat=sedan">لاستیک سدان</a></li>
+          <li><a href="shop.html?cat=suv">لاستیک شاسی‌بلند</a></li>
+          <li><a href="shop.html?cat=winter">لاستیک برفی</a></li>
+          <li><a href="shop.html?cat=truck">لاستیک کامیونی</a></li>
+          <li><a href="shop.html?cat=runflat">لاستیک ران‌فلت</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="f-title">دسترسی سریع</h3>
+        <ul class="f-list">
+          <li><a href="about.html">درباره رام‌تایر</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
+          <li><a href="size-guide.html">راهنمای انتخاب سایز</a></li>
+          <li><a href="blog.html">وبلاگ فنی</a></li>
+          <li><a href="faq.html#payment">پرداخت مرحله‌ای</a></li>
+          <li><a href="faq.html#returns">شرایط بازگشت کالا</a></li>
+          <li><a href="auth.html">ورود به حساب کاربری</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="f-title">اطلاعات تماس</h3>
+        <ul class="f-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>تهران، بزرگراه فتح، بعد از میدان بشودآباد، شماره ۱۸۲، مجتمع لاستیک رام‌تایر</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2.1z"/></svg><span><b>۰۲۱-۹۱۰۰۵۰۵۰</b><br>همه روزه از ۹ صبح تا ۸ شب</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><span><b>info@ramatire.ir</b></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ۱۴۰۴ فروشگاه لاستیک رام‌تایر (ramatire.ir) — نسخه نمایشی دمو</span>
+      <span><a href="faq.html#returns">قوانین بازگشت</a> · <a href="faq.html#privacy">حریم خصوصی</a></span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" class="to-top" aria-label="بازگشت به بالا"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg></button>
+
+<script src="assets/js/data.js?v=1.0"></script>
+<script src="assets/js/main.js?v=1.0"></script>
+<script>
+/* render featured + new + blog cards */
+document.getElementById('featuredProducts').innerHTML =
+  [1,5,7,13,17,3,9,15].map(id=>productCard(getProduct(id))).join('');
+document.getElementById('newProducts').innerHTML =
+  [8,12,18,20,2,16].map(id=>productCard(getProduct(id))).join('');
+
+/* home blog (posts 1,2,4) */
+const blogPosts = [RT_POSTS[0],RT_POSTS[1],RT_POSTS[3]];
+document.getElementById('homeBlog').innerHTML = blogPosts.map(p=>`
+  <article class="b-card">
+    <a href="blog-post.html?id=${p.id}"><img src="assets/img/blog/${p.img}.jpg" alt="${p.title}" loading="lazy"></a>
+    <div class="b-body">
+      <div class="b-meta"><span>${p.cat}</span><span>تاریخ: ${p.date}</span></div>
+      <h3><a href="blog-post.html?id=${p.id}">${p.title}</a></h3>
+      <p>${p.excerpt}</p>
+      <a class="b-link" href="blog-post.html?id=${p.id}">ادامه مطلب <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    </div>
+  </article>`).join('');
+
+/* size search widget */
+document.querySelectorAll('.ss-tab').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    document.querySelectorAll('.ss-tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.ss-panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('tab-'+t.dataset.tab).classList.add('active');
+  });
+});
+/* fill car + brand selects */
+const carSel = document.getElementById('ssCar');
+RT_CARS.forEach(c=>{ const o=document.createElement('option'); o.textContent=c; carSel.appendChild(o); });
+const bSel = document.getElementById('ssBrand');
+RT_BRANDS.forEach(b=>{ const o=document.createElement('option'); o.value=b.key; o.textContent=b.name; bSel.appendChild(o); });
+document.getElementById('sizeForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const w=ssW.value, a=ssA.value, d=ssD.value;
+  if(!w && !a && !d){ rtToast('حداقل یکی از موارد سایز را انتخاب کنید'); return; }
+  const q=new URLSearchParams();
+  if(w) q.set('w',w); if(a) q.set('a',a); if(d) q.set('d',d);
+  location.href='shop.html?'+q.toString();
+});
+document.getElementById('carForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  if(!ssCar.value){ rtToast('لطفاً خودروی خود را انتخاب کنید'); return; }
+  const q=new URLSearchParams(); q.set('car', ssCar.value);
+  if(ssBrand.value) q.set('brand', ssBrand.value);
+  location.href='shop.html?'+q.toString();
+});
+</script>
+</body>
+</html>

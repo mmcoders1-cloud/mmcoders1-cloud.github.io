@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درگاه پرداخت اینترنتی — شبیه‌ساز دمو</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="pay-page">
+  <div class="pay-box">
+    <div class="pay-head">
+      <b id="pay-gw-name">درگاه پرداخت اینترنتی</b>
+      <span class="timer" id="pay-timer">10:00</span>
+    </div>
+    <div class="pay-body">
+      <div class="pay-merchant">
+        <span class="lm">ر</span>
+        <div><b style="font-size:14px">پذیرنده: آکادمی رشدانه</b><small>خرید دوره آموزشی — ثبت در سامانه</small></div>
+      </div>
+      <div class="pay-amount">مبلغ قابل پرداخت<b id="pay-amount">—</b></div>
+      <div class="card-inputs">
+        <div class="ci">
+          <svg class="lbl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+          <input id="ci-card" placeholder="شماره ۱۶ رقمی کارت" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="card-row">
+          <div class="ci"><input id="ci-exp" placeholder="MM/YY" inputmode="numeric" autocomplete="off"></div>
+          <div class="ci"><input id="ci-cvv" placeholder="CVV2" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <div class="ci">
+          <svg class="lbl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <input id="ci-otp" type="password" placeholder="رمز پویا (دوم)" inputmode="numeric" autocomplete="off">
+          <button id="otp-btn" class="btn btn-outline btn-sm" type="button">دریافت رمز پویا</button>
+        </div>
+      </div>
+      <p id="pay-msg" style="font-size:12.5px;min-height:22px;color:#3f7a55"></p>
+      <button class="pay-btn" id="pay-submit">پرداخت</button>
+      <div class="pay-links">
+        <button id="pay-cancel">انصراف و بازگشت به فروشگاه</button>
+        <button id="pay-back">بازگشت به سبد خرید</button>
+      </div>
+      <p class="pay-note">این صفحه یک «شبیه‌ساز» برای نمایش جریان پرداخت است؛ هیچ تراکنش واقعی انجام نمی‌شود و شماره کارت‌ها ثبت نمی‌گردند.<br>در نسخه اصلی، درگاه بانکی واقعی (زرین‌پال / سامان / آیدی‌پی) جایگزین همین صفحه می‌شود.</p>
+    </div>
+  </div>
+</div>
+<script src="assets/js/pay.js"></script>
+</body>
+</html>

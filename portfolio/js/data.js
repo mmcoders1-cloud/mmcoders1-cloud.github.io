@@ -2208,6 +2208,60 @@ window.MM_PROJECTS = [
       "en": "Two Iranian pop tracks with synced lyric excerpts, local LRC import and a responsive layout."
     },
     "rank": 74
+  },
+  {
+    "id": "ramatire-demo",
+    "folder": "ramatire-demo",
+    "featured": true,
+    "category": "shop",
+    "tags": ["HTML", "JS", "Shop", "Automotive"],
+    "title": {
+      "fa": "رام‌تایر",
+      "en": "RamTire"
+    },
+    "summary": {
+      "fa": "فروشگاه تخصصی لاستیک با جستجوی سایز، فیلتر برند و خودرو، صفحه محصول و پرداخت مرحله‌ای.",
+      "en": "Specialized tire shop with size search, brand and vehicle filters, product pages and installment checkout."
+    },
+    "thumb": "portfolio/images/thumbs/ramatire-demo.webp",
+    "gallery": [
+      "portfolio/images/gallery/ramatire-demo-1.webp",
+      "portfolio/images/gallery/ramatire-demo-2.webp",
+      "portfolio/images/gallery/ramatire-demo-3.webp"
+    ],
+    "demo": "sites/ramatire-demo/index.html",
+    "body": {
+      "fa": "دموی فروشگاه لاستیک رام‌تایر: ۱۳ صفحه شامل جستجوی سایز و خودرو، فروشگاه با فیلتر برند/سایز/قیمت، صفحه محصول با انتخاب سال تولید، سبد خرید، تسویه با پرداخت یکجا یا اقساط، راهنمای سایز و وبلاگ فنی.",
+      "en": "RamTire demo: 13 pages covering size and vehicle search, a filterable shop, product pages with production-year pricing, cart, one-time or installment checkout, a tire-size guide and a technical blog."
+    },
+    "rank": 75
+  },
+  {
+    "id": "roshdaneh-demo",
+    "folder": "roshdaneh-demo",
+    "featured": true,
+    "category": "platform",
+    "tags": ["HTML", "JS", "Education", "Booking"],
+    "title": {
+      "fa": "رشدانه",
+      "en": "Roshdaneh Academy"
+    },
+    "summary": {
+      "fa": "آکادمی آنلاین دوره‌های کسب‌وکار با فروش دوره، رزرو مشاوره، شبیه‌ساز پرداخت و بلاگ.",
+      "en": "Online business academy with course sales, consulting booking, a payment simulator and a blog."
+    },
+    "thumb": "portfolio/images/thumbs/roshdaneh-demo.webp",
+    "gallery": [
+      "portfolio/images/gallery/roshdaneh-demo-1.webp",
+      "portfolio/images/gallery/roshdaneh-demo-2.webp",
+      "portfolio/images/gallery/roshdaneh-demo-3.webp"
+    ],
+    "demo": "sites/roshdaneh-demo/index.html",
+    "body": {
+      "fa": "دموی آکادمی رشدانه: ۱۲ صفحه شامل خانه، دوره‌ها با فیلتر و مرتب‌سازی، صفحه دوره، رزرو مشاوره با تقویم شمسی، سبد خرید و کد تخفیف، شبیه‌ساز درگاه بانکی، بلاگ، درباره ما، تماس و ۴۰۴.",
+      "en": "Roshdaneh academy demo: 12 pages including home, filterable courses, course detail, consulting booking with a Persian calendar, cart with discount codes, a bank-gateway simulator, blog, about, contact and a 404 page."
+    },
+    "rank": 76
   }
 ];
 
