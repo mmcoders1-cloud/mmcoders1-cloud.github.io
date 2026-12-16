@@ -2262,6 +2262,33 @@ window.MM_PROJECTS = [
       "en": "Roshdaneh academy demo: 12 pages including home, filterable courses, course detail, consulting booking with a Persian calendar, cart with discount codes, a bank-gateway simulator, blog, about, contact and a 404 page."
     },
     "rank": 76
+  },
+  {
+    "id": "avand-cabinets",
+    "folder": "avand-cabinets",
+    "featured": true,
+    "category": "corporate",
+    "tags": ["HTML", "JS", "Portfolio", "Interior"],
+    "title": {
+      "fa": "کابینت آوند",
+      "en": "Avand Cabinets"
+    },
+    "summary": {
+      "fa": "وب‌سایت کارگاه کابینت‌سازی با نمونه‌کارهای فیلترشدنی، صفحات پروژه، خدمات و وبلاگ.",
+      "en": "Cabinetry workshop website with a filterable portfolio, project pages, services and a blog."
+    },
+    "thumb": "portfolio/images/thumbs/avand-cabinets.webp",
+    "gallery": [
+      "portfolio/images/gallery/avand-cabinets-1.webp",
+      "portfolio/images/gallery/avand-cabinets-2.webp",
+      "portfolio/images/gallery/avand-cabinets-3.webp"
+    ],
+    "demo": "sites/avand-cabinets/index.html",
+    "body": {
+      "fa": "دموی سایت کارگاه کابینت آوند: ۱۲ صفحه شامل خانه، درباره ما، خدمات با جدول مقایسهٔ متریال، گالری ۱۲ نمونه‌کار با فیلتر و لایت‌باکس، صفحهٔ جزئیات پروژه، فرآیند و پرسش‌های متداول، تماس، وبلاگ با سه مقاله و صفحهٔ ۴۰۴.",
+      "en": "Avand Cabinets demo: 12 pages including home, about, services with a material comparison table, a 12-project filterable gallery with lightbox, project detail, process and FAQ, contact, a blog with three articles and a 404 page."
+    },
+    "rank": 77
   }
 ];
 
