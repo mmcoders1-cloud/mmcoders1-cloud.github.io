@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>هلال | فروشگاه اشتراک‌های پریمیوم و محصولات دیجیتال</title>
+  <meta name="description" content="هلال — خرید اشتراک‌های پریمیوم (اسپاتیفای، نتفلیکس، چت‌جی‌پی‌تی و…)، لایسنس‌های اورجینال و گیفت کارت‌ها با پرداخت ریالی، تحویل آنی و ضمانت کامل.">
+  <meta name="theme-color" content="#19352e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%237C3AED'/%3E%3Cpath d='M31.5 12.5a11.5 11.5 0 1 0 0 23 12.6 12.6 0 0 1 0-23z' fill='%23fff'/%3E%3Ccircle cx='33' cy='15.5' r='2.1' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%237C3AED'/%3E%3Cpath d='M31.5 12.5a11.5 11.5 0 1 0 0 23 12.6 12.6 0 0 1 0-23z' fill='%23fff'/%3E%3Ccircle cx='33' cy='15.5' r='2.1' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+
+  <!-- ================= هدر ================= -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#/" aria-label="فروشگاه هلال — صفحه اصلی">
+        <span id="brandLogo"></span>
+        <span class="brand-name">هلال<small>فروشگاه محصولات دیجیتال</small></span>
+      </a>
+
+      <div class="header-actions">
+        <button class="search-pill" data-action="open-search" aria-label="جستجو در سایت" type="button">
+          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+          جستجو در محصولات…
+        </button>
+        <button class="icon-btn mobile-only" data-action="open-search" aria-label="جستجو" type="button">
+          <svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" data-action="toggle-theme" aria-label="تغییر تم روشن/تاریک" type="button">
+          <svg class="ic theme-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 7.5 7.5 0 1 0 20 13.5z"/></svg>
+        </button>
+        <button class="icon-btn btn-install" data-action="install" aria-label="نصب اپلیکیشن" type="button">
+          <svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 10.5L12 15l4.5-4.5M4 20h16"/></svg>
+        </button>
+        <button class="icon-btn" data-action="open-cart" aria-label="سبد خرید" type="button">
+          <svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.4 11h11.2l2-8H6"/></svg>
+          <span class="cart-count" id="cartCount">۰</span>
+        </button>
+        <span id="authArea"></span>
+        <button class="icon-btn mobile-only" data-action="open-menu" aria-label="باز کردن منو" type="button">
+          <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="header-nav-row">
+      <div class="container header-nav-inner">
+        <nav class="nav-links" aria-label="ناوبری اصلی">
+          <a href="#/" data-nav="home">خانه</a>
+          <a href="#/shop" data-nav="shop">فروشگاه</a>
+          <a href="#/shop?cat=music">موسیقی</a>
+          <a href="#/shop?cat=vod">فیلم و سریال</a>
+          <a href="#/shop?cat=ai">هوش مصنوعی</a>
+          <a href="#/shop?cat=design">طراحی و آفیس</a>
+          <a href="#/shop?cat=gaming">گیمینگ</a>
+          <a href="#/blog" data-nav="blog">مجله هلال</a>
+        </nav>
+        <a class="header-help" href="#/contact">
+          <svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2ZM20 12h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z"/></svg>
+          پشتیبانی و راهنمای خرید
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= محتوای روتر ================= -->
+  <main id="app">
+    <div class="container section">
+      <div class="skel-card"><div class="skel skel-thumb"></div><div class="skel skel-line w70"></div><div class="skel skel-line w45"></div></div>
+      <div class="skel-row"><div class="skel skel-avatar"></div><div class="skel-row-lines"><div class="skel skel-line w60"></div><div class="skel skel-line w90"></div></div></div>
+      <div class="skel-row"><div class="skel skel-avatar"></div><div class="skel-row-lines"><div class="skel skel-line w60"></div><div class="skel skel-line w90"></div></div></div>
+    </div>
+  </main>
+
+  <!-- ================= فوتر ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-help">
+        <div class="footer-help-copy">
+          <span class="footer-kicker">راهنمایی و پشتیبانی</span>
+          <h2>برای انتخاب اشتراک مناسب، همراه شماییم.</h2>
+          <p>پاسخ پرسش‌های خرید و فعال‌سازی را در راهنمای هلال پیدا کنید.</p>
+        </div>
+        <div class="footer-help-actions">
+          <a class="footer-contact-link" href="#/contact">ارتباط با هلال <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-9-5-5 5 5 5"/></svg></a>
+          <a class="footer-guide-link" href="#/faq">سوالات متداول</a>
+        </div>
+      </div>
+      <div class="footer-grid">
+        <div class="f-col footer-identity">
+          <a class="brand" href="#/"><span id="footerLogo"></span><span class="brand-name">هلال<small>اشتراک پریمیوم و محصولات دیجیتال</small></span></a>
+          <p class="footer-description">دنیای سرویس‌های دیجیتال، در دسترس شما. خرید اشتراک‌ها، لایسنس‌ها و گیفت‌کارت‌ها از یک فروشگاه.</p>
+        </div>
+        <div class="f-col">
+          <h3>هلال</h3>
+          <ul>
+            <li><a href="#/shop">فروشگاه</a></li>
+            <li><a href="#/blog">وبلاگ</a></li>
+            <li><a href="#/about">درباره هلال</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h3>دسته‌بندی‌ها</h3>
+          <ul>
+            <li><a href="#/shop?cat=vod">فیلم و سریال</a></li>
+            <li><a href="#/shop?cat=music">موسیقی و پادکست</a></li>
+            <li><a href="#/shop?cat=ai">هوش مصنوعی</a></li>
+            <li><a href="#/shop?cat=design">طراحی و آفیس</a></li>
+            <li><a href="#/shop?cat=gaming">گیمینگ</a></li>
+            <li><a href="#/shop?cat=license">لایسنس و ابزار</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h3>خدمات مشتریان</h3>
+          <ul>
+            <li><a href="#/dashboard">حساب کاربری</a></li>
+            <li><a href="#/faq">راهنمای خرید</a></li>
+            <li><a href="#/contact">تماس با ما</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copyright">© <span id="footerYear">۱۴۰۴</span> فروشگاه هلال — تمام حقوق محفوظ است.</span>
+        <div class="footer-payment-options">
+          <span>گزینه‌های پرداخت</span>
+          <div class="f-pay" id="footerPay"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= کشوی سبد خرید ================= -->
+  <aside class="drawer" id="cartDrawer" aria-label="سبد خرید">
+    <div class="drawer-head">
+      <h3><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.4 11h11.2l2-8H6"/></svg> سبد خرید</h3>
+      <button class="drawer-close" aria-label="بستن سبد خرید" type="button">
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="cartDrawerBody"></div>
+  </aside>
+
+  <!-- ================= منوی موبایل ================= -->
+  <aside class="drawer" id="mobileNav" aria-label="منوی موبایل">
+    <div class="drawer-head">
+      <h3>منوی هلال</h3>
+      <button class="drawer-close" data-action="close-drawers" aria-label="بستن منو" type="button">
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <nav class="mnav-links">
+        <a href="#/" data-nav="home"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5V14h5v6.5"/></svg>خانه</a>
+        <a href="#/shop" data-nav="shop"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>فروشگاه</a>
+        <a href="#/blog" data-nav="blog"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1.5 1.5 0 0 1 1.5 1.5V20H6.5A1.5 1.5 0 0 1 5 18.5z"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>وبلاگ</a>
+        <a href="#/about" data-nav="about"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.2"/></svg>درباره ما</a>
+        <a href="#/contact" data-nav="contact"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9l-5 4z"/></svg>تماس با ما</a>
+        <a href="#/dashboard" data-nav="dashboard"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.6 3.8-5.2 7-5.2s5.8 1.6 7 5.2"/></svg>پنل کاربری</a>
+        <a href="#/faq" data-nav="faq"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.7.5-1.2 1-1.2 1.8M12 17v.2"/></svg>سوالات متداول</a>
+        <a href="#/admin" data-nav="admin"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg>پیش‌نمایش مدیریت</a>
+      </nav>
+      <div class="mnav-foot">
+        <button class="btn-install btn btn-primary btn-block" data-action="install" type="button"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 10.5L12 15l4.5-4.5M4 20h16"/></svg> نصب اپلیکیشن هلال</button>
+        <span class="mnav-contact">
+          <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 4h4l1.5 4L8 9.7a12.5 12.5 0 0 0 6.3 6.3l1.7-2.5 4 1.5v4a1.5 1.5 0 0 1-1.6 1.5C10 19.9 4.1 14 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></svg>
+          پشتیبانی ۲۴/۷: ۰۲۱-۹۱۰۰۱۲۳۴
+        </span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- توست‌ها و مودال -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+
+  <!-- اسکریپت‌ها (بدون ماژول — سازگار با file://) -->
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/sw-register.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    /* لوگوهای هدر و فوتر (بعد از لود art.js) */
+    document.getElementById('brandLogo').innerHTML = HLAR.art.logo(38);
+    document.getElementById('footerLogo').innerHTML = HLAR.art.logo(40);
+    document.getElementById('footerPay').innerHTML =
+      HLAR.art.gateway('zarin') + HLAR.art.gateway('intl') + HLAR.art.gateway('wallet');
+    /* آیکون تم بسته به وضعیت اولیه */
+    function syncThemeIcon() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.querySelector('#themeToggle .theme-ic').style.opacity = dark ? '1' : '.85';
+    }
+    document.addEventListener('theme:change', syncThemeIcon);
+    window.addEventListener('DOMContentLoaded', function () {
+      var t = document.querySelector('#themeToggle');
+      if (t) t.addEventListener('click', function () {
+        setTimeout(syncThemeIcon, 30);
+        document.dispatchEvent(new CustomEvent('theme:change'));
+      });
+      syncThemeIcon();
+    });
+  </script>
+</body>
+</html>

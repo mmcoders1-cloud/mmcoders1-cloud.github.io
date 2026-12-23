@@ -1,0 +1,40 @@
+{
+  "name": "هلال | فروشگاه اشتراک پریمیوم و محصولات دیجیتال",
+  "short_name": "هلال",
+  "description": "فروشگاه هلال؛ اشتراک‌های پریمیوم، لایسنس‌ و گیفت کارت.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#19352e",
+  "background_color": "#f7f7f3",
+  "categories": ["shopping", "utilities"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%237C3AED'/%3E%3Cpath d='M31.5 12.5a11.5 11.5 0 1 0 0 23 12.6 12.6 0 0 1 0-23z' fill='%23fff'/%3E%3Ccircle cx='33' cy='15.5' r='2.1' fill='%23fff'/%3E%3Ccircle cx='28.5' cy='32' r='1.4' fill='%23fff' opacity='.8'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%237C3AED'/%3E%3Cpath d='M63 25a23 23 0 1 0 0 46 25.2 25.2 0 0 1 0-46z' fill='%23fff'/%3E%3Ccircle cx='66' cy='31' r='4.2' fill='%23fff'/%3E%3Ccircle cx='57' cy='64' r='2.8' fill='%23fff' opacity='.8'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "فروشگاه",
+      "url": "./index.html#/shop",
+      "description": "مشاهده همه محصولات فروشگاه هلال"
+    },
+    {
+      "name": "پنل کاربری",
+      "url": "./index.html#/dashboard",
+      "description": "اشتراک‌ها، سفارش‌ها و کیف پول من"
+    }
+  ]
+}
