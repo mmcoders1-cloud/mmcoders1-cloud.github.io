@@ -1536,5 +1536,37 @@
       "en": "Doch Balouch shop demo: a single-page store with a Balochi-heritage hero, live category filters and sorting, favorites and a localStorage cart, product details with size selection, search, brand story and shopping/shipping/returns guides."
     },
     "rank": 81
+  },
+  {
+    "id": "insurance-motion-demo",
+    "folder": "insurance-motion-demo",
+    "featured": true,
+    "category": "landing",
+    "tags": [
+      "HTML",
+      "JS",
+      "Video",
+      "Motion"
+    ],
+    "title": {
+      "fa": "رئیل موشن بیمهٔ آرامش",
+      "en": "Aramesh Insurance Reel"
+    },
+    "summary": {
+      "fa": "ریل موشن عمودی ۳۲ ثانیه‌ای برای نمایندگی بیمهٔ آرامش با شش صحنه از تصادف تا پوشش شخص ثالث، حوادث راننده و تمدید بیمه‌نامه؛ ساخته‌شده با Canvas و صداگذاری سینتزشده.",
+      "en": "A 32-second vertical motion reel for Aramesh Insurance Agency with six scenes — from a crash to third-party cover, driver accidents and renewal — built with Canvas and synthesized audio."
+    },
+    "thumb": "portfolio/images/thumbs/insurance-motion-demo.webp",
+    "gallery": [
+      "portfolio/images/gallery/insurance-motion-demo-1.webp",
+      "portfolio/images/gallery/insurance-motion-demo-2.webp",
+      "portfolio/images/gallery/insurance-motion-demo-3.webp"
+    ],
+    "demo": "sites/insurance-motion-demo/index.html",
+    "body": {
+      "fa": "دموی ریل موشن بیمهٔ آرامش: صفحهٔ نمایش ریل ۱۰۸۰×۱۹۲۰ با پخش ویدیو، استوری‌بورد شش صحنه (لحظهٔ غفلت، صورت‌حساب تصادف، بیمهٔ شخص ثالث، حوادث راننده، یادآوری تمدید و فراخوان تماس)، پشت‌صحنهٔ ساخت با Canvas 2D، صداگذاری کامل سینتزشده با کد و رندر خودکار با Chrome و ffmpeg؛ نسخهٔ زندهٔ انیمیشن هم در src/index.html اجرا می‌شود.",
+      "en": "Aramesh Insurance motion reel demo: a 1080×1920 showcase page with video playback, a six-scene storyboard (the distracted crash, the heavy bill, third-party cover, driver accidents, renewal reminder and call to action), a behind-the-scenes look at the Canvas 2D build, fully code-synthesized audio and automated Chrome + ffmpeg rendering; a live canvas version runs at src/index.html."
+    },
+    "rank": 82
   }
 ]
