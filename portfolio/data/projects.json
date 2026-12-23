@@ -1408,37 +1408,5 @@
       "en": "Avand Cabinets demo: 12 pages including home, about, services with a material comparison table, a 12-project filterable gallery with lightbox, project detail, process and FAQ, contact, a blog with three articles and a 404 page."
     },
     "rank": 77
-  },
-  {
-    "id": "gilora-inspired-demo",
-    "folder": "gilora-inspired-demo",
-    "featured": true,
-    "category": "shop",
-    "tags": [
-      "HTML",
-      "JS",
-      "Shop",
-      "Food"
-    ],
-    "title": {
-      "fa": "سبزخانه گیلان",
-      "en": "Sabz Khaneh Gilan"
-    },
-    "summary": {
-      "fa": "فروشگاه آنلاین برنج و چای گیلان با محصولات پرفروش، سبد خرید، داستان برند و راهنمای دم‌کردن چای.",
-      "en": "Gilan rice and tea online shop with bestsellers, cart, brand story and a tea-brewing guide."
-    },
-    "thumb": "portfolio/images/thumbs/gilora-inspired-demo.webp",
-    "gallery": [
-      "portfolio/images/gallery/gilora-inspired-demo-1.webp",
-      "portfolio/images/gallery/gilora-inspired-demo-2.webp",
-      "portfolio/images/gallery/gilora-inspired-demo-3.webp"
-    ],
-    "demo": "sites/gilora-inspired-demo/index.html",
-    "body": {
-      "fa": "دموی فروشگاه سبزخانه گیلان: صفحهٔ تک‌صفحه‌ای با هیروی قاب‌قوسی، دسته‌بندی‌ها، ۸ محصول با فیلتر و جستجوی زنده، سبد خرید کشویی با localStorage، داستان برند با شمارنده، راهنمای دم‌کردن چای و پخت برنج، نظرات مشتریان، مقالات، پرسش‌های متداول و خبرنامه.",
-      "en": "Sabz Khaneh Gilan shop demo: a single-page site with an arched hero, categories, 8 products with filter and live search, a slide-out localStorage cart, brand story with counters, tea-brewing and rice-cooking guides, testimonials, articles, FAQ and newsletter."
-    },
-    "rank": 78
   }
 ]
