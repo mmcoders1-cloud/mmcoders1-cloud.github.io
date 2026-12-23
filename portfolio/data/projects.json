@@ -1472,5 +1472,37 @@
       "en": "Shabtab social PWA demo: Persian RTL UI with dark/light themes and accent colors, a feed with likes/saves/comments, live-search explore, chat and notifications, editable profile, canvas tap game, multiple-choice quiz, video/music players, a live room and install settings — all with fake localStorage data and a service-worker cache for full offline use."
     },
     "rank": 79
+  },
+  {
+    "id": "helal-shop",
+    "folder": "helal-shop",
+    "featured": true,
+    "category": "shop",
+    "tags": [
+      "HTML",
+      "JS",
+      "PWA",
+      "Shop"
+    ],
+    "title": {
+      "fa": "هلال",
+      "en": "Helal"
+    },
+    "summary": {
+      "fa": "فروشگاه آنلاین اشتراک‌های پریمیوم و محصولات دیجیتال با سبد خرید، کد تخفیف، پرداخت نمایشی و پنل کاربری.",
+      "en": "Online shop for premium subscriptions and digital products with cart, discount codes, demo checkout and a user dashboard."
+    },
+    "thumb": "portfolio/images/thumbs/helal-shop.webp",
+    "gallery": [
+      "portfolio/images/gallery/helal-shop-1.webp",
+      "portfolio/images/gallery/helal-shop-2.webp",
+      "portfolio/images/gallery/helal-shop-3.webp"
+    ],
+    "demo": "sites/helal-shop/index.html",
+    "body": {
+      "fa": "دموی PWA فروشگاه هلال: ۲۱ محصول دیجیتال (اسپاتیفای، نتفلیکس، چت‌جی‌پی‌تی، لایسنس و گیفت‌کارت) با جستجو و فیلترهای زنده، صفحهٔ محصول با انتخاب پلن ۱ تا ۱۲ ماهه، سبد خرید و کدهای تخفیف، پرداخت نمایشی، ورود با کد ۱۲۳۴، پنل کاربری با اشتراک‌ها/سفارش‌ها/کیف پول، پنل مدیریت، وبلاگ و حالت آفلاین کامل.",
+      "en": "Helal store PWA demo: 21 digital products (Spotify, Netflix, ChatGPT, licenses and gift cards) with live search and filters, product pages with 1–12 month plans, a cart with discount codes, demo checkout, OTP login (code 1234), a user dashboard with subscriptions/orders/wallet, an admin panel, a blog and full offline support via service worker."
+    },
+    "rank": 80
   }
 ]
