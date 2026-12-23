@@ -2370,6 +2370,33 @@ window.MM_PROJECTS = [
       "en": "Helal store PWA demo: 21 digital products (Spotify, Netflix, ChatGPT, licenses and gift cards) with live search and filters, product pages with 1–12 month plans, a cart with discount codes, demo checkout, OTP login (code 1234), a user dashboard with subscriptions/orders/wallet, an admin panel, a blog and full offline support via service worker."
     },
     "rank": 80
+  },
+  {
+    "id": "doch-baloch-demo",
+    "folder": "doch-baloch-demo",
+    "featured": true,
+    "category": "shop",
+    "tags": ["HTML", "JS", "Shop", "Handmade"],
+    "title": {
+      "fa": "دوچ بلوچ",
+      "en": "Doch Balouch"
+    },
+    "summary": {
+      "fa": "فروشگاه آنلاین پوشاک و صنایع دستی سوزن‌دوزی بلوچ با فیلتر، مرتب‌سازی، علاقه‌مندی و سبد خرید.",
+      "en": "Online shop for Balochi embroidered clothing and handicrafts with filters, sorting, favorites and a cart."
+    },
+    "thumb": "portfolio/images/thumbs/doch-baloch-demo.webp",
+    "gallery": [
+      "portfolio/images/gallery/doch-baloch-demo-1.webp",
+      "portfolio/images/gallery/doch-baloch-demo-2.webp",
+      "portfolio/images/gallery/doch-baloch-demo-3.webp"
+    ],
+    "demo": "sites/doch-baloch-demo/index.html",
+    "body": {
+      "fa": "دموی فروشگاه دوچ بلوچ: صفحهٔ تک‌صفحه‌ای با هیروی هنر بلوچ، دسته‌بندی و مرتب‌سازی زندهٔ محصولات، علاقه‌مندی‌ها و سبد خرید با localStorage، جزئیات محصول با انتخاب سایز، جستجو، داستان برند و راهنمای خرید/ارسال/بازگشت.",
+      "en": "Doch Balouch shop demo: a single-page store with a Balochi-heritage hero, live category filters and sorting, favorites and a localStorage cart, product details with size selection, search, brand story and shopping/shipping/returns guides."
+    },
+    "rank": 81
   }
 ];
 

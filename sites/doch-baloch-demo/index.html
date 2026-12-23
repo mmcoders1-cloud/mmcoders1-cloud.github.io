@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ef">
+  <title>دوچ بلوچ | هنر در هر تار و پود</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><span class="mini-motif">✦</span> از دل بلوچستان، به خانه شما <span class="mini-motif">✦</span></div>
+  <header class="header">
+    <div class="wrap head-inner">
+      <a class="brand" href="#home" aria-label="دوچ بلوچ"><span class="brand-mark"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 2 54 28 28 54 2 28Z M28 10 46 28 28 46 10 28Z M28 18 38 28 28 38 18 28Z" fill="none" stroke="currentColor" stroke-width="2.7"/><path d="M28 2v16M28 38v16M2 28h16M38 28h16M12 12l9 9m14 14 9 9M12 44l9-9m14-14 9-9" stroke="currentColor" stroke-width="2"/></svg></span><span><strong>دوچ بلوچ</strong><small>DOCH BALOUCH</small></span></a>
+      <nav aria-label="منوی اصلی"><a href="#home" class="active">خانه</a><a href="#shop" data-filter="all">فروشگاه</a><a href="#shop" data-filter="لباس">پوشاک زنانه</a><a href="#shop" data-filter="اکسسوری">اکسسوری</a><a href="#story">داستان دوچ</a></nav>
+      <div class="head-actions"><button class="icon-button" data-action="search" aria-label="جستجو"><i data-icon="search"></i></button><button class="icon-button desktop-only" data-action="favorites" aria-label="علاقه‌مندی‌ها"><i data-icon="heart"></i></button><button class="icon-button" data-action="cart" aria-label="سبد خرید"><i data-icon="bag"></i><b class="count" id="cart-count">۰</b></button></div>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero wrap" aria-label="کالکشن دوچ">
+      <div class="hero-copy"><div class="eyebrow"><span></span> روایت هنر اصیل بلوچی</div><h1>هنر در هر<br> <em>تار و پود.</em></h1><p>نقش‌هایی که از نسل‌ها گذشته‌اند، با دست‌های هنرمند زنان بلوچستان جان می‌گیرند؛ برای امروزِ شما.</p><a class="button primary" href="#shop">کشف کالکشن <i data-icon="arrow-left"></i></a><span class="hero-caption">دست‌دوز · اصیل · ماندگار</span></div>
+      <div class="hero-media"><img src="assets/images/hero.webp" alt="لباس سوزن‌دوزی اصیل بلوچستان"><div class="photo-label"><span></span> هنر دست، میراث بلوچ</div></div>
+      <div class="hero-edge" aria-hidden="true"></div>
+    </section>
+    <section class="wrap assurances"><div><i data-icon="needle"></i><span><b>هنر دست هنرمندان بلوچ</b><small>هر محصول، یک اثر یکتا</small></span></div><div><i data-icon="box"></i><span><b>ارسال به سراسر ایران</b><small>بسته‌بندی با دقت و عشق</small></span></div><div><i data-icon="shield"></i><span><b>ضمانت اصالت کالا</b><small>خرید با خیال آسوده</small></span></div></section>
+    <section class="wrap shop" id="shop">
+      <div class="section-title"><div><span class="kicker">انتخاب‌های دوچ</span><h2>از دل هنر، برای شما</h2></div><span class="section-note">دست‌سازه‌هایی برای لحظه‌های زندگی</span></div>
+      <div class="filters"><div id="filters" class="tabs"></div><label class="sort"><i data-icon="sort"></i><select id="sort" aria-label="مرتب‌سازی"><option value="default">پیشنهاد دوچ</option><option value="new">جدیدترین</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select></label></div>
+      <div id="products" class="products"></div>
+    </section>
+    <section class="story" id="story">
+      <div class="wrap story-inner"><figure class="story-photo"><img src="assets/images/story.webp" alt="دستان هنرمند در حال سوزن‌دوزی بلوچی" loading="lazy"><figcaption>نقش به نقش، با حوصله و عشق.</figcaption></figure><div class="story-copy"><span class="kicker">قصه ما · از بلوچستان</span><h2>قصه‌ای که با نخ<br>نوشته می‌شود.</h2><p>در بلوچستان، سوزن‌دوزی زبان رنگ‌ها و نقش‌هاست. مادران و دختران طرح‌هایی را که سال‌ها در زندگی‌شان حضور داشته‌اند، با نخ و سوزن روی پارچه زنده می‌کنند.</p><p>دوچ بلوچ با همین عشق متولد شد؛ تا میان دست‌های هنرمند و کسانی که زیبایی هنر دست را دوست دارند، پلی باشد. هر لباس و دست‌سازه، فرصتی برای همراهی با این هنر و بخشی از فرهنگ بلوچستان است.</p><a href="#shop" class="text-link">دیدن آثار هنرمندان <i data-icon="arrow-left"></i></a></div></div>
+      <div class="wrap story-values"><div><span class="value-number">۰۱</span><i data-icon="needle"></i><h3>ارزش هر دوخت</h3><p>زمان، دقت و مهارت هنرمند، در جزئیات هر نقش دیده می‌شود.</p></div><div><span class="value-number">۰۲</span><i data-icon="heart"></i><h3>همراه هنرمندان بلوچ</h3><p>با انتخاب هنر دست، به ادامه یافتن این مهارت و روایت کمک می‌کنیم.</p></div><div><span class="value-number">۰۳</span><i data-icon="shield"></i><h3>زیبایی ماندگار</h3><p>دست‌سازه‌هایی برای زندگی امروز که ریشه در فرهنگ دیرینه دارند.</p></div></div>
+    </section>
+    <section class="wrap follow-up"><div><span class="kicker">با خیال آسوده انتخاب کنید</span><h2>برای خرید نیاز به راهنمایی دارید؟</h2><p>درباره انتخاب لباس، نگهداری و مراحل سفارش بیشتر بدانید.</p></div><button class="button primary" data-action="help">راهنمای خرید <i data-icon="arrow-left"></i></button></section>
+  </main>
+  <footer class="footer">
+    <div class="footer-pattern" aria-hidden="true"></div>
+    <div class="wrap footer-main">
+      <div class="footer-about"><a href="#home" class="brand footer-brand"><span class="brand-mark"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 2 54 28 28 54 2 28Z M28 10 46 28 28 46 10 28Z M28 18 38 28 28 38 18 28Z M28 2v16m0 20v16M2 28h16m20 0h16" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></span><span><strong>دوچ بلوچ</strong><small>DOCH BALOUCH</small></span></a><p>خانه‌ای برای هنر اصیل سوزن‌دوزی بلوچستان؛ دست‌سازه‌هایی که با صبوری و عشق، به زندگی شما رنگ می‌بخشند.</p><a class="footer-story" href="#story">بیشتر درباره دوچ <i data-icon="arrow-left"></i></a></div>
+      <div class="footer-col"><h3>فروشگاه</h3><a href="#shop" data-filter="all">همه محصولات</a><a href="#shop" data-filter="لباس">پوشاک زنانه</a><a href="#shop" data-filter="کیف">کیف و دست‌سازه</a><a href="#shop" data-filter="شال">شال و روسری</a><a href="#shop" data-filter="اکسسوری">زیورآلات و اکسسوری</a></div>
+      <div class="footer-col"><h3>خدمات مشتریان</h3><button data-action="help">راهنمای خرید</button><button data-action="shipping">ارسال و پیگیری سفارش</button><button data-action="returns">بازگشت و تعویض کالا</button><button data-action="care">راهنمای نگهداری</button><button data-action="faq">پرسش‌های متداول</button></div>
+      <div class="footer-col footer-contact"><h3>همراه دوچ باشید</h3><p>پرسش‌ها و پیشنهادهای شما برای ما ارزشمند است.</p><button class="contact-link" data-action="support"><i data-icon="chat"></i> ارتباط با پشتیبانی <i data-icon="arrow-left"></i></button><span class="footer-location"><i data-icon="pin"></i> ایران، سیستان و بلوچستان</span></div>
+    </div>
+    <div class="wrap footer-bottom"><small>تمام حقوق برای دوچ بلوچ محفوظ است.</small><div><button data-action="privacy">حریم خصوصی</button><span aria-hidden="true">·</span><button data-action="terms">شرایط استفاده</button></div><a href="#home" class="back-top">بازگشت به بالا <i data-icon="up"></i></a></div>
+  </footer>
+  <nav class="bottom-nav" aria-label="دسترسی سریع"><a href="#home" data-mobile="home" class="selected"><i data-icon="home"></i>خانه</a><a href="#shop" data-filter="all" data-mobile="shop"><i data-icon="grid"></i>فروشگاه</a><button data-action="favorites"><i data-icon="heart"></i>علاقه‌مندی</button><button data-action="cart"><i data-icon="bag"></i>سبد خرید</button></nav>
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-title"><div class="drawer-header"><h2 id="drawer-title"></h2><button class="icon-button" data-action="close" aria-label="بستن"><i data-icon="close"></i></button></div><div id="drawer-body" class="drawer-body"></div></aside>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
