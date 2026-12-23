@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="سبزخانه گیلان | فروشگاه برنج و چای اصیل گیلان — از شالیزار تا فنجان، تازه و مستقیم از دست کشاورز گیلانی.">
+  <meta name="theme-color" content="#16301f">
+  <title>سبزخانه گیلان | برنج و چای اصیل گیلان</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <!-- ============================================================
+       اسپرایت آیکون‌های SVG داخلی (بدون هیچ منبع بیرونی)
+       ============================================================ -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M5 19c2-4 5-7 9-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24">
+      <path d="M12 21v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M12 13C12 9 9.5 6.5 5 6.5 5 11 7.5 13 12 13Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M12 11c0-3.5 2.5-6 7-6 0 4.5-2.5 6-7 6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24">
+      <path d="M4 5h2l2.2 10.2A2 2 0 0 0 10.2 17h7.6a2 2 0 0 0 2-1.6L21 8H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="10.5" cy="20" r="1.4" fill="currentColor"/>
+      <circle cx="17.5" cy="20" r="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m20 20-4.3-4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24">
+      <path d="M3 6h11v9H3zM14 9h4l3 3.5V15h-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="7" cy="17.5" r="1.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="17" cy="17.5" r="1.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3 5 5.5v5.2c0 4.5 3 7.9 7 10.3 4-2.4 7-5.8 7-10.3V5.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="m9 11.5 2.2 2.2L15.5 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="12" cy="15.3" r="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-package" viewBox="0 0 24 24">
+      <path d="m12 3 8 4.2v9.6L12 21l-8-4.2V7.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M4.2 7.4 12 11.6l7.8-4.2M12 11.6V21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6L12 16.9 6.6 19.7l1.1-6L3.2 9.4l6.1-.8Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-star-outline" viewBox="0 0 24 24">
+      <path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6L12 16.9 6.6 19.7l1.1-6L3.2 9.4l6.1-.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9.5 7V5h5v2M6.5 7l1 13h9l1-13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24">
+      <path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path d="M6.8 3.5c.6 0 1.2.4 1.4 1l1 2.6a1.5 1.5 0 0 1-.4 1.7L7.6 9.9a13.5 13.5 0 0 0 6.5 6.5l1.1-1.2a1.5 1.5 0 0 1 1.7-.4l2.6 1c.6.2 1 .8 1 1.4v2.2c0 .9-.7 1.6-1.6 1.5C10.8 20.2 3.8 13.2 3.1 5.1c-.1-.9.6-1.6 1.5-1.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="m4.5 7.5 7.5 5.5 7.5-5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <path d="M12 3c.5 3-1.5 4.5-2.8 6.2C7.8 11 7 12.6 7 14.5a5 5 0 0 0 10 0c0-1.6-.6-3-1.5-4.2-.4 1-.9 1.7-1.8 2.2.3-3.5-.4-7-1.7-9.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-thermometer" viewBox="0 0 24 24">
+      <path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="12" cy="17" r="1.6" fill="currentColor"/>
+      <path d="M12 14.5V9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24">
+      <path d="M9 3.5h6M12 7v4.5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="12" cy="13.5" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24">
+      <path d="M12 4v16M7 8h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M4 8h6l-3 6ZM14 8h6l-3 6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M8.5 20h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24">
+      <path d="M5 8h11v5.5a5.5 5.5 0 0 1-11 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M16 9h2.2a2.3 2.3 0 0 1 0 4.6H16M4 21h13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M8.5 5.5c0-1 .8-1 .8-2M12 5.5c0-1 .8-1 .8-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-grain" viewBox="0 0 24 24">
+      <path d="M12 3c1.8 2.2 2.6 4.4 2.6 6.6 0 1.5-.4 3-1.2 4.4H10.6a10.6 10.6 0 0 1-1.2-4.4C9.4 7.4 10.2 5.2 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M12 14c-2 1.4-3 3.2-3 5.5 0 .8.1 1.5.4 2h5.2c.3-.5.4-1.2.4-2 0-2.3-1-4.1-3-5.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24">
+      <rect x="4" y="9" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 9v11M4 13h16M12 9C10 9 8.2 8.6 7.6 7.4a1.8 1.8 0 0 1 2.8-2.1C11.4 6.2 12 9 12 9Zm0 0c2 0 3.8-.4 4.4-1.6a1.8 1.8 0 0 0-2.8-2.1C12.6 6.2 12 9 12 9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24">
+      <path d="M12 3.5c3 4 5.5 7 5.5 10.2A5.5 5.5 0 0 1 12 19.5a5.5 5.5 0 0 1-5.5-5.8C6.5 10.5 9 7.5 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24">
+      <path d="M5 16.5c-1-1.3-1.6-2.7-1.6-4.6C3.4 8.3 6 5.4 9.6 4.4l.8 1.7c-2.3 1-3.6 2.7-3.7 4.6.4-.2 1-.3 1.6-.3a3.4 3.4 0 0 1 0 6.1c-1.4 0-2.4-.4-3.3-1Zm9 0c-1-1.3-1.6-2.7-1.6-4.6 0-3.6 2.6-6.5 6.2-7.5l.8 1.7c-2.3 1-3.6 2.7-3.7 4.6.4-.2 1-.3 1.6-.3a3.4 3.4 0 0 1 0 6.1c-1.4 0-2.4-.4-3.3-1Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="16.6" cy="7.4" r="1.1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24">
+      <path d="m20.5 4.5-16 6.3 5 1.7 1.8 5.6 2.7-3.2 4.4 3.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="m9.5 12.5 8.5-7-9.8 8.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24">
+      <path d="M12 3.8a8.2 8.2 0 0 0-7 12.5L3.8 20l3.8-.9A8.2 8.2 0 1 0 12 3.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M9 8.8c0 3 2.2 5.2 5.2 5.2.9 0 1.4-.6 1.2-1.3l-.1-.5-1.8-.4-.7.8a4.3 4.3 0 0 1-1.9-1.9l.8-.7-.4-1.8-.5-.1c-.7-.2-1.3.3-1.3 1.2Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-award" viewBox="0 0 24 24">
+      <circle cx="12" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="m9 13.6-1.8 6L12 17.3l4.8 2.3-1.8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <!-- پیوند پرش سریع برای کاربران کیبورد -->
+  <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+
+  <!-- ============================================================
+       تاپ‌بار: پیام ارسال رایگان / تضمین اصالت (پیام‌ها جابه‌جا می‌شوند)
+       ============================================================ -->
+  <div class="topbar" role="region" aria-label="اطلاعیه فروشگاه">
+    <div class="container topbar__inner">
+      <p class="topbar__msg" id="topbar-msg" aria-live="polite">
+        <svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg>
+        ارسال رایگان برای سفارش‌های بالای ۵۰۰ هزار تومان
+      </p>
+      <p class="topbar__sub" aria-hidden="true">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+        تضمین اصالت کالای گیلانی
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       هدر چسبان
+       ============================================================ -->
+  <header class="header" id="site-header">
+    <div class="container header__inner">
+      <!-- لوگوی متنی با آیکون برگ -->
+      <a class="brand" href="#hero" aria-label="سبزخانه گیلان — صفحه اصلی">
+        <span class="brand__mark" aria-hidden="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-sprout"></use></svg>
+        </span>
+        <span class="brand__text">
+          <strong class="brand__name">سبزخانه گیلان</strong>
+          <small class="brand__tag">برنج و چای اصیل گیلان</small>
+        </span>
+      </a>
+
+      <!-- ناوبری اصلی -->
+      <nav class="nav" id="primary-nav" aria-label="ناوبری اصلی">
+        <ul class="nav__list">
+          <li><a class="nav__link is-active" href="#hero">خانه</a></li>
+          <li><a class="nav__link" href="#categories">دسته‌بندی</a></li>
+          <li><a class="nav__link" href="#products">محصولات</a></li>
+          <li><a class="nav__link" href="#story">داستان ما</a></li>
+          <li><a class="nav__link" href="#guide">راهنما</a></li>
+          <li><a class="nav__link" href="#blog">مقالات</a></li>
+          <li><a class="nav__link" href="#faq">سوالات</a></li>
+        </ul>
+      </nav>
+
+      <!-- ابزارها: جستجو و سبد خرید -->
+      <div class="header__actions">
+        <button class="icon-btn" type="button" id="search-toggle" aria-label="جستجوی محصولات" aria-expanded="false" aria-controls="search-box">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        </button>
+        <button class="icon-btn cart-btn" type="button" id="cart-toggle" aria-label="مشاهده سبد خرید" aria-expanded="false" aria-controls="cart-drawer">
+          <svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg>
+          <span class="cart-btn__count" id="cart-count" aria-hidden="true">۰</span>
+          <span class="visually-hidden" id="cart-count-live" aria-live="polite">سبد خرید خالی است</span>
+        </button>
+        <button class="icon-btn header__burger" type="button" id="menu-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- باکس جستجو (بازشو) -->
+    <div class="search-box" id="search-box" hidden>
+      <div class="container search-box__inner">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input type="search" id="search-input" class="search-box__input" placeholder="مثلاً «هاشمی» یا «چای سبز»…" aria-label="جستجوی محصولات">
+        <button class="search-box__close" type="button" id="search-close" aria-label="بستن جستجو">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- منوی موبایل (کشویی) -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="منوی موبایل" hidden>
+    <div class="mobile-nav__head">
+      <strong>سبزخانه گیلان</strong>
+      <button class="icon-btn" type="button" id="menu-close" aria-label="بستن منو">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <ul class="mobile-nav__list">
+      <li><a href="#hero">خانه</a></li>
+      <li><a href="#categories">دسته‌بندی محصولات</a></li>
+      <li><a href="#products">محصولات پرفروش</a></li>
+      <li><a href="#story">داستان سبزخانه</a></li>
+      <li><a href="#steps">چهار قدم</a></li>
+      <li><a href="#guide">راهنمای دم و پخت</a></li>
+      <li><a href="#testimonials">نظر مشتریان</a></li>
+      <li><a href="#blog">مقالات</a></li>
+      <li><a href="#faq">سوالات متداول</a></li>
+    </ul>
+    <p class="mobile-nav__foot">
+      <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+      ۰۱۳-۴۴۶۸-۲۱۰۹
+    </p>
+  </nav>
+
+  <!-- ============================================================
+       هیرو: تیتر احساسی + تصویر قوسی شالیزار / باغ چای
+       ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="hero__pattern" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <p class="kicker reveal">از شالیزار تا فنجان</p>
+        <h1 class="hero__title reveal">از دلِ باغ‌های چای گیلان،<br>بر سفرهٔ شما</h1>
+        <p class="hero__lead reveal">
+          در سبزخانه گیلان، برنجِ تازهٔ پاییز و چایِ بهارهٔ لاهیجان را مستقیم از دست
+          کشاورز گیلانی می‌گیریم؛ بدون واسطه، بدون افزودنی و با بسته‌بندی محلی
+          تا عطر سبزِ شمال، خانهٔ شما را هم برداشت کند.
+        </p>
+        <div class="hero__cta reveal">
+          <a class="btn btn--primary" href="#products">
+            مشاهدهٔ محصولات
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+          </a>
+          <a class="btn btn--ghost" href="#story">داستان سبزخانه</a>
+        </div>
+        <div class="hero__meta reveal" role="group" aria-label="اعتبار فروشگاه">
+          <span class="hero__stars" aria-hidden="true">
+            <svg class="icon"><use href="#i-star"></use></svg>
+            <svg class="icon"><use href="#i-star"></use></svg>
+            <svg class="icon"><use href="#i-star"></use></svg>
+            <svg class="icon"><use href="#i-star"></use></svg>
+            <svg class="icon"><use href="#i-star"></use></svg>
+          </span>
+          <span class="hero__meta-text"><strong>۴٫۸ از ۵</strong> · رضایت بیش از ۲٬۴۰۰ مشتری</span>
+        </div>
+      </div>
+
+      <div class="hero__media reveal">
+        <!-- قاب قوسی اصلی: باغ چای -->
+        <figure class="hero__arch">
+          <img src="assets/images/hero-tea-garden.jpg"
+               alt="ردیف‌های باغ چای لاهیجان در مه صبحگاهی"
+               width="864" height="1152" fetchpriority="high">
+        </figure>
+        <!-- قاب قوسی کوچک: شالیزار -->
+        <figure class="hero__arch hero__arch--small">
+          <img src="assets/images/hero-rice-paddy.jpg"
+               alt="شالیزارهای برنج گیلان در پرتو بعدازظهر"
+               width="864" height="1152" loading="lazy">
+        </figure>
+        <!-- کارت شناور اعتماد -->
+        <div class="hero__badge">
+          <svg class="icon" aria-hidden="true"><use href="#i-award"></use></svg>
+          <div>
+            <strong>برداشت فصل</strong>
+            <span>چای بهارهٔ لاهیجان رسید</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- موج جداکنندهٔ پایین هیرو -->
+    <svg class="hero__wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 70V22C240 60 480 8 720 20s480 42 720 6v44Z" fill="#f7f2e7"></path>
+    </svg>
+  </section>
+  <!-- ============================================================
+       نشان‌های اعتماد
+       ============================================================ -->
+  <section class="trust" aria-label="مزایای خرید از سبزخانه گیلان">
+    <div class="container trust__grid">
+      <div class="trust__item reveal">
+        <svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg>
+        <h3>ارسال سریع</h3>
+        <p>ارسال به سراسر ایران، تهران تا سه روز؛ گیلان همان روز.</p>
+      </div>
+      <div class="trust__item reveal">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+        <h3>تضمین کیفیت</h3>
+        <p>هر محموله از باغ و شالیزار قراردادی ما می‌آید، نه بازار عمده.</p>
+      </div>
+      <div class="trust__item reveal">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+        <h3>پرداخت امن</h3>
+        <p>درگاه بانکی معتبر و امکان پرداخت در محل برای گیلان.</p>
+      </div>
+      <div class="trust__item reveal">
+        <svg class="icon" aria-hidden="true"><use href="#i-package"></use></svg>
+        <h3>بسته‌بندی محلی</h3>
+        <p>پوشش کتان و کنف با تاریخ برداشت، نه تاریخ بسته‌بندی.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       دسته‌بندی محصولات
+       ============================================================ -->
+  <section class="categories section" id="categories">
+    <div class="container">
+      <header class="section__head reveal">
+        <p class="kicker">سبد سبزخانه</p>
+        <h2 class="section__title">گنج‌های گیلان را بشناسید</h2>
+        <p class="section__desc">از شالیزارهای عطرانگیز تا باغ‌های چای مه‌آلود؛ هر دسته، داستانِ فصلی دارد.</p>
+      </header>
+      <div class="categories__grid">
+        <a class="cat-card reveal" href="#products" data-cat-filter="rice">
+          <figure class="cat-card__img arch">
+            <img src="assets/images/product-hashemi.jpg" alt="برنج گیلان در کیسه کنفی" width="1024" height="1024" loading="lazy">
+          </figure>
+          <div class="cat-card__body">
+            <h3>برنج گیلان</h3>
+            <p>هاشمی، صدری و دودی</p>
+          </div>
+        </a>
+        <a class="cat-card reveal" href="#products" data-cat-filter="tea">
+          <figure class="cat-card__img arch">
+            <img src="assets/images/product-black-tea.jpg" alt="قوطی چای سیاه گیلان" width="1024" height="1024" loading="lazy">
+          </figure>
+          <div class="cat-card__body">
+            <h3>چای لاهیجان</h3>
+            <p>سیاه، سبز و معطر</p>
+          </div>
+        </a>
+        <a class="cat-card reveal" href="#products" data-cat-filter="combo">
+          <figure class="cat-card__img arch">
+            <img src="assets/images/product-combo.jpg" alt="بسته هدیه ترکیبی برنج و چای" width="1024" height="1024" loading="lazy">
+          </figure>
+          <div class="cat-card__body">
+            <h3>بسته‌های ترکیبی</h3>
+            <p>پک هدیه و سبد مهمان</p>
+          </div>
+        </a>
+        <a class="cat-card reveal" href="#products" data-cat-filter="special">
+          <figure class="cat-card__img arch">
+            <img src="assets/images/product-oliveoil.jpg" alt="روغن زیتون گیلان در بطری شیشه‌ای" width="1024" height="1024" loading="lazy">
+          </figure>
+          <div class="cat-card__body">
+            <h3>محصولات ویژه</h3>
+            <p>زیتون، عسل و معجون‌های محلی</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       محصولات پرفروش (گرید با JS رندر می‌شود)
+       ============================================================ -->
+  <section class="products section" id="products">
+    <div class="container">
+      <header class="section__head reveal">
+        <p class="kicker">پرفروش‌های هفته</p>
+        <h2 class="section__title">محصولات پرفروش</h2>
+        <p class="section__desc">قیمت‌ها بدون واسطه و بر پایهٔ برداشت فصل تنظیم می‌شود.</p>
+      </header>
+
+      <!-- نوار فیلتر و جستجو -->
+      <div class="products__toolbar reveal">
+        <div class="chips" role="group" aria-label="فیلتر محصولات">
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">همه</button>
+          <button class="chip" type="button" data-filter="rice" aria-pressed="false">برنج</button>
+          <button class="chip" type="button" data-filter="tea" aria-pressed="false">چای</button>
+          <button class="chip" type="button" data-filter="combo" aria-pressed="false">ترکیبی</button>
+          <button class="chip" type="button" data-filter="special" aria-pressed="false">ویژه</button>
+        </div>
+        <div class="products__search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input type="search" id="product-search" class="products__search-input" data-sync="product-search" placeholder="جستجو در محصولات…" aria-label="جستجوی درون محصولات">
+        </div>
+      </div>
+
+      <div class="products__grid" id="products-grid" aria-live="polite">
+        <!-- کارت‌های محصول با main.js رندر می‌شوند -->
+      </div>
+      <p class="products__empty" id="products-empty" hidden>
+        محصولی با این نام پیدا نشد؛ شاید «صدری» یا «معطر» را امتحان کنید؟
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       داستان برند: از شالیزار تا فنجان
+       ============================================================ -->
+  <section class="story section" id="story">
+    <div class="container story__grid">
+      <div class="story__media reveal">
+        <figure class="arch story__arch">
+          <img src="assets/images/story-samovar.jpg" alt="سماور مسی و استکان چای گیلان روی میز چوبی" width="864" height="1152" loading="lazy">
+        </figure>
+        <figure class="story__mini">
+          <img src="assets/images/story-paddy.jpg" alt="نمای هوایی شالیزارها و باغ‌های چای گیلان" width="1344" height="768" loading="lazy">
+        </figure>
+      </div>
+      <div class="story__content">
+        <p class="kicker reveal">داستان سبزخانه</p>
+        <h2 class="section__title reveal">از شالیزار تا فنجان</h2>
+        <p class="reveal">
+          سبزخانه گیلان از یک خانهٔ روستایی کوچک در حومهٔ لاهیجان شروع شد؛ جایی که
+          سه نسل از یک خانواده، صبح‌ها را با قطره‌های شبنم روی بوته‌های چای و
+          عصرها را با بوی خاکِ شالیزار پس از باران شروع کرده‌اند. ما خریداری عمده
+          نمی‌کنیم؛ قرارداد ما با کشاورز همان روزِ برداشت بسته می‌شود.
+        </p>
+        <p class="reveal">
+          برنج هاشمی از شالیزارهای خلخال‌رود و چای ما از ارتفاعات سیاه‌کل و لنگرود
+          می‌آید. بسته‌بندی در همان روستا انجام می‌شود و تاریخ روی پوشش، تاریخِ
+          چیدن برگ است؛ چون معتقدیم تازگی، تنها رازِ واقعیِ طعم است.
+        </p>
+        <dl class="story__stats reveal">
+          <div class="stat">
+            <dt data-count="64">۰</dt>
+            <dd>سال تجربهٔ کشاورزی خانوادگی</dd>
+          </div>
+          <div class="stat">
+            <dt data-count="128">۰</dt>
+            <dd>هکتار باغ چای و شالیزار قراردادی</dd>
+          </div>
+          <div class="stat">
+            <dt data-count="2400">۰</dt>
+            <dd>خانواده‌ای که هر ماه سفارش می‌دهد</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       چهار قدم تا یک استکان چای گیلانی
+       ============================================================ -->
+  <section class="steps" id="steps" aria-label="چهار قدم تا یک استکان چای گیلانی">
+    <div class="container">
+      <header class="section__head reveal">
+        <p class="kicker kicker--light">مسیر یک برگ</p>
+        <h2 class="section__title">چهار قدم تا یک استکان چای گیلانی</h2>
+      </header>
+      <ol class="steps__grid">
+        <li class="step reveal">
+          <span class="step__num" aria-hidden="true">۱</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-leaf"></use></svg>
+          <h3>چیدن دو برگ و یک غنچه</h3>
+          <p>برداشت دستی نُک‌های جوان در سحرگاه، فقط در فصل بهار و تابستان.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num" aria-hidden="true">۲</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-flame"></use></svg>
+          <h3>پلاور و خشک‌کردن زیر سایه</h3>
+          <p>نورد برگ با دست و خشک‌کردن تدریجی، بدون هیچ اسانس و رنگ افزوده.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num" aria-hidden="true">۳</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-package"></use></svg>
+          <h3>بسته‌بندی در دل باغ</h3>
+          <p>پرکردن پاکت‌ها همان روز با تاریخ برداشت و مهرِ کشاورز.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num" aria-hidden="true">۴</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-cup"></use></svg>
+          <h3>دم‌کردن و نوشیدن</h3>
+          <p>قوری چینی، آب جوشیدهٔ رهاشده و ده دقیقه حوصله؛ باقی با خودِ چای است.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       راهنمای دم‌کردن چای و پخت برنج (تب‌های تعاملی)
+       ============================================================ -->
+  <section class="guide section" id="guide">
+    <div class="container">
+      <header class="section__head reveal">
+        <p class="kicker">آشپزخانهٔ سبزخانه</p>
+        <h2 class="section__title">راهنمای دم‌کردن و پخت</h2>
+        <p class="section__desc">دستورهایی که سه نسل روی سفرهٔ ما آزموده‌اند؛ ساده و بی‌تکنولوژی.</p>
+      </header>
+
+      <div class="tabs reveal" role="tablist" aria-label="انتخاب راهنما">
+        <button class="tab is-active" type="button" role="tab" id="tab-tea" aria-controls="panel-tea" aria-selected="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-cup"></use></svg>
+          دم‌کردن چای
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-rice" aria-controls="panel-rice" aria-selected="false" tabindex="-1">
+          <svg class="icon" aria-hidden="true"><use href="#i-grain"></use></svg>
+          پخت برنج
+        </button>
+      </div>
+
+      <!-- تب چای -->
+      <div class="tab-panel is-active reveal" id="panel-tea" role="tabpanel" aria-labelledby="tab-tea">
+        <div class="tab-panel__grid">
+          <ul class="guide-specs">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-thermometer"></use></svg><div><strong>دمای آب:</strong> حدود ۹۵ درجه؛ آب را یک نفس بگذارید جوشِ خروشان بنشیند.</div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-scale"></use></svg><div><strong>میزان چای:</strong> یک قاشق مرباخوری سرخالی برای هر نفر.</div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-timer"></use></svg><div><strong>زمان دم:</strong> ۷ تا ۱۰ دقیقه روی شعلهٔ غیرمستقیم یا منقل.</div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-cup"></use></svg><div><strong>ظرف مناسب:</strong> قوری چینی یا کوزه‌ای؛ فلز، طعم را می‌کُشد.</div></li>
+          </ul>
+          <ol class="guide-steps">
+            <li><strong>شست‌وشوی قوری</strong> با آب جوش تا ظن گرم شود.</li>
+            <li><strong>ریختن چای و آب</strong>؛ اول چای، بعد آبِ جوشیدهٔ رهاشده.</li>
+            <li><strong>جا‌گذاری روی حرارت ملایم</strong>؛ نباید بجوشد، باید دم بکشد.</li>
+            <li><strong>گذر زمان</strong>؛ رنگِ کهربایی نشانهٔ رسیده‌بودن دم است.</li>
+            <li><strong>کوفت کردن و سرو</strong> با نبات، کلوچه فومن یا گز لاری.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- تب برنج -->
+      <div class="tab-panel reveal" id="panel-rice" role="tabpanel" aria-labelledby="tab-rice" hidden>
+        <div class="tab-panel__grid">
+          <ul class="guide-specs">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-timer"></use></svg><div><strong>خیساندن:</strong> ۲ ساعت در آب ولرم با دو قاشق نمک.</div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-scale"></use></svg><div><strong>نسبت آب به برنج:</strong> برای آبکش، حدود ۳ برابر؛ برای دمی، ۱٫۵ برابر.</div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-flame"></use></svg><div><strong>دم‌کشیدن:</strong> ۴۵ دقیقه روی شعلهٔ بسیار ملایم با دم‌کنی پارچه‌ای.</div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-grain"></use></svg><div><strong>پودکشی:</strong> یک لایه نان سنگک یا سیب‌زمینی برای ته‌دیگ طلایی.</div></li>
+          </ul>
+          <ol class="guide-steps">
+            <li><strong>شست‌وشو</strong> تا آبِ شفاف شود، نه بیشتر از سه بار.</li>
+            <li><strong>خیساندن</strong> با آب ولرم و نمک؛ برنج قلبش باز می‌شود.</li>
+            <li><strong>آبکشی</strong> در آب جوشِ پرنمک تا مغزِ سفید نگیرد.</li>
+            <li><strong>چیدن مخروطی</strong> و افزودن روغن محلی یا کره.</li>
+            <li><strong>دم‌کردن</strong> با حوله روی درب؛ باز نشود، بویش می‌رود!</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ============================================================
+       نظرات مشتریان
+       ============================================================ -->
+  <section class="testimonials section" id="testimonials">
+    <div class="container">
+      <header class="section__head reveal">
+        <p class="kicker">سفره‌های مشتریان</p>
+        <h2 class="section__title">حرف‌های کسانی که چشیده‌اند</h2>
+      </header>
+      <div class="testimonials__grid">
+        <figure class="t-card reveal">
+          <svg class="icon t-card__quote" aria-hidden="true"><use href="#i-quote"></use></svg>
+          <blockquote>برنج هاشمی شما یادم آورد بوی شالیزارِ مادربزرگِ پیرانشهری چیست. چسبندگی و عطرش اصلاً شبیه برنج‌های فروشگاه‌ها نیست.</blockquote>
+          <figcaption>
+            <span class="t-card__avatar" aria-hidden="true">م‌ر</span>
+            <span><strong>مریم رضایی</strong> — تهران</span>
+            <span class="t-card__stars" aria-label="امتیاز ۵ از ۵">
+              <svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="t-card reveal">
+          <svg class="icon t-card__quote" aria-hidden="true"><use href="#i-quote"></use></svg>
+          <blockquote>چای بهارهٔ لنگرود را با شک دم کردم؛ رنگش بعد از ده دقیقه هنوز کهربایی است و هیچ تلخیِ اضافه‌ای ندارد. مشتری دائمی شدم.</blockquote>
+          <figcaption>
+            <span class="t-card__avatar" aria-hidden="true">ک‌ا</span>
+            <span><strong>کیوان امانی</strong> — اصفهان</span>
+            <span class="t-card__stars" aria-label="امتیاز ۵ از ۵">
+              <svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="t-card reveal">
+          <svg class="icon t-card__quote" aria-hidden="true"><use href="#i-quote"></use></svg>
+          <blockquote>پک هدیه را برای مهمان‌های شرکت گرفتم؛ بسته‌بندی کتانی و تاریخ برداشت روی جعبه، همه را تحت تأثیر گذاشت. حتی به تمیز بودن ارسال اشاره کردند.</blockquote>
+          <figcaption>
+            <span class="t-card__avatar" aria-hidden="true">س‌ح</span>
+            <span><strong>سحر حیدری</strong> — مشهد</span>
+            <span class="t-card__stars" aria-label="امتیاز ۴ از ۵">
+              <svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star-outline"></use></svg>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="t-card reveal">
+          <svg class="icon t-card__quote" aria-hidden="true"><use href="#i-quote"></use></svg>
+          <blockquote>من خودم اهل رستم‌آبادم و می‌دانم برنج واقعی چه رنگ و بویی دارد؛ دودیِ شما تایید شد! ارسال هم‌روز به رشت عالی بود.</blockquote>
+          <figcaption>
+            <span class="t-card__avatar" aria-hidden="true">ا‌ج</span>
+            <span><strong>امیر جلالی</strong> — رشت</span>
+            <span class="t-card__stars" aria-label="امتیاز ۵ از ۵">
+              <svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       مقالات و راهنما
+       ============================================================ -->
+  <section class="blog section" id="blog">
+    <div class="container">
+      <header class="section__head reveal">
+        <p class="kicker">دفترچهٔ سبزخانه</p>
+        <h2 class="section__title">مقالات و راهنما</h2>
+        <p class="section__desc">هر هفته یک یادداشت کوتاه از باغ، شالیزار و آشپزخانه.</p>
+      </header>
+      <div class="blog__grid">
+        <article class="post reveal">
+          <a href="#blog" class="post__img" aria-hidden="true" tabindex="-1">
+            <img src="assets/images/blog-tea-brewing.jpg" alt="استکان چای داغ با قند و برگ چای خشک" width="1344" height="768" loading="lazy">
+          </a>
+          <div class="post__body">
+            <p class="post__meta"><span>دم‌آوری</span> · ۶ دقیقه مطالعه</p>
+            <h3><a href="#blog">چرا چای بهارهٔ گیلان رنگِ نارنجی می‌دهد؟</a></h3>
+            <p>سریِ برگِ بهار تانیک کمتری دارد؛ برای همین رنگش نارنجیِ شفاف می‌شود، نه سیاهِ سنگین. در این یادداشت، آزمایش‌های قوری‌به‌قوری خودمان را روایت می‌کنیم.</p>
+          </div>
+        </article>
+        <article class="post reveal">
+          <a href="#blog" class="post__img" aria-hidden="true" tabindex="-1">
+            <img src="assets/images/blog-rice-cooking.jpg" alt="دیگ برنج ایرانی با ته‌دیگ طلایی" width="1344" height="768" loading="lazy">
+          </a>
+          <div class="post__body">
+            <p class="post__meta"><span>آشپزی</span> · ۸ دقیقه مطالعه</p>
+            <h3><a href="#blog">راز ته‌دیگ طلایی با برنج هاشمی</a></h3>
+            <p>آبِ داغ، شعلهٔ آرام و صبر؛ اما یک نکتهٔ مهم دربارهٔ روغنِ محلی هست که کمتر کسی می‌داند. سه غلط رایج در پخت برنج را هم فهرست کرده‌ایم.</p>
+          </div>
+        </article>
+        <article class="post reveal">
+          <a href="#blog" class="post__img" aria-hidden="true" tabindex="-1">
+            <img src="assets/images/blog-harvest.jpg" alt="سبد برگ‌های تازه چای در سحرگاه باغ" width="1344" height="768" loading="lazy">
+          </a>
+          <div class="post__body">
+            <p class="post__meta"><span>باغ و مزرعه</span> · ۵ دقیقه مطالعه</p>
+            <h3><a href="#blog">فصل برداشت چای؛ از چیدن تا پاکت</a></h3>
+            <p>بین ۲۰ اردیبهشت تا اواخر شهریور، باغ سه بار برداشت می‌شود و هر سری، شخصیت چای فرق می‌کند. نقشهٔ فصل‌های برداشت را با هم مرور می‌کنیم.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       سوالات متداول (آکاردئون)
+       ============================================================ -->
+  <section class="faq section" id="faq">
+    <div class="container faq__wrap">
+      <header class="section__head reveal">
+        <p class="kicker">سوالات متداول</p>
+        <h2 class="section__title">پیش از سفارش، بدانید</h2>
+      </header>
+      <div class="accordion">
+        <div class="acc-item reveal">
+          <h3 class="acc-item__head">
+            <button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="acc-1">
+              سفارش‌ها چه زمانی ارسال می‌شوند؟
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </button>
+          </h3>
+          <div class="acc-item__panel" id="acc-1" hidden>
+            <p>سفارش‌های ثبت‌شده تا ساعت ۱۴، همان روزِ کاری بسته و تحویل پست یا پیک می‌شوند. برای گیلان ارسالِ هم‌روز و برای تهران تا دو روز کاری زمان می‌برد؛ سایر شهرها معمولاً سه تا چهار روز.</p>
+          </div>
+        </div>
+        <div class="acc-item reveal">
+          <h3 class="acc-item__head">
+            <button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="acc-2">
+              ارسال رایگان چگونه محاسبه می‌شود؟
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </button>
+          </h3>
+          <div class="acc-item__panel" id="acc-2" hidden>
+            <p>هر سفارشی بالای ۵۰۰ هزار تومان، ارسالِ رایگان دارد. مبلغ باقی‌مانده تا این سقف، در کشوی سبد خرید نشان داده می‌شود؛ قدم‌به‌قدم با اضافه‌کردن محصول، نوار پیشرفت را می‌بینید.</p>
+          </div>
+        </div>
+        <div class="acc-item reveal">
+          <h3 class="acc-item__head">
+            <button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="acc-3">
+              از کجا مطمئن شوم برنج و چای اصیل گیلان است؟
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </button>
+          </h3>
+          <div class="acc-item__panel" id="acc-3" hidden>
+            <p>روی پوشش هر محصول، تاریخ برداشت و نام کشاورز چاپ می‌شود و کد رهگیری از باغ تا پاکت را می‌توانید در بخش «داستان ما» دنبال کنید. اگر محصول مطابق توضیحات نبود، مرجوعِ بدون قید‌وشرط است.</p>
+          </div>
+        </div>
+        <div class="acc-item reveal">
+          <h3 class="acc-item__head">
+            <button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="acc-4">
+              برنج را چطور نگه دارم تا عطرش نرود؟
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </button>
+          </h3>
+          <div class="acc-item__panel" id="acc-4" hidden>
+            <p>برنج را در همان کیسهٔ کتانی داخل یک ظرفِ در‌دار شیشه‌ای یا سفالی نگه دارید و از یخچالِ سرد دوری کنید؛ سرما باعث شکستن دانه می‌شود. جایی خنک و خشک، تا یک سال عطرش می‌ماند.</p>
+          </div>
+        </div>
+        <div class="acc-item reveal">
+          <h3 class="acc-item__head">
+            <button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="acc-5">
+              برای قیمت عمده و همکاری با رستوران‌ها چه؟
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </button>
+          </h3>
+          <div class="acc-item__panel" id="acc-5" hidden>
+            <p>برای سفارش‌های بالای ۲۰ کیلوگرم برنج یا ۱۰ کیلوگرم چای، لیست قیمت عمده جدا داریم. شمارهٔ ۰۱۳-۴۴۶۸-۲۱۰۹ را بگیرید یا در فرم خبرنامه بنویسید «عمده» تا کارشناس ما تماس بگیرد.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       خبرنامه
+       ============================================================ -->
+  <section class="newsletter section" id="newsletter">
+    <div class="container newsletter__box reveal">
+      <div class="newsletter__text">
+        <h2>از باغ تا پاکت، خبر داشته باشید</h2>
+        <p>وقتی برداشت چای بهاره یا برنج پاییز شروع شود، اولین ایمیل‌ها به شما می‌رسد؛ به‌علاوهٔ دستورهای کوچکِ آشپزخانهٔ گیلانی.</p>
+      </div>
+      <form class="newsletter__form" id="newsletter-form" novalidate>
+        <label class="visually-hidden" for="newsletter-email">نشانی ایمیل شما</label>
+        <input type="email" id="newsletter-email" name="email" placeholder="نشانی ایمیل شما…" autocomplete="email" required>
+        <button class="btn btn--primary" type="submit">عضویت</button>
+        <p class="newsletter__msg" id="newsletter-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فوتر
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__col footer__about">
+        <a class="brand brand--light" href="#hero" aria-label="سبزخانه گیلان — بازگشت به بالا">
+          <span class="brand__mark" aria-hidden="true">
+            <svg class="icon" aria-hidden="true"><use href="#i-sprout"></use></svg>
+          </span>
+          <span class="brand__text">
+            <strong class="brand__name">سبزخانه گیلان</strong>
+            <small class="brand__tag">برنج و چای اصیل گیلان</small>
+          </span>
+        </a>
+        <p>
+          سبزخانه گیلان یک خانوادهٔ کشاورز است که برنج و چایِ قراردادی‌اش را بدون
+          واسطه، تازه و با تاریخ برداشت به سفره‌های ایران می‌رساند. این صفحه یک
+          دموی نمایشی است و فروش واقعی انجام نمی‌شود.
+        </p>
+        <div class="footer__social" aria-label="شبکه‌های اجتماعی">
+          <a href="#hero" aria-label="اینستاگرام سبزخانه گیلان"><svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a>
+          <a href="#hero" aria-label="تلگرام سبزخانه گیلان"><svg class="icon" aria-hidden="true"><use href="#i-telegram"></use></svg></a>
+          <a href="#hero" aria-label="واتساپ سبزخانه گیلان"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>
+        </div>
+      </div>
+
+      <nav class="footer__col" aria-label="دسترسی سریع">
+        <h3>دسترسی سریع</h3>
+        <ul>
+          <li><a href="#products">محصولات پرفروش</a></li>
+          <li><a href="#story">داستان سبزخانه</a></li>
+          <li><a href="#guide">راهنمای دم و پخت</a></li>
+          <li><a href="#blog">مقالات</a></li>
+          <li><a href="#faq">سوالات متداول</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="دسته‌بندی محصولات">
+        <h3>سبد خرید سبزخانه</h3>
+        <ul>
+          <li><a href="#products" data-cat-filter="rice">برنج هاشمی و صدری</a></li>
+          <li><a href="#products" data-cat-filter="rice">برنج دودی سنتی</a></li>
+          <li><a href="#products" data-cat-filter="tea">چای سیاه بهاره</a></li>
+          <li><a href="#products" data-cat-filter="tea">چای سبز لاهیجان</a></li>
+          <li><a href="#products" data-cat-filter="combo">پک هدیه ترکیبی</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h3>تماس با ما</h3>
+        <ul class="footer__contact">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+            <span>لاهیجان، جاده سیاهکل، روستای سبزخانه — دموی نمایشی</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+            <span dir="ltr">۰۱۳-۴۴۶۸-۲۱۰۹</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+            <span dir="ltr">salam@sabzkhanegilan.example</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+            <span>شنبه تا پنجشنبه، ۹ صبح تا ۶ عصر</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>© ۱۴۰۴ سبزخانه گیلان — دموی نمایشی؛ تمام تصاویر و متن‌ها ساختگی و اورجینال هستند.</p>
+        <p class="footer__seals" aria-label="نمادهای اعتماد (نمایشی)">
+          <span class="seal">نماد اعتماد (دمو)</span>
+          <span class="seal">درگاه پرداخت امن (دمو)</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       کشوی سبد خرید + پوشش تیره + پیام رضایت (Toast)
+       ============================================================ -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <header class="cart-drawer__head">
+      <h2 id="cart-title">سبد خرید</h2>
+      <button class="icon-btn" type="button" id="cart-close" aria-label="بستن سبد خرید">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </header>
+
+    <div class="cart-drawer__ship" id="cart-ship" hidden>
+      <p id="cart-ship-text"></p>
+      <div class="cart-drawer__bar" role="progressbar" aria-label="پیشرفت ارسال رایگان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cart-ship-bar">
+        <span id="cart-ship-fill"></span>
+      </div>
+    </div>
+
+    <div class="cart-drawer__items" id="cart-items">
+      <!-- آیتم‌های سبد با JS رندر می‌شوند -->
+    </div>
+
+    <footer class="cart-drawer__foot">
+      <p class="cart-drawer__total">جمع کل: <strong id="cart-total">۰ تومان</strong></p>
+      <p class="cart-drawer__hint" id="cart-hint">قیمت‌ها نمایشی هستند و پرداخت واقعی انجام نمی‌شود.</p>
+      <button class="btn btn--primary btn--block" type="button" id="cart-checkout" disabled>
+        ادامهٔ خرید (دمو)
+      </button>
+    </footer>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+    <span id="toast-text">به سبد خرید اضافه شد</span>
+  </div>
+
+  <!-- دکمهٔ شناور سبد خرید در موبایل -->
+  <a class="cart-fab" href="#" id="cart-fab" aria-label="مشاهده سبد خرید">
+    <svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg>
+    <span class="cart-fab__count" id="cart-fab-count" aria-hidden="true">۰</span>
+  </a>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
