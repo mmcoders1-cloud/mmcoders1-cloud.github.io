@@ -1440,5 +1440,37 @@
       "en": "Sabz Khaneh Gilan shop demo: a single-page site with an arched hero, categories, 8 products with filter and live search, a slide-out localStorage cart, brand story with counters, tea-brewing and rice-cooking guides, testimonials, articles, FAQ and newsletter."
     },
     "rank": 78
+  },
+  {
+    "id": "shabtab-pwa",
+    "folder": "shabtab-pwa",
+    "featured": true,
+    "category": "platform",
+    "tags": [
+      "HTML",
+      "JS",
+      "PWA",
+      "Social"
+    ],
+    "title": {
+      "fa": "شب‌تاب",
+      "en": "Shabtab"
+    },
+    "summary": {
+      "fa": "پلتفرم اجتماعی و سرگرمی فارسی به‌صورت PWA نصب‌پذیر و کاملاً آفلاین: فید، کشف، چت، بازی، کوییز و اتاق زنده.",
+      "en": "Persian social and entertainment PWA — installable and fully offline with feed, explore, chat, games, quizzes and a live room."
+    },
+    "thumb": "portfolio/images/thumbs/shabtab-pwa.webp",
+    "gallery": [
+      "portfolio/images/gallery/shabtab-pwa-1.webp",
+      "portfolio/images/gallery/shabtab-pwa-2.webp",
+      "portfolio/images/gallery/shabtab-pwa-3.webp"
+    ],
+    "demo": "sites/shabtab-pwa/index.html",
+    "body": {
+      "fa": "دموی PWA اجتماعی شب‌تاب: رابط فارسی راست‌به‌چپ با تم تیره/روشن و رنگ تأکیدی، فید پست‌ها با لایک/ذخیره/کامنت، کشف با جست‌وجوی زنده، چت و اعلان‌ها، پروفایل قابل ویرایش، بازی کنواسی تپ‌تپ، کوییز چهارگزینه‌ای، پخش‌کنندهٔ ویدیو/موسیقی، اتاق زنده و تنظیمات نصب — همه با داده‌های ساختگی در localStorage و کش سرویس‌ورکر برای کار کامل آفلاین.",
+      "en": "Shabtab social PWA demo: Persian RTL UI with dark/light themes and accent colors, a feed with likes/saves/comments, live-search explore, chat and notifications, editable profile, canvas tap game, multiple-choice quiz, video/music players, a live room and install settings — all with fake localStorage data and a service-worker cache for full offline use."
+    },
+    "rank": 79
   }
 ]
