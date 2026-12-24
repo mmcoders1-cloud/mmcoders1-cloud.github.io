@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تکمیل خرید | گالری طلا و جواهر زرنشان</title>
+  <meta name="description" content="تکمیل خرید با احراز هویت پیامکی، تطبیق کد ملی با سامانه شاهکار و پرداخت با کارت بانکی همنام.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="checkout">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb breadcrumb-light" aria-label="مسیر راهنما">
+          <a href="index.html">خانه</a>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+          <a href="cart.html">سبد خرید</a>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+          <b>تکمیل خرید</b>
+        </nav>
+        <h1 class="h1">تکمیل خرید</h1>
+        <p>برای ثبت سفارش، ابتدا هویت خود را با کد پیامکی و کد ملی تأیید کنید؛ پرداخت تنها با کارت بانکی به نام همان کد ملی انجام می‌شود.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container" id="checkRoot"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      var Z = window.Z;
+      var $ = Z.$;
+      var Cart = Z.Cart;
+      var Auth = Z.Auth;
+      var Store = Z.Store;
+      var icon = Z.icon;
+      var root = $('#checkRoot');
+
+      var state = {
+        step: 1,
+        nationalId: '',
+        shahkarOk: false,
+        ship: { name: '', province: '', city: '', address: '', postal: '', method: 'courier' },
+        card: { number: '', exp: '', cvv: '' },
+        payMethod: 'gateway',
+        orderCode: ''
+      };
+
+      function stepsHtml() {
+        var labels = ['احراز هویت', 'اطلاعات ارسال', 'پرداخت'];
+        return labels.map(function (l, i) {
+          var n = i + 1;
+          var cls = state.step === n ? 'is-active' : (state.step > n ? 'is-done' : '');
+          var num = state.step > n ? icon('check') : Z.faNum(n);
+          return '<span class="check-step ' + cls + '"><i>' + num + '</i>' + l + '</span>';
+        }).join('');
+      }
+
+      function summaryHtml() {
+        var totals = Cart.totals();
+        var rows = totals.rows.map(function (r) {
+          return '<div class="sum-row"><span>' + r.product.name + ' <small style="color:var(--ink-mute)">× ' + Z.faNum(r.item.qty) + '</small></span><b>' + Z.toman(r.line) + '</b></div>';
+        }).join('');
+        return '<h3>خلاصهٔ سفارش</h3>' + rows +
+          '<div class="sum-row"><span>هزینهٔ ارسال</span><b>' + (totals.shipping === 0 ? 'رایگان' : Z.toman(totals.shipping)) + '</b></div>' +
+          '<div class="sum-row total"><span>مبلغ قابل پرداخت</span><b>' + Z.toman(totals.total) + '</b></div>' +
+          '<p class="sum-note">' + icon('shield') + ' پرداخت از طریق درگاه بانکی مجاز (شاپرک) و با کارت همنام کد ملی انجام می‌شود.</p>';
+      }
+
+      function authCardHtml() {
+        var u = Auth.getUser();
+        var userBox;
+        if (u) {
+          userBox = '<div class="check-verified">' + icon('verify') +
+            '<div><b>شمارهٔ موبایل تأیید شد</b><small>' + Z.faNum(Z.toEnDigits(u.phone)) + ' · کد پیامکی تأیید شد</small></div>' +
+            '<button type="button" class="link-btn" id="changePhone">تغییر شماره</button></div>';
+        } else {
+          userBox = '<div class="alert alert-info"><div>' + icon('phone') +
+            '<span>برای ادامه، شمارهٔ موبایل خود را با کد یکبارمصرف (OTP) تأیید کنید.</span></div>' +
+            '<button type="button" class="btn btn-sm btn-gold" id="btnLogin">' + icon('phone') + ' ورود / ثبت‌نام با کد پیامکی</button></div>';
+        }
+
+        var idBox;
+        if (state.shahkarOk) {
+          idBox = '<div class="check-verified">' + icon('verify') +
+            '<div><b>هویت شما در سامانهٔ شاهکار تأیید شد</b><small>کد ملی ' + Z.faNum(state.nationalId) + ' با شمارهٔ تماس تطبیق داده شد.</small></div></div>';
+        } else {
+          idBox = '<div class="field" style="margin-bottom:0">' +
+            '<span>کد ملی خریدار</span>' +
+            '<input id="nidInput" type="text" inputmode="numeric" maxlength="10" placeholder="۱۰ رقم کد ملی" value="' + state.nationalId + '">' +
+            '</div>' +
+            '<p class="field-err" id="nidErr"></p>' +
+            '<button type="button" class="btn btn-dark" id="btnShahkar">' + icon('shield') + ' استعلام از سامانهٔ شاهکار</button>';
+        }
+
+        return '<div class="check-card card">' +
+          '<h3>' + icon('user') + ' گام ۱: احراز هویت خریدار</h3>' +
+          '<p class="cc-sub">ورود با کد یکبارمصرف پیامکی و تطبیق کد ملی با شمارهٔ تماس، مطابق الزامات فروش طلا.</p>' +
+          userBox +
+          '<div style="margin-top:18px">' + idBox + '</div>' +
+          '<div class="flex justify-between items-center wrap gap-12 mt-24">' +
+            '<a class="link-more" href="cart.html">' + icon('arrow') + ' بازگشت به سبد خرید</a>' +
+            '<button type="button" class="btn btn-gold" id="toShip" ' + (state.shahkarOk ? '' : 'disabled style="opacity:.45;pointer-events:none"') + '>ادامه به اطلاعات ارسال ' + icon('arrow') + '</button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function shipCardHtml() {
+        var u = Auth.getUser();
+        var phone = u ? Z.faNum(Z.toEnDigits(u.phone)) : '';
+        var provinces = ['تهران', 'اصفهان', 'فارس', 'خراسان رضوی', 'آذربایجان شرقی', 'البرز', 'گیلان', 'یزد', 'کرمان', 'خوزستان'];
+        return '<div class="check-card card">' +
+          '<h3>' + icon('truck') + ' گام ۲: اطلاعات ارسال</h3>' +
+          '<p class="cc-sub">سفارش با بسته‌بندی ایمن و بیمه‌شده ارسال می‌شود. اطلاعات گیرنده باید با هویت تأییدشده مطابقت داشته باشد.</p>' +
+          '<div class="form-grid two">' +
+            '<label class="field"><span>نام و نام خانوادگی گیرنده</span><input id="shName" type="text" placeholder="مثلاً سارا محمدی" value="' + state.ship.name + '"></label>' +
+            '<label class="field"><span>شمارهٔ تماس</span><input type="tel" value="' + phone + '" readonly style="background:var(--plaster-soft)"></label>' +
+            '<label class="field"><span>استان</span><select id="shProvince"><option value="">انتخاب کنید…</option>' +
+              provinces.map(function (p) { return '<option' + (state.ship.province === p ? ' selected' : '') + '>' + p + '</option>'; }).join('') +
+            '</select></label>' +
+            '<label class="field"><span>شهر</span><input id="shCity" type="text" placeholder="مثلاً تهران" value="' + state.ship.city + '"></label>' +
+          '</div>' +
+          '<label class="field"><span>نشانی کامل پستی</span><textarea id="shAddress" placeholder="خیابان، کوچه، پلاک، واحد">' + state.ship.address + '</textarea></label>' +
+          '<div class="form-grid two">' +
+            '<label class="field"><span>کد پستی (۱۰ رقم)</span><input id="shPostal" type="text" inputmode="numeric" maxlength="10" placeholder="۱۲۳۴۵۶۷۸۹۰" value="' + state.ship.postal + '"></label>' +
+            '<label class="field"><span>روش تحویل</span><select id="shMethod">' +
+              '<option value="courier"' + (state.ship.method === 'courier' ? ' selected' : '') + '>پیک اختصاصی بیمه‌شده</option>' +
+              '<option value="pickup"' + (state.ship.method === 'pickup' ? ' selected' : '') + '>تحویل حضوری در گالری</option>' +
+            '</select></label>' +
+          '</div>' +
+          '<p class="field-err" id="shipErr"></p>' +
+          '<div class="flex justify-between items-center wrap gap-12">' +
+            '<button type="button" class="btn btn-ghost" id="backAuth">' + icon('arrow') + ' بازگشت</button>' +
+            '<button type="button" class="btn btn-gold" id="toPay">ادامه به پرداخت ' + icon('arrow') + '</button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function payCardHtml() {
+        return '<div class="check-card card">' +
+          '<h3>' + icon('card') + ' گام ۳: پرداخت امن</h3>' +
+          '<p class="cc-sub">پرداخت از طریق درگاه بانکی مجاز انجام می‌شود و کارت بانکی باید به نام صاحب کد ملی <b>' + Z.faNum(state.nationalId) + '</b> باشد.</p>' +
+          '<div class="pay-methods">' +
+            '<label class="pay-method"><input type="radio" name="payMethod" value="gateway" ' + (state.payMethod === 'gateway' ? 'checked' : '') + '>' + icon('lock') + '<span><b>درگاه بانکی شاپرک</b><small>کارت همنام کد ملی</small></span></label>' +
+            '<label class="pay-method"><input type="radio" name="payMethod" value="pos" ' + (state.payMethod === 'pos' ? 'checked' : '') + '>' + icon('card') + '<span><b>کارتخوان در گالری</b><small>ویژهٔ تحویل حضوری</small></span></label>' +
+          '</div>' +
+          '<div class="form-grid">' +
+            '<label class="field"><span>شمارهٔ کارت بانکی (۱۶ رقم)</span>' +
+              '<input id="cardNumber" class="card-input" type="text" inputmode="numeric" maxlength="19" placeholder="6037 9977 1234 5678" value="' + state.card.number + '"></label>' +
+          '</div>' +
+          '<div class="form-grid two">' +
+            '<label class="field"><span>تاریخ انقضا (ماه/سال)</span><input id="cardExp" class="card-input" type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY" value="' + state.card.exp + '"></label>' +
+            '<label class="field"><span>CVV2</span><input id="cardCvv" class="card-input" type="text" inputmode="numeric" maxlength="4" placeholder="۳ یا ۴ رقم" value="' + state.card.cvv + '"></label>' +
+          '</div>' +
+          '<p class="field-err" id="payErr"></p>' +
+          '<div class="alert alert-ok"><div>' + icon('shield') + '<span>اتصال امن (SSL ۲۵۶ بیتی). اطلاعات کارت شما نزد فروشگاه ذخیره نمی‌شود و پرداخت در درگاه بانکی انجام می‌گیرد.</span></div></div>' +
+          '<div class="flex justify-between items-center wrap gap-12 mt-24">' +
+            '<button type="button" class="btn btn-ghost" id="backShip">' + icon('arrow') + ' بازگشت</button>' +
+            '<button type="button" class="btn btn-gold btn-lg" id="payBtn">' + icon('lock') + ' پرداخت و ثبت سفارش</button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function doneCardHtml() {
+        return '<div class="check-card card check-success">' +
+          '<div class="cs-ico">' + icon('check') + '</div>' +
+          '<h2>سفارش شما با موفقیت ثبت شد</h2>' +
+          '<p>همکاران زرنشان برای هماهنگی ارسال با شما تماس می‌گیرند. فاکتور رسمی و کارت ضمانت اصالت همراه سفارش ارسال می‌شود.</p>' +
+          '<div class="order-code">' + icon('box') + ' کد پیگیری: ' + state.orderCode + '</div>' +
+          '<div class="flex gap-12 wrap" style="justify-content:center">' +
+            '<a class="btn btn-gold" href="account.html">مشاهدهٔ سفارش‌ها</a>' +
+            '<a class="btn btn-ghost" href="shop.html">ادامهٔ خرید</a>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function render() {
+        var info = Cart.info();
+        if (info.empty && state.step !== 4) {
+          root.innerHTML = '<div class="cart-empty">' + icon('bag', 'ico-xl') +
+            '<h3>سبد خرید شما خالی است</h3>' +
+            '<p>برای تکمیل خرید، ابتدا محصولی به سبد اضافه کنید.</p>' +
+            '<a class="btn btn-gold btn-lg" href="shop.html">مشاهدهٔ محصولات</a></div>';
+          return;
+        }
+
+        var main = '';
+        if (state.step === 1) main = authCardHtml();
+        else if (state.step === 2) main = shipCardHtml();
+        else if (state.step === 3) main = payCardHtml();
+        else main = doneCardHtml();
+
+        var warn = '';
+        if (state.step !== 4 && info.status !== 'ok') {
+          warn = '<div class="alert alert-warn" style="margin-bottom:16px"><div>' + icon('alert') +
+            '<span>' + (info.status === 'expired' ? 'مدت اعتبار سبد خرید به پایان رسید. قیمت‌ها بر اساس نرخ جدید محاسبه شد.' : 'نرخ طلا به‌طور ناگهانی تغییر کرد. لطفاً نرخ جدید را تأیید کنید.') + '</span></div>' +
+            '<button type="button" class="btn btn-sm btn-gold" data-refresh-cart>' + icon('refresh') + ' تأیید نرخ جدید</button></div>';
+        }
+
+        root.innerHTML = '<div class="checkout-layout">' +
+          '<div>' +
+            '<div class="check-steps">' + stepsHtml() + '</div>' +
+            warn + main +
+          '</div>' +
+          '<aside class="summary card" id="checkSummary">' + summaryHtml() + '</aside>' +
+          '</div>';
+      }
+
+      /* ---------- رویدادها ---------- */
+      root.addEventListener('click', function (e) {
+        if (e.target.closest('#btnLogin')) {
+          Z.openLogin(function () { render(); });
+          return;
+        }
+        if (e.target.closest('#changePhone')) {
+          Auth.logout();
+          state.shahkarOk = false;
+          render();
+          return;
+        }
+        if (e.target.closest('#btnShahkar')) {
+          var val = Z.toEnDigits($('#nidInput').value).trim();
+          var err = $('#nidErr');
+          if (!Auth.validNationalId(val)) {
+            err.textContent = 'کد ملی وارد شده معتبر نیست. لطفاً ۱۰ رقم صحیح وارد کنید.';
+            return;
+          }
+          if (!Auth.getUser()) {
+            err.textContent = 'ابتدا شمارهٔ موبایل خود را با کد پیامکی تأیید کنید.';
+            return;
+          }
+          state.nationalId = val;
+          state.shahkarOk = true;
+          Z.toast('کد ملی با شمارهٔ تماس تطبیق داده شد.', 'ok');
+          render();
+          return;
+        }
+        if (e.target.closest('#toShip')) {
+          if (!state.shahkarOk) { Z.toast('ابتدا هویت خود را تأیید کنید.', 'warn'); return; }
+          state.step = 2;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        if (e.target.closest('#backAuth')) { state.step = 1; render(); return; }
+        if (e.target.closest('#toPay')) {
+          var name = $('#shName').value.trim();
+          var prov = $('#shProvince').value;
+          var city = $('#shCity').value.trim();
+          var addr = $('#shAddress').value.trim();
+          var postal = Z.toEnDigits($('#shPostal').value).trim();
+          var err2 = $('#shipErr');
+          if (name.length < 4) { err2.textContent = 'نام و نام خانوادگی گیرنده را کامل وارد کنید.'; return; }
+          if (!prov) { err2.textContent = 'استان را انتخاب کنید.'; return; }
+          if (city.length < 2) { err2.textContent = 'نام شهر را وارد کنید.'; return; }
+          if (addr.length < 10) { err2.textContent = 'نشانی کامل پستی را وارد کنید.'; return; }
+          if (!/^\d{10}$/.test(postal)) { err2.textContent = 'کد پستی باید ۱۰ رقم باشد.'; return; }
+          state.ship = { name: name, province: prov, city: city, address: addr, postal: postal, method: $('#shMethod').value };
+          state.step = 3;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        if (e.target.closest('#backShip')) { state.step = 2; render(); return; }
+        if (e.target.closest('#payBtn')) {
+          var num = Z.toEnDigits($('#cardNumber').value).replace(/\D/g, '');
+          var exp = Z.toEnDigits($('#cardExp').value).trim();
+          var cvv = Z.toEnDigits($('#cardCvv').value).trim();
+          var err3 = $('#payErr');
+          if (!Auth.luhn(num)) { err3.textContent = 'شمارهٔ کارت بانکی معتبر نیست. لطفاً ۱۶ رقم کارت را بررسی کنید.'; return; }
+          if (!/^\d{2}\/\d{2}$/.test(exp)) { err3.textContent = 'تاریخ انقضا را به شکل ماه/سال وارد کنید.'; return; }
+          if (!/^\d{3,4}$/.test(cvv)) { err3.textContent = 'کد CVV2 را درست وارد کنید.'; return; }
+          state.card = { number: num, exp: exp, cvv: cvv };
+          state.orderCode = 'ZN-' + Z.faNum(Math.floor(100000 + Math.random() * 899999));
+          state.step = 4;
+          Cart.clear();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          Z.toast('پرداخت با موفقیت انجام شد.', 'ok');
+          return;
+        }
+        if (e.target.closest('[data-refresh-cart]')) { Cart.refresh(); Z.toast('نرخ جدید تأیید شد.', 'ok'); render(); return; }
+      });
+
+      root.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.id === 'nidInput') { t.value = Z.toEnDigits(t.value).replace(/\D/g, '').slice(0, 10); }
+        if (t.id === 'shPostal') { t.value = Z.toEnDigits(t.value).replace(/\D/g, '').slice(0, 10); }
+        if (t.id === 'cardNumber') {
+          var d = Z.toEnDigits(t.value).replace(/\D/g, '').slice(0, 16);
+          t.value = d.replace(/(\d{4})(?=\d)/g, '$1 ');
+        }
+        if (t.id === 'cardExp') {
+          var x = Z.toEnDigits(t.value).replace(/\D/g, '').slice(0, 4);
+          t.value = x.length > 2 ? x.slice(0, 2) + '/' + x.slice(2) : x;
+        }
+        if (t.id === 'cardCvv') { t.value = Z.toEnDigits(t.value).replace(/\D/g, '').slice(0, 4); }
+      });
+
+      root.addEventListener('change', function (e) {
+        if (e.target.name === 'payMethod') state.payMethod = e.target.value;
+      });
+
+      window.addEventListener('z:gold', function () {
+        if (state.step === 4) return;
+        var s = $('#checkSummary');
+        if (s) s.innerHTML = summaryHtml();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

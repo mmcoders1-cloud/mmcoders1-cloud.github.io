@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حساب کاربری | گالری طلا و جواهر زرنشان</title>
+  <meta name="description" content="حساب کاربری زرنشان؛ سفارش‌ها، علاقه‌مندی‌ها و اطلاعات احراز هویت شما.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="account">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb breadcrumb-light" aria-label="مسیر راهنما">
+          <a href="index.html">خانه</a>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+          <b>حساب کاربری</b>
+        </nav>
+        <h1 class="h1">حساب کاربری</h1>
+        <p>سفارش‌ها، علاقه‌مندی‌ها و وضعیت احراز هویت شما در یک نگاه.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container" id="accRoot"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      var Z = window.Z;
+      var $ = Z.$;
+      var Auth = Z.Auth;
+      var icon = Z.icon;
+      var root = $('#accRoot');
+
+      var ORDERS = [
+        { code: 'ZN-۴۸۲۹۱۰', date: '۱۴۰۵/۰۹/۱۲', status: 'تحویل شده', statusCls: 'badge-ok', title: 'گردنبند ترنج', total: 78600000 },
+        { code: 'ZN-۴۸۱۷۴۴', date: '۱۴۰۵/۰۸/۲۸', status: 'در حال ارسال', statusCls: 'badge-gold', title: 'ست ۳ عددی النگو', total: 134500000 },
+        { code: 'ZN-۴۸۰۰۲۱', date: '۱۴۰۵/۰۷/۰۵', status: 'تحویل شده', statusCls: 'badge-ok', title: 'شمش طلای ۲۴ عیار ۵ گرمی', total: 113800000 }
+      ];
+
+      function render() {
+        var u = Auth.getUser();
+        if (!u) {
+          root.innerHTML = '<div class="cart-empty">' +
+            icon('user', 'ico-xl') +
+            '<h3>برای مشاهدهٔ حساب کاربری وارد شوید</h3>' +
+            '<p>با ورود امن و کد یکبارمصرف پیامکی، سفارش‌ها و علاقه‌مندی‌های خود را ببینید.</p>' +
+            '<div class="flex gap-12 wrap" style="justify-content:center">' +
+              '<a class="btn btn-gold btn-lg" href="login.html?next=account.html">' + icon('phone') + ' ورود با کد پیامکی</a>' +
+              '<a class="btn btn-ghost btn-lg" href="shop.html">مشاهدهٔ محصولات</a>' +
+            '</div></div>';
+          return;
+        }
+
+        var phone = Z.faNum(Z.toEnDigits(u.phone));
+        var last2 = Z.faNum(Number(Z.toEnDigits(u.phone).slice(-2)));
+        var wish = Z.Wish.list().map(function (id) { return Z.productById(id); }).filter(Boolean);
+
+        var ordersHtml = ORDERS.map(function (o) {
+          return '<div class="order-row">' +
+            '<div><b>' + o.title + '</b><small>کد سفارش ' + o.code + ' · ' + o.date + '</small></div>' +
+            '<span class="badge ' + o.statusCls + '">' + o.status + '</span>' +
+            '<span class="ord-amt">' + Z.toman(o.total) + '</span>' +
+            '</div>';
+        }).join('');
+
+        var wishHtml = wish.length
+          ? '<div class="products-grid">' + wish.map(Z.productCard).join('') + '</div>'
+          : '<div class="empty-state" style="padding:30px 10px">' +
+              icon('heart') +
+              '<h3>هنوز محصولی را نشان نکرده‌اید</h3>' +
+              '<p>با زدن آیکون قلب روی هر محصول، آن را به علاقه‌مندی‌ها اضافه کنید.</p>' +
+              '<a class="btn btn-gold" href="shop.html">مشاهدهٔ محصولات</a></div>';
+
+        root.innerHTML = '<div class="account-layout">' +
+          '<aside class="acc-side card">' +
+            '<div class="acc-user"><span class="avatar">' + last2 + '</span>' +
+              '<div><b>کاربر زرنشان</b><small>' + phone + '</small></div></div>' +
+            '<nav>' +
+              '<a href="#profile" class="is-active">' + icon('user') + ' پروفایل و احراز هویت</a>' +
+              '<a href="#orders">' + icon('box') + ' سفارش‌های من</a>' +
+              '<a href="#wishlist">' + icon('heart') + ' علاقه‌مندی‌ها</a>' +
+              '<a href="cart.html">' + icon('bag') + ' سبد خرید</a>' +
+              '<button type="button" id="accLogout">' + icon('close') + ' خروج از حساب</button>' +
+            '</nav>' +
+          '</aside>' +
+          '<div>' +
+            '<div class="acc-card card" id="profile">' +
+              '<h3>' + icon('shield') + ' پروفایل و احراز هویت</h3>' +
+              '<div class="check-verified" style="margin-bottom:18px">' + icon('verify') +
+                '<div><b>هویت شما تأیید شده است</b><small>شمارهٔ موبایل با کد پیامکی تأیید شد.</small></div></div>' +
+              '<div class="kv-grid">' +
+                '<div class="kv"><small>شمارهٔ موبایل</small><b>' + phone + '</b></div>' +
+                '<div class="kv"><small>کد ملی</small><b>' + (u.nationalId ? Z.faNum(u.nationalId) : 'در مرحلهٔ پرداخت ثبت می‌شود') + '</b></div>' +
+                '<div class="kv"><small>وضعیت حساب</small><b>فعال</b></div>' +
+                '<div class="kv"><small>روش ورود</small><b>کد یکبارمصرف پیامکی</b></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="acc-card card" id="orders">' +
+              '<h3>' + icon('box') + ' سفارش‌های من</h3>' +
+              ordersHtml +
+            '</div>' +
+            '<div class="acc-card card" id="wishlist">' +
+              '<h3>' + icon('heart') + ' علاقه‌مندی‌ها</h3>' +
+              wishHtml +
+            '</div>' +
+          '</div>' +
+          '</div>';
+        Z.initReveal();
+      }
+
+      root.addEventListener('click', function (e) {
+        if (e.target.closest('#accLogout')) {
+          Auth.logout();
+          Z.toast('از حساب خود خارج شدید.', 'info');
+          render();
+          return;
+        }
+        if (e.target.closest('#wishlist [data-wish]')) {
+          setTimeout(render, 0);
+        }
+      });
+
+      window.addEventListener('z:auth', render);
+
+      render();
+    })();
+  </script>
+</body>
+</html>

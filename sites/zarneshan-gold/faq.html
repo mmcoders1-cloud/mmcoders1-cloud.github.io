@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سوالات متداول | گالری طلا و جواهر زرنشان</title>
+  <meta name="description" content="پاسخ پرسش‌های متداول دربارهٔ قیمت‌گذاری لحظه‌ای طلا، اعتبار سبد خرید، احراز هویت، ارسال و بازگشت کالا در زرنشان.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="faq">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb breadcrumb-light" aria-label="مسیر راهنما">
+          <a href="index.html">خانه</a>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+          <b>سوالات متداول</b>
+        </nav>
+        <h1 class="h1">سوالات متداول</h1>
+        <p>پاسخ پرسش‌های پرتکرار دربارهٔ قیمت‌گذاری، اعتبار سبد خرید، احراز هویت و ارسال سفارش‌ها.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="acc" id="faqAcc"></div>
+          <aside class="faq-aside card">
+            <h4>پاسخ سوالتان را پیدا نکردید؟</h4>
+            <p>کارشناسان زرنشان آمادهٔ پاسخ‌گویی به شما هستند؛ از طریق تلفن یا فرم تماس با ما در ارتباط باشید.</p>
+            <a class="btn btn-gold" href="contact.html">تماس با ما</a>
+            <a class="btn btn-ghost" href="policies.html" style="margin-top:9px">قوانین و مقررات</a>
+            <div class="alert alert-info" style="margin-top:18px">
+              <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.2" stroke-width="2"/></svg>
+              <span>این وب‌سایت یک نسخهٔ نمایشی است؛ نرخ‌ها شبیه‌سازی‌شده‌اند.</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      var Z = window.Z;
+      var $ = Z.$;
+      var icon = Z.icon;
+      var extra = [
+        { q: 'پرداخت با کارت بانکی به نام شخص دیگری ممکن است؟', a: 'خیر. بر اساس الزامات فروش طلا، کارت بانکی باید به نام صاحب کد ملی خریدار باشد؛ در غیر این صورت پرداخت در درگاه بانکی پذیرفته نمی‌شود.' },
+        { q: 'امکان تحویل حضوری در گالری وجود دارد؟', a: 'بله. در صورت انتخاب «تحویل حضوری در گالری»، پس از تأیید پرداخت، زمان مراجعه به شما اعلام می‌شود و هویت شما با کارت ملی کنترل می‌شود.' },
+        { q: 'قیمت شمش طلا چگونه محاسبه می‌شود؟', a: 'شمش‌های ۲۴ عیار با اجرت ساخت پایین و درصد سود اندک محاسبه می‌شوند؛ فرمول همان فرمول عمومی است: (وزن × (نرخ خام طلا + اجرت)) + درصد سود + مالیات اجرت.' },
+        { q: 'اگر نرخ طلا هنگام پرداخت تغییر کند چه می‌شود؟', a: 'قیمت سبد شما تا ۱۵ دقیقه قفل می‌ماند. اگر نرخ بیش از ۰٫۳۵٪ تغییر کند یا اعتبار سبد تمام شود، پیش از پرداخت نرخ جدید به شما نمایش داده می‌شود و می‌توانید آن را تأیید یا سبد را به‌روز کنید.' }
+      ];
+      var all = (window.FAQS || []).concat(extra);
+      var acc = $('#faqAcc');
+      acc.innerHTML = all.map(function (f, i) {
+        return '<div class="acc-item' + (i === 0 ? ' open' : '') + '">' +
+          '<button type="button" class="acc-head" aria-expanded="' + (i === 0 ? 'true' : 'false') + '">' +
+            '<span>' + f.q + '</span>' + icon('chevron') +
+          '</button>' +
+          '<div class="acc-body"' + (i === 0 ? ' style="max-height:400px"' : '') + '><p>' + f.a + '</p></div>' +
+          '</div>';
+      }).join('');
+
+      acc.addEventListener('click', function (e) {
+        var head = e.target.closest('.acc-head');
+        if (!head) return;
+        var item = head.parentElement;
+        var body = item.querySelector('.acc-body');
+        var isOpen = item.classList.contains('open');
+        Array.prototype.forEach.call(acc.querySelectorAll('.acc-item'), function (it) {
+          it.classList.remove('open');
+          it.querySelector('.acc-body').style.maxHeight = '0px';
+          it.querySelector('.acc-head').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          body.style.maxHeight = body.scrollHeight + 'px';
+          head.setAttribute('aria-expanded', 'true');
+        }
+      });
+      var firstBody = acc.querySelector('.acc-item.open .acc-body');
+      if (firstBody) firstBody.style.maxHeight = firstBody.scrollHeight + 'px';
+    })();
+  </script>
+</body>
+</html>

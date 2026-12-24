@@ -1568,5 +1568,37 @@
       "en": "Aramesh Insurance motion reel demo: a 1080×1920 showcase page with video playback, a six-scene storyboard (the distracted crash, the heavy bill, third-party cover, driver accidents, renewal reminder and call to action), a behind-the-scenes look at the Canvas 2D build, fully code-synthesized audio and automated Chrome + ffmpeg rendering; a live canvas version runs at src/index.html."
     },
     "rank": 82
+  },
+  {
+    "id": "zarneshan-gold",
+    "folder": "zarneshan-gold",
+    "featured": true,
+    "category": "shop",
+    "tags": [
+      "HTML",
+      "JS",
+      "Shop",
+      "Jewelry"
+    ],
+    "title": {
+      "fa": "زرنشان",
+      "en": "Zarneshan"
+    },
+    "summary": {
+      "fa": "فروشگاه اینترنتی طلا و جواهر با قیمت‌گذاری شفاف لحظه‌ای بر اساس نرخ زندهٔ طلا، سبد خرید با قفل ۱۵ دقیقه‌ای نرخ، احراز هویت و صفحهٔ پیشنهاد اجرا.",
+      "en": "Online gold and jewelry store with transparent live gold-rate pricing, a 15-minute price-locked cart, identity verification and a project proposal."
+    },
+    "thumb": "portfolio/images/thumbs/zarneshan-gold.webp",
+    "gallery": [
+      "portfolio/images/gallery/zarneshan-gold-1.webp",
+      "portfolio/images/gallery/zarneshan-gold-2.webp",
+      "portfolio/images/gallery/zarneshan-gold-3.webp"
+    ],
+    "demo": "sites/zarneshan-gold/index.html",
+    "body": {
+      "fa": "دموی فروشگاه طلا و جواهر زرنشان: ۱۳ صفحه شامل ویترین و فیلتر محصولات (دسته، عیار، وزن، جستجو)، صفحهٔ محصول با ریز محاسبهٔ قیمت لحظه‌ای، سبد خرید با شمارش معکوس اعتبار و نگهبان نرخ، پرداخت با احراز هویت شاهکار و کد پیامکی، صفحهٔ نرخ لحظه‌ای طلا با نمودار و شبیه‌ساز جهش نرخ، پنل کاربری، دربارهٔ ما، سوالات متداول و صفحهٔ پیشنهاد اجرای پروژه.",
+      "en": "Zarneshan gold & jewelry store demo: 13 pages including a filterable showcase (category, karat, weight, search), product pages with live price breakdown, a cart with countdown expiry and a price guard, checkout with identity verification and SMS OTP, a live gold-rate page with chart and rate-jump simulator, a user account area, about, FAQ and a project proposal page."
+    },
+    "rank": 83
   }
 ]

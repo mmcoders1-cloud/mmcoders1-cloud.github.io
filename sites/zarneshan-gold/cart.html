@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سبد خرید | گالری طلا و جواهر زرنشان</title>
+  <meta name="description" content="سبد خرید زرنشان با اعتبار ۱۵ دقیقه‌ای و محافظت در برابر نوسان ناگهانی نرخ طلا.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="cart">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb breadcrumb-light" aria-label="مسیر راهنما">
+          <a href="index.html">خانه</a>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+          <b>سبد خرید</b>
+        </nav>
+        <h1 class="h1">سبد خرید شما</h1>
+        <p>قیمت‌ها بر اساس نرخ لحظه‌ای طلا محاسبه شده‌اند و سبد خرید شما تا ۱۵ دقیقه اعتبار دارد.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container" id="cartRoot"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      var Z = window.Z;
+      var $ = Z.$;
+      var Cart = Z.Cart;
+      var Store = Z.Store;
+      var icon = Z.icon;
+      var root = $('#cartRoot');
+
+      function statusBox(info) {
+        if (info.status === 'rate') {
+          return '<div class="alert alert-warn">' +
+            '<div>' + icon('alert') + '<span>نرخ طلا به‌طور ناگهانی تغییر کرد (<b>' + (info.diffPct > 0 ? '+' : '−') + Z.faNum(Math.abs(info.diffPct), 2) + '٪</b>). قیمت‌های این سبد باید بازمحاسبه شوند.</span></div>' +
+            '<button type="button" class="btn btn-sm btn-gold" data-refresh-cart>' + icon('refresh') + ' تأیید نرخ جدید</button>' +
+            '</div>';
+        }
+        if (info.status === 'expired') {
+          return '<div class="alert alert-warn">' +
+            '<div>' + icon('clock') + '<span>مدت اعتبار این سبد خرید (۱۵ دقیقه) به پایان رسید. قیمت‌ها بر اساس نرخ جدید محاسبه شد.</span></div>' +
+            '<button type="button" class="btn btn-sm btn-gold" data-refresh-cart>' + icon('refresh') + ' فعال‌سازی مجدد سبد</button>' +
+            '</div>';
+        }
+        var pct = Math.max(0, Math.min(100, (info.remaining / Z.VALID_MS) * 100));
+        return '<div class="timer-box">' +
+          '<div class="dt-row">' + icon('clock') + '<span>اعتبار این سبد خرید</span><b id="cartClock">' + Z.clockFmt(info.remaining) + '</b></div>' +
+          '<div class="dt-bar"><i id="cartBar" style="width:' + pct + '%"></i></div>' +
+          '<small style="font-size:11.5px;color:var(--ink-mute);display:block;line-height:1.8">در صورت جهش ناگهانی نرخ طلا (بیش از ۰٫۳۵٪)، قیمت‌ها به‌صورت خودکار به‌روز می‌شوند.</small>' +
+          '</div>';
+      }
+
+      function render() {
+        var info = Cart.info();
+        var totals = Cart.totals();
+
+        if (info.empty) {
+          root.innerHTML = '<div class="cart-empty">' +
+            icon('bag', 'ico-xl') +
+            '<h3>سبد خرید شما خالی است</h3>' +
+            '<p>از ویترین زرنشان، قطعه‌ای متناسب با سلیقهٔ خود انتخاب کنید.</p>' +
+            '<a class="btn btn-gold btn-lg" href="shop.html">' + icon('sparkle') + ' مشاهدهٔ محصولات</a>' +
+            '</div>';
+          return;
+        }
+
+        var itemsHtml = totals.rows.map(function (r) {
+          var p = r.product;
+          var it = r.item;
+          return '<div class="cart-item">' +
+            '<a class="ci-thumb" href="product.html?id=' + p.id + '"><img src="' + p.img + '" alt="' + p.name + '"></a>' +
+            '<div>' +
+              '<a class="ci-name" href="product.html?id=' + p.id + '">' + p.name + '</a>' +
+              '<div class="ci-meta">' + Z.faNum(p.weight) + ' گرم · ' + Z.purityLabel(p) + ' · ' + (Z.categoryById(p.category) ? Z.categoryById(p.category).name : '') + '</div>' +
+              '<div class="flex items-center gap-12 wrap">' +
+                '<div class="qty qty-sm">' +
+                  '<button type="button" data-cdec="' + p.id + '" aria-label="کاهش">' + icon('minus') + '</button>' +
+                  '<span>' + Z.faNum(it.qty) + '</span>' +
+                  '<button type="button" data-cinc="' + p.id + '" aria-label="افزایش">' + icon('plus') + '</button>' +
+                '</div>' +
+                '<span class="ci-unit">قیمت واحد: ' + Z.toman(r.unit) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ci-right">' +
+              '<span class="ci-price">' + Z.toman(r.line) + '</span>' +
+              '<button type="button" class="ci-remove" data-cremove="' + p.id + '">' + icon('trash') + ' حذف</button>' +
+            '</div>' +
+            '</div>';
+        }).join('');
+
+        var dis = info.status !== 'ok';
+        var shipTxt = totals.shipping === 0 ? 'رایگان' : Z.toman(totals.shipping);
+
+        root.innerHTML = '<div class="cart-layout">' +
+          '<div>' +
+            '<div class="cart-list">' + itemsHtml + '</div>' +
+            '<div class="flex items-center justify-between wrap gap-12 mt-24">' +
+              '<a class="link-more" href="shop.html">' + icon('arrow') + ' افزودن محصولات بیشتر</a>' +
+              '<button type="button" class="link-btn" id="clearCart">' + icon('trash') + ' خالی کردن سبد</button>' +
+            '</div>' +
+          '</div>' +
+          '<aside class="summary card">' +
+            '<h3>خلاصهٔ سفارش</h3>' +
+            statusBox(info) +
+            '<div class="sum-row"><span>جمع اقلام (' + Z.faNum(info.count) + ' قلم)</span><b>' + Z.toman(totals.subtotal) + '</b></div>' +
+            '<div class="sum-row"><span>هزینهٔ ارسال</span><b>' + shipTxt + '</b></div>' +
+            '<div class="sum-row total"><span>مبلغ قابل پرداخت</span><b>' + Z.toman(totals.total) + '</b></div>' +
+            '<p class="sum-note">' + icon('shield') + ' پرداخت از طریق درگاه بانکی مجاز و با کارت همنام کد ملی انجام می‌شود. قیمت‌ها تا پایان اعتبار سبد ثابت می‌مانند.</p>' +
+            '<a class="btn btn-gold btn-block btn-lg ' + (dis ? 'is-disabled' : '') + '" href="' + (dis ? 'javascript:void(0)' : 'checkout.html') + '" ' + (dis ? 'data-disabled-link' : '') + '>ادامهٔ فرآیند خرید ' + icon('arrow') + '</a>' +
+            '<a class="btn btn-ghost btn-block" href="shop.html" style="margin-top:9px">ادامهٔ خرید</a>' +
+          '</aside>' +
+          '</div>';
+      }
+
+      root.addEventListener('click', function (e) {
+        var inc = e.target.closest('[data-cinc]');
+        if (inc) { var it = Cart.get().items.find(function (i) { return i.id === inc.dataset.cinc; }); if (it) Cart.setQty(it.id, it.qty + 1); return; }
+        var dec = e.target.closest('[data-cdec]');
+        if (dec) { var it2 = Cart.get().items.find(function (i) { return i.id === dec.dataset.cdec; }); if (it2) Cart.setQty(it2.id, it2.qty - 1); return; }
+        var rm = e.target.closest('[data-cremove]');
+        if (rm) { Cart.remove(rm.dataset.cremove); Z.toast('محصول از سبد خرید حذف شد.', 'info'); return; }
+        if (e.target.closest('[data-refresh-cart]')) { Cart.refresh(); Z.toast('سبد خرید با نرخ جدید به‌روزرسانی شد.', 'ok'); return; }
+        if (e.target.closest('#clearCart')) { Cart.clear(); Z.toast('سبد خرید خالی شد.', 'info'); return; }
+      });
+
+      function tick() {
+        var info = Cart.info();
+        if (info.empty) return;
+        if (info.status !== 'ok') { render(); return; }
+        var cl = $('#cartClock'), bar = $('#cartBar');
+        if (cl) cl.textContent = Z.clockFmt(info.remaining);
+        if (bar) bar.style.width = Math.max(0, (info.remaining / Z.VALID_MS) * 100) + '%';
+      }
+
+      window.addEventListener('z:cart', render);
+      window.addEventListener('z:gold', render);
+      setInterval(tick, 1000);
+
+      render();
+    })();
+  </script>
+</body>
+</html>

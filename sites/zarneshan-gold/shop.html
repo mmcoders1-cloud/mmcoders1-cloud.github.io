@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فروشگاه | گالری طلا و جواهر زرنشان</title>
+  <meta name="description" content="ویترین کامل طلا و جواهر زرنشان؛ گردنبند، انگشتر، دستبند، گوشواره، نیم‌ست و شمش طلا با قیمت لحظه‌ای و شفاف.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="shop">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb breadcrumb-light" aria-label="مسیر راهنما">
+          <a href="index.html">خانه</a>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+          <b>فروشگاه</b>
+        </nav>
+        <h1 class="h1" id="shopTitle">ویترین زرنشان</h1>
+        <p id="shopSub">همهٔ قطعه‌ها با عیار تضمین‌شده و قیمت لحظه‌ای؛ دستهٔ موردنظر خود را انتخاب کنید.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="shop-layout">
+          <aside class="filter-panel card" aria-label="فیلترها">
+            <div class="filter-group">
+              <h4>دسته‌بندی</h4>
+              <div class="filter-list" id="catFilter"></div>
+            </div>
+            <div class="filter-group">
+              <h4>عیار</h4>
+              <div class="filter-list" id="purityFilter"></div>
+            </div>
+            <div class="filter-group">
+              <h4>محدودهٔ وزن</h4>
+              <div class="filter-list" id="weightFilter"></div>
+            </div>
+            <a class="btn btn-ghost btn-sm filter-reset" href="shop.html">حذف همهٔ فیلترها</a>
+          </aside>
+
+          <div>
+            <div class="shop-bar">
+              <span id="resInfo"></span>
+              <label class="flex items-center gap-8">
+                <span class="muted">مرتب‌سازی:</span>
+                <select id="sortSel" aria-label="مرتب‌سازی">
+                  <option value="featured">پیشنهاد زرنشان</option>
+                  <option value="price-asc">ارزان‌ترین</option>
+                  <option value="price-desc">گران‌ترین</option>
+                  <option value="weight-asc">سبک‌ترین</option>
+                  <option value="weight-desc">سنگین‌ترین</option>
+                  <option value="sold">پرفروش‌ترین</option>
+                  <option value="rating">بیشترین امتیاز</option>
+                </select>
+              </label>
+            </div>
+            <div class="products-grid" id="shopGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      var Z = window.Z;
+      var $ = Z.$;
+      var Store = Z.Store;
+
+      var state = {
+        cat: Z.qs('cat') || 'all',
+        q: (Z.qs('q') || '').trim(),
+        purity: 'all',
+        weight: 'all',
+        sort: 'featured'
+      };
+
+      var WEIGHT_RANGES = [
+        { id: 'all', label: 'همه' },
+        { id: 'light', label: 'تا ۳ گرم', test: function (w) { return w <= 3; } },
+        { id: 'mid', label: '۳ تا ۶ گرم', test: function (w) { return w > 3 && w <= 6; } },
+        { id: 'heavy', label: 'بیش از ۶ گرم', test: function (w) { return w > 6; } }
+      ];
+
+      function normalize(s) {
+        return String(s || '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim();
+      }
+
+      function matches(p) {
+        if (state.cat !== 'all' && p.category !== state.cat) return false;
+        if (state.purity !== 'all' && String(p.purity) !== state.purity) return false;
+        if (state.weight !== 'all') {
+          var r = WEIGHT_RANGES.find(function (x) { return x.id === state.weight; });
+          if (r && r.test && !r.test(p.weight)) return false;
+        }
+        if (state.q) {
+          var cat = Z.categoryById(p.category);
+          var hay = normalize(p.name + ' ' + p.desc + ' ' + (cat ? cat.name : ''));
+          if (hay.indexOf(normalize(state.q)) === -1) return false;
+        }
+        return true;
+      }
+
+      function sorted(list) {
+        var arr = list.slice();
+        switch (state.sort) {
+          case 'price-asc': arr.sort(function (a, b) { return Store.priceOf(a) - Store.priceOf(b); }); break;
+          case 'price-desc': arr.sort(function (a, b) { return Store.priceOf(b) - Store.priceOf(a); }); break;
+          case 'weight-asc': arr.sort(function (a, b) { return a.weight - b.weight; }); break;
+          case 'weight-desc': arr.sort(function (a, b) { return b.weight - a.weight; }); break;
+          case 'sold': arr.sort(function (a, b) { return b.sold - a.sold; }); break;
+          case 'rating': arr.sort(function (a, b) { return b.rating - a.rating; }); break;
+          default: break;
+        }
+        return arr;
+      }
+
+      function renderFilters() {
+        var cats = Z.categories();
+        var all = Z.products();
+        var catHtml = '<button type="button" data-cat="all" class="' + (state.cat === 'all' ? 'is-active' : '') + '">همهٔ محصولات<span>' + Z.faNum(all.length) + '</span></button>';
+        catHtml += cats.map(function (c) {
+          var n = all.filter(function (p) { return p.category === c.id; }).length;
+          return '<button type="button" data-cat="' + c.id + '" class="' + (state.cat === c.id ? 'is-active' : '') + '">' + c.name + '<span>' + Z.faNum(n) + '</span></button>';
+        }).join('');
+        $('#catFilter').innerHTML = catHtml;
+
+        var purities = [
+          { id: 'all', label: 'همهٔ عیارها' },
+          { id: '18', label: '۱۸ عیار (۷۵۰)' },
+          { id: '24', label: '۲۴ عیار (۹۹۵)' }
+        ];
+        $('#purityFilter').innerHTML = purities.map(function (x) {
+          return '<button type="button" data-purity="' + x.id + '" class="' + (state.purity === x.id ? 'is-active' : '') + '">' + x.label + '</button>';
+        }).join('');
+
+        $('#weightFilter').innerHTML = WEIGHT_RANGES.map(function (x) {
+          return '<button type="button" data-weight="' + x.id + '" class="' + (state.weight === x.id ? 'is-active' : '') + '">' + x.label + '</button>';
+        }).join('');
+      }
+
+      function render() {
+        var list = sorted(Z.products().filter(matches));
+        var grid = $('#shopGrid');
+        var info = $('#resInfo');
+
+        var cat = state.cat !== 'all' ? Z.categoryById(state.cat) : null;
+        var title = cat ? cat.name : 'ویترین زرنشان';
+        if (state.q) title = 'نتایج جستجو';
+        $('#shopTitle').textContent = title;
+        $('#shopSub').textContent = state.q
+          ? 'نتایج جستجو برای «' + state.q + '» — برای مشاهدهٔ همهٔ محصولات، جستجو را پاک کنید.'
+          : (cat ? 'همهٔ محصولات دستهٔ «' + cat.name + '» با قیمت لحظه‌ای و شفاف.' : 'همهٔ قطعه‌ها با عیار تضمین‌شده و قیمت لحظه‌ای؛ دستهٔ موردنظر خود را انتخاب کنید.');
+
+        var infoHtml = 'نمایش <b>' + Z.faNum(list.length) + '</b> محصول';
+        if (state.q) infoHtml += ' · جستجو: <b>«' + state.q + '»</b> <a class="link-btn" href="shop.html">پاک کردن</a>';
+        info.innerHTML = infoHtml;
+
+        if (!list.length) {
+          grid.innerHTML = '<div class="empty-state">' +
+            '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>' +
+            '<h3>محصولی با این مشخصات پیدا نشد</h3>' +
+            '<p>فیلترها را تغییر دهید یا همهٔ محصولات را ببینید.</p>' +
+            '<a class="btn btn-gold" href="shop.html">مشاهدهٔ همهٔ محصولات</a></div>';
+        } else {
+          grid.innerHTML = list.map(Z.productCard).join('');
+        }
+        Z.initReveal();
+      }
+
+      $('#catFilter').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-cat]');
+        if (!b) return;
+        state.cat = b.dataset.cat;
+        renderFilters();
+        render();
+        var url = 'shop.html' + (state.cat !== 'all' ? '?cat=' + state.cat : '');
+        try { history.replaceState(null, '', url); } catch (err) {}
+      });
+      $('#purityFilter').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-purity]');
+        if (!b) return;
+        state.purity = b.dataset.purity;
+        renderFilters();
+        render();
+      });
+      $('#weightFilter').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-weight]');
+        if (!b) return;
+        state.weight = b.dataset.weight;
+        renderFilters();
+        render();
+      });
+      $('#sortSel').addEventListener('change', function (e) {
+        state.sort = e.target.value;
+        render();
+      });
+
+      renderFilters();
+      render();
+    })();
+  </script>
+</body>
+</html>

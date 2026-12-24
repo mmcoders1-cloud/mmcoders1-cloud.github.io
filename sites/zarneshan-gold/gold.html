@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نرخ لحظه‌ای طلا | گالری طلا و جواهر زرنشان</title>
+  <meta name="description" content="نرخ لحظه‌ای طلای ۱۸ و ۲۴ عیار، مثقال، انس جهانی و دلار؛ همراه با نمودار تغییرات و ماشین‌حساب قیمت محصولات.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="gold">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb breadcrumb-light" aria-label="مسیر راهنما">
+          <a href="index.html">خانه</a>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+          <b>نرخ لحظه‌ای طلا</b>
+        </nav>
+        <h1 class="h1">نرخ لحظه‌ای طلا</h1>
+        <p>نرخ‌ها از وب‌سرویس معتبر دریافت و به‌صورت لحظه‌ای در قیمت محصولات اعمال می‌شوند. این صفحه یک نسخهٔ نمایشی با نرخ شبیه‌سازی‌شده است.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="gold-cards" id="goldCards"></div>
+
+        <div class="chart-card card">
+          <div class="chart-head">
+            <div>
+              <h3>نمودار تغییرات نرخ طلای ۱۸ عیار</h3>
+              <small id="chartMeta">—</small>
+            </div>
+            <div class="chart-tabs" id="chartTabs">
+              <button type="button" class="is-active" data-range="1d">۱ روز</button>
+              <button type="button" data-range="7d">۷ روز</button>
+            </div>
+          </div>
+          <div class="chart-wrap"><svg id="goldChart" viewBox="0 0 800 260" preserveAspectRatio="none" aria-label="نمودار نرخ طلا"></svg></div>
+          <div class="chart-foot">
+            <span id="chartStats"></span>
+            <div class="sim-tools">
+              <button type="button" class="btn btn-sm btn-outline" id="simJump">شبیه‌سازی جهش نرخ (+۱٫۲٪)</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="simReset">بازنشانی نرخ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cream">
+      <div class="container">
+        <div class="formula-layout">
+          <div>
+            <span class="eyebrow">ماشین‌حساب قیمت</span>
+            <h2 class="h2">قیمت هر محصول را لحظه‌ای محاسبه کنید</h2>
+            <p class="section-sub">یک محصول را انتخاب کنید تا ریز محاسبهٔ قیمت آن بر اساس فرمول اعلام‌شده و نرخ زندهٔ طلا نمایش داده شود.</p>
+            <label class="field" style="margin-top:20px;max-width:360px">
+              <span>انتخاب محصول</span>
+              <select id="calcProduct"></select>
+            </label>
+            <div class="formula-box" style="margin-top:22px">
+              <h4>فرمول قیمت</h4>
+              <div class="formula">
+                <span class="fx">وزن</span><span class="op">×</span>
+                <span class="fx">(نرخ خام طلا</span><span class="op">+</span><span class="fx">اجرت)</span>
+                <span class="op">+</span><span class="fx">درصد سود</span>
+                <span class="op">+</span><span class="fx fx-gold">مالیات اجرت (۹٪)</span>
+              </div>
+            </div>
+          </div>
+          <div class="break-card" id="calcBreak"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow center-line">قیمت زندهٔ محصولات</span>
+          <h2 class="h2">همهٔ محصولات با نرخ لحظه‌ای</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>محصول</th><th>عیار</th><th>وزن</th><th>اجرت (هر گرم)</th><th>قیمت لحظه‌ای</th><th></th></tr>
+            </thead>
+            <tbody id="goldTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      var Z = window.Z;
+      var $ = Z.$;
+      var Store = Z.Store;
+      var icon = Z.icon;
+      var range = '1d';
+
+      /* ---------- کارت‌های نرخ ---------- */
+      function renderCards() {
+        var s = Store.state;
+        var pct = Store.changePct();
+        var up = pct >= 0;
+        var cells = [
+          { main: true, label: 'طلای ۱۸ عیار', icon: 'sparkle', val: Z.faNum(s.r18), unit: 'تومان / گرم', chg: pct },
+          { label: 'طلای ۲۴ عیار', icon: 'sparkle', val: Z.faNum(s.r24), unit: 'تومان / گرم', chg: pct * 1.05 },
+          { label: 'مثقال طلا (۱۸)', icon: 'box', val: Z.faNum(Store.mazaneh()), unit: 'تومان', chg: pct },
+          { label: 'انس جهانی طلا', icon: 'cert', val: Z.faNum(s.ounce, 1), unit: 'دلار', chg: pct * 0.4 }
+        ];
+        $('#goldCards').innerHTML = cells.map(function (c) {
+          var cUp = c.chg >= 0;
+          return '<div class="gold-card' + (c.main ? ' is-main' : '') + '">' +
+            '<div class="gc-label">' + icon(c.icon) + c.label + '</div>' +
+            '<div class="gc-val">' + c.val + ' <small>' + c.unit + '</small></div>' +
+            '<div class="gc-meta"><span class="chg ' + (cUp ? 'up' : 'down') + '">' + (cUp ? '▲' : '▼') + ' ' + Z.faNum(Math.abs(c.chg), 2) + '٪</span>' +
+            '<span>آخرین به‌روزرسانی ' + Z.timeFa(Store.lastUpdate) + '</span></div>' +
+            '</div>';
+        }).join('');
+      }
+
+      /* ---------- نمودار ---------- */
+      function drawChart() {
+        var data = range === '1d' ? Store.state.h1d : Store.state.h7d;
+        var svg = $('#goldChart');
+        var W = 800, H = 260, padX = 8, padY = 18;
+        var min = Math.min.apply(null, data), max = Math.max.apply(null, data);
+        var span = (max - min) || 1;
+        var pts = data.map(function (v, i) {
+          var x = padX + (i / (data.length - 1)) * (W - padX * 2);
+          var y = padY + (1 - (v - min) / span) * (H - padY * 2);
+          return [x, y];
+        });
+        var line = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+        var area = line + ' L' + (W - padX) + ' ' + H + ' L' + padX + ' ' + H + ' Z';
+        var grid = '';
+        for (var g = 0; g <= 4; g++) {
+          var gy = padY + (g / 4) * (H - padY * 2);
+          grid += '<line x1="0" y1="' + gy + '" x2="' + W + '" y2="' + gy + '" stroke="rgba(15,59,58,.08)" stroke-width="1"/>';
+        }
+        svg.innerHTML =
+          '<defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#C6A15B" stop-opacity=".28"/>' +
+            '<stop offset="100%" stop-color="#C6A15B" stop-opacity="0"/>' +
+          '</linearGradient></defs>' +
+          grid +
+          '<path d="' + area + '" fill="url(#gArea)"/>' +
+          '<path d="' + line + '" fill="none" stroke="#A67C33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<circle cx="' + pts[pts.length - 1][0].toFixed(1) + '" cy="' + pts[pts.length - 1][1].toFixed(1) + '" r="5" fill="#0F3B3A" stroke="#E8D5A8" stroke-width="2.5"/>';
+        $('#chartMeta').textContent = (range === '1d' ? 'بازهٔ ۲۴ ساعت گذشته' : 'بازهٔ ۷ روز گذشته') + ' · ' + Z.faNum(data.length) + ' نقطه';
+        var first = data[0], last = data[data.length - 1];
+        var chg = ((last / first) - 1) * 100;
+        $('#chartStats').innerHTML =
+          'کمینه: <b>' + Z.faNum(min) + '</b> · بیشینه: <b>' + Z.faNum(max) + '</b> · تغییر بازه: <b>' +
+          (chg >= 0 ? '+' : '−') + Z.faNum(Math.abs(chg), 2) + '٪</b>';
+      }
+
+      /* ---------- ماشین‌حساب ---------- */
+      function renderCalc() {
+        var sel = $('#calcProduct');
+        var p = Z.productById(sel.value) || Z.products()[0];
+        var b = Store.breakdown(p);
+        $('#calcBreak').innerHTML =
+          '<div class="break-head">' +
+            '<img src="' + p.img + '" alt="' + p.name + '">' +
+            '<div><b>' + p.name + '</b><small>' + Z.faNum(p.weight) + ' گرم · ' + Z.purityLabel(p) + '</small></div>' +
+          '</div>' +
+          '<div class="break-rows">' +
+            '<div class="break-row"><span class="br-label"><b>وزن طلا</b><small>وزن قطعه</small></span><span class="br-val">' + Z.faNum(p.weight) + ' گرم</span></div>' +
+            '<div class="break-row"><span class="br-label"><b>نرخ خام طلا</b><small>لحظه‌ای · ' + (p.purity === 24 ? '۲۴ عیار' : '۱۸ عیار') + '</small></span><span class="br-val">' + Z.toman(b.rate) + '</span></div>' +
+            '<div class="break-row"><span class="br-label"><b>ارزش طلای خام</b><small>وزن × نرخ خام</small></span><span class="br-val">' + Z.toman(b.gold) + '</span></div>' +
+            '<div class="break-row"><span class="br-label"><b>اجرت ساخت</b><small>' + Z.toman(p.wage) + ' × وزن</small></span><span class="br-val">' + Z.toman(b.wage) + '</span></div>' +
+            '<div class="break-row"><span class="br-label"><b>سود فروشگاه</b><small>' + Z.faNum(b.profitPct) + '٪ از (طلا + اجرت)</small></span><span class="br-val">' + Z.toman(b.profit) + '</span></div>' +
+            '<div class="break-row"><span class="br-label"><b>مالیات اجرت</b><small>' + Z.faNum(b.taxPct) + '٪ از اجرت</small></span><span class="br-val">' + Z.toman(b.tax) + '</span></div>' +
+          '</div>' +
+          '<div class="break-total"><span>قیمت نهایی</span><b>' + Z.toman(b.total) + '</b></div>';
+      }
+
+      /* ---------- جدول ---------- */
+      function renderTable() {
+        $('#goldTable').innerHTML = Z.products().map(function (p) {
+          return '<tr>' +
+            '<td><a href="product.html?id=' + p.id + '" style="font-weight:700">' + p.name + '</a></td>' +
+            '<td>' + (p.purity === 24 ? '۲۴ عیار' : '۱۸ عیار') + '</td>' +
+            '<td>' + Z.faNum(p.weight) + ' گرم</td>' +
+            '<td>' + Z.toman(p.wage) + '</td>' +
+            '<td><b data-price="' + p.id + '">' + Z.toman(Store.priceOf(p)) + '</b></td>' +
+            '<td><a class="btn btn-sm btn-ghost" href="product.html?id=' + p.id + '">جزئیات</a></td>' +
+            '</tr>';
+        }).join('');
+      }
+
+      /* ---------- راه‌اندازی ---------- */
+      $('#calcProduct').innerHTML = Z.products().map(function (p) {
+        return '<option value="' + p.id + '">' + p.name + '</option>';
+      }).join('');
+
+      $('#chartTabs').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-range]');
+        if (!b) return;
+        range = b.dataset.range;
+        Array.prototype.forEach.call($('#chartTabs').querySelectorAll('button'), function (x) { x.classList.toggle('is-active', x === b); });
+        drawChart();
+      });
+      $('#calcProduct').addEventListener('change', renderCalc);
+      $('#simJump').addEventListener('click', function () {
+        Store.jump(1.2);
+        Z.toast('نرخ طلا ۱٫۲٪ جهش کرد؛ سبد خریدهای فعال نیازمند تأیید نرخ جدید شدند.', 'warn');
+      });
+      $('#simReset').addEventListener('click', function () {
+        Store.reset();
+        Z.toast('نرخ‌ها به مقدار اولیه بازنشانی شد.', 'info');
+      });
+
+      function renderAll() { renderCards(); drawChart(); renderCalc(); }
+
+      window.addEventListener('z:gold', function () {
+        renderCards();
+        drawChart();
+        renderCalc();
+      });
+
+      renderAll();
+      renderTable();
+    })();
+  </script>
+</body>
+</html>

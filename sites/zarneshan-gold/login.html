@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ورود و ثبت‌نام | گالری طلا و جواهر زرنشان</title>
+  <meta name="description" content="ورود و ثبت‌نام در زرنشان با کد یکبارمصرف پیامکی (OTP) و تطبیق کد ملی با شمارهٔ تماس.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="login">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="auth-layout">
+      <div class="auth-visual">
+        <img src="assets/img/model-ear.webp" alt="مدل با گوشوارهٔ طلا" width="1122" height="1402">
+        <div class="auth-quote">
+          <span class="nast">درخشش، امضای شماست</span>
+          <p>با ورود به حساب زرنشان، سبد خرید، علاقه‌مندی‌ها و سفارش‌های خود را در یک جای امن دنبال کنید.</p>
+        </div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-box">
+          <h1 id="authTitle">ورود به حساب</h1>
+          <p class="lead" id="authLead">شمارهٔ موبایل خود را وارد کنید تا کد یکبارمصرف برایتان پیامک شود.</p>
+
+          <div class="auth-tabs">
+            <button type="button" class="is-active" data-mode="login">ورود</button>
+            <button type="button" data-mode="signup">ثبت‌نام</button>
+          </div>
+
+          <div id="stepPhone">
+            <label class="field">
+              <span>شماره موبایل</span>
+              <input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="۰۹۱۲۳۴۵۶۷۸۹" autocomplete="tel">
+            </label>
+            <div id="nidWrap" hidden>
+              <label class="field">
+                <span>کد ملی</span>
+                <input id="nid" type="text" inputmode="numeric" maxlength="10" placeholder="۱۰ رقم کد ملی">
+              </label>
+            </div>
+            <p class="field-err" id="phoneErr"></p>
+            <button type="button" class="btn btn-gold btn-block btn-lg" id="sendBtn">دریافت کد تأیید</button>
+          </div>
+
+          <div id="stepOtp" hidden>
+            <p class="modal-sub" style="text-align:start;margin:0 0 14px">کد ۶ رقمی به شمارهٔ <b id="phoneShow"></b> پیامک شد.</p>
+            <div class="otp-row" id="otpRow">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم کد تأیید">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم کد تأیید">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم کد تأیید">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم کد تأیید">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم کد تأیید">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم کد تأیید">
+            </div>
+            <p class="field-err" id="otpErr"></p>
+            <div class="otp-demo">کد نمایشی این دمو: <b id="demoCode">۱۲۳۴۵۶</b></div>
+            <button type="button" class="btn btn-gold btn-block btn-lg" id="verifyBtn">تأیید و ورود</button>
+            <div class="otp-foot">
+              <button type="button" class="link-btn" id="changeBtn">تغییر شماره</button>
+              <button type="button" class="link-btn" id="resendBtn">ارسال مجدد کد</button>
+            </div>
+          </div>
+
+          <div class="auth-divider">یا</div>
+          <a class="btn btn-ghost btn-block" href="shop.html">مشاهدهٔ ویترین بدون ورود</a>
+
+          <ul class="auth-benefits">
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> ورود امن با کد یکبارمصرف پیامکی</li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> تطبیق کد ملی با شمارهٔ تماس (شاهکار)</li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> پیگیری سفارش‌ها و علاقه‌مندی‌ها</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      var Z = window.Z;
+      var $ = Z.$;
+      var Auth = Z.Auth;
+      var mode = 'login';
+      var otpPhone = '';
+      var otpNid = '';
+      var otpInputs = Array.prototype.slice.call(document.querySelectorAll('#otpRow input'));
+
+      function setMode(m) {
+        mode = m;
+        Array.prototype.forEach.call(document.querySelectorAll('.auth-tabs button'), function (b) {
+          b.classList.toggle('is-active', b.dataset.mode === m);
+        });
+        $('#authTitle').textContent = m === 'signup' ? 'ساخت حساب کاربری' : 'ورود به حساب';
+        $('#authLead').textContent = m === 'signup'
+          ? 'شمارهٔ موبایل و کد ملی خود را وارد کنید؛ کد یکبارمصرف برایتان پیامک می‌شود.'
+          : 'شمارهٔ موبایل خود را وارد کنید تا کد یکبارمصرف برایتان پیامک شود.';
+        $('#nidWrap').hidden = m !== 'signup';
+        $('#sendBtn').textContent = m === 'signup' ? 'ثبت‌نام و دریافت کد' : 'دریافت کد تأیید';
+      }
+
+      document.querySelector('.auth-tabs').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-mode]');
+        if (b) setMode(b.dataset.mode);
+      });
+
+      $('#phone').addEventListener('input', function () {
+        this.value = Z.toEnDigits(this.value).replace(/\D/g, '').slice(0, 11);
+        $('#phoneErr').textContent = '';
+      });
+      $('#nid').addEventListener('input', function () {
+        this.value = Z.toEnDigits(this.value).replace(/\D/g, '').slice(0, 10);
+        $('#phoneErr').textContent = '';
+      });
+
+      function showOtp() {
+        $('#stepPhone').hidden = true;
+        $('#stepOtp').hidden = false;
+        $('#phoneShow').textContent = Z.faNum(otpPhone);
+        $('#demoCode').textContent = Z.faNum(Auth.DEMO_OTP);
+        otpInputs.forEach(function (i) { i.value = ''; });
+        setTimeout(function () { otpInputs[0].focus(); }, 60);
+      }
+
+      $('#sendBtn').addEventListener('click', function () {
+        var v = Z.toEnDigits($('#phone').value).trim();
+        if (!Auth.validPhone(v)) { $('#phoneErr').textContent = 'شمارهٔ موبایل باید ۱۱ رقم و با ۰۹ شروع شود.'; return; }
+        if (mode === 'signup') {
+          var nid = Z.toEnDigits($('#nid').value).trim();
+          if (!Auth.validNationalId(nid)) { $('#phoneErr').textContent = 'کد ملی وارد شده معتبر نیست.'; return; }
+          otpNid = nid;
+        } else {
+          otpNid = '';
+        }
+        otpPhone = v;
+        showOtp();
+        Z.toast('کد تأیید پیامک شد. (کد نمایشی در صفحه درج شده است)', 'info');
+      });
+
+      otpInputs.forEach(function (inp, idx) {
+        inp.addEventListener('input', function () {
+          inp.value = Z.toEnDigits(inp.value).replace(/\D/g, '').slice(-1);
+          $('#otpErr').textContent = '';
+          if (inp.value && idx < 5) otpInputs[idx + 1].focus();
+          if (otpInputs.every(function (i) { return i.value; })) $('#verifyBtn').click();
+        });
+        inp.addEventListener('keydown', function (e) {
+          if (e.key === 'Backspace' && !inp.value && idx > 0) otpInputs[idx - 1].focus();
+          if (e.key === 'ArrowLeft' && idx < 5) otpInputs[idx + 1].focus();
+          if (e.key === 'ArrowRight' && idx > 0) otpInputs[idx - 1].focus();
+        });
+        inp.addEventListener('paste', function (e) {
+          e.preventDefault();
+          var t = Z.toEnDigits((e.clipboardData || window.clipboardData).getData('text')).replace(/\D/g, '').slice(0, 6);
+          t.split('').forEach(function (d, i) { if (otpInputs[i]) otpInputs[i].value = d; });
+          if (t.length === 6) $('#verifyBtn').click();
+          else if (otpInputs[t.length]) otpInputs[t.length].focus();
+        });
+      });
+
+      $('#verifyBtn').addEventListener('click', function () {
+        var code = otpInputs.map(function (i) { return i.value; }).join('');
+        if (code.length < 6) { $('#otpErr').textContent = 'لطفاً کد ۶ رقمی را کامل وارد کنید.'; return; }
+        if (code !== Auth.DEMO_OTP) {
+          $('#otpErr').textContent = 'کد وارد شده صحیح نیست. (کد نمایشی را از کادر بالا کپی کنید)';
+          var row = $('#otpRow');
+          row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake');
+          return;
+        }
+        Auth.setUser({ phone: otpPhone, nationalId: otpNid || undefined, verified: true, at: Date.now() });
+        Z.toast('با موفقیت وارد شدید. خوش آمدید!', 'ok');
+        var next = Z.qs('next') || 'account.html';
+        setTimeout(function () { location.href = next; }, 500);
+      });
+
+      $('#changeBtn').addEventListener('click', function () {
+        $('#stepPhone').hidden = false;
+        $('#stepOtp').hidden = true;
+        setTimeout(function () { $('#phone').focus(); }, 40);
+      });
+      $('#resendBtn').addEventListener('click', function () {
+        otpInputs.forEach(function (i) { i.value = ''; });
+        $('#otpErr').textContent = '';
+        setTimeout(function () { otpInputs[0].focus(); }, 40);
+        Z.toast('کد تأیید مجدداً پیامک شد.', 'info');
+      });
+
+      setMode('login');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جزئیات محصول | زرنشان</title>
+  <meta name="description" content="جزئیات محصول، ریز محاسبهٔ قیمت لحظه‌ای، مشخصات و نظرات خریداران در گالری طلا و جواهر زرنشان.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="shop">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section-tight" style="padding-top:24px;padding-bottom:0">
+      <div class="container">
+        <nav class="breadcrumb" id="pdCrumb" aria-label="مسیر راهنما"></nav>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="product-layout" id="productLayout"></div>
+        <div class="tabs" id="productTabs"></div>
+      </div>
+    </section>
+
+    <section class="section section-cream" id="relatedSection" hidden>
+      <div class="container">
+        <div class="flex items-center justify-between wrap gap-16" style="margin-bottom:30px">
+          <div>
+            <span class="eyebrow">پیشنهاد زرنشان</span>
+            <h2 class="h2">محصولات مشابه</h2>
+          </div>
+          <a class="link-more" href="shop.html">مشاهده همه <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+        </div>
+        <div class="products-grid" id="relatedGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      var Z = window.Z;
+      var $ = Z.$;
+      var Store = Z.Store;
+      var icon = Z.icon;
+
+      var id = Z.qs('id') || 'toranj';
+      var p = Z.productById(id);
+      var layout = $('#productLayout');
+      var tabsHost = $('#productTabs');
+      var crumb = $('#pdCrumb');
+
+      if (!p) {
+        crumb.innerHTML = '<a href="index.html">خانه</a> / <b>محصول یافت نشد</b>';
+        layout.innerHTML = '<div class="empty-state" style="grid-column:1/-1">' +
+          '<h3>محصول موردنظر پیدا نشد</h3><p>ممکن است این محصول حذف شده باشد.</p>' +
+          '<a class="btn btn-gold" href="shop.html">بازگشت به فروشگاه</a></div>';
+        return;
+      }
+
+      var cat = Z.categoryById(p.category);
+      document.title = p.name + ' | گالری طلا و جواهر زرنشان';
+
+      var DEMO_REVIEWS = [
+        { n: 'مریم صادقی', d: '۳ روز پیش', t: 'کیفیت قلم‌زنی فوق‌العاده بود و دقیقاً همون چیزی که در عکس دیدم تحویل گرفتم. فاکتور رسمی و کارت ضمانت هم همراهش بود.' },
+        { n: 'رضا کاظمی', d: '۱ هفته پیش', t: 'قیمت‌گذاری شفافش خیلی خوبه؛ ریز محاسبه رو تو صفحه محصول دیدم و موقع پرداخت دقیقاً همون مبلغ بود. بسته‌بندی هم شیک بود.' },
+        { n: 'الهام نوری', d: '۲ هفته پیش', t: 'ارسال سریع و بیمه‌شده بود. وزن و عیار دقیقاً مطابق مشخصات سایت بود. حتماً باز هم خرید می‌کنم.' }
+      ];
+
+      function starsHtml(rating) {
+        var s = '';
+        for (var i = 0; i < 5; i++) s += icon('star');
+        return s;
+      }
+
+      function breakdownRows() {
+        var b = Store.breakdown(p);
+        return '' +
+          '<div class="break-row"><span class="br-label"><b>وزن طلا</b><small>وزن قطعه</small></span><span class="br-val">' + Z.faNum(p.weight) + ' گرم</span></div>' +
+          '<div class="break-row"><span class="br-label"><b>نرخ خام طلا</b><small>لحظه‌ای · ' + (p.purity === 24 ? '۲۴ عیار' : '۱۸ عیار') + '</small></span><span class="br-val">' + Z.toman(b.rate) + '</span></div>' +
+          '<div class="break-row"><span class="br-label"><b>ارزش طلای خام</b><small>وزن × نرخ خام</small></span><span class="br-val">' + Z.toman(b.gold) + '</span></div>' +
+          '<div class="break-row"><span class="br-label"><b>اجرت ساخت</b><small>' + Z.toman(p.wage) + ' × وزن</small></span><span class="br-val">' + Z.toman(b.wage) + '</span></div>' +
+          '<div class="break-row"><span class="br-label"><b>سود فروشگاه</b><small>' + Z.faNum(b.profitPct) + '٪ از (طلا + اجرت)</small></span><span class="br-val">' + Z.toman(b.profit) + '</span></div>' +
+          '<div class="break-row"><span class="br-label"><b>مالیات اجرت</b><small>' + Z.faNum(b.taxPct) + '٪ از اجرت</small></span><span class="br-val">' + Z.toman(b.tax) + '</span></div>';
+      }
+
+      function renderBreakdown() {
+        var host = $('#pdBreak');
+        if (!host) return;
+        host.innerHTML = breakdownRows();
+        var tot = $('#pdBreakTotal');
+        if (tot) tot.textContent = Z.toman(Store.priceOf(p));
+      }
+
+      crumb.innerHTML = '<a href="index.html">خانه</a>' +
+        '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>' +
+        '<a href="shop.html">فروشگاه</a>' +
+        '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>' +
+        '<a href="shop.html?cat=' + p.category + '">' + (cat ? cat.name : '') + '</a>' +
+        '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>' +
+        '<b>' + p.name + '</b>';
+
+      layout.innerHTML =
+        '<div class="gallery" data-reveal>' +
+          '<div class="gallery-main">' +
+            '<img id="galMain" src="' + p.img + '" alt="' + p.name + '" width="1100" height="1100">' +
+            (p.badge ? '<span class="p-badge badge-' + p.badgeType + '">' + p.badge + '</span>' : '') +
+          '</div>' +
+          '<div class="gallery-thumbs">' +
+            '<button type="button" class="is-active" data-src="' + p.img + '"><img src="' + p.img + '" alt="' + p.name + ' - نمای اول"></button>' +
+            '<button type="button" data-src="' + p.img2 + '"><img src="' + p.img2 + '" alt="' + p.name + ' - نمای دوم"></button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pd-info" data-reveal>' +
+          '<span class="pd-cat">' + (cat ? cat.name : '') + ' · ' + Z.purityLabel(p) + '</span>' +
+          '<h1 class="pd-title">' + p.name + '</h1>' +
+          '<div class="pd-meta">' +
+            '<span class="pd-stars">' + starsHtml(p.rating) + '<b>' + Z.faNum(p.rating, 1) + '</b></span>' +
+            '<span>' + Z.faNum(p.reviews) + ' نظر</span>' +
+            '<span>' + Z.faNum(p.sold) + ' فروش موفق</span>' +
+            '<span class="badge badge-ok">' + icon('check') + 'موجود در انبار</span>' +
+          '</div>' +
+          '<div class="pd-price-box">' +
+            '<div class="pd-price-label"><span class="live-dot"></span> قیمت لحظه‌ای بر اساس نرخ زندهٔ طلا</div>' +
+            '<div class="pd-price-row"><b data-price="' + p.id + '">' + Z.toman(Store.priceOf(p)) + '</b><span>تومان</span></div>' +
+            '<div class="pd-price-meta">' +
+              '<span class="chip">' + Z.faNum(p.weight) + ' گرم</span>' +
+              '<span class="chip">' + Z.purityLabel(p) + '</span>' +
+              '<span class="chip">اجرت ' + Z.toman(p.wage) + ' / گرم</span>' +
+              '<span class="chip">سود ' + Z.faNum(p.profit) + '٪</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pd-actions">' +
+            '<div class="qty" id="pdQty">' +
+              '<button type="button" id="pdDec" aria-label="کاهش">' + icon('minus') + '</button>' +
+              '<span id="pdQtyVal">۱</span>' +
+              '<button type="button" id="pdInc" aria-label="افزایش">' + icon('plus') + '</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-gold btn-lg" id="pdAdd">' + icon('bag') + ' افزودن به سبد خرید</button>' +
+            '<button type="button" class="pd-wish-btn' + (Z.Wish.has(p.id) ? ' is-on' : '') + '" data-wish="' + p.id + '" aria-label="افزودن به علاقه‌مندی‌ها">' + icon('heart') + '</button>' +
+          '</div>' +
+          '<ul class="pd-features">' +
+            p.features.map(function (f) {
+              return '<li>' + icon('check') + '<span>' + f + '</span></li>';
+            }).join('') +
+          '</ul>' +
+          '<div class="pd-trust">' +
+            '<span>' + icon('shield') + ' ضمانت اصالت و عیار</span>' +
+            '<span>' + icon('cert') + ' فاکتور رسمی</span>' +
+            '<span>' + icon('truck') + ' ارسال بیمه‌شده</span>' +
+            '<span>' + icon('refresh') + ' ۷ روز ضمانت بازگشت</span>' +
+          '</div>' +
+          '<div class="break-card" style="margin-top:22px">' +
+            '<div class="break-head">' +
+              '<div><b>ریز محاسبهٔ قیمت</b><small>شفاف، خط به خط، بر اساس نرخ زنده</small></div>' +
+            '</div>' +
+            '<div class="break-rows" id="pdBreak">' + breakdownRows() + '</div>' +
+            '<div class="break-total"><span>قیمت نهایی</span><b id="pdBreakTotal">' + Z.toman(Store.priceOf(p)) + '</b></div>' +
+          '</div>' +
+        '</div>';
+
+      /* ---------- تب‌ها ---------- */
+      tabsHost.innerHTML =
+        '<div class="tab-nav">' +
+          '<button type="button" class="is-active" data-tab="desc">توضیحات</button>' +
+          '<button type="button" data-tab="specs">مشخصات فنی</button>' +
+          '<button type="button" data-tab="reviews">نظرات خریداران (' + Z.faNum(p.reviews) + ')</button>' +
+        '</div>' +
+        '<div class="tab-panel" data-panel="desc"><p>' + p.desc + '</p></div>' +
+        '<div class="tab-panel" data-panel="specs" hidden>' +
+          '<div class="table-wrap spec-table"><table class="table"><tbody>' +
+            p.specs.map(function (s) { return '<tr><td>' + s[0] + '</td><td>' + s[1] + '</td></tr>'; }).join('') +
+          '</tbody></table></div>' +
+        '</div>' +
+        '<div class="tab-panel" data-panel="reviews" hidden>' +
+          DEMO_REVIEWS.map(function (r) {
+            return '<div class="review-row">' +
+              '<span class="review-ava">' + r.n.charAt(0) + '</span>' +
+              '<div><b>' + r.n + '</b><small>' + r.d + '</small>' +
+              '<div class="pd-stars" style="margin-top:2px">' + starsHtml(5) + '</div>' +
+              '<p>' + r.t + '</p></div></div>';
+          }).join('') +
+        '</div>';
+
+      tabsHost.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-tab]');
+        if (!b) return;
+        Array.prototype.forEach.call(tabsHost.querySelectorAll('[data-tab]'), function (x) { x.classList.toggle('is-active', x === b); });
+        Array.prototype.forEach.call(tabsHost.querySelectorAll('[data-panel]'), function (x) { x.hidden = x.dataset.panel !== b.dataset.tab; });
+      });
+
+      /* ---------- گالری ---------- */
+      layout.addEventListener('click', function (e) {
+        var th = e.target.closest('.gallery-thumbs button');
+        if (!th) return;
+        $('#galMain').src = th.dataset.src;
+        Array.prototype.forEach.call(layout.querySelectorAll('.gallery-thumbs button'), function (x) { x.classList.toggle('is-active', x === th); });
+      });
+
+      /* ---------- تعداد و افزودن ---------- */
+      var qty = 1;
+      function syncQty() {
+        $('#pdQtyVal').textContent = Z.faNum(qty);
+      }
+      $('#pdInc').addEventListener('click', function () { qty = Math.min(10, qty + 1); syncQty(); });
+      $('#pdDec').addEventListener('click', function () { qty = Math.max(1, qty - 1); syncQty(); });
+      $('#pdAdd').addEventListener('click', function () {
+        Z.Cart.add(p.id, qty);
+        Z.openDrawer();
+      });
+
+      /* ---------- محصولات مشابه ---------- */
+      var related = Z.products().filter(function (x) { return x.category === p.category && x.id !== p.id; });
+      if (related.length < 4) {
+        Z.products().forEach(function (x) {
+          if (x.id !== p.id && related.indexOf(x) === -1 && related.length < 4) related.push(x);
+        });
+      }
+      related = related.slice(0, 4);
+      if (related.length) {
+        $('#relatedSection').hidden = false;
+        $('#relatedGrid').innerHTML = related.map(Z.productCard).join('');
+      }
+
+      /* ---------- به‌روزرسانی زنده ---------- */
+      window.addEventListener('z:gold', renderBreakdown);
+
+      Z.initReveal();
+    })();
+  </script>
+</body>
+</html>
